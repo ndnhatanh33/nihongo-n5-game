@@ -54,7 +54,7 @@ async function play(page, { mode, roleText, expectAll = true }) {
     const next = page.locator('.rp-next:visible');
     const selfOk = page.locator('.rp-self-ok:visible');
     const mic = page.locator('.mic:visible');
-    if (await next.count()) await next.click().catch(() => {});
+    if (await next.count()) { if (await page.locator('.rp-playback-row').count()) globalThis.__sawPlayback = (globalThis.__sawPlayback || 0) + 1; await next.click().catch(() => {}); }
     else if (await selfOk.count()) await selfOk.click().catch(() => {});
     else if (await mic.count()) {
       const label = await mic.textContent();
@@ -82,7 +82,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
 
   // 1) Có nhận giọng nói (giả lập) — iPhone SE, giao diện tối
   {
-    const ctx = await browser.newContext({ ...devices['iPhone SE'], colorScheme: 'dark' });
+    const ctx = await browser.newContext({ ...devices['iPhone SE'], colorScheme: 'dark', permissions: ['microphone'] });
     await ctx.addInitScript(MOCK_TTS); await ctx.addInitScript(MOCK_SR);
     const page = await ctx.newPage(); watch(page, 'sr');
     await page.goto(URL); await setLessons(page, [5, 7]); await page.reload();
@@ -104,7 +104,10 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     await page.goto(URL + '#/game/roleplay/D07');
     await page.locator('.seg-btn[data-v="role"]').click();
     await page.screenshot({ path: `${OUT}/rp-setup.png` });
+    globalThis.__sawPlayback = 0;
     console.log('Nhập vai D07 (máy nhận giọng):', await play(page, { mode: 'role', roleText: 'Tanaka' }));
+    console.log('Có nút nghe lại giọng mình:', globalThis.__sawPlayback, 'câu');
+    if (!globalThis.__sawPlayback) errors.push('Không có nút nghe lại giọng mình khi máy chấm');
     // Nói sai → không qua, dùng Bỏ qua
     await page.goto(URL + '#/game/roleplay/D05');
     await page.evaluate(() => { window.__srWrong = true; });

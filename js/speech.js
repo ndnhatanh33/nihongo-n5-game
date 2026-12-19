@@ -79,10 +79,15 @@ const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 // Trả về { result: Promise<string[]>, stop() }. Lỗi có .code: no-speech, not-allowed, network, ...
 // Lỗi no-speech có thêm .stage: 'no-audio' (không nhận được tiếng từ micro), 'sound' (có âm thanh
 // nhưng không ra chữ), để báo người dùng cụ thể hơn.
-// iPhone (Safari): kết quả cuối đôi khi không về trước onend, nên bật interimResults và giữ kết
-// quả tạm làm dự phòng; khi hết giờ thì stop() (không abort) để còn nhận kết quả cuối.
-export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0 } = {}) {
-  let rec, timer, grace, startTimer, done = false;
+// Xử lý riêng cho iPhone (Safari), nơi nhận giọng lúc được lúc không:
+// - Kết quả cuối đôi khi không về trước onend: bật interimResults, giữ kết quả tạm làm dự phòng.
+// - Hết giờ hay bấm dừng thì stop() (không abort) để còn nhận kết quả cuối.
+// - Lượt nghe mới bật quá sát lượt trước (hoặc sát giọng đọc mẫu) hay bị tắt ngay mà không thu tiếng:
+//   giữ khoảng nghỉ tối thiểu giữa hai lượt, và nếu lượt nghe tắt ngay không nhận được âm thanh
+//   thì tự bật lại một lần.
+let lastEndAt = 0;
+export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0, minGap = 700, retries = 1 } = {}) {
+  let rec = null, timer, grace, startTimer, done = false, userStopped = false, active = false;
   let finish, softStop;
   const stage = { audio: false, sound: false };
   const result = new Promise((resolve, reject) => {
@@ -91,49 +96,74 @@ export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0 } 
       if (done) return;
       done = true;
       clearTimeout(timer); clearTimeout(grace); clearTimeout(startTimer);
-      try { rec?.abort(); } catch { /* */ }
+      if (active) { try { rec.abort(); } catch { /* */ } active = false; lastEndAt = Date.now(); }
       const heard = finals.length ? finals : interim;
       if (e && !heard.length) reject(e);
       else if (heard.length) resolve(heard);
       else reject(Object.assign(err('no-speech'), { stage: stage.sound ? 'sound' : stage.audio ? 'audio' : 'no-audio' }));
     };
     softStop = () => {
-      try { rec?.stop(); } catch { /* */ }
+      if (active) { try { rec.stop(); } catch { /* */ } }
       clearTimeout(grace);
-      grace = setTimeout(() => finish(), 1500); // chờ kết quả cuối sau stop()
+      grace = setTimeout(() => finish(), active ? 1500 : 0); // chờ kết quả cuối sau stop()
     };
-    try {
-      const SR = getSR();
-      rec = new SR();
-      rec.lang = lang;
-      rec.interimResults = true;
-      rec.continuous = false;
-      rec.maxAlternatives = 5;
-      rec.onaudiostart = () => { stage.audio = true; };
-      rec.onsoundstart = rec.onspeechstart = () => { stage.audio = stage.sound = true; };
-      rec.onresult = e => {
-        const f = [], t = [];
-        for (let i = 0; i < e.results.length; i++) {
-          const r = e.results[i];
-          for (let k = 0; k < r.length; k++) {
-            const tr = r[k]?.transcript?.trim();
-            if (tr) (r.isFinal ? f : t).push(tr);
+    const SR = getSR();
+    if (!SR) { finish(err('start-failed', 'no SpeechRecognition')); return; }
+    const begin = left => {
+      if (done) return;
+      const startedAt = Date.now();
+      try {
+        rec = new SR();
+        rec.lang = lang;
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 5;
+        rec.onaudiostart = () => { stage.audio = true; };
+        rec.onsoundstart = rec.onspeechstart = () => { stage.audio = stage.sound = true; };
+        rec.onresult = e => {
+          const f = [], t = [];
+          for (let i = 0; i < e.results.length; i++) {
+            const r = e.results[i];
+            for (let k = 0; k < r.length; k++) {
+              const tr = r[k]?.transcript?.trim();
+              if (tr) (r.isFinal ? f : t).push(tr);
+            }
           }
-        }
-        stage.audio = stage.sound = true;
-        if (t.length) interim = t;
-        if (f.length) { finals = f; finish(); }
-      };
-      rec.onerror = e => finish(err(e.error || 'error'));
-      rec.onend = () => finish();
-      timer = setTimeout(softStop, timeout);
-      const go = () => { if (done) return; try { rec.start(); } catch (e) { finish(err('start-failed', e.message)); } };
-      if (delay) startTimer = setTimeout(go, delay); else go();
-    } catch (e) {
-      finish(err('start-failed', e.message));
-    }
+          stage.audio = stage.sound = true;
+          if (t.length) interim = t;
+          if (f.length) { finals = f; finish(); }
+        };
+        let lastErr = null;
+        rec.onerror = e => {
+          lastErr = err(e.error || 'error');
+          // Lỗi không thử lại được (chặn micro, mất mạng…): báo ngay, không chờ onend.
+          if (!['no-speech', 'aborted', 'audio-capture'].includes(lastErr.code)) finish(lastErr);
+        };
+        rec.onend = () => {
+          active = false; lastEndAt = Date.now();
+          const quick = Date.now() - startedAt < 2500;
+          const silent = !stage.audio && !finals.length && !interim.length;
+          const retryable = !lastErr || ['no-speech', 'aborted', 'audio-capture'].includes(lastErr.code);
+          if (!done && !userStopped && left > 0 && quick && silent && retryable) {
+            clearTimeout(timer); startTimer = setTimeout(() => begin(left - 1), minGap); // tắt ngay mà chưa thu tiếng: bật lại
+            return;
+          }
+          finish(finals.length || interim.length ? null : lastErr && lastErr.code !== 'no-speech' ? lastErr : null);
+        };
+        rec.start();
+        active = true;
+        clearTimeout(timer); timer = setTimeout(() => { userStopped = true; softStop(); }, timeout); // tính từ lúc thật sự bật micro
+      } catch (e) {
+        finish(err('start-failed', e.message));
+      }
+    };
+    const wait = Math.max(delay, lastEndAt + minGap - Date.now(), 0);
+    if (wait) startTimer = setTimeout(() => begin(retries), wait); else begin(retries);
   });
-  return { result, stop: () => { if (done) return; clearTimeout(startTimer); if (!rec) return finish(); softStop(); } };
+  return {
+    result,
+    stop: () => { if (done) return; userStopped = true; clearTimeout(startTimer); if (!active) return finish(); softStop(); },
+  };
 }
 
 // ---------- Ghi âm ----------

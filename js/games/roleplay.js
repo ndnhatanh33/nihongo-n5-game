@@ -78,7 +78,10 @@ export default {
             : '🗣️ Máy này không ghi âm được: nói to theo câu mẫu rồi tự chấm.') : null,
           mode !== 'listen' && recognitionSupported() ? h('div', { class: 'field' }, h('div', { class: 'muted small' }, 'Cách chấm'),
             seg([['auto', '🤖 Máy nhận giọng'], ['record', '🎙️ Ghi âm, tự chấm']], settings().speechMode === 'record' ? 'record' : 'auto',
-              v => { setSetting('speechMode', v); renderInfo(); })) : null);
+              v => { setSetting('speechMode', v); renderInfo(); })) : null,
+          mode !== 'listen' && recognitionSupported() && recorderSupported() && eng === 'sr' ? h('label', { class: 'check-row small' },
+            h('input', { type: 'checkbox', class: 'rp-recwith', checked: settings().recWithSR !== false, onchange: e => setSetting('recWithSR', e.target.checked) }),
+            ' Ghi âm lại để nghe giọng mình sau khi chấm') : null);
       };
       const select = h('select', { class: 'input', 'aria-label': 'Chọn hội thoại', onchange: e => {
         d = list.find(x => x.id === e.target.value) || d;
@@ -162,6 +165,8 @@ export default {
       const total = steps.filter(s => s.mine).length;
       let engine = engineFor(settings().speechMode);
       let noHear = 0;
+      let recConflict = false;
+      const withRec = () => recorderSupported() && settings().recWithSR !== false && !recConflict;
       let i = 0, score = 0, done = 0;
       const correct = [], wrong = [];
       const chat = h('div', { class: 'chat' });
@@ -248,6 +253,18 @@ export default {
           if (g === 'good') sfx.ok(); else if (g === 'retry') sfx.bad();
         }
 
+        // Nút nghe lại bản ghi song song, gắn dưới kết quả chấm.
+        async function addPlayback(side) {
+          if (!side) return;
+          let url;
+          try { url = await side.stop(); } catch { return; }
+          if (!alive() || !url) return;
+          const audio = new Audio(url);
+          result.append(h('div', { class: 'row center wrap rp-playback-row' },
+            h('button', { class: 'btn ghost small rp-playback', onclick: () => { stopSpeaking(); audio.currentTime = 0; audio.play().catch(() => toast('Không phát được bản ghi')); } }, '▶ Nghe lại mình nói'),
+            h('button', { class: 'btn ghost small', onclick: () => { audio.pause(); playModel(); } }, '🔊 Nghe mẫu')));
+        }
+
         function selfGrade(extraButtons = []) {
           skipBtn.hidden = true;
           mount(result,
@@ -261,6 +278,12 @@ export default {
           if (stopper) { stopper(); return; } // bấm lần nữa = dừng
           tries++;
           if (engine === 'sr') {
+            // Ghi âm song song để nghe lại giọng mình (nếu máy cho phép dùng micro cho cả hai cùng lúc).
+            let side = null;
+            stopper = () => {}; // đang bật micro: chặn bấm đúp tạo hai lượt nghe
+            micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang bật micro…';
+            if (withRec()) { try { side = await startRecording(); } catch { side = null; } }
+            if (!alive()) { side?.cancel(); return; }
             const r = startRecognition({ delay: isIOS() ? 400 : 0 }); // iPhone: chờ loa nhả audio sau giọng đọc
             stopper = () => { stopper = () => {}; micBtn.textContent = '⏳ Đang chấm…'; r.stop(); };
             micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang nghe… (chạm để dừng)';
@@ -271,18 +294,22 @@ export default {
               const m = bestMatch(heard, line);
               showScore(m, best);
               best = Math.max(best, m.score);
+              await addPlayback(side); side = null;
               reveal();
               if (best >= NEAR) { nextBtn.hidden = false; skipBtn.hidden = true; }
             } catch (e) {
               if (!alive()) return;
               if (e.code === 'no-speech' || e.code === 'aborted') {
                 noHear++;
+                // Có ghi âm song song mà máy không nhận được tiếng: có thể micro không chia được cho hai việc.
+                if (side && e.stage === 'no-audio') { side.cancel(); side = null; recConflict = true; }
                 const toRec = () => { engine = recorderSupported() ? 'rec' : 'self'; setSetting('speechMode', 'record'); micLabel(); mount(result, h('p', { class: 'muted small' }, 'Đã chuyển sang ghi âm, tự chấm. Bấm 🎤 để nói.')); };
                 mount(result,
                   h('p', { class: 'pill warn' }, e.stage === 'no-audio'
                     ? 'Máy chưa nhận được tiếng từ micro.'
                     : e.stage === 'sound' ? 'Máy nghe có tiếng nhưng chưa nhận ra chữ. Nói to, rõ, sát micro hơn nhé.'
                     : 'Không nghe thấy gì. Bấm 🎤 rồi nói to, rõ hơn nhé.'),
+                  recConflict ? h('p', { class: 'muted small' }, 'Có thể máy không cho vừa ghi âm vừa nhận giọng: đã tắt ghi âm để nghe lại trong lượt này. Bấm 🎤 thử lại nhé.') : null,
                   noHear >= 2 && isIOS() ? h('p', { class: 'muted small' }, iosSrHelp()) : null,
                   noHear >= 2 ? h('div', { class: 'row center' }, h('button', { class: 'btn small rp-to-rec', onclick: toRec }, '🎙️ Chuyển sang ghi âm, tự chấm')) : null);
               } else {
@@ -296,6 +323,7 @@ export default {
               }
             } finally {
               stopper = null; micBtn.classList.remove('listening'); micLabel();
+              if (side) { const sd = side; side = null; addPlayback(sd); }
             }
             return;
           }

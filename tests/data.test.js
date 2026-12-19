@@ -164,6 +164,17 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   check('mã câu có hình đều tồn tại', () => { for (const k of Object.keys(SENT_EMOJI)) assert.ok(SENTENCES.some(s => s.id === k), k); });
 }
 
+
+// iPhone: lượt nghe tắt ngay không thu tiếng → tự bật lại 1 lần
+{
+  let n = 0;
+  globalThis.window = { SpeechRecognition: class { start() { n++; setTimeout(() => n === 1 ? this.onend?.() : this.onresult?.({ results: [Object.assign([{ transcript: 'はい' }], { isFinal: true })] }), 5); } stop() {} abort() {} } };
+  const r = startRecognition({ minGap: 50 });
+  await r.result.then(h => check('tự bật lại micro khi lượt đầu tắt ngay', () => { assert.deepEqual(h, ['はい']); assert.equal(n, 2); }),
+    e => check('tự bật lại micro khi lượt đầu tắt ngay', () => assert.fail(e.code)));
+  delete globalThis.window;
+}
+
 console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');

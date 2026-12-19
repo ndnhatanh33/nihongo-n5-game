@@ -390,3 +390,6 @@ body.no-tabbar .tabbar { display: none; }
 .diff-line { font-size: 1.25rem; letter-spacing: .02em; margin: .4rem 0 .1rem; line-height: 1.6; word-break: break-all; }
 .diff-line .d-ok { color: var(--ok, #2e9d5b); }
 .diff-line .d-miss { color: var(--bad, #d6455d); text-decoration: underline wavy; text-underline-offset: 4px; font-weight: 700; }
+.check-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; cursor: pointer; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+.rp-playback-row { margin-top: 6px; }
