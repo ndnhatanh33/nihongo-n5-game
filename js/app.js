@@ -291,12 +291,21 @@ function viewSettings() {
 // Ảnh minh hoạ: tải sẵn để học offline + link trang nguồn ảnh.
 function photoSettings() {
   const n = new Set(Object.values(PHOTOS).map(p => p.f)).size;
-  const status = h('div', { class: 'muted small photo-status' }, `${n} ảnh chụp thật (Pixabay, Open Images/Flickr). Ảnh được tải khi xem lần đầu; muốn học offline đầy đủ thì tải sẵn (khoảng ${Math.max(1, Math.round(n * 0.018))} MB).`);
+  const status = h('div', { class: 'muted small photo-status' }, `${n} ảnh chụp thật (Pixabay, Open Images/Flickr). Ảnh được tải khi xem lần đầu; muốn học offline đầy đủ thì tải sẵn (khoảng ${Math.max(1, Math.round(n * 0.02))} MB).`);
   const btn = h('button', { class: 'btn photo-cache', onclick: async () => {
     const reg = await navigator.serviceWorker?.ready.catch(() => null);
     if (!reg?.active) { toast('Máy này chưa hỗ trợ lưu offline'); return; }
     btn.disabled = true; btn.textContent = '⏳ Đang tải ảnh…';
-    navigator.serviceWorker.addEventListener('message', e => { if (e.data?.type === 'photos-cached') { btn.textContent = '✔ Đã tải xong'; toast('Đã lưu ảnh để học offline'); } }, { once: true });
+    const onMsg = e => {
+      const d = e.data || {};
+      if (d.type === 'photos-progress') btn.textContent = `⏳ Đang tải ảnh… ${d.done}/${d.total}`;
+      if (d.type !== 'photos-cached') return;
+      navigator.serviceWorker.removeEventListener('message', onMsg);
+      btn.disabled = false;
+      if (d.total && !d.fail) { btn.textContent = '✔ Đã tải xong'; toast(`Đã lưu ${d.total} ảnh để học offline`); }
+      else { btn.textContent = '↻ Tải tiếp phần còn thiếu'; toast(d.total ? `Còn ${d.fail}/${d.total} ảnh chưa tải được (mạng yếu?). Bấm lại để tải tiếp.` : 'Không tải được danh sách ảnh. Kiểm tra mạng rồi thử lại.', 3500); }
+    };
+    navigator.serviceWorker.addEventListener('message', onMsg);
     reg.active.postMessage('precache-photos');
   } }, '⬇️ Tải ảnh để học offline');
   return h('div', { class: 'card setting col' }, h('b', {}, '🖼️ Ảnh minh hoạ'), status,

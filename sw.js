@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v13';
+const VERSION = 'n5-v14';
 const ASSETS = [
   "./",
   "index.html",
@@ -71,17 +71,22 @@ self.addEventListener('activate', e => {
   
 });
 // Gọi từ trang (Cài đặt → Tải ảnh để học offline): postMessage('precache-photos').
-self.addEventListener('message', e => { if (e.data === 'precache-photos') e.waitUntil(precacheImages().then(n => e.source?.postMessage({ type: 'photos-cached', n }))); });
-async function precacheImages() {
+self.addEventListener('message', e => { if (e.data === 'precache-photos') e.waitUntil(precacheImages(e.source).then(r => e.source?.postMessage({ type: 'photos-cached', ...r }))); });
+async function precacheImages(client) {
   try {
     const c = await caches.open(IMG);
     const list = await (await fetch('img/ph/list.json', { cache: 'no-cache' })).json();
+    // Xoá ảnh cũ không còn dùng (tên file có hash nên ảnh đổi là tên đổi)
+    const want = new Set(list.map(f => new URL('img/ph/' + f, self.registration.scope).href));
+    for (const req of await c.keys()) if (!want.has(req.url)) await c.delete(req);
+    let done = 0, fail = 0;
     for (const f of list) {
       const url = 'img/ph/' + f;
-      if (!(await c.match(url))) { try { await c.add(url); } catch { /* mạng chập chờn: lần sau tải tiếp */ } }
+      if (!(await c.match(url))) { try { await c.add(url); } catch { fail++; /* mạng chập chờn: lần sau tải tiếp */ } }
+      if (++done % 20 === 0) client?.postMessage({ type: 'photos-progress', done, total: list.length });
     }
-    return list.length;
-  } catch { /* bỏ qua */ }
+    return { total: list.length, fail };
+  } catch { return { total: 0, fail: 0 }; }
 }
 // Ưu tiên mạng (để nhận bản mới), mất mạng thì dùng cache.
 self.addEventListener('fetch', e => {
@@ -93,8 +98,7 @@ self.addEventListener('fetch', e => {
   }
   e.respondWith(
     fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(VERSION).then(c => c.put(e.request, copy));
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

@@ -89,7 +89,7 @@ data/photos.js     # ảnh cho từng từ/câu/bài: file, tác giả, giấy p
 img/ph/            # ảnh chụp thật (WebP) + list.json để tải offline
 js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
-tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs
+tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng
