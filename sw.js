@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v9';
+const VERSION = 'n5-v10';
 const ASSETS = [
   "./",
   "index.html",
@@ -26,6 +26,7 @@ const ASSETS = [
   "js/reading.js",
   "js/dialogs.js",
   "js/art.js",
+  "js/pic.js",
   "js/lesson.js",
   "js/rewards.js",
   "data/emoji.js",
@@ -61,15 +62,34 @@ const ASSETS = [
   "data/lessons/l25.js"
 ];
 
+// Ảnh minh hoạ ít đổi: cache riêng, không xoá khi tăng VERSION. Đổi IMG khi thay bộ ảnh.
+const IMG = 'n5-img-v1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // Tải sẵn toàn bộ ảnh (~2,5 MB) ở nền để học offline vẫn có hình.
+  e.waitUntil(precacheImages());
 });
+async function precacheImages() {
+  try {
+    const c = await caches.open(IMG);
+    const list = await (await fetch('img/fx/list.json', { cache: 'no-cache' })).json();
+    for (const f of list) {
+      const url = 'img/fx/' + f;
+      if (!(await c.match(url))) { try { await c.add(url); } catch { /* mạng chập chờn: lần sau tải tiếp */ } }
+    }
+  } catch { /* bỏ qua */ }
+}
 // Ưu tiên mạng (để nhận bản mới), mất mạng thì dùng cache.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/img/fx/') && !url.pathname.endsWith('.json')) {
+    e.respondWith(caches.open(IMG).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
+    return;
+  }
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();

@@ -149,6 +149,21 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   delete globalThis.window;
 }
 
+
+// Mọi hình minh hoạ đều có file ảnh
+{
+  const { existsSync } = await import('node:fs');
+  const { EMOJI, SENT_EMOJI } = await import('../data/emoji.js');
+  const { LESSON_SCENE } = await import('../js/art.js').catch(() => ({ LESSON_SCENE: null }));
+  const { picSrc, picList } = await import('../js/pic.js').catch(() => ({}));
+  check('mọi hình có file ảnh', () => {
+    const all = [...Object.values(EMOJI), ...Object.values(SENT_EMOJI), ...Object.values(LESSON_SCENE || {})];
+    for (const v of all) for (const g of picList(v)) assert.ok(existsSync(new URL('../' + picSrc(g), import.meta.url)), `thiếu ảnh ${g} (${picSrc(g)})`);
+  });
+  check('25 bài có tranh tình huống', () => assert.equal(Object.keys(LESSON_SCENE).length, 25));
+  check('mã câu có hình đều tồn tại', () => { for (const k of Object.keys(SENT_EMOJI)) assert.ok(SENTENCES.some(s => s.id === k), k); });
+}
+
 console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');

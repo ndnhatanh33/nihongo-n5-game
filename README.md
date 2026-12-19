@@ -33,7 +33,7 @@ Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5
 
 Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mục tiêu XP mỗi ngày, huy hiệu (hoàn thành bài, chuỗi ngày, XP, số từ đã thuộc…) và pháo giấy khi xong bài (tắt nếu máy bật "Giảm chuyển động"). XP, huy hiệu và tiến độ bài nằm trong file sao lưu.
 
-**Hình minh hoạ:** emoji là ký tự Unicode, hiển thị theo bộ emoji của máy (iPhone và Android trông khác nhau); từ trừu tượng (trợ từ, phó từ…) không có emoji. Tranh tình huống là SVG tự vẽ trong `js/art.js`, không lấy từ sách.
+**Hình minh hoạ:** dùng bộ [Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji) của Microsoft (giấy phép MIT, xem `img/fx/LICENSE`), chuyển sẵn sang WebP 160px (`img/fx/`, khoảng 2,5 MB), nên iPhone và Android hiển thị giống nhau. Hình đã được rà theo nghĩa từng từ; từ trừu tượng (trợ từ, phó từ, từ chỉ thời gian…) để trống thay vì gán hình gượng. Hình câu mẫu chọn tay theo nghĩa cả câu. Cờ Nhật, Việt Nam, Anh vẽ riêng bằng SVG vì bộ Fluent không có cờ. Tranh tình huống đầu mỗi bài ghép 3 hình theo bối cảnh hội thoại (`js/art.js`). Ảnh được lưu sẵn ở nền để học offline vẫn có hình. Sửa hình của từ: `data/emoji.js` (theo mã từ, nhiều hình cách nhau bằng dấu cách); cần thêm hình mới thì tải từ bộ Fluent, đổi tên theo mã Unicode (vd. `1f34e.webp`) và thêm vào `img/fx/list.json`.
 
 ## Lưu lịch sử
 
@@ -64,6 +64,7 @@ python3 -m http.server 8080   # rồi mở http://localhost:8080
 ## Luyện hội thoại nghe – nói
 
 - Mỗi bài có một **hội thoại luyện tập tự soạn** (trường `dialog` trong `data/lessons/lNN.js`), cùng tình huống với 会話 của bài nhưng câu chữ viết riêng. Xem trong tab **会話** của trang bài hoặc trong game 🗣️.
+- **Chấm chính xác hơn:** trước khi so, câu máy nghe được được đổi về kana: số kèm đơn vị (4時 → よじ, 8,000円 → はっせんえん, 3階 → さんがい…), chữ Hán theo chính câu mẫu và từ vựng của app (`js/reading.js`). Sau khi chấm, câu mẫu được tô màu: chữ đỏ là chỗ chưa nghe khớp. Độ chính xác của việc nhận giọng phụ thuộc trình duyệt/hệ điều hành, app không cải thiện được phần đó; nói rõ, vừa đủ nhanh, ở nơi yên tĩnh sẽ tốt hơn.
 - **Chấm phần nói:** nếu trình duyệt có Web Speech API nhận giọng nói (chắc chắn có trên Chrome Android; iPhone không ổn định, nhất là khi mở từ màn hình chính) thì app so câu máy nghe được với câu mẫu (cả dạng kana lẫn chữ Hán): ≥80% "Tốt lắm", ≥50% "Gần đúng" (tính là đạt). Điểm chỉ tương đối. Nhận dạng cần mạng: trình duyệt gửi giọng nói lên máy chủ của hãng (vd. Google) để xử lý. Không có nhận giọng thì app **ghi âm** (MediaRecorder) để bạn nghe lại và tự chấm; có thể chọn cách này trong game.
 - **Hội thoại sách (tuỳ chọn):** vào **Cài đặt → Hội thoại sách → Nhập file** để nạp một file JSON hội thoại riêng. Nội dung chỉ lưu trong trình duyệt của máy đó (`localStorage`, khoá `n5game.bookDialogs`), hiện thành **mục riêng** bên cạnh hội thoại luyện tập (không thay thế), và **không** nằm trong file sao lưu tiến độ. Repo không chứa file nội dung sách.
 - Định dạng file: xem `docs/dialog-template.json` (`"format": "n5game-dialogs"`; mỗi hội thoại có `lesson`, `title`, `titleVi`, `roles` {mã vai: tên hiện}, `lines` [{`role`, `text` chữ Hán, `kana` cách đọc có dấu cách, `vi` nghĩa, `break` chuyển cảnh}]).
@@ -81,8 +82,11 @@ js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu m�
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
-js/art.js          # tranh tình huống SVG tự vẽ
-data/emoji.js      # emoji cho từng từ vựng (theo mã từ)
+js/art.js          # tranh tình huống đầu bài (ghép hình)
+js/pic.js          # hiển thị hình minh hoạ
+js/reading.js      # đổi câu nghe được (chữ Hán, số) về kana để chấm nói
+data/emoji.js      # hình cho từng từ vựng và câu mẫu
+img/fx/            # ảnh Fluent Emoji 3D (MIT) + cờ SVG
 js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs

@@ -1,3 +1,4 @@
+import { pics } from '../pic.js';
 import { h, shuffle, jpWord, speakBtn, progressBar, mount } from '../ui.js';
 import { VOCAB, TYPE_LABEL } from '../data.js';
 import * as store from '../storage.js';
@@ -39,7 +40,7 @@ export default {
         const box = store.srsOf(v.id)?.box;
         let flipped = false;
         const jp = h('div', { class: 'fc-side' }, jpWord(v, { big: true }), speakBtn(v.kana));
-        const vi = h('div', { class: 'fc-side' }, v.emoji ? h('div', { class: 'big-emoji', 'aria-hidden': 'true' }, v.emoji) : null, h('div', { class: 'fc-vi' }, v.vi), h('div', { class: 'muted small' }, TYPE_LABEL[v.type] + ` · Bài ${v.lesson}`));
+        const vi = h('div', { class: 'fc-side' }, v.emoji ? h('div', { class: 'big-pic' }, pics(v.emoji, { size: 96 })) : null, h('div', { class: 'fc-vi' }, v.vi), h('div', { class: 'muted small' }, TYPE_LABEL[v.type] + ` · Bài ${v.lesson}`));
         const card = h('button', { class: 'flashcard', onclick: flip },
           front === 'jp' ? jp : vi,
           h('div', { class: 'fc-hint muted small' }, 'Chạm để lật'));

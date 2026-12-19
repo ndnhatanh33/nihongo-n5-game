@@ -1,11 +1,12 @@
 // Trang bài học theo lộ trình 5 bước: Từ vựng → Ngữ pháp → Câu mẫu → Kiểm tra → Hội thoại.
 import * as store from './storage.js';
 import { LESSONS, TYPE_LABEL, PARTICLES, VOCAB } from './data.js';
+import { pics } from './pic.js';
 import { h, mount, speakBtn, jpWord, shuffle, sample, options, progressBar, starsFor, toast } from './ui.js';
 import { speak, speakAsync, stopSpeaking } from './tts.js';
 import { sfx } from './sfx.js';
 import { sentenceToRomaji } from './romaji.js';
-import { sceneSVG, LESSON_SCENE } from './art.js';
+import { sceneEl } from './art.js';
 import { reward, celebrate, popup } from './rewards.js';
 import { bookDialogs } from './dialogs.js';
 import { bubble, sceneBreak } from './games/roleplay.js';
@@ -64,7 +65,7 @@ export function dialogCard(d, heading, note, onListened) {
     if (my === playing) onListened?.();
   } }, '▶ Nghe cả bài');
   return h('section', { class: 'card dialog-card', 'data-dialog': d.id },
-    h('div', { class: 'scene', html: sceneSVG(LESSON_SCENE[d.lesson], d.title) }),
+    sceneEl(d.lesson, d.title),
     h('div', { class: 'muted small' }, heading),
     h('h3', {}, d.title, d.titleJa ? h('span', { class: 'muted small', lang: 'ja' }, ` ${d.titleJa}`) : null),
     d.scene ? h('p', { class: 'muted small' }, d.scene) : null,
@@ -88,7 +89,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
     const p = store.lessonProgress(no);
     const st = lessonStatus(no);
     mount(head,
-      h('div', { class: 'scene', html: sceneSVG(LESSON_SCENE[no], l.topic) }),
+      sceneEl(no, l.topic),
       h('div', { class: 'lesson-head-text' },
         h('div', { class: 'lesson-topic' }, l.topic),
         h('div', { class: 'small' }, `${st.done}/${st.total} bước`, ' · ', h('span', { class: 'stars-inline', 'aria-label': `${st.stars} sao` }, starText(st.stars))),
@@ -133,11 +134,11 @@ function stepVocab(body, l) {
       const card = h('div', { class: 'flip-card', tabindex: 0, role: 'button', 'aria-label': 'Chạm để lật thẻ' },
         h('div', { class: 'flip-inner' },
           h('div', { class: 'flip-face front' },
-            v.emoji ? h('div', { class: 'big-emoji', 'aria-hidden': 'true' }, v.emoji) : null,
+            v.emoji ? h('div', { class: 'big-pic' }, pics(v.emoji, { size: 96 })) : null,
             jpWord(v, { big: true }),
             h('div', { class: 'muted small' }, 'Chạm để xem nghĩa · vuốt phải = thuộc, trái = chưa')),
           h('div', { class: 'flip-face back' },
-            v.emoji ? h('div', { class: 'big-emoji', 'aria-hidden': 'true' }, v.emoji) : null,
+            v.emoji ? h('div', { class: 'big-pic' }, pics(v.emoji, { size: 96 })) : null,
             h('div', { class: 'fc-vi' }, v.vi),
             h('div', { class: 'muted small' }, TYPE_LABEL[v.type]),
             h('div', { lang: 'ja', class: 'muted' }, v.kanji ? `${v.kanji}（${v.kana}）` : v.kana))));
@@ -184,7 +185,7 @@ function stepVocab(body, l) {
 
 function vocabRow(v) {
   return h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
-    h('span', { class: 'row-emoji', 'aria-hidden': 'true' }, v.emoji || ''),
+    h('span', { class: 'row-pic' }, pics(v.emoji, { size: 32 })),
     jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type])));
 }
 
@@ -282,7 +283,7 @@ function stepSentences(body, l) {
       speak(s.tokens.join(''));
       if (!seen.has(s.id)) { seen.add(s.id); vi.textContent = s.vi; vi.classList.remove('hidden-vi'); card.classList.add('seen'); upd(); }
     } },
-      s.emoji?.length ? h('div', { class: 'sent-emoji', 'aria-hidden': 'true' }, s.emoji.join(' ')) : null,
+      s.emoji ? h('div', { class: 'sent-pic' }, pics(s.emoji, { size: 56 })) : null,
       h('div', { lang: 'ja', class: 'sent-jp' }, s.tokens.join(' ')),
       romaji ? h('div', { class: 'romaji' }, s.romaji) : null,
       vi);
@@ -354,11 +355,11 @@ function stepQuiz(body, l) {
           ? h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Từ này nghĩa là gì?'), jpWord(v, { big: true }), speakBtn(v.kana))
           : q.kind === 'listen'
             ? h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Nghe và chọn từ đúng'), h('button', { class: 'btn big quiz-listen', onclick: () => speak(v.kana) }, '🔊 Nghe lại'))
-            : h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Chọn từ tiếng Nhật'), v.emoji ? h('div', { class: 'big-emoji' }, v.emoji) : null, h('div', { class: 'fc-vi' }, v.vi));
+            : h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Chọn từ tiếng Nhật'), v.emoji ? h('div', { class: 'big-pic' }, pics(v.emoji, { size: 88 })) : null, h('div', { class: 'fc-vi' }, v.vi));
         grid = h('div', { class: 'opt-grid tall' }, q.opts.map(o => h('button', {
           class: 'opt', lang: q.kind === 'meaning' ? null : 'ja', 'data-ok': key(o) === key(v) ? '1' : '0',
           onclick: e => { choose(key(o) === key(v), e.currentTarget, v.id); if (q.kind !== 'listen') speak(v.kana); },
-        }, q.kind === 'meaning' ? `${o.emoji ? o.emoji + ' ' : ''}${o.vi}` : o.kana)));
+        }, q.kind === 'meaning' ? [o.emoji ? pics(o.emoji, { size: 28, cls: 'opt-pic' }) : null, o.vi] : o.kana)));
         if (q.kind === 'listen') setTimeout(() => speak(v.kana), 250);
       }
       mount(body, progressBar(i, qs.length), h('div', { class: 'hud' }, h('span', {}, `Câu ${i + 1}/${qs.length}`), h('b', {}, `Đúng: ${score}`)),
