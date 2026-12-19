@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v5';
+const VERSION = 'n5-v6';
 const ASSETS = [
   "./",
   "index.html",
@@ -21,6 +21,9 @@ const ASSETS = [
   "js/games/conjugate.js",
   "js/games/flashcard.js",
   "js/games/kaiwa.js",
+  "js/games/roleplay.js",
+  "js/speech.js",
+  "js/dialogs.js",
   "js/games/kana-fall.js",
   "js/games/listen.js",
   "js/games/memory.js",

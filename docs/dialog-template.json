@@ -1,0 +1,21 @@
+{
+  "format": "n5game-dialogs",
+  "version": 1,
+  "name": "Ví dụ: hội thoại tự soạn",
+  "dialogs": [
+    {
+      "lesson": 3,
+      "title": "くつ売り場",
+      "titleVi": "Mua giày ở cửa hàng bách hóa",
+      "roles": { "店員": "Nhân viên", "ラン": "Lan" },
+      "lines": [
+        { "role": "店員", "text": "いらっしゃいませ。", "kana": "いらっしゃいませ。", "vi": "Xin chào quý khách." },
+        { "role": "ラン", "text": "すみません。靴売り場はどこですか。", "kana": "すみません。 くつ うりばは どこですか。", "vi": "Xin lỗi, quầy giày ở đâu ạ?" },
+        { "role": "店員", "text": "2階です。", "kana": "にかいです。", "vi": "Ở tầng 2 ạ." },
+        { "role": "ラン", "text": "あの靴はいくらですか。", "kana": "あの くつは いくらですか。", "vi": "Đôi giày kia bao nhiêu tiền?", "break": true },
+        { "role": "店員", "text": "8,000円です。", "kana": "はっせんえんです。", "vi": "8.000 yên ạ." },
+        { "role": "ラン", "text": "じゃ、これをください。", "kana": "じゃ、これを ください。", "vi": "Vậy cho tôi đôi này." }
+      ]
+    }
+  ]
+}

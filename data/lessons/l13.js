@@ -36,6 +36,22 @@ export default {
 ～で ございます||(lịch sự của です)|x|~de gozaimasu
 べつべつに|別々に|riêng, riêng ra|x|betsubetsu ni
 `,
+  dialog: {
+    title: 'Vào quán cà phê',
+    scene: 'Hai người khát nước, vào quán và nói muốn uống gì.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ああ、のどが かわきましたね。|ああ、のどが渇きましたね。|Ôi, khát nước quá nhỉ.
+B|ええ。 なにか のみたいですね。|ええ。何か飲みたいですね。|Ừ. Muốn uống gì đó nhỉ.
+A|あの きっさてんに はいりませんか。|あの喫茶店に入りませんか。|Vào quán cà phê kia không?
+B|ええ、はいりましょう。|ええ、入りましょう。|Ừ, vào đi.
+---
+A|ランさんは なにを のみますか。|ランさんは何を飲みますか。|Chị Lan uống gì?
+B|わたしは つめたい ジュースが ほしいです。|私は冷たいジュースが欲しいです。|Tôi muốn nước ép lạnh.
+A|わたしは コーヒーを のみたいです。 それから、ケーキも たべたいです。|私はコーヒーを飲みたいです。それから、ケーキも食べたいです。|Tôi muốn uống cà phê. Và cũng muốn ăn bánh ngọt.
+B|いいですね。 わたしも ケーキを たべます。|いいですね。私もケーキを食べます。|Hay đấy. Tôi cũng ăn bánh.
+`,
+  },
   grammar: [
     { p: 'わたし は N が ほしい です', vi: 'Muốn có cái gì (ほしい là tính từ い).', ex: 'わたし は くるま が ほしい です', exVi: 'Tôi muốn có ô tô.' },
     { p: 'V(bỏ ます) たい です', vi: 'Muốn làm gì. Biến đổi như tính từ い: たくない, たかった.', ex: 'にほん へ いきたい です', exVi: 'Tôi muốn đi Nhật.' },

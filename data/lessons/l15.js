@@ -27,6 +27,22 @@ export default {
 おもいだします|思い出します|nhớ lại, hồi tưởng|x|omoidashimasu
 いらっしゃいます||(kính ngữ của います)|x|irasshaimasu
 `,
+  dialog: {
+    title: 'Xem ảnh gia đình',
+    scene: 'Lan cho anh Tanaka xem ảnh gia đình.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+B|これは わたしの かぞくの しゃしんです。|これは私の家族の写真です。|Đây là ảnh gia đình tôi.
+A|みても いいですか。|見てもいいですか。|Tôi xem được không?
+B|ええ、どうぞ。|ええ、どうぞ。|Vâng, mời anh.
+A|この ひとは だれですか。|この人はだれですか。|Người này là ai vậy?
+B|あにです。 ハノイの ぎんこうで はたらいて います。|兄です。ハノイの銀行で働いています。|Anh trai tôi. Anh ấy làm ở ngân hàng tại Hà Nội.
+A|けっこんして いますか。|結婚していますか。|Anh ấy đã kết hôn chưa?
+B|はい。 こどもが ふたり います。|はい。子どもが2人います。|Rồi. Anh ấy có hai con.
+A|ランさんの ごりょうしんは？|ランさんのご両親は？|Còn bố mẹ chị Lan?
+B|ダナンに すんで います。|ダナンに住んでいます。|Bố mẹ tôi sống ở Đà Nẵng.
+`,
+  },
   grammar: [
     { p: 'V て も いい です か', vi: 'Xin phép: "Tôi ... có được không?"', ex: 'しゃしん を とって も いい です か', exVi: 'Tôi chụp ảnh có được không?' },
     { p: 'V て は いけません', vi: 'Cấm: "Không được làm...".', ex: 'ここ で たばこ を すって は いけません', exVi: 'Không được hút thuốc ở đây.' },

@@ -1,4 +1,4 @@
-import { kanaToRomaji, toKatakana, sentenceToRomaji } from './romaji.js';
+import { kanaToRomaji, toKatakana, sentenceToRomaji, dialogRomaji } from './romaji.js';
 import { BASIC, DAKUTEN, YOON } from '../data/kana.js';
 import l01 from '../data/lessons/l01.js'; import l02 from '../data/lessons/l02.js';
 import l03 from '../data/lessons/l03.js'; import l04 from '../data/lessons/l04.js';
@@ -41,12 +41,42 @@ function parseSentences(no, text) {
   });
 }
 
+// Hội thoại: mỗi dòng "vai|kana có dấu cách|dạng chữ Hán|nghĩa"; dòng "---" là chuyển cảnh.
+function parseDialog(no, d) {
+  if (!d) return null;
+  const lines = [];
+  let brk = false;
+  d.lines.trim().split('\n').forEach(raw => {
+    const l = raw.trim();
+    if (!l) return;
+    if (l === '---') { brk = true; return; }
+    const [role, kana, text, vi] = l.split('|').map(s => s.trim());
+    lines.push({ role, kana, text: text || kana, vi, brk });
+    brk = false;
+  });
+  return makeDialog({ id: `D${pad(no)}`, source: 'self', lesson: no, title: d.title, scene: d.scene || '', roles: d.roles, lines });
+}
+
+// Dùng chung cho hội thoại tự soạn (D05) và hội thoại sách nhập từ file (B05).
+export function makeDialog(d) {
+  const roleKeys = Object.keys(d.roles);
+  return {
+    ...d, roleKeys,
+    lines: d.lines.map((x, i) => ({
+      id: `${d.id}-${pad(i + 1)}`, lesson: d.lesson, dialogId: d.id, role: x.role, part: Math.max(0, roleKeys.indexOf(x.role)),
+      kana: x.kana, text: x.text || x.kana, kanji: x.text && x.text !== x.kana ? x.text : '', vi: x.vi || '', brk: !!x.brk,
+      romaji: dialogRomaji(x.kana),
+    })),
+  };
+}
+
 export const LESSONS = RAW.map(l => ({
   no: l.no, topic: l.topic,
   vocab: parseVocab(l.no, l.vocab),
   kaiwa: parseVocab(l.no, l.kaiwa, 'K'),
   grammar: l.grammar,
   sentences: parseSentences(l.no, l.sentences),
+  dialog: parseDialog(l.no, l.dialog),
 }));
 
 export const VOCAB = LESSONS.flatMap(l => l.vocab);
@@ -54,6 +84,10 @@ export const VOCAB = LESSONS.flatMap(l => l.vocab);
 export const KAIWA = LESSONS.flatMap(l => l.kaiwa);
 export const VOCAB_BY_ID = Object.fromEntries([...VOCAB, ...KAIWA].map(v => [v.id, v]));
 export const SENTENCES = LESSONS.flatMap(l => l.sentences);
+export const DIALOGS = LESSONS.map(l => l.dialog).filter(Boolean);
+export const DIALOG_LINE_BY_ID = Object.fromEntries(DIALOGS.flatMap(d => d.lines).map(x => [x.id, x]));
+// Mục thêm lúc chạy (dòng hội thoại sách đã nhập) để màn kết quả / thống kê hiện được.
+export const EXTRA_ITEMS = new Map();
 
 function splitRow(row) {
   // Tách hàng kana: âm ghép (2 ký tự) hoặc ký tự đơn, bỏ khoảng trắng.
@@ -82,7 +116,7 @@ export const KANA_BY_ID = Object.fromEntries(KANA.map(k => [k.id, k]));
 
 // Lấy item (từ vựng hoặc kana) theo id để hiển thị lịch sử.
 export const SENTENCE_BY_ID = Object.fromEntries(SENTENCES.map(x => [x.id, x]));
-export function itemById(id) { return VOCAB_BY_ID[id] || KANA_BY_ID[id] || SENTENCE_BY_ID[id] || null; }
+export function itemById(id) { return VOCAB_BY_ID[id] || KANA_BY_ID[id] || SENTENCE_BY_ID[id] || DIALOG_LINE_BY_ID[id] || EXTRA_ITEMS.get(id) || null; }
 export const speakTextOf = it => it ? (it.tokens ? it.tokens.join('') : it.kana.replace(/[～〜…]/g, ' ')) : '';
 
 export function vocabFor(lessons, { types } = {}) {

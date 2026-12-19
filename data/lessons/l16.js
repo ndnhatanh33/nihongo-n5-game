@@ -57,6 +57,22 @@ export default {
 かくにん|確認|sự xác nhận, kiểm tra lại|x|kakunin
 ボタン||nút|x|botan
 `,
+  dialog: {
+    title: 'Mua vé ở máy bán vé',
+    scene: 'Nhân viên nhà ga chỉ Lan cách mua vé tàu.',
+    roles: { A: 'Lan', B: 'Nhân viên nhà ga' },
+    lines: `
+A|すみません。 きっぷの かいかたを おしえて ください。|すみません。切符の買い方を教えてください。|Xin lỗi, chỉ tôi cách mua vé với.
+B|どこまで いきますか。|どこまで行きますか。|Chị đi đến đâu?
+A|きょうとまで いきます。|京都まで行きます。|Tôi đi Kyoto.
+B|じゃ、まず ここに おかねを いれて ください。|じゃ、まず、ここにお金を入れてください。|Vậy trước tiên chị cho tiền vào đây.
+A|はい。|はい。|Vâng.
+B|つぎに この 「ごひゃくろくじゅう」の ボタンを おして ください。|次にこの「560」のボタンを押してください。|Tiếp theo chị bấm nút "560" này.
+A|おしました。|押しました。|Tôi bấm rồi.
+B|それから、きっぷと おつりを とって ください。|それから、切符とお釣りを取ってください。|Rồi chị lấy vé và tiền thừa.
+A|わかりました。 ありがとう ございました。|わかりました。ありがとうございました。|Tôi hiểu rồi. Cảm ơn anh.
+`,
+  },
   grammar: [
     { p: 'V1 て、V2 て、V3', vi: 'Nối nhiều hành động theo thứ tự thời gian. Thì của câu do động từ cuối quyết định.', ex: 'あさ おきて、シャワー を あびて、がっこう へ いきます', exVi: 'Sáng dậy, tắm rồi đi học.' },
     { p: 'Aい → Aくて / Aな・N → で', vi: 'Nối tính từ, danh từ: "vừa... vừa...".', ex: 'この へや は ひろくて あかるい です', exVi: 'Căn phòng này rộng và sáng.' },

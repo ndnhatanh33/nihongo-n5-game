@@ -47,6 +47,23 @@ export default {
 じゃ||Thế thì, vậy thì|x|ja
 ～を ください||Cho tôi ~|x|~o kudasai
 `,
+  dialog: {
+    title: 'Mua giày ở cửa hàng bách hóa',
+    scene: 'Lan hỏi quầy giày rồi hỏi giá.',
+    roles: { A: 'Nhân viên', B: 'Lan' },
+    lines: `
+A|いらっしゃいませ。|いらっしゃいませ。|Xin chào quý khách.
+B|すみません。 くつ うりばは どこですか。|すみません。靴売り場はどこですか。|Xin lỗi, quầy giày ở đâu ạ?
+A|にかいです。 エレベーターは あちらです。|2階です。エレベーターはあちらです。|Ở tầng 2. Thang máy ở phía kia ạ.
+B|どうも。|どうも。|Cảm ơn.
+---
+B|すみません。 あの くつは いくらですか。|すみません。あの靴はいくらですか。|Xin lỗi, đôi giày kia bao nhiêu tiền?
+A|はっせんえんです。|8,000円です。|8.000 yên ạ.
+B|どこの くつですか。|どこの靴ですか。|Giày của nước nào vậy?
+A|イタリアのです。|イタリアのです。|Của Ý ạ.
+B|そうですか。 じゃ、これを ください。|そうですか。じゃ、これをください。|Thế à. Vậy cho tôi đôi này.
+`,
+  },
   grammar: [
     { p: 'ここ / そこ / あそこ は N です', vi: 'Chỉ nơi chốn: chỗ này / chỗ đó / chỗ kia là N.', ex: 'ここ は きょうしつ です', exVi: 'Đây là phòng học.' },
     { p: 'N は どこ です か', vi: 'Hỏi vị trí "ở đâu?".', ex: 'トイレ は どこ です か', exVi: 'Nhà vệ sinh ở đâu?' },

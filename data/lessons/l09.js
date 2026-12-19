@@ -60,6 +60,20 @@ export default {
 だめですか||Không được à?|x|dame desu ka
 また こんど おねがいします|また 今度 お願いします|Hẹn anh/chị lần sau vậy (từ chối khéo)|x|mata kondo onegaishimasu
 `,
+  dialog: {
+    title: 'Từ chối lời mời',
+    scene: 'Anh Tanaka rủ Lan xem bóng đá, nhưng chủ nhật Lan bận.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、サッカーが すきですか。|ランさん、サッカーが好きですか。|Chị Lan có thích bóng đá không?
+B|ええ、だいすきです。|ええ、大好きです。|Có, tôi rất thích.
+A|にちようびに サッカーの しあいが あります。 いっしょに みませんか。|日曜日にサッカーの試合があります。一緒に見ませんか。|Chủ nhật có trận bóng đá. Mình cùng xem không?
+B|にちようびですか。 にちようびは ちょっと……。|日曜日ですか。日曜日はちょっと……。|Chủ nhật à? Chủ nhật thì hơi...
+B|ははが ベトナムから きますから、……。|母がベトナムから来ますから、……。|Vì mẹ tôi từ Việt Nam sang...
+A|そうですか。 ざんねんですね。|そうですか。残念ですね。|Vậy à. Tiếc quá nhỉ.
+B|すみません。 また こんど おねがいします。|すみません。また今度お願いします。|Xin lỗi anh. Hẹn anh lần sau nhé.
+`,
+  },
   grammar: [
     { p: 'N が すき / きらい / じょうず / へた です', vi: 'Đối tượng của thích, ghét, giỏi, kém đi với が.', ex: 'わたし は おんがく が すき です', exVi: 'Tôi thích âm nhạc.' },
     { p: 'N が わかります / あります', vi: 'Hiểu cái gì, có cái gì cũng dùng が.', ex: 'かんじ が わかります', exVi: 'Tôi hiểu chữ Hán.' },

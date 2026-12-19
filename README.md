@@ -15,6 +15,7 @@ Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android
 | 🧱 **Xếp câu** | Trật tự câu và mẫu câu từng bài | Sau khi học ngữ pháp bài |
 | 🔄 **Chia động từ** | ます → て / ない / từ điển / た | Từ bài 14 trở đi |
 | 💬 **Hội thoại 会話** | Câu giao tiếp trong phần 会話 của sách (chào hỏi, mời, cảm ơn…) | Sau khi đọc hội thoại của bài |
+| 🗣️ **Luyện hội thoại** | Nghe cả bài (mỗi vai một giọng), nói theo từng câu, nhập vai một nhân vật. Chấm nói bằng nhận dạng giọng nói nếu máy có, không thì ghi âm → nghe lại → tự chấm | Luyện nghe – nói sau khi học xong bài |
 
 Lần đầu mở app sẽ hỏi **tên người học** (đổi lại được trong Cài đặt).
 
@@ -46,6 +47,13 @@ python3 -m http.server 8080   # rồi mở http://localhost:8080
 - iPhone (Safari): nút Chia sẻ → **Thêm vào MH chính**.
 - Android (Chrome): menu ⋮ → **Thêm vào màn hình chính** / **Cài đặt ứng dụng**.
 
+## Luyện hội thoại nghe – nói
+
+- Mỗi bài có một **hội thoại luyện tập tự soạn** (trường `dialog` trong `data/lessons/lNN.js`), cùng tình huống với 会話 của bài nhưng câu chữ viết riêng. Xem trong tab **会話** của trang bài hoặc trong game 🗣️.
+- **Chấm phần nói:** nếu trình duyệt có Web Speech API nhận giọng nói (chắc chắn có trên Chrome Android; iPhone không ổn định, nhất là khi mở từ màn hình chính) thì app so câu máy nghe được với câu mẫu (cả dạng kana lẫn chữ Hán): ≥80% "Tốt lắm", ≥50% "Gần đúng" (tính là đạt). Điểm chỉ tương đối. Nhận dạng cần mạng: trình duyệt gửi giọng nói lên máy chủ của hãng (vd. Google) để xử lý. Không có nhận giọng thì app **ghi âm** (MediaRecorder) để bạn nghe lại và tự chấm; có thể chọn cách này trong game.
+- **Hội thoại sách (tuỳ chọn):** vào **Cài đặt → Hội thoại sách → Nhập file** để nạp một file JSON hội thoại riêng. Nội dung chỉ lưu trong trình duyệt của máy đó (`localStorage`, khoá `n5game.bookDialogs`), hiện thành **mục riêng** bên cạnh hội thoại luyện tập (không thay thế), và **không** nằm trong file sao lưu tiến độ. Repo không chứa file nội dung sách.
+- Định dạng file: xem `docs/dialog-template.json` (`"format": "n5game-dialogs"`; mỗi hội thoại có `lesson`, `title`, `titleVi`, `roles` {mã vai: tên hiện}, `lines` [{`role`, `text` chữ Hán, `kana` cách đọc có dấu cách, `vi` nghĩa, `break` chuyển cảnh}]).
+
 ## Cấu trúc mã nguồn
 
 ```
@@ -55,7 +63,9 @@ js/storage.js      # lưu tiến độ, SRS, lịch sử, xuất/nhập JSON
 js/data.js         # đọc dữ liệu bài học, sinh bảng kana
 js/romaji.js       # kana → romaji (Hepburn)
 js/conjugate.js    # luật chia động từ nhóm I/II/III
-js/games/*.js      # 8 trò chơi
+js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu mẫu
+js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
+js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
 ```
@@ -65,6 +75,7 @@ tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
 Mỗi bài là một file `data/lessons/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại|romaji` (romaji không bắt buộc; chỉ ghi khi tự sinh sai, ví dụ cụm có trợ từ は).
 - **Chỉ thêm từ mới vào CUỐI danh sách** của bài, không chèn giữa hay xoá dòng: mã của từ đi theo thứ tự dòng, đổi thứ tự sẽ làm lệch tiến độ flashcard đã lưu.
 - `loại`: `n` danh từ (mặc định), `v1` `v2` `v3` động từ nhóm I/II/III (viết ở **thể ます**), `i` tính từ い, `na` tính từ な, `x` từ khác/cụm từ.
+- Hội thoại (`dialog`): mỗi dòng `vai|kana có dấu cách|dạng chữ Hán|nghĩa`, vai là `A` hoặc `B`; dòng `---` là chuyển cảnh.
 - Câu mẫu: các từ cách nhau bằng **dấu cách**, trợ từ đứng riêng; `へ=に` nghĩa là đáp án へ nhưng chấp nhận cả に. Sau dấu `|` là nghĩa tiếng Việt.
 
 Sau khi sửa dữ liệu, chạy kiểm tra (cần Node.js 18+):
@@ -76,5 +87,6 @@ Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận
 ## Nguồn nội dung & bản quyền
 
 - Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng cả 25 bài đã đối chiếu và bổ sung theo mục "I. Từ vựng" của *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt), gồm cả phần 練習C; tên riêng/tên giả định không đưa vào. Câu 会話 nằm ở trường `kaiwa` riêng của mỗi bài (Bài 1 và 23 không có mục 会話 trong sách). Nhóm động từ đã kiểm theo bảng "Biến đổi động từ" ở phụ lục sách.
+- Hội thoại luyện tập trong repo là **tự soạn**. Hội thoại nguyên văn của sách không đưa vào repo hay trang web; chỉ nhập riêng trên máy người học.
 - Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
 - Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

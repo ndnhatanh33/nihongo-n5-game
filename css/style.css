@@ -262,3 +262,37 @@ body.no-tabbar .tabbar { display: none; }
 /* Tab 会話: câu dài → xếp dọc, chữ Nhật ở trên, nghĩa ở dưới */
 .kaiwa-list .vocab-row { flex-direction: column; align-items: flex-start; gap: 4px; }
 .kaiwa-list .vocab-vi { text-align: left; }
+
+/* ---------- Luyện hội thoại ---------- */
+.pill.warn { background: color-mix(in srgb, #e9a23b 20%, transparent); color: #b7791f; }
+.btn.small { padding: 6px 12px; min-height: 36px; font-size: .9rem; }
+.btn.ghost.on { background: color-mix(in srgb, var(--primary) 14%, transparent); border-color: var(--primary); }
+.field { margin: 10px 0; }
+.field select.input { width: 100%; }
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.bubble { max-width: 86%; padding: 8px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: background .2s, border-color .2s; }
+.bubble.left { align-self: flex-start; border-bottom-left-radius: 4px; }
+.bubble.right { align-self: flex-end; border-bottom-right-radius: 4px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.bubble.r2 { background: color-mix(in srgb, #e9a23b 12%, var(--surface)); }
+.bubble.r3 { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.bubble.tap { cursor: pointer; }
+.bubble.now { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent); }
+.bubble.mine { border-style: dashed; }
+.bubble.passed { border-color: var(--ok); }
+.bubble.missed { border-color: var(--bad); }
+.bubble .who { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.b-jp { font-size: 1.08rem; word-break: keep-all; overflow-wrap: anywhere; }
+.b-kana { font-size: .85rem; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.bubble .romaji { font-size: .8rem; }
+.b-vi { font-size: .9rem; margin-top: 2px; }
+.b-hidden { color: var(--muted); letter-spacing: .2em; }
+.scene-break { text-align: center; color: var(--muted); font-size: .8rem; }
+.dialog-card h3 { margin: 2px 0 4px; }
+.rp-prompt { margin: 4px 0 8px; }
+.rp-result { text-align: center; margin-top: 8px; min-height: 1.5em; }
+.rp-result .muted { margin-top: 4px; }
+.rp-tools { margin-bottom: 4px; }
+.btn.mic { min-width: 60%; }
+.btn.mic.listening { animation: mic-pulse 1s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .btn.mic.listening { animation: none; outline: 3px solid var(--primary); } }

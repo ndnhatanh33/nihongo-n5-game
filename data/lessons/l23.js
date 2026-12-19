@@ -25,6 +25,21 @@ export default {
 なんかいも|何回も|nhiều lần|x
 ～め|～目|thứ ~, số ~ (thứ tự)|x
 `,
+  dialog: {
+    title: 'Hỏi đường đến bệnh viện',
+    scene: 'Lan hỏi một người đi đường cách đến bệnh viện.',
+    roles: { A: 'Lan', B: 'Người đi đường' },
+    lines: `
+A|すみません。 さくらびょういんは どこですか。|すみません。さくら病院はどこですか。|Xin lỗi, bệnh viện Sakura ở đâu ạ?
+B|この みちを まっすぐ いって、ふたつめの しんごうを みぎへ まがって ください。|この道をまっすぐ行って、2つ目の信号を右へ曲がってください。|Chị đi thẳng đường này, rẽ phải ở đèn tín hiệu thứ hai.
+A|ふたつめの しんごうですね。|2つ目の信号ですね。|Đèn tín hiệu thứ hai nhỉ.
+B|ええ。 まがると、ひだりに ゆうびんきょくが あります。|ええ。曲がると、左に郵便局があります。|Vâng. Rẽ xong sẽ thấy bưu điện bên trái.
+B|びょういんは ゆうびんきょくの となりです。|病院は郵便局の隣です。|Bệnh viện ở cạnh bưu điện.
+A|わかりました。 あるいて なんぷんぐらい かかりますか。|わかりました。歩いて何分ぐらいかかりますか。|Tôi hiểu rồi. Đi bộ mất khoảng mấy phút ạ?
+B|じゅっぷんぐらいです。 わからない とき、また きいて ください。|10分ぐらいです。わからないとき、また聞いてください。|Khoảng 10 phút. Khi không biết đường thì cứ hỏi lại nhé.
+A|はい。 どうも ありがとう ございました。|はい。どうもありがとうございました。|Vâng. Cảm ơn anh nhiều.
+`,
+  },
   grammar: [
     { p: 'V / Aい / Aな / N の + とき、～', vi: 'Khi..., lúc...', ex: 'ひまな とき、えいが を みます', exVi: 'Khi rảnh tôi xem phim.' },
     { p: 'V(từ điển) とき / V(た) とき', vi: 'Trước hay sau hành động: いく とき (lúc sắp đi), いった とき (lúc đã đến nơi).', ex: 'にほん へ いく とき、かばん を かいました', exVi: 'Lúc (chuẩn bị) đi Nhật, tôi đã mua cặp.' },

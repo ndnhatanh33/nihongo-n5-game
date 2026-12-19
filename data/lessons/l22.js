@@ -37,6 +37,21 @@ export default {
 おしいれ|押し入れ|tủ để chăn đệm trong phòng kiểu Nhật|x|oshiire
 ふとん|布団|chăn, đệm kiểu Nhật|x|futon
 `,
+  dialog: {
+    title: 'Mua cặp đựng máy tính',
+    scene: 'Lan tìm một chiếc cặp để đựng máy tính.',
+    roles: { A: 'Nhân viên', B: 'Lan' },
+    lines: `
+A|いらっしゃいませ。|いらっしゃいませ。|Xin chào quý khách.
+B|すみません。 パソコンを いれる かばんは ありますか。|すみません。パソコンを入れるかばんはありますか。|Xin lỗi, có cặp để đựng máy tính không?
+A|はい。 こちらは いかがですか。 かるくて、じょうぶですよ。|はい。こちらはいかがですか。軽くて、丈夫ですよ。|Có ạ. Cái này thì sao ạ? Nhẹ và bền lắm.
+B|いいですね。 でも、もう すこし おおきいのは ありますか。|いいですね。でも、もう少し大きいのはありますか。|Được đấy. Nhưng có cái to hơn một chút không?
+A|では、こちらの くろい かばんは どうですか。|では、こちらの黒いかばんはどうですか。|Vậy cái cặp màu đen này thì sao ạ?
+B|これは いくらですか。|これはいくらですか。|Cái này bao nhiêu tiền?
+A|いちまんにせんえんです。|12,000円です。|12.000 yên ạ.
+B|じゃ、これを ください。|じゃ、これをください。|Vậy cho tôi cái này.
+`,
+  },
   grammar: [
     { p: '[thể thông thường] + N', vi: 'Mệnh đề đứng TRƯỚC danh từ để bổ nghĩa (ngược với tiếng Việt).', ex: 'これ は わたし が とった しゃしん です', exVi: 'Đây là bức ảnh tôi đã chụp.' },
     { p: 'Chủ ngữ trong mệnh đề dùng が', vi: 'Trong mệnh đề bổ nghĩa, chủ ngữ đi với が (không dùng は).', ex: 'ミラーさん が うまれた ところ', exVi: 'Nơi anh Miller sinh ra' },

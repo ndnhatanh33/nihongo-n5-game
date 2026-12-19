@@ -64,6 +64,21 @@ export default {
 きゅうこう|急行|tàu tốc hành|x|kyuukou
 とっきゅう|特急|tàu tốc hành đặc biệt|x|tokkyuu
 `,
+  dialog: {
+    title: 'Kế hoạch cuối tuần',
+    scene: 'Anh Tanaka hỏi Lan ngày mai đi đâu, với ai, bằng gì.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、あした どこへ いきますか。|ランさん、あしたどこへ行きますか。|Chị Lan, ngày mai chị đi đâu?
+B|きょうとへ いきます。|京都へ行きます。|Tôi đi Kyoto.
+A|だれと いきますか。|だれと行きますか。|Chị đi với ai?
+B|ともだちと いきます。|友達と行きます。|Tôi đi với bạn.
+A|なんで いきますか。|何で行きますか。|Chị đi bằng gì?
+B|でんしゃで いきます。 たなかさんは？|電車で行きます。田中さんは？|Tôi đi bằng tàu điện. Còn anh Tanaka?
+A|わたしは どこも いきません。|私はどこも行きません。|Tôi không đi đâu cả.
+B|そうですか。 じゃ、また げつようび。|そうですか。じゃ、また月曜日。|Thế à. Vậy hẹn gặp lại thứ Hai.
+`,
+  },
   grammar: [
     { p: 'N (nơi chốn) へ いきます / きます / かえります', vi: 'へ (đọc "e") chỉ hướng di chuyển. Có thể thay bằng に.', ex: 'あした がっこう へ いきます', exVi: 'Ngày mai tôi đi đến trường.' },
     { p: 'N (phương tiện) で いきます', vi: 'で chỉ phương tiện. Đi bộ thì nói あるいて (không có で).', ex: 'でんしゃ で いきます', exVi: 'Tôi đi bằng tàu điện.' },

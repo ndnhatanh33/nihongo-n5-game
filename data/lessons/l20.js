@@ -29,6 +29,21 @@ export default {
 よかったら||nếu anh/chị thích thì|x|yokattara
 いろいろ||nhiều thứ|x|iroiro
 `,
+  dialog: {
+    title: 'Rủ bạn đi công viên (thể thông thường)',
+    scene: 'Hai người bạn thân nói chuyện thân mật.',
+    roles: { A: 'Yuki', B: 'Lan' },
+    lines: `
+A|ラン、あした ひま？|ラン、あした暇？|Lan, mai rảnh không?
+B|うん、ひま。 どうして？|うん、暇。どうして？|Ừ, rảnh. Sao thế?
+A|いっしょに こうえんへ いかない？|一緒に公園へ行かない？|Đi công viên cùng không?
+B|いいね。 なんじごろ？|いいね。何時ごろ？|Hay đó. Khoảng mấy giờ?
+A|じゅうじごろ。 おべんとう、もって いく？|10時ごろ。お弁当、持って行く？|Khoảng 10 giờ. Mang cơm hộp đi không?
+B|うん。 わたしが サンドイッチを つくるよ。|うん。私がサンドイッチを作るよ。|Ừ. Mình làm bánh mì kẹp nhé.
+A|ありがとう。 じゃ、のみものは わたしが かうね。|ありがとう。じゃ、飲み物は私が買うね。|Cảm ơn. Vậy đồ uống để mình mua.
+B|うん。 じゃ、あした。|うん。じゃ、あした。|Ừ. Mai nhé.
+`,
+  },
   grammar: [
     { p: 'Thể lịch sự ↔ thể thông thường (động từ)', vi: 'いきます→いく, いきません→いかない, いきました→いった, いきませんでした→いかなかった.', ex: 'あした どこ へ いく?', exVi: 'Mai cậu đi đâu?' },
     { p: 'Tính từ / danh từ thể thông thường', vi: 'Aい: たかい / たかくない / たかかった. Aな・N: ひまだ / ひまじゃない / ひまだった.', ex: 'きょう は ひま だ', exVi: 'Hôm nay tớ rảnh.' },

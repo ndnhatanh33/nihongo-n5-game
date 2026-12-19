@@ -50,6 +50,23 @@ export default {
 いただきます||Mời mọi người dùng (trước khi ăn uống)|x|itadakimasu
 ごちそうさまでした||Cám ơn vì bữa ăn ngon (sau khi ăn)|x|gochisousama deshita
 `,
+  dialog: {
+    title: 'Đến nhà anh Tanaka chơi',
+    scene: 'Lan mang quà đến thăm nhà anh Tanaka.',
+    roles: { A: 'Lan', B: 'Tanaka' },
+    lines: `
+B|いらっしゃい。 どうぞ。|いらっしゃい。どうぞ。|Chào mừng chị. Mời vào.
+A|しつれいします。|失礼します。|Xin phép anh.
+A|あのう、これ、ベトナムの おみやげです。|あのう、これ、ベトナムのお土産です。|À, đây là quà từ Việt Nam.
+B|わあ、すてきな ハンカチですね。 ありがとう ございます。|わあ、すてきなハンカチですね。ありがとうございます。|Ôi, chiếc khăn đẹp quá. Cảm ơn chị.
+B|おちゃは いかがですか。|お茶はいかがですか。|Chị dùng trà nhé?
+A|はい、いただきます。|はい、いただきます。|Vâng, tôi xin.
+---
+B|ランさん、もう ひるごはんを たべましたか。|ランさん、もう昼ごはんを食べましたか。|Chị Lan ăn trưa chưa?
+A|いいえ、まだです。|いいえ、まだです。|Chưa ạ.
+B|じゃ、いっしょに たべましょう。|じゃ、一緒に食べましょう。|Vậy mình cùng ăn nhé.
+`,
+  },
   grammar: [
     { p: 'N (công cụ) で V', vi: 'で chỉ công cụ, phương tiện, ngôn ngữ.', ex: 'はし で たべます', exVi: 'Tôi ăn bằng đũa.' },
     { p: 'N (người) に あげます / かします / おしえます', vi: 'に chỉ người nhận hành động (cho ai, cho ai mượn, dạy ai).', ex: 'ともだち に ほん を あげます', exVi: 'Tôi tặng sách cho bạn.' },

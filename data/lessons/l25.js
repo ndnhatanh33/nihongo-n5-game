@@ -27,6 +27,21 @@ export default {
 がんばります|頑張ります|cố, cố gắng|x|ganbarimasu
 どうぞ おげんきで|どうぞ お元気で|Chúc anh/chị mạnh khỏe|x|douzo ogenki de
 `,
+  dialog: {
+    title: 'Chia tay trước khi về nước',
+    scene: 'Tháng sau Lan về Việt Nam, anh Tanaka chào tạm biệt.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、らいげつ ベトナムへ かえりますね。|ランさん、来月ベトナムへ帰りますね。|Chị Lan, tháng sau chị về Việt Nam nhỉ.
+B|ええ。 にほんの せいかつは とても たのしかったです。|ええ。日本の生活はとても楽しかったです。|Vâng. Cuộc sống ở Nhật rất vui.
+A|かえっても、にほんごの べんきょうを がんばって ください。|帰っても、日本語の勉強を頑張ってください。|Về rồi chị cũng cố gắng học tiếng Nhật nhé.
+B|はい。 たなかさんも ベトナムへ きたら、れんらくして ください。|はい。田中さんもベトナムへ来たら、連絡してください。|Vâng. Nếu anh sang Việt Nam thì liên lạc với tôi nhé.
+A|ええ、ぜひ。 ハノイを あんないして ください。|ええ、ぜひ。ハノイを案内してください。|Nhất định rồi. Chị dẫn tôi đi tham quan Hà Nội nhé.
+B|もちろんです。 おいしい フォーの みせに いきましょう。|もちろんです。おいしいフォーの店に行きましょう。|Tất nhiên. Mình đi quán phở ngon nhé.
+A|たのしみです。 おげんきで。|楽しみです。お元気で。|Mong quá. Chúc chị mạnh khỏe.
+B|たなかさんも。 ほんとうに ありがとう ございました。|田中さんも。ほんとうにありがとうございました。|Anh cũng vậy. Thật sự cảm ơn anh rất nhiều.
+`,
+  },
   grammar: [
     { p: '[thể た] ら、～', vi: 'Nếu... thì (giả định). Aい→かったら, Aな/N→だったら.', ex: 'あめ が ふったら、いきません', exVi: 'Nếu trời mưa thì tôi không đi.' },
     { p: 'V たら、～ (khi chắc chắn xảy ra)', vi: 'Sau khi / khi... thì (sự việc chắc chắn sẽ xảy ra).', ex: 'えき に ついたら、でんわして ください', exVi: 'Khi đến ga thì gọi điện cho tôi nhé.' },

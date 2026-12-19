@@ -56,6 +56,21 @@ export default {
 なんですか|何ですか|Có gì đấy ạ? / Vâng, có tôi.|x|nan desu ka
 じゃ、また あした|じゃ、また 明日|Hẹn gặp lại ngày mai|x|ja mata ashita
 `,
+  dialog: {
+    title: 'Rủ đi xem phim',
+    scene: 'Lan rủ anh Tanaka thứ Bảy đi xem phim.',
+    roles: { A: 'Lan', B: 'Tanaka' },
+    lines: `
+A|たなかさん、どようびに えいがを みませんか。|田中さん、土曜日に映画を見ませんか。|Anh Tanaka, thứ Bảy mình đi xem phim không?
+B|いいですね。 どこで みますか。|いいですね。どこで見ますか。|Hay đấy. Xem ở đâu?
+A|うめだで みましょう。|梅田で見ましょう。|Xem ở Umeda đi.
+B|なんじに あいましょうか。|何時に会いましょうか。|Mấy giờ mình gặp nhau?
+A|にじに えきで あいましょう。|2時に駅で会いましょう。|2 giờ mình gặp nhau ở ga nhé.
+B|わかりました。 それから ばんごはんを たべましょう。|わかりました。それから晩ごはんを食べましょう。|Được. Sau đó mình ăn tối nhé.
+A|ええ、そう しましょう。|ええ、そうしましょう。|Ừ, làm vậy đi.
+B|じゃ、また どようびに。|じゃ、また土曜日に。|Vậy hẹn thứ Bảy nhé.
+`,
+  },
   grammar: [
     { p: 'N を V (ngoại động từ)', vi: 'を (đọc "o") chỉ đối tượng của hành động.', ex: 'パン を たべます', exVi: 'Tôi ăn bánh mì.' },
     { p: 'なに を V か', vi: 'Hỏi "làm gì / ăn gì / mua gì?".', ex: 'なに を のみます か', exVi: 'Bạn uống gì?' },

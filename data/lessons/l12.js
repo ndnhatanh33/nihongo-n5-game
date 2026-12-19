@@ -52,6 +52,21 @@ export default {
 わあ、すごい ひとですね|わあ、すごい 人ですね|Ôi, đông người quá nhỉ!|x|waa sugoi hito desu ne
 つかれました|疲れました|Tôi mệt rồi|x|tsukaremashita
 `,
+  dialog: {
+    title: 'Kể về chuyến đi Hokkaido',
+    scene: 'Anh Tanaka hỏi Lan về chuyến du lịch Hokkaido.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、ほっかいどうの りょこうは どうでしたか。|ランさん、北海道の旅行はどうでしたか。|Chuyến du lịch Hokkaido của chị thế nào?
+B|とても たのしかったです。|とても楽しかったです。|Rất vui ạ.
+A|てんきは よかったですか。|天気はよかったですか。|Thời tiết có đẹp không?
+B|いいえ、あまり よくなかったです。 さむかったです。|いいえ、あまりよくなかったです。寒かったです。|Không, không đẹp lắm. Trời lạnh.
+A|たべものは どうでしたか。|食べ物はどうでしたか。|Đồ ăn thế nào?
+B|おいしかったです。 さかなが いちばん おいしかったです。|おいしかったです。魚がいちばんおいしかったです。|Ngon lắm. Cá là ngon nhất.
+A|いいですね。 ほっかいどうは なつと ふゆと どちらが いいですか。|いいですね。北海道は夏と冬とどちらがいいですか。|Hay quá. Hokkaido thì mùa hè với mùa đông, mùa nào đẹp hơn?
+B|ふゆの ほうが いいです。 ゆきが きれいですから。|冬のほうがいいです。雪がきれいですから。|Mùa đông thì hơn. Vì tuyết đẹp.
+`,
+  },
   grammar: [
     { p: 'Aい → Aかった です / Aくなかった です', vi: 'Quá khứ tính từ い. いい → よかったです.', ex: 'きのう は さむかった です', exVi: 'Hôm qua trời lạnh.' },
     { p: 'Aな / N → でした / じゃ ありませんでした', vi: 'Quá khứ tính từ な và danh từ.', ex: 'しけん は かんたん でした', exVi: 'Bài thi đã dễ.' },

@@ -65,6 +65,22 @@ export default {
 こうくうびん|航空便|(gửi) bằng đường hàng không (エアメール)|x|koukuubin
 おねがいします|お願いします|Nhờ anh/chị|x|onegaishimasu
 `,
+  dialog: {
+    title: 'Ở bưu điện',
+    scene: 'Lan mua tem và gửi bưu kiện về Việt Nam.',
+    roles: { A: 'Nhân viên bưu điện', B: 'Lan' },
+    lines: `
+B|すみません。 はちじゅうえんの きってを ごまい ください。|すみません。80円の切手を5枚ください。|Xin lỗi, cho tôi 5 con tem 80 yên.
+A|はい。 ぜんぶで よんひゃくえんです。|はい。全部で400円です。|Vâng. Tất cả là 400 yên.
+B|それから、この にもつを ベトナムまで おねがいします。|それから、この荷物をベトナムまでお願いします。|Và gửi giúp tôi kiện hàng này đi Việt Nam.
+A|こうくうびんですか。|航空便ですか。|Gửi đường hàng không ạ?
+B|はい。 なんにち ぐらい かかりますか。|はい。何日ぐらいかかりますか。|Vâng. Mất khoảng mấy ngày ạ?
+A|いつかぐらい かかります。|5日ぐらいかかります。|Mất khoảng 5 ngày.
+B|いくらですか。|いくらですか。|Bao nhiêu tiền ạ?
+A|にせんはっぴゃくえんです。|2,800円です。|2.800 yên.
+B|じゃ、おねがいします。|じゃ、お願いします。|Vậy nhờ chị.
+`,
+  },
   grammar: [
     { p: 'N を [số lượng] V', vi: 'Lượng từ đứng ngay trước động từ, không cần trợ từ.', ex: 'りんご を みっつ かいました', exVi: 'Tôi đã mua 3 quả táo.' },
     { p: '～つ / ～にん / ～まい / ～だい', vi: 'Lượng từ: ~つ (đồ vật chung, đến 10), ~にん (người; 1 người=ひとり, 2=ふたり), ~まい (vật mỏng), ~だい (máy, xe).', ex: 'きって を ごまい ください', exVi: 'Cho tôi 5 con tem.' },

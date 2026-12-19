@@ -30,6 +30,21 @@ export default {
 むり|無理|không thể, quá sức|x|muri
 からだに いい|体に いい|tốt cho sức khỏe|x|karada ni ii
 `,
+  dialog: {
+    title: 'Đã từng xem sumo chưa?',
+    scene: 'Anh Tanaka hỏi Lan về sumo và ngày nghỉ.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、すもうを みた ことが ありますか。|ランさん、相撲を見たことがありますか。|Chị Lan đã từng xem sumo chưa?
+B|いいえ、まだ ありません。|いいえ、まだありません。|Chưa, tôi chưa xem lần nào.
+A|おもしろいですよ。 らいげつ おおさかで しあいが あります。|おもしろいですよ。来月大阪で試合があります。|Thú vị lắm đấy. Tháng sau có giải đấu ở Osaka.
+B|そうですか。 ぜひ みたいです。|そうですか。ぜひ見たいです。|Thế à. Tôi rất muốn xem.
+A|やすみの ひは なにを しますか。|休みの日は何をしますか。|Ngày nghỉ chị thường làm gì?
+B|そうじを したり、かいものに いったり します。|掃除をしたり、買い物に行ったりします。|Tôi dọn dẹp, đi mua sắm, v.v.
+A|にほんごの べんきょうは どうですか。|日本語の勉強はどうですか。|Việc học tiếng Nhật thế nào?
+B|すこし おもしろく なりました。|少しおもしろくなりました。|Đã thấy thú vị hơn một chút rồi.
+`,
+  },
   grammar: [
     { p: 'Thể た', vi: 'Cách tạo giống thể て, chỉ đổi て→た, で→だ: かいて→かいた, のんで→のんだ.', ex: 'いきます → いった、 します → した', exVi: '' },
     { p: 'V た こと が あります', vi: 'Đã từng làm gì (kinh nghiệm).', ex: 'ふじさん に のぼった こと が あります', exVi: 'Tôi đã từng leo núi Phú Sĩ.' },

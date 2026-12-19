@@ -59,6 +59,22 @@ export default {
 いいえ||Không có gì, không sao cả|x|iie
 また いらっしゃって ください||Lần sau anh/chị lại đến chơi nhé|x|mata irasshatte kudasai
 `,
+  dialog: {
+    title: 'Hỏi chuyện cuộc sống ở Osaka',
+    scene: 'Anh Tanaka hỏi Lan về Osaka, công việc và thời tiết Việt Nam.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、おおさかは どうですか。|ランさん、大阪はどうですか。|Chị Lan thấy Osaka thế nào?
+B|とても にぎやかです。 たべものも おいしいです。|とてもにぎやかです。食べ物もおいしいです。|Rất nhộn nhịp. Đồ ăn cũng ngon.
+A|しごとは どうですか。|仕事はどうですか。|Công việc thế nào?
+B|あまり いそがしくないです。 でも、にほんごは むずかしいです。|あまり忙しくないです。でも、日本語は難しいです。|Không bận lắm. Nhưng tiếng Nhật khó.
+A|ベトナムは いま あついですか。|ベトナムは今暑いですか。|Việt Nam bây giờ có nóng không?
+B|ええ、とても あついです。|ええ、とても暑いです。|Vâng, rất nóng.
+---
+B|あ、もう おそいですね。 そろそろ しつれいします。|あ、もう遅いですね。そろそろ失礼します。|Ồ, muộn rồi nhỉ. Tôi xin phép về.
+A|そうですか。 また いらっしゃって ください。|そうですか。またいらっしゃってください。|Thế à. Chị lại đến chơi nhé.
+`,
+  },
   grammar: [
     { p: 'N は Aい です / Aな です', vi: 'Tính từ làm vị ngữ. Tính từ な bỏ な khi đứng trước です.', ex: 'さくら は きれい です', exVi: 'Hoa anh đào đẹp.' },
     { p: 'Aい → Aくない です', vi: 'Phủ định tính từ い: bỏ い thêm くないです. Ngoại lệ: いい → よくないです.', ex: 'この ほん は おもしろくない です', exVi: 'Quyển sách này không thú vị.' },

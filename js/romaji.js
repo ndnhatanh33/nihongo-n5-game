@@ -86,3 +86,26 @@ const PARTICLE_READ = { は: 'wa', へ: 'e', を: 'o' };
 export function sentenceToRomaji(tokens) {
   return tokens.map(t => PARTICLE_READ[t] ?? kanaToRomaji(t)).join(' ');
 }
+
+// Romaji cho câu hội thoại: kana đã tách cụm bằng dấu cách, có dấu câu.
+// Trợ từ は/へ/を ở cuối cụm đọc là wa/e/o.
+const PUNCT_ROMAJI = { '。': '.', '、': ',', '？': '?', '！': '!', '?': '?', '!': '!', '「': '"', '」': '"', '…': '…', '・': ' ', '（': '(', '）': ')' };
+const WHOLE_WORD = { こんにちは: 'konnichiwa', こんばんは: 'konbanwa', では: 'dewa' };
+export function dialogRomaji(kana) {
+  const toks = String(kana).replace(/[。、？！?!「」…・（）]/g, m => ` ${m} `).split(/\s+/).filter(Boolean);
+  let quoteOpen = false;
+  const out = toks.map(t => {
+    if (t === '「' || t === '」') { quoteOpen = t === '「'; return t === '「' ? '"' : '"'; }
+    if (t in PUNCT_ROMAJI) return PUNCT_ROMAJI[t];
+    if (WHOLE_WORD[t]) return WHOLE_WORD[t];
+    const last = t.slice(-1);
+    if (t.length > 1 && PARTICLE_READ[last]) return kanaToRomaji(t.slice(0, -1)) + ' ' + PARTICLE_READ[last];
+    return kanaToRomaji(t);
+  }).join(' ');
+  void quoteOpen;
+  return out
+    .replace(/ ([.,?!…])/g, '$1')
+    .replace(/…+/g, '...')
+    .replace(/" ([^"]*?) "/g, '"$1"')
+    .replace(/\s+/g, ' ').trim();
+}

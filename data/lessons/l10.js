@@ -53,6 +53,23 @@ export default {
 コーナー||góc, khu vực|x|koonaa
 いちばん した|いちばん 下|ở dưới cùng|x|ichiban shita
 `,
+  dialog: {
+    title: 'Hỏi đường và tìm đồ',
+    scene: 'Lan hỏi bưu điện ở đâu, rồi tìm pin trong cửa hàng tiện lợi.',
+    roles: { A: 'Lan', B: 'Người đi đường / Nhân viên' },
+    lines: `
+A|すみません。 この ちかくに ゆうびんきょくが ありますか。|すみません。この近くに郵便局がありますか。|Xin lỗi, gần đây có bưu điện không?
+B|ええ、あります。 あの ぎんこうの となりです。|ええ、あります。あの銀行の隣です。|Có. Ở cạnh ngân hàng kia.
+A|ぎんこうの となりですね。|銀行の隣ですね。|Cạnh ngân hàng nhỉ.
+A|それから、コンビニも ありますか。|それから、コンビニもありますか。|Thêm nữa, có cửa hàng tiện lợi không?
+B|はい。 ゆうびんきょくの まえに あります。|はい。郵便局の前にあります。|Có. Ở trước bưu điện.
+A|どうも ありがとう ございます。|どうもありがとうございます。|Cảm ơn anh nhiều.
+---
+A|すみません。 でんちは どこに ありますか。|すみません。電池はどこにありますか。|Xin lỗi, pin để ở đâu ạ?
+B|あの たなの いちばん うえです。|あの棚のいちばん上です。|Ở ngăn trên cùng của cái kệ kia.
+A|わかりました。 どうも。|わかりました。どうも。|Tôi hiểu rồi. Cảm ơn.
+`,
+  },
   grammar: [
     { p: 'N (nơi) に N が あります / います', vi: 'Ở đâu có cái gì / ai. あります: đồ vật, cây cối; います: người, động vật.', ex: 'こうえん に こども が います', exVi: 'Ở công viên có trẻ con.' },
     { p: 'N は N (nơi) に あります / います', vi: 'Vật / người (đã biết) ở đâu.', ex: 'ねこ は ベッド の した に います', exVi: 'Con mèo ở dưới giường.' },

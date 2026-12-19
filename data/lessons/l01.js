@@ -36,6 +36,21 @@ export default {
 おなまえは|お名前は|tên anh/chị là gì?|x|onamae wa
 こちらは～さんです||đây là anh/chị ~|x|kochira wa ~san desu
 `,
+  dialog: {
+    title: 'Làm quen ở buổi gặp mặt',
+    scene: 'Lan gặp anh Tanaka lần đầu và tự giới thiệu.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|はじめまして。 たなかです。|はじめまして。田中です。|Rất vui được gặp chị. Tôi là Tanaka.
+B|はじめまして。 わたしは ランです。|はじめまして。私はランです。|Rất vui được gặp anh. Tôi là Lan.
+B|ベトナムから きました。|ベトナムから来ました。|Tôi đến từ Việt Nam.
+A|ランさんは がくせいですか。|ランさんは学生ですか。|Chị Lan là sinh viên phải không?
+B|はい、がくせいです。 さくらだいがくの がくせいです。|はい、学生です。さくら大学の学生です。|Vâng, tôi là sinh viên Đại học Sakura.
+A|そうですか。 わたしは かいしゃいんです。|そうですか。私は会社員です。|Thế à. Tôi là nhân viên công ty.
+B|どうぞ よろしく おねがいします。|どうぞよろしくお願いします。|Rất mong được anh giúp đỡ.
+A|こちらこそ、どうぞ よろしく。|こちらこそ、どうぞよろしく。|Tôi cũng vậy, rất mong được giúp đỡ.
+`,
+  },
   grammar: [
     { p: 'N1 は N2 です', vi: 'N1 là N2. Trợ từ は (đọc "wa") đánh dấu chủ đề câu.', ex: 'わたし は がくせい です', exVi: 'Tôi là sinh viên.' },
     { p: 'N1 は N2 じゃ ありません', vi: 'N1 không phải là N2 (phủ định của です).', ex: 'わたし は いしゃ じゃ ありません', exVi: 'Tôi không phải là bác sĩ.' },

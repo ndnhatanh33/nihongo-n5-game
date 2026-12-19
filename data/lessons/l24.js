@@ -24,6 +24,22 @@ export default {
   kaiwa: `
 ほかに||ngoài ra, bên cạnh đó|x|hoka ni
 `,
+  dialog: {
+    title: 'Cho và nhận giúp đỡ',
+    scene: 'Lan và anh Tanaka nói chuyện về chiếc áo len và bản báo cáo.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、すてきな セーターですね。|ランさん、すてきなセーターですね。|Chị Lan, áo len đẹp quá.
+B|ありがとう ございます。 ははが おくって くれました。|ありがとうございます。母が送ってくれました。|Cảm ơn anh. Mẹ tôi gửi cho đấy.
+A|そうですか。 あ、その にもつ、もちましょうか。|そうですか。あ、その荷物、持ちましょうか。|Thế à. À, để tôi xách đồ giúp nhé?
+B|すみません。 おねがいします。|すみません。お願いします。|Phiền anh quá, nhờ anh.
+---
+B|たなかさん、レポートは だれに みて もらいましたか。|田中さん、レポートはだれに見てもらいましたか。|Anh Tanaka, anh nhờ ai xem báo cáo giúp vậy?
+A|やまださんに みて もらいました。|山田さんに見てもらいました。|Tôi nhờ anh Yamada xem giúp.
+A|ランさんの レポートは わたしが みて あげますよ。|ランさんのレポートは私が見てあげますよ。|Báo cáo của chị Lan để tôi xem giúp cho.
+B|ほんとうですか。 ありがとう ございます。|ほんとうですか。ありがとうございます。|Thật ạ? Cảm ơn anh.
+`,
+  },
   grammar: [
     { p: '(ひと が) わたし に N を くれます', vi: 'Ai đó cho TÔI (hoặc người nhà tôi) cái gì.', ex: 'ともだち が わたし に ほん を くれました', exVi: 'Bạn đã cho tôi quyển sách.' },
     { p: 'V て あげます', vi: 'Làm gì cho người khác (tránh dùng trực tiếp với người trên).', ex: 'いもうと に しゅくだい を おしえて あげました', exVi: 'Tôi đã dạy bài tập cho em gái.' },

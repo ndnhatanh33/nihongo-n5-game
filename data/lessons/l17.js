@@ -40,6 +40,24 @@ export default {
 それから||và, sau đó|x|sorekara
 おだいじに|お大事に|Anh/chị nhớ giữ gìn sức khỏe|x|odaiji ni
 `,
+  dialog: {
+    title: 'Đi khám bệnh',
+    scene: 'Lan bị đau đầu và sốt, đến gặp bác sĩ.',
+    roles: { A: 'Bác sĩ', B: 'Lan' },
+    lines: `
+A|どう しましたか。|どうしましたか。|Chị bị sao vậy?
+B|けさから あたまが いたいです。 ねつも あります。|今朝から頭が痛いです。熱もあります。|Từ sáng nay tôi đau đầu. Còn bị sốt nữa.
+A|そうですか。 ちょっと みせて ください。|そうですか。ちょっと見せてください。|Thế à. Để tôi khám một chút.
+---
+A|かぜですね。 くすりを だしますから、まいにち のんで ください。|かぜですね。薬を出しますから、毎日飲んでください。|Chị bị cảm. Tôi kê thuốc, chị uống mỗi ngày nhé.
+B|あした かいしゃを やすまなければ なりませんか。|あした会社を休まなければなりませんか。|Ngày mai tôi có phải nghỉ làm không?
+A|ええ。 むりを しないで ください。 あしたは うちで やすんで ください。|ええ。無理をしないでください。あしたはうちで休んでください。|Ừ. Chị đừng cố quá. Ngày mai hãy nghỉ ở nhà.
+B|おふろに はいっても いいですか。|おふろに入ってもいいですか。|Tôi tắm có được không?
+A|きょうは はいらないで ください。|きょうは入らないでください。|Hôm nay đừng tắm nhé.
+B|わかりました。 ありがとう ございました。|わかりました。ありがとうございました。|Tôi hiểu rồi. Cảm ơn bác sĩ.
+A|おだいじに。|お大事に。|Chị giữ gìn sức khỏe nhé.
+`,
+  },
   grammar: [
     { p: 'Thể ない', vi: 'Nhóm I: âm cuối cột い→あ + ない (い→わ: かいます→かわない). Nhóm II: bỏ ます + ない. Nhóm III: しない, こない.', ex: 'のみます → のまない、 たべます → たべない', exVi: '' },
     { p: 'V ないで ください', vi: 'Xin đừng làm...', ex: 'ここ で しゃしん を とらないで ください', exVi: 'Xin đừng chụp ảnh ở đây.' },

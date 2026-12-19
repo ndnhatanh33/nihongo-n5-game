@@ -34,6 +34,21 @@ export default {
 ほんとうですか||Thật không ạ?|x|hontou desu ka
 ぜひ||nhất định|x|zehi
 `,
+  dialog: {
+    title: 'Biết làm gì?',
+    scene: 'Anh Tanaka hỏi Lan có biết chơi piano không, rồi nói chuyện nấu ăn.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、ピアノを ひく ことが できますか。|ランさん、ピアノを弾くことができますか。|Chị Lan có biết chơi piano không?
+B|いいえ、できません。 わたしの しゅみは りょうりです。|いいえ、できません。私の趣味は料理です。|Không, tôi không biết. Sở thích của tôi là nấu ăn.
+A|へえ。 どんな りょうりを つくりますか。|へえ。どんな料理を作りますか。|Ồ. Chị nấu món gì?
+B|ベトナムりょうりです。 フォーを つくる ことが できます。|ベトナム料理です。フォーを作ることができます。|Món Việt. Tôi nấu được phở.
+A|すごいですね。 わたしも たべたいです。|すごいですね。私も食べたいです。|Giỏi quá. Tôi cũng muốn ăn.
+B|じゃ、こんど うちで いっしょに つくりましょう。|じゃ、今度うちで一緒に作りましょう。|Vậy lần tới cùng nấu ở nhà tôi nhé.
+A|ほんとうですか。 りょうりを する まえに、なにを かいますか。|ほんとうですか。料理をする前に、何を買いますか。|Thật à? Trước khi nấu thì mua gì?
+B|ぎゅうにくと やさいを かいます。|牛肉と野菜を買います。|Mua thịt bò và rau.
+`,
+  },
   grammar: [
     { p: 'Thể từ điển', vi: 'Nhóm I: âm cuối cột い→う (かきます→かく). Nhóm II: bỏ ます + る. Nhóm III: する, くる.', ex: 'よみます → よむ、 みます → みる', exVi: '' },
     { p: 'N / V(từ điển) こと が できます', vi: 'Có thể làm gì (khả năng hoặc điều kiện cho phép).', ex: 'わたし は ピアノ を ひく こと が できます', exVi: 'Tôi có thể chơi piano.' },

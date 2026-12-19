@@ -50,6 +50,22 @@ export default {
 これで おねがいします|これで お願いします|Gửi anh tiền này|x|kore de onegaishimasu
 おつり|お釣り|tiền thừa, tiền thối lại|x|otsuri
 `,
+  dialog: {
+    title: 'Đi taxi',
+    scene: 'Lan đi taxi và chỉ đường cho tài xế.',
+    roles: { A: 'Tài xế', B: 'Lan' },
+    lines: `
+B|さくらだいがくまで おねがいします。|さくら大学までお願いします。|Cho tôi đến Đại học Sakura.
+A|はい。|はい。|Vâng.
+B|すみません。 つぎの かどを ひだりへ まがって ください。|すみません。次の角を左へ曲がってください。|Xin lỗi, anh rẽ trái ở góc tiếp theo nhé.
+A|ひだりですね。|左ですね。|Bên trái nhé.
+B|ええ。 それから まっすぐ いって ください。|ええ。それからまっすぐ行ってください。|Vâng. Rồi anh đi thẳng.
+A|あめが ふって いますね。|雨が降っていますね。|Trời đang mưa nhỉ.
+B|ええ。 あ、あの ゆうびんきょくの まえで とめて ください。|ええ。あ、あの郵便局の前で止めてください。|Vâng. À, anh dừng ở trước bưu điện kia nhé.
+A|はい。 せんごひゃくえんです。|はい。1,500円です。|Vâng. 1.500 yên ạ.
+B|はい。 どうも ありがとう。|はい。どうもありがとう。|Đây ạ. Cảm ơn anh.
+`,
+  },
   grammar: [
     { p: 'Thể て (nhóm I)', vi: 'い・ち・り→って; み・び・に→んで; き→いて; ぎ→いで; し→して. Ngoại lệ: いきます→いって.', ex: 'かきます → かいて、 のみます → のんで', exVi: 'viết → viết (thể て), uống → uống (thể て)' },
     { p: 'Thể て (nhóm II, III)', vi: 'Nhóm II: bỏ ます + て. Nhóm III: します→して, きます→きて.', ex: 'たべます → たべて、 します → して', exVi: '' },

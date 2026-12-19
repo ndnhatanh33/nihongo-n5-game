@@ -48,6 +48,20 @@ export default {
 もちろん||tất nhiên, dĩ nhiên|x|mochiron
 もう かえらないと…|もう 帰らないと…|Tôi phải về bây giờ không thì…|x|mou kaeranai to
 `,
+  dialog: {
+    title: 'Ngày mai trời có mưa không?',
+    scene: 'Anh Tanaka định đi dã ngoại, hỏi Lan về thời tiết.',
+    roles: { A: 'Tanaka', B: 'Lan' },
+    lines: `
+A|ランさん、あしたは あめが ふると おもいますか。|ランさん、あしたは雨が降ると思いますか。|Chị Lan nghĩ mai trời có mưa không?
+B|ニュースで あしたは はれると いって いましたよ。|ニュースであしたは晴れると言っていましたよ。|Bản tin nói mai trời nắng đấy.
+A|よかった。 あした ハイキングに いきますから。|よかった。あしたハイキングに行きますから。|Tốt quá. Vì mai tôi đi dã ngoại leo núi.
+B|いいですね。 やまは すずしいでしょう？|いいですね。山は涼しいでしょう？|Hay nhỉ. Trên núi chắc mát phải không?
+A|ええ、すずしいと おもいます。 ランさんも いっしょに どうですか。|ええ、涼しいと思います。ランさんも一緒にどうですか。|Ừ, tôi nghĩ là mát. Chị Lan đi cùng không?
+B|ざんねんですが、あしたは しごとが あります。|残念ですが、あしたは仕事があります。|Tiếc quá, mai tôi có việc.
+A|そうですか。 じゃ、こんど いきましょう。|そうですか。じゃ、今度行きましょう。|Vậy à. Thế lần sau cùng đi nhé.
+`,
+  },
   grammar: [
     { p: '[thể thông thường] と おもいます', vi: 'Tôi nghĩ là... (phỏng đoán hoặc ý kiến).', ex: 'あした は あめ が ふる と おもいます', exVi: 'Tôi nghĩ mai trời sẽ mưa.' },
     { p: 'N について どう おもいます か', vi: 'Hỏi ý kiến về N.', ex: 'にほん の こうつう に ついて どう おもいます か', exVi: 'Bạn nghĩ sao về giao thông Nhật?' },

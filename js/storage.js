@@ -2,7 +2,7 @@
 const KEY = 'n5game.v1';
 const DEFAULT = () => ({
   version: 1,
-  settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1] },
+  settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1], speechMode: 'auto' },
   srs: {},        // itemId -> { box: 1..5, due: timestamp }
   stats: {},      // itemId -> { c: đúng, w: sai }
   sessions: [],   // { t, game, lessons, score, total, wrong: [ids] }
@@ -86,3 +86,9 @@ export const sessions = () => load().sessions;
 export const stats = () => load().stats;
 export const best = () => load().best;
 export const srsAll = () => load().srs;
+
+// Hội thoại sách (file người dùng tự nhập): lưu riêng, KHÔNG nằm trong file sao lưu tiến độ.
+const BOOK_KEY = 'n5game.bookDialogs';
+export function getBookRaw() { try { return localStorage.getItem(BOOK_KEY); } catch { return null; } }
+export function setBookRaw(text) { localStorage.setItem(BOOK_KEY, text); }
+export function clearBookRaw() { try { localStorage.removeItem(BOOK_KEY); } catch { /* */ } }

@@ -13,8 +13,10 @@ import particle from './games/particle.js';
 import sentence from './games/sentence.js';
 import conjugateGame from './games/conjugate.js';
 import kaiwaGame from './games/kaiwa.js';
+import roleplay, { bubble, sceneBreak } from './games/roleplay.js';
+import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
 
-export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame];
+export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay];
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const app = document.getElementById('app');
@@ -140,10 +142,17 @@ function viewLesson(no) {
         h('div', { lang: 'ja' }, g.ex, ' ', speakBtn(g.ex)),
         romaji && !/[\u4e00-\u9fff]/.test(g.ex) ? h('div', { class: 'romaji' }, sentenceToRomaji(g.ex.replace(/[、。]/g, ' ').split(/\s+/).filter(Boolean))) : null,
         g.exVi ? h('div', { class: 'muted' }, g.exVi) : null) : null)));
-    else if (tab === 'kaiwa') mount(body, l.kaiwa.length
-      ? h('div', { class: 'vocab-list kaiwa-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
-          jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
-      : h('p', { class: 'muted center' }, 'Bài này không có mục 会話 trong sách.'));
+    else if (tab === 'kaiwa') {
+      const book = bookDialogs().filter(d => d.lesson === no);
+      mount(body,
+        l.dialog ? dialogCard(l.dialog, '🗣️ Hội thoại luyện tập', 'Hội thoại tự soạn theo tình huống của bài, để luyện nghe – nói.') : null,
+        book.map(d => dialogCard(d, '📖 Hội thoại sách', 'Từ file hội thoại sách bạn đã nhập (chỉ lưu trên máy này).')),
+        h('h3', { class: 'section-title' }, 'Thẻ câu 会話'),
+        l.kaiwa.length
+          ? h('div', { class: 'vocab-list kaiwa-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
+              jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
+          : h('p', { class: 'muted center' }, 'Bài này không có thẻ câu 会話 trong sách.'));
+    }
     else if (tab === 'vocab') mount(body, h('div', { class: 'vocab-list' }, l.vocab.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
       jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type]))))));
     else mount(body, ...l.sentences.map(s => h('div', { class: 'card', onclick: () => speak(s.tokens.join('')) },
@@ -154,6 +163,17 @@ function viewLesson(no) {
   render();
   mount(app, h('p', { class: 'lesson-topic' }, l.topic), tabs, body,
     h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt và câu ví dụ được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
+}
+
+// Thẻ hội thoại trong trang bài: chạm câu để nghe, nút mở game luyện hội thoại.
+function dialogCard(d, heading, note) {
+  return h('section', { class: 'card dialog-card', 'data-dialog': d.id },
+    h('div', { class: 'muted small' }, heading),
+    h('h3', {}, d.title, d.titleJa ? h('span', { class: 'muted small', lang: 'ja' }, ` ${d.titleJa}`) : null),
+    d.scene ? h('p', { class: 'muted small' }, d.scene) : null,
+    h('div', { class: 'chat' }, d.lines.flatMap(x => [x.brk ? sceneBreak() : null, bubble(x, d, { onclick: () => speak(x.kana) })])),
+    h('p', { class: 'muted small' }, note),
+    h('div', { class: 'row center' }, h('a', { class: 'btn primary', href: `#/game/roleplay/${d.id}` }, '🗣️ Luyện hội thoại này')));
 }
 
 function viewKana() {
@@ -260,6 +280,7 @@ function viewSettings() {
     h('div', { class: 'card setting col' },
       h('b', {}, 'Cài như ứng dụng'),
       h('div', { class: 'muted small', html: 'iPhone (Safari): nút Chia sẻ → <b>Thêm vào MH chính</b>.<br>Android (Chrome): menu ⋮ → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.<br>Sau khi cài có thể chơi cả khi không có mạng.' })),
+    bookSettings(),
     h('div', { class: 'card setting col danger' },
       h('b', {}, 'Xoá toàn bộ tiến độ'),
       h('div', { class: 'muted small' }, 'Không hoàn tác được. Nên xuất file sao lưu ở trang Tiến độ trước.'),
@@ -268,9 +289,28 @@ function viewSettings() {
   );
 }
 
+// Hội thoại sách: nhập file JSON riêng, lưu trên máy, không nằm trong file sao lưu.
+function bookSettings() {
+  const info = bookInfo();
+  const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, class: 'book-file', onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const r = importBook(await f.text()); toast(`Đã nhập ${r.dialogs} hội thoại, ${r.lines} câu ✔`, 2500); route(); }
+    catch (err) { toast('Lỗi: ' + err.message, 3500); }
+    e.target.value = '';
+  } });
+  return h('div', { class: 'card setting col book-settings' },
+    h('b', {}, '📖 Hội thoại sách'),
+    h('div', { class: 'muted small' }, info
+      ? `Đã nhập: ${info.name ? info.name + ' — ' : ''}${info.dialogs} hội thoại, ${info.lines} câu. Hiện thành mục riêng trong tab 会話 của từng bài và trong game Luyện hội thoại; hội thoại luyện tập vẫn giữ nguyên.`
+      : 'Nhập file hội thoại (JSON, định dạng n5game-dialogs) để luyện thêm. Nội dung chỉ lưu trong trình duyệt của máy này và không nằm trong file sao lưu tiến độ.'),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn book-import', onclick: () => fileInput.click() }, info ? '⬆️ Nhập file khác' : '⬆️ Nhập file hội thoại'), fileInput,
+      info ? h('button', { class: 'btn bad book-clear', onclick: () => { if (confirm('Xoá hội thoại sách khỏi máy này? (Hội thoại luyện tập và tiến độ không bị ảnh hưởng.)')) { clearBook(); toast('Đã xoá hội thoại sách'); route(); } } }, 'Xoá hội thoại sách') : null));
+}
+
 // ---------- Chơi game ----------
 let activeCleanup = null;
-function viewGame(id) {
+function viewGame(id, param) {
   const g = GAME_BY_ID[id];
   if (!g) return viewHome();
   setTitle(g.name, true);
@@ -278,6 +318,7 @@ function viewGame(id) {
   mount(app, root);
   const api = {
     lessons: store.settings().lessons,
+    param,
     finish: result => showResult(g, result),
     onCleanup: fn => { activeCleanup = fn; },
   };
@@ -301,7 +342,7 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
         return h('li', {}, h('span', { lang: 'ja' }, itemLabel(id)), it ? speakBtn(speakTextOf(it)) : null);
       }))) : null,
     h('div', { class: 'row center' },
-      h('button', { class: 'btn primary', onclick: () => viewGame(g.id) }, '↻ Chơi lại'),
+      h('button', { class: 'btn primary', onclick: () => viewGame(g.id, location.hash.split('/')[3]) }, '↻ Chơi lại'),
       h('a', { class: 'btn', href: '#/home' }, 'Trang chủ'))));
 }
 
@@ -319,7 +360,7 @@ function route() {
     case 'kana': return viewKana();
     case 'stats': return viewStats();
     case 'settings': return viewSettings();
-    case 'game': return viewGame(parts[1]);
+    case 'game': return viewGame(parts[1], parts[2]);
     default: return viewHome();
   }
 }
@@ -329,6 +370,7 @@ backBtn.addEventListener('click', () => {
 });
 window.addEventListener('hashchange', route);
 applyTheme();
+bookDialogs();
 route();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

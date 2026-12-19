@@ -57,6 +57,21 @@ export default {
 なんばん|何番|số bao nhiêu, số mấy|x|nanban
 そちら||ông/bà, phía ông/bà|x|sochira
 `,
+  dialog: {
+    title: 'Gọi điện hỏi giờ mở cửa',
+    scene: 'Lan gọi điện đến bảo tàng mỹ thuật hỏi giờ mở cửa và ngày nghỉ.',
+    roles: { A: 'Lan', B: 'Nhân viên bảo tàng' },
+    lines: `
+B|はい、さくら びじゅつかんです。|はい、さくら美術館です。|Vâng, bảo tàng mỹ thuật Sakura xin nghe.
+A|すみません。 そちらは なんじからですか。|すみません。そちらは何時からですか。|Xin lỗi, bên mình mở cửa từ mấy giờ ạ?
+B|ごぜん くじからです。|午前9時からです。|Từ 9 giờ sáng ạ.
+A|なんじまでですか。|何時までですか。|Đến mấy giờ ạ?
+B|ごご ごじまでです。|午後5時までです。|Đến 5 giờ chiều ạ.
+A|げつようびは やすみですか。|月曜日は休みですか。|Thứ Hai có nghỉ không ạ?
+B|はい、げつようびは やすみです。|はい、月曜日は休みです。|Vâng, thứ Hai nghỉ ạ.
+A|わかりました。 どうも ありがとう ございました。|わかりました。どうもありがとうございました。|Tôi hiểu rồi. Cảm ơn chị nhiều.
+`,
+  },
   grammar: [
     { p: 'いま ～じ ～ふん です', vi: 'Nói giờ. Chú ý: 4じ=よじ, 7じ=しちじ, 9じ=くじ.', ex: 'いま ごご よじ はん です', exVi: 'Bây giờ là 4 giờ rưỡi chiều.' },
     { p: 'V ます / ません / ました / ませんでした', vi: 'Hiện tại–tương lai khẳng định / phủ định; quá khứ khẳng định / phủ định.', ex: 'きのう べんきょうしませんでした', exVi: 'Hôm qua tôi đã không học.' },

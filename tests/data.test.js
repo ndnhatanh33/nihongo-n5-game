@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES, KAIWA, VOCAB_BY_ID } from '../js/data.js';
+import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES, KAIWA, VOCAB_BY_ID, DIALOGS, DIALOG_LINE_BY_ID, itemById } from '../js/data.js';
+import { normalizeJa, similarity, scoreSpeech, gradeOf, levenshtein } from '../js/speech.js';
+import { parseBookFile } from '../js/dialogs.js';
+import { existsSync, readFileSync } from 'node:fs';
 import { kanaToRomaji } from '../js/romaji.js';
 import { conjugate, distractors } from '../js/conjugate.js';
 
@@ -71,5 +74,53 @@ for (const s of SENTENCES) check('câu ' + s.id, () => {
 });
 check('kana', () => { assert.equal(KANA.filter(k => k.script === 'h').length, 46 + 25 + 33); });
 
+// Hội thoại tự soạn
+const KANA_LINE = /^[\u3040-\u30ff\s。、？！「」…・ー]+$/;
+check('25 bài đều có hội thoại', () => assert.equal(DIALOGS.length, 25));
+for (const d of DIALOGS) check('hội thoại ' + d.id, () => {
+  assert.ok(d.title && d.lines.length >= 6 && d.lines.length <= 12, 'số câu ' + d.lines.length);
+  assert.deepEqual(d.roleKeys, ['A', 'B']);
+  assert.ok(d.lines.some(l => l.role === 'A') && d.lines.some(l => l.role === 'B'), 'thiếu một vai');
+  for (const l of d.lines) {
+    assert.ok(['A', 'B'].includes(l.role), 'vai lạ ' + l.role);
+    assert.match(l.kana, KANA_LINE, `${l.id} kana có ký tự lạ: ${l.kana}`);
+    assert.ok(l.text && l.vi, l.id + ' thiếu chữ Hán/nghĩa');
+    assert.match(l.romaji, /^[a-z0-9 .,?!"'\-]+$/, `${l.id} romaji lạ: ${l.romaji}`);
+    assert.equal(itemById(l.id), l);
+  }
+});
+check('id dòng hội thoại không trùng', () => assert.equal(Object.keys(DIALOG_LINE_BY_ID).length, DIALOGS.reduce((a, d) => a + d.lines.length, 0)));
+
+// Chấm điểm nói
+check('normalize katakana', () => assert.equal(normalizeJa('シツレイシマス。'), 'しつれいします'));
+check('normalize toàn góc', () => assert.equal(normalizeJa('２，５００円です'), normalizeJa('2,500円です')));
+check('levenshtein', () => { assert.equal(levenshtein('かき', 'かく'), 1); assert.equal(levenshtein('', 'abc'), 3); });
+check('giống hệt = 100%', () => assert.equal(similarity('シツレイシマス', 'しつれい します。'), 1));
+check('khác hẳn < 50%', () => assert.ok(similarity('こんにちは', 'ありがとうございます') < 0.5));
+check('so cả dạng chữ Hán', () => assert.equal(scoreSpeech(['失礼します'], { kana: 'しつれいします。', text: '失礼します。' }), 1));
+check('thiếu một chữ vẫn gần đúng', () => assert.equal(gradeOf(scoreSpeech(['いただきま'], { kana: 'いただきます。', text: 'いただきます。' })), 'good'));
+check('sai nhiều = thử lại', () => assert.equal(gradeOf(scoreSpeech(['さようなら'], { kana: 'いただきます。' })), 'retry'));
+
+// File hội thoại sách (chỉ có trên máy làm, không có trong repo)
+check('kiểm tra file sách lỗi', () => {
+  assert.throws(() => parseBookFile('{'), /JSON/);
+  assert.throws(() => parseBookFile('{"format":"x"}'), /định dạng/);
+  assert.throws(() => parseBookFile(JSON.stringify({ format: 'n5game-dialogs', dialogs: [{ lesson: 3, roles: { A: 'a' }, lines: [{ role: 'B', kana: 'あ' }] }] })), /vai/);
+});
+check('file mẫu docs/dialog-template.json hợp lệ', () => {
+  const d = parseBookFile(readFileSync(new URL('../docs/dialog-template.json', import.meta.url), 'utf8'));
+  assert.ok(d.dialogs.length >= 1);
+});
+const BOOK = new URL('../private/hoi-thoai-minna.json', import.meta.url);
+if (existsSync(BOOK)) check('file hội thoại sách', () => {
+  const d = parseBookFile(readFileSync(BOOK, 'utf8'));
+  assert.equal(d.dialogs.length, 25);
+  for (const x of d.dialogs) for (const l of x.lines) {
+    assert.match(l.kana, KANA_LINE, `bài ${x.lesson}: ${l.kana}`);
+    assert.ok(l.text && l.vi, `bài ${x.lesson} thiếu text/vi`);
+  }
+});
+
+console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');
