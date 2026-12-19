@@ -1,0 +1,45 @@
+export default {
+  no: 3, topic: 'Địa điểm: ここ・そこ・あそこ',
+  vocab: `
+ここ||chỗ này|x
+そこ||chỗ đó|x
+あそこ||chỗ kia|x
+どこ||ở đâu|x
+こちら||phía này (lịch sự)|x
+きょうしつ|教室|phòng học
+しょくどう|食堂|nhà ăn
+じむしょ|事務所|văn phòng
+かいぎしつ|会議室|phòng họp
+うけつけ|受付|quầy lễ tân
+トイレ||nhà vệ sinh
+かいだん|階段|cầu thang
+エレベーター||thang máy
+くに|国|đất nước
+かいしゃ|会社|công ty
+うち||nhà
+でんわ|電話|điện thoại
+くつ|靴|giày
+ネクタイ||cà vạt
+ワイン||rượu vang
+うりば|売り場|quầy bán hàng
+ちか|地下|tầng hầm
+いくら||bao nhiêu tiền|x
+ひゃく|百|một trăm
+せん|千|một nghìn
+まん|万|mười nghìn
+`,
+  grammar: [
+    { p: 'ここ / そこ / あそこ は N です', vi: 'Chỉ nơi chốn: chỗ này / chỗ đó / chỗ kia là N.', ex: 'ここ は きょうしつ です', exVi: 'Đây là phòng học.' },
+    { p: 'N は どこ です か', vi: 'Hỏi vị trí "ở đâu?".', ex: 'トイレ は どこ です か', exVi: 'Nhà vệ sinh ở đâu?' },
+    { p: 'N は いくら です か', vi: 'Hỏi giá "bao nhiêu tiền?".', ex: 'この くつ は いくら です か', exVi: 'Đôi giày này bao nhiêu tiền?' },
+    { p: 'N1 の N2 (xuất xứ)', vi: 'の chỉ nơi sản xuất / xuất xứ.', ex: 'これ は にほん の とけい です', exVi: 'Đây là đồng hồ của Nhật.' },
+  ],
+  sentences: `
+ここ は しょくどう です|Đây là nhà ăn.
+トイレ は どこ です か|Nhà vệ sinh ở đâu?
+かいぎしつ は あそこ です|Phòng họp ở đằng kia.
+この くつ は いくら です か|Đôi giày này bao nhiêu tiền?
+これ は にほん の ワイン です|Đây là rượu vang của Nhật.
+ハンさん の かいしゃ は どこ です か|Công ty của Hân ở đâu?
+`,
+};

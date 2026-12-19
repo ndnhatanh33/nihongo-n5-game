@@ -1,0 +1,76 @@
+# 🌸 Nihongo N5 — Game học tiếng Nhật cho Hân
+
+Bộ mini-game học tiếng Nhật trình độ **JLPT N5**, bám theo phạm vi **Minna no Nihongo I (bài 1–25)** và bảng chữ Hiragana/Katakana.
+Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android (Chrome)**, cài được như app (PWA), chơi offline, **tự lưu lịch sử học**.
+
+## Trò chơi
+
+| Game | Luyện gì | Gợi ý dùng |
+|---|---|---|
+| 🌸 **Kana Rơi** | Nhận mặt Hiragana / Katakana (cơ bản, âm đục, âm ghép) | Tuần đầu, mỗi ngày 5 phút |
+| 🃏 **Lật thẻ** | Ghép từ tiếng Nhật ↔ nghĩa (hoặc kana ↔ romaji) | Khởi động khi học bài mới |
+| 📚 **Flashcard SRS** | Nhớ từ vựng dài hạn (Leitner 5 hộp: ôn lại sau 1, 3, 7, 14 ngày) | **Mỗi ngày** — quan trọng nhất |
+| 🎧 **Nghe & chọn** | Nghe phát âm, chọn nghĩa / chữ đúng | Sau khi đã thuộc mặt chữ |
+| 🧩 **Điền trợ từ** | は・が・を・に・で・へ・と・も・の… | Từ bài 1, ôn sau mỗi bài |
+| 🧱 **Xếp câu** | Trật tự câu và mẫu câu từng bài | Sau khi học ngữ pháp bài |
+| 🔄 **Chia động từ** | ます → て / ない / từ điển / た | Từ bài 14 trở đi |
+
+Ngoài ra: mục **Học** (ngữ pháp tóm tắt, từ vựng, câu mẫu từng bài, bảng chữ cái có phát âm), **Tiến độ** (chuỗi ngày học 🔥, tỉ lệ đúng, từ hay sai, lịch sử), **Cài đặt** (bật/tắt romaji, tốc độ đọc, giao diện sáng/tối).
+
+## Lưu lịch sử
+
+- Tiến độ lưu trong `localStorage` của trình duyệt trên máy đang dùng (không cần tài khoản, không gửi dữ liệu đi đâu).
+- **Lưu ý:** xoá dữ liệu duyệt web / dùng tab ẩn danh sẽ mất tiến độ. Vào **Tiến độ → Xuất file** để sao lưu, **Nhập file** để khôi phục hoặc chuyển sang máy khác.
+- iPhone: Safari có thể xoá dữ liệu của trang web không mở trong nhiều ngày; cài ra màn hình chính (bên dưới) giúp ổn định hơn và vẫn nên xuất file định kỳ.
+
+## Phát âm
+
+Dùng giọng đọc có sẵn của thiết bị (Web Speech API, `ja-JP`).
+- iPhone/iPad: thường có sẵn giọng tiếng Nhật.
+- Android: nếu không đọc được, vào **Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói** (tên menu khác nhau theo hãng) → cài gói giọng **Tiếng Nhật** của Google.
+
+## Chạy và đưa lên mạng
+
+**Chạy trên máy:** cần một web server tĩnh (ES module không chạy khi mở file trực tiếp):
+```bash
+python3 -m http.server 8080   # rồi mở http://localhost:8080
+```
+
+**GitHub Pages (miễn phí):** repo → **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**. Sau 1–2 phút có link dạng `https://<tên-github>.github.io/nihongo-n5-game/`.
+> GitHub Pages với repo **private** cần gói trả phí (GitHub Pro/Team). Repo public thì miễn phí.
+
+**Cài như app:**
+- iPhone (Safari): nút Chia sẻ → **Thêm vào MH chính**.
+- Android (Chrome): menu ⋮ → **Thêm vào màn hình chính** / **Cài đặt ứng dụng**.
+
+## Cấu trúc mã nguồn
+
+```
+index.html, css/style.css, manifest.webmanifest, sw.js (offline)
+js/app.js          # điều hướng, các màn hình Trang chủ / Học / Tiến độ / Cài đặt / Kết quả
+js/storage.js      # lưu tiến độ, SRS, lịch sử, xuất/nhập JSON
+js/data.js         # đọc dữ liệu bài học, sinh bảng kana
+js/romaji.js       # kana → romaji (Hepburn)
+js/conjugate.js    # luật chia động từ nhóm I/II/III
+js/games/*.js      # 7 trò chơi
+data/lessons/lNN.js# dữ liệu từng bài
+tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
+```
+
+### Sửa / thêm từ vựng
+
+Mỗi bài là một file `data/lessons/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại`
+- `loại`: `n` danh từ (mặc định), `v1` `v2` `v3` động từ nhóm I/II/III (viết ở **thể ます**), `i` tính từ い, `na` tính từ な, `x` từ khác/cụm từ.
+- Câu mẫu: các từ cách nhau bằng **dấu cách**, trợ từ đứng riêng; `へ=に` nghĩa là đáp án へ nhưng chấp nhận cả に. Sau dấu `|` là nghĩa tiếng Việt.
+
+Sau khi sửa dữ liệu, chạy kiểm tra (cần Node.js 18+):
+```bash
+npm test
+```
+Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận bản mới.
+
+## Nguồn nội dung & bản quyền
+
+- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng chỉ lấy **phần chính** của mỗi bài, chưa đầy đủ như sách.
+- Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
+- Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

@@ -1,0 +1,48 @@
+export default {
+  no: 9, topic: 'Sở thích, khả năng, lý do',
+  vocab: `
+わかります|分かります|hiểu|v1
+あります||có (sở hữu)|v1
+すき|好き|thích|na
+きらい|嫌い|ghét|na
+じょうず|上手|giỏi|na
+へた|下手|kém|na
+のみもの|飲み物|đồ uống
+りょうり|料理|món ăn, nấu ăn
+スポーツ||thể thao
+やきゅう|野球|bóng chày
+サッカー||bóng đá
+おんがく|音楽|âm nhạc
+うた|歌|bài hát
+え|絵|tranh
+かんじ|漢字|chữ Hán
+ひらがな||chữ Hiragana
+カタカナ||chữ Katakana
+じかん|時間|thời gian
+ようじ|用事|việc bận
+やくそく|約束|lời hẹn
+おっと|夫|chồng (tôi)
+つま|妻|vợ (tôi)
+こども|子ども|trẻ con, con cái
+よく||tốt, rõ|x
+だいたい||đại khái|x
+たくさん||nhiều|x
+すこし|少し|một chút|x
+ぜんぜん|全然|hoàn toàn (không)|x
+どうして||tại sao|x
+`,
+  grammar: [
+    { p: 'N が すき / きらい / じょうず / へた です', vi: 'Đối tượng của thích, ghét, giỏi, kém đi với が.', ex: 'わたし は おんがく が すき です', exVi: 'Tôi thích âm nhạc.' },
+    { p: 'N が わかります / あります', vi: 'Hiểu cái gì, có cái gì cũng dùng が.', ex: 'かんじ が わかります', exVi: 'Tôi hiểu chữ Hán.' },
+    { p: 'よく / だいたい / すこし / ぜんぜん', vi: 'Mức độ: rõ – đại khái – một chút – hoàn toàn không (ぜんぜん đi với phủ định).', ex: 'えいご が ぜんぜん わかりません', exVi: 'Tôi hoàn toàn không hiểu tiếng Anh.' },
+    { p: 'Câu1 から、Câu2', vi: 'から = vì (lý do đứng trước). Hỏi lý do: どうして.', ex: 'じかん が ありません から、いきません', exVi: 'Vì không có thời gian nên tôi không đi.' },
+  ],
+  sentences: `
+わたし は おんがく が すき です|Tôi thích âm nhạc.
+ハンさん は りょうり が じょうず です|Hân nấu ăn giỏi.
+わたし は かんじ が すこし わかります|Tôi hiểu chữ Hán một chút.
+わたし は きょう じかん が ありません|Hôm nay tôi không có thời gian.
+ようじ が あります から かえります|Vì có việc bận nên tôi về.
+わたし は カタカナ が よく わかります|Tôi hiểu rõ chữ Katakana.
+`,
+};

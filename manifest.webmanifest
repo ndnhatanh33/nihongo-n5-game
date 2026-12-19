@@ -1,0 +1,17 @@
+{
+  "name": "Nihongo N5 — Game học tiếng Nhật",
+  "short_name": "Nihongo N5",
+  "description": "Mini-game học tiếng Nhật N5 theo Minna no Nihongo",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7f9",
+  "theme_color": "#e85d8a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

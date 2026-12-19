@@ -1,0 +1,88 @@
+// Lưu tiến độ trong localStorage (trên thiết bị). Có xuất/nhập JSON để chuyển máy.
+const KEY = 'n5game.v1';
+const DEFAULT = () => ({
+  version: 1,
+  settings: { name: 'Hân', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1] },
+  srs: {},        // itemId -> { box: 1..5, due: timestamp }
+  stats: {},      // itemId -> { c: đúng, w: sai }
+  sessions: [],   // { t, game, lessons, score, total, wrong: [ids] }
+  best: {},       // game -> điểm cao nhất
+  streak: { count: 0, last: null },
+});
+
+let state = null;
+
+function merge(base, data) {
+  const s = { ...base, ...data };
+  s.settings = { ...base.settings, ...(data.settings || {}) };
+  s.streak = { ...base.streak, ...(data.streak || {}) };
+  return s;
+}
+
+export function load() {
+  if (state) return state;
+  try { state = merge(DEFAULT(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+  catch { state = DEFAULT(); }
+  return state;
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('Không lưu được', e); }
+}
+
+export const settings = () => load().settings;
+export function setSetting(k, v) { load().settings[k] = v; persist(); }
+
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+function touchStreak() {
+  const s = load().streak;
+  const today = dayKey();
+  if (s.last === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  s.count = s.last === dayKey(y) ? s.count + 1 : 1;
+  s.last = today;
+}
+export function currentStreak() {
+  const s = load().streak;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  return (s.last === dayKey() || s.last === dayKey(y)) ? s.count : 0;
+}
+
+// Ghi kết quả một lượt chơi.
+export function recordSession({ game, lessons = [], score, total, correct = [], wrong = [] }) {
+  const st = load();
+  correct.forEach(id => { (st.stats[id] ||= { c: 0, w: 0 }).c++; });
+  wrong.forEach(id => { (st.stats[id] ||= { c: 0, w: 0 }).w++; });
+  st.sessions.unshift({ t: Date.now(), game, lessons, score, total, wrong: [...new Set(wrong)] });
+  st.sessions = st.sessions.slice(0, 300);
+  const isBest = score > (st.best[game] ?? -1);
+  if (isBest) st.best[game] = score;
+  touchStreak();
+  persist();
+  return { isBest };
+}
+
+// SRS kiểu Leitner: hộp 1..5, khoảng ôn (ngày).
+export const SRS_DAYS = [0, 0, 1, 3, 7, 14];
+export const srsOf = id => load().srs[id];
+export function srsAnswer(id, ok) {
+  const st = load();
+  const cur = st.srs[id]?.box ?? 0;
+  const box = ok ? Math.min(5, Math.max(1, cur + 1)) : 1;
+  st.srs[id] = { box, due: Date.now() + SRS_DAYS[box] * 86400000 };
+  persist();
+  return box;
+}
+
+export function exportJSON() { return JSON.stringify(load(), null, 2); }
+export function importJSON(text) {
+  const data = JSON.parse(text);
+  if (!data || data.version !== 1 || !data.settings) throw new Error('File không đúng định dạng của game.');
+  state = merge(DEFAULT(), data);
+  persist();
+}
+export function resetAll() { state = DEFAULT(); persist(); }
+export const sessions = () => load().sessions;
+export const stats = () => load().stats;
+export const best = () => load().best;
+export const srsAll = () => load().srs;

@@ -1,0 +1,10 @@
+{
+  "name": "nihongo-n5-game",
+  "private": true,
+  "type": "module",
+  "description": "Mini-game học tiếng Nhật N5 theo giáo trình Minna no Nihongo",
+  "scripts": {
+    "test": "node tests/data.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}

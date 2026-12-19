@@ -1,0 +1,305 @@
+import * as store from './storage.js';
+import { LESSONS, KANA, TYPE_LABEL, itemById, speakTextOf } from './data.js';
+import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount } from './ui.js';
+import { speak, ttsSupported, hasJapaneseVoice } from './tts.js';
+import { sfx } from './sfx.js';
+import { sentenceToRomaji } from './romaji.js';
+
+import kanaFall from './games/kana-fall.js';
+import memory from './games/memory.js';
+import flashcard from './games/flashcard.js';
+import listen from './games/listen.js';
+import particle from './games/particle.js';
+import sentence from './games/sentence.js';
+import conjugateGame from './games/conjugate.js';
+
+export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame];
+const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
+
+const app = document.getElementById('app');
+const title = document.getElementById('page-title');
+const backBtn = document.getElementById('back-btn');
+
+function applyTheme() {
+  const t = store.settings().theme;
+  document.documentElement.dataset.theme = t === 'auto' ? '' : t;
+}
+
+function setTitle(text, showBack) {
+  title.textContent = text;
+  backBtn.hidden = !showBack;
+  document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', location.hash.startsWith(a.getAttribute('href')) || (a.getAttribute('href') === '#/home' && (location.hash === '' || location.hash === '#/'))));
+}
+
+// ---------- Trang chủ ----------
+function viewHome() {
+  setTitle('Nihongo N5', false);
+  const s = store.settings();
+  const streak = store.currentStreak();
+  const sessions = store.sessions();
+  const today = new Date().toDateString();
+  const todayCount = sessions.filter(x => new Date(x.t).toDateString() === today).length;
+  const due = Object.values(store.srsAll()).filter(x => x.due <= Date.now()).length;
+
+  mount(app, 
+    h('section', { class: 'hero' },
+      h('div', {},
+        h('h2', {}, `こんにちは, ${s.name}! 👋`),
+        h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
+      h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
+    due ? h('a', { class: 'banner', href: '#/game/flashcard' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
+    h('section', { class: 'card lesson-pick' },
+      h('div', {}, h('div', { class: 'muted small' }, 'Đang ôn'), h('b', {}, lessonLabel(s.lessons))),
+      h('button', { class: 'btn', onclick: openLessonPicker }, 'Đổi bài')),
+    h('h3', { class: 'section-title' }, 'Trò chơi'),
+    h('div', { class: 'game-grid' }, GAMES.map(g =>
+      h('a', { class: 'game-card', href: `#/game/${g.id}`, style: `--c:${g.color}` },
+        h('div', { class: 'game-icon' }, g.icon),
+        h('div', { class: 'game-name' }, g.name),
+        h('div', { class: 'game-desc' }, g.desc),
+        store.best()[g.id] != null ? h('div', { class: 'game-best' }, `🏆 ${store.best()[g.id]}`) : null))),
+  );
+}
+
+function openLessonPicker() {
+  const sel = new Set(store.settings().lessons);
+  const chips = LESSONS.map(l => {
+    const b = h('button', { class: 'chip' + (sel.has(l.no) ? ' on' : ''), type: 'button', title: l.topic,
+      onclick: () => { sel.has(l.no) ? sel.delete(l.no) : sel.add(l.no); b.classList.toggle('on'); } }, l.no);
+    return b;
+  });
+  const dlg = h('dialog', { class: 'modal' },
+    h('h3', {}, 'Chọn bài để ôn'),
+    h('p', { class: 'muted small' }, 'Chạm để chọn nhiều bài. Trò chơi sẽ lấy từ vựng và câu từ các bài đã chọn.'),
+    h('div', { class: 'chips' }, chips),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn ghost', onclick: () => { LESSONS.forEach(l => sel.add(l.no)); chips.forEach(c => c.classList.add('on')); } }, 'Chọn hết'),
+      h('button', { class: 'btn ghost', onclick: () => { sel.clear(); chips.forEach(c => c.classList.remove('on')); } }, 'Bỏ hết'),
+      h('button', { class: 'btn primary', onclick: () => {
+        if (!sel.size) return toast('Hãy chọn ít nhất 1 bài');
+        store.setSetting('lessons', [...sel].sort((a, b) => a - b));
+        dlg.close(); dlg.remove(); route();
+      } }, 'Xong')));
+  document.body.append(dlg);
+  dlg.showModal();
+  dlg.addEventListener('cancel', () => dlg.remove());
+}
+
+// ---------- Học: danh sách bài ----------
+function viewLearn() {
+  setTitle('Học', false);
+  mount(app, 
+    h('a', { class: 'card list-item', href: '#/kana' }, h('span', { class: 'badge' }, 'あ'), h('div', {}, h('b', {}, 'Bảng chữ cái'), h('div', { class: 'muted small' }, 'Hiragana · Katakana — chạm để nghe'))),
+    h('h3', { class: 'section-title' }, 'Minna no Nihongo I — Bài 1–25'),
+    LESSONS.map(l => h('a', { class: 'card list-item', href: `#/lesson/${l.no}` },
+      h('span', { class: 'badge' }, l.no),
+      h('div', {}, h('b', {}, l.topic), h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu ngữ pháp`)))),
+  );
+}
+
+function viewLesson(no) {
+  const l = LESSONS.find(x => x.no === no);
+  if (!l) return viewLearn();
+  setTitle(`Bài ${no}`, true);
+  const romaji = store.settings().romaji;
+  let tab = 'grammar';
+  const body = h('div');
+  const tabs = h('div', { class: 'tabs' },
+    ...[['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng'], ['sent', 'Câu mẫu']].map(([k, label]) =>
+      h('button', { class: 'tab' + (k === tab ? ' on' : ''), 'data-k': k, onclick: e => { tab = k; tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === k)); render(); } }, label)));
+  function render() {
+    if (tab === 'grammar') mount(body, ...l.grammar.map(g => h('div', { class: 'card grammar' },
+      h('div', { class: 'pattern', lang: 'ja' }, g.p),
+      h('p', {}, g.vi),
+      g.ex ? h('div', { class: 'example' },
+        h('div', { lang: 'ja' }, g.ex, ' ', speakBtn(g.ex)),
+        romaji && !/[\u4e00-\u9fff]/.test(g.ex) ? h('div', { class: 'romaji' }, sentenceToRomaji(g.ex.replace(/[、。]/g, ' ').split(/\s+/).filter(Boolean))) : null,
+        g.exVi ? h('div', { class: 'muted' }, g.exVi) : null) : null)));
+    else if (tab === 'vocab') mount(body, h('div', { class: 'vocab-list' }, l.vocab.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
+      jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type]))))));
+    else mount(body, ...l.sentences.map(s => h('div', { class: 'card', onclick: () => speak(s.tokens.join('')) },
+      h('div', { lang: 'ja', class: 'sent-jp' }, s.tokens.join(' ')),
+      romaji ? h('div', { class: 'romaji' }, s.romaji) : null,
+      h('div', { class: 'muted' }, s.vi))));
+  }
+  render();
+  mount(app, h('p', { class: 'lesson-topic' }, l.topic), tabs, body,
+    h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt và câu ví dụ được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
+}
+
+function viewKana() {
+  setTitle('Bảng chữ cái', true);
+  let script = 'h';
+  const grid = h('div');
+  const render = () => {
+    const sets = [['basic', 'Âm cơ bản'], ['daku', 'Âm đục (゛゜)'], ['yoon', 'Âm ghép (ゃゅょ)']];
+    mount(grid, ...sets.map(([set, label]) => h('section', {},
+      h('h3', { class: 'section-title' }, label),
+      h('div', { class: 'kana-grid ' + set }, KANA.filter(k => k.script === script && k.set === set).map(k =>
+        h('button', { class: 'kana-cell', onclick: () => speak(k.kana) }, h('span', { lang: 'ja' }, k.kana), h('small', {}, k.romaji)))))));
+  };
+  const seg = h('div', { class: 'tabs' }, [['h', 'Hiragana'], ['k', 'Katakana']].map(([k, label]) =>
+    h('button', { class: 'tab' + (k === script ? ' on' : ''), 'data-k': k, onclick: () => { script = k; seg.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === k)); render(); } }, label)));
+  render();
+  mount(app, seg, grid);
+}
+
+// ---------- Tiến độ ----------
+function viewStats() {
+  setTitle('Tiến độ', false);
+  const sessions = store.sessions();
+  const stats = store.stats();
+  const srs = store.srsAll();
+  const boxes = [1, 2, 3, 4, 5].map(b => Object.values(srs).filter(x => x.box === b).length);
+  const learned = boxes[3] + boxes[4];
+  const worst = Object.entries(stats).filter(([, s]) => s.w > 0)
+    .sort((a, b) => (b[1].w - b[1].c * 0.5) - (a[1].w - a[1].c * 0.5)).slice(0, 10);
+  const totalQ = sessions.reduce((a, s) => a + s.total, 0);
+  const totalOk = sessions.reduce((a, s) => a + s.score, 0);
+
+  const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { store.importJSON(await f.text()); toast('Đã nhập dữ liệu ✔'); route(); }
+    catch (err) { toast('Lỗi: ' + err.message, 3000); }
+  } });
+
+  mount(app, 
+    h('div', { class: 'stat-grid' },
+      stat('🔥', store.currentStreak(), 'ngày liên tiếp'),
+      stat('🎮', sessions.length, 'lượt chơi'),
+      stat('✅', totalQ ? Math.round(totalOk / totalQ * 100) + '%' : '–', 'tỉ lệ đúng'),
+      stat('🧠', learned, 'từ đã thuộc (hộp 4–5)')),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Flashcard SRS — số thẻ theo hộp'),
+      h('div', { class: 'boxes' }, boxes.map((n, i) => h('div', { class: 'box' },
+        h('div', { class: 'box-bar', style: `height:${Math.max(4, (n / Math.max(1, ...boxes)) * 80)}px` }),
+        h('b', {}, n), h('small', {}, `Hộp ${i + 1}`)))),
+      h('p', { class: 'muted small' }, 'Hộp 1: mới / hay quên · Hộp 5: nhớ chắc. Trả lời đúng thì thẻ lên hộp, sai thì về hộp 1.')),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Từ hay sai'),
+      worst.length ? h('ul', { class: 'plain' }, worst.map(([id, s]) => h('li', {}, h('span', { lang: 'ja' }, itemLabel(id)), h('span', { class: 'pill bad' }, `sai ${s.w}`), h('span', { class: 'pill ok' }, `đúng ${s.c}`))))
+        : h('p', { class: 'muted' }, 'Chưa có dữ liệu. Chơi vài lượt nhé!')),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Lịch sử gần đây'),
+      sessions.length ? h('ul', { class: 'plain history' }, sessions.slice(0, 20).map(s => {
+        const g = GAME_BY_ID[s.game];
+        return h('li', {}, h('span', {}, `${g?.icon ?? ''} ${g?.name ?? s.game}`),
+          h('span', { class: 'muted small' }, new Date(s.t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
+          h('b', {}, `${s.score}/${s.total}`), h('span', {}, '⭐'.repeat(starsFor(s.score, s.total))));
+      })) : h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.')),
+    h('section', { class: 'card' },
+      h('h3', {}, 'Sao lưu dữ liệu'),
+      h('p', { class: 'muted small' }, 'Tiến độ lưu trong trình duyệt của máy này. Xoá dữ liệu duyệt web sẽ mất tiến độ — hãy xuất file để sao lưu hoặc chuyển sang máy khác.'),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: exportData }, '⬇️ Xuất file'),
+        h('button', { class: 'btn', onclick: () => fileInput.click() }, '⬆️ Nhập file'), fileInput)),
+  );
+}
+const stat = (icon, val, label) => h('div', { class: 'card stat' }, h('div', { class: 'stat-icon' }, icon), h('b', {}, val), h('small', {}, label));
+
+function exportData() {
+  const blob = new Blob([store.exportJSON()], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `nihongo-n5-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---------- Cài đặt ----------
+function viewSettings() {
+  setTitle('Cài đặt', false);
+  const s = store.settings();
+  const toggle = (key, label, hint) => h('label', { class: 'card setting' },
+    h('div', {}, h('b', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null),
+    h('input', { type: 'checkbox', class: 'switch', checked: s[key], onchange: e => store.setSetting(key, e.target.checked) }));
+  const voiceNote = !ttsSupported() ? 'Trình duyệt này không hỗ trợ phát âm.'
+    : hasJapaneseVoice() ? 'Đã tìm thấy giọng tiếng Nhật trên máy ✔'
+    : 'Chưa thấy giọng tiếng Nhật. Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói → tải gói tiếng Nhật. iPhone: thường có sẵn.';
+  mount(app, 
+    h('label', { class: 'card setting' }, h('b', {}, 'Tên người học'),
+      h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => store.setSetting('name', e.target.value.trim() || 'Hân') })),
+    toggle('romaji', 'Hiện romaji', 'Phiên âm La-tinh dưới chữ kana. Tắt đi khi đã thuộc kana.'),
+    toggle('sfx', 'Âm thanh hiệu ứng'),
+    h('div', { class: 'card setting col' },
+      h('b', {}, 'Tốc độ phát âm'),
+      h('div', { class: 'row' },
+        h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: s.ttsRate, oninput: e => store.setSetting('ttsRate', +e.target.value) }),
+        h('button', { class: 'btn', onclick: () => speak('こんにちは。わたしはハンです。') }, '🔊 Thử')),
+      h('div', { class: 'muted small' }, voiceNote)),
+    h('label', { class: 'card setting' }, h('b', {}, 'Giao diện'),
+      h('select', { class: 'input', onchange: e => { store.setSetting('theme', e.target.value); applyTheme(); } },
+        ...[['auto', 'Theo hệ thống'], ['light', 'Sáng'], ['dark', 'Tối']].map(([v, l]) => h('option', { value: v, selected: s.theme === v }, l)))),
+    h('div', { class: 'card setting col' },
+      h('b', {}, 'Cài như ứng dụng'),
+      h('div', { class: 'muted small', html: 'iPhone (Safari): nút Chia sẻ → <b>Thêm vào MH chính</b>.<br>Android (Chrome): menu ⋮ → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.<br>Sau khi cài có thể chơi cả khi không có mạng.' })),
+    h('div', { class: 'card setting col danger' },
+      h('b', {}, 'Xoá toàn bộ tiến độ'),
+      h('div', { class: 'muted small' }, 'Không hoàn tác được. Nên xuất file sao lưu ở trang Tiến độ trước.'),
+      h('button', { class: 'btn bad', onclick: () => { if (confirm('Xoá toàn bộ lịch sử và tiến độ? Không thể hoàn tác.')) { store.resetAll(); applyTheme(); toast('Đã xoá'); route(); } } }, 'Xoá dữ liệu')),
+    h('p', { class: 'muted small center' }, 'Nội dung bám theo phạm vi Minna no Nihongo I (bài 1–25), trình độ JLPT N5.'),
+  );
+}
+
+// ---------- Chơi game ----------
+let activeCleanup = null;
+function viewGame(id) {
+  const g = GAME_BY_ID[id];
+  if (!g) return viewHome();
+  setTitle(g.name, true);
+  const root = h('div', { class: 'game' });
+  mount(app, root);
+  const api = {
+    lessons: store.settings().lessons,
+    finish: result => showResult(g, result),
+    onCleanup: fn => { activeCleanup = fn; },
+  };
+  g.run(root, api);
+}
+
+function showResult(g, { score, total, correct = [], wrong = [], extra }) {
+  const { isBest } = store.recordSession({ game: g.id, lessons: store.settings().lessons, score, total, correct, wrong });
+  const stars = starsFor(score, total);
+  if (stars >= 2) sfx.win();
+  const uniqWrong = [...new Set(wrong)];
+  mount(app, h('div', { class: 'result' },
+    h('div', { class: 'result-stars' }, [0, 1, 2].map(i => h('span', { class: i < stars ? 'on' : '' }, '★'))),
+    h('h2', {}, ['Cố lên nhé!', 'Khá lắm!', 'Giỏi quá!', 'Xuất sắc! すごい！'][stars]),
+    h('div', { class: 'result-score' }, h('b', {}, score), ` / ${total}`),
+    extra ? h('p', { class: 'muted' }, extra) : null,
+    isBest && score > 0 ? h('p', { class: 'pill ok big' }, '🏆 Kỷ lục mới!') : null,
+    uniqWrong.length ? h('section', { class: 'card left' }, h('h3', {}, 'Cần ôn lại'),
+      h('ul', { class: 'plain' }, uniqWrong.map(id => {
+        const it = itemById(id);
+        return h('li', {}, h('span', { lang: 'ja' }, itemLabel(id)), it ? speakBtn(speakTextOf(it)) : null);
+      }))) : null,
+    h('div', { class: 'row center' },
+      h('button', { class: 'btn primary', onclick: () => viewGame(g.id) }, '↻ Chơi lại'),
+      h('a', { class: 'btn', href: '#/home' }, 'Trang chủ'))));
+}
+
+// ---------- Router ----------
+function route() {
+  if (activeCleanup) { try { activeCleanup(); } catch { /* */ } activeCleanup = null; }
+  window.speechSynthesis?.cancel();
+  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+  window.scrollTo(0, 0);
+  switch (parts[0]) {
+    case 'learn': return viewLearn();
+    case 'lesson': return viewLesson(+parts[1]);
+    case 'kana': return viewKana();
+    case 'stats': return viewStats();
+    case 'settings': return viewSettings();
+    case 'game': return viewGame(parts[1]);
+    default: return viewHome();
+  }
+}
+
+backBtn.addEventListener('click', () => {
+  if (history.length > 1) history.back(); else location.hash = '#/home';
+});
+window.addEventListener('hashchange', route);
+applyTheme();
+route();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}

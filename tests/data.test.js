@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES } from '../js/data.js';
+import { kanaToRomaji } from '../js/romaji.js';
+import { conjugate, distractors } from '../js/conjugate.js';
+
+let fails = 0;
+const check = (name, fn) => { try { fn(); } catch (e) { fails++; console.error('✗', name, '-', e.message); } };
+
+// Romaji
+const R = { がっこう: 'gakkou', きって: 'kitte', ちょっと: 'chotto', マッチ: 'matchi', エレベーター: 'erebeetaa',
+  しゃしん: 'shashin', パーティー: 'paatii', きゃ: 'kya', ふん: 'fun', じてんしゃ: 'jitensha', ファイル: 'fairu' };
+for (const [k, v] of Object.entries(R)) check('romaji ' + k, () => assert.equal(kanaToRomaji(k), v));
+
+// Chia động từ
+const C = [
+  ['かきます','v1',{te:'かいて',ta:'かいた',nai:'かかない',dict:'かく'}],
+  ['いそぎます','v1',{te:'いそいで',ta:'いそいだ',nai:'いそがない',dict:'いそぐ'}],
+  ['のみます','v1',{te:'のんで',ta:'のんだ',nai:'のまない',dict:'のむ'}],
+  ['かいます','v1',{te:'かって',ta:'かった',nai:'かわない',dict:'かう'}],
+  ['まちます','v1',{te:'まって',ta:'まった',nai:'またない',dict:'まつ'}],
+  ['かえります','v1',{te:'かえって',ta:'かえった',nai:'かえらない',dict:'かえる'}],
+  ['はなします','v1',{te:'はなして',ta:'はなした',nai:'はなさない',dict:'はなす'}],
+  ['よびます','v1',{te:'よんで',ta:'よんだ',nai:'よばない',dict:'よぶ'}],
+  ['いきます','v1',{te:'いって',ta:'いった',nai:'いかない',dict:'いく'}],
+  ['もっていきます','v1',{te:'もっていって',ta:'もっていった',nai:'もっていかない',dict:'もっていく'}],
+  ['あります','v1',{te:'あって',ta:'あった',nai:'ない',dict:'ある'}],
+  ['たべます','v2',{te:'たべて',ta:'たべた',nai:'たべない',dict:'たべる'}],
+  ['みます','v2',{te:'みて',ta:'みた',nai:'みない',dict:'みる'}],
+  ['します','v3',{te:'して',ta:'した',nai:'しない',dict:'する'}],
+  ['べんきょうします','v3',{te:'べんきょうして',ta:'べんきょうした',nai:'べんきょうしない',dict:'べんきょうする'}],
+  ['きます','v3',{te:'きて',ta:'きた',nai:'こない',dict:'くる'}],
+  ['もってきます','v3',{te:'もってきて',ta:'もってきた',nai:'もってこない',dict:'もってくる'}],
+];
+for (const [m, t, forms] of C) for (const [f, exp] of Object.entries(forms))
+  check(`conj ${m} ${f}`, () => assert.equal(conjugate(m, t, f), exp));
+
+// Mọi động từ trong dữ liệu chia được và có ≥3 đáp án nhiễu
+for (const v of VOCAB.filter(v => v.type.startsWith('v')))
+  for (const f of ['te','ta','nai','dict']) check(`verb ${v.id} ${v.kana} ${f}`, () => {
+    conjugate(v.kana, v.type, f);
+    assert.ok(distractors(v.kana, v.type, f).length >= 3, 'thiếu đáp án nhiễu');
+  });
+
+// Dữ liệu từ vựng
+const TYPES = ['n','v1','v2','v3','i','na','x'];
+for (const v of VOCAB) check('vocab ' + v.id, () => {
+  assert.ok(v.kana && v.vi, 'thiếu kana/nghĩa');
+  assert.ok(TYPES.includes(v.type), 'type lạ: ' + v.type);
+  assert.match(v.romaji, /^[a-z\-' ]+$/, 'romaji lạ: ' + v.romaji);
+  if (v.type.startsWith('v')) assert.ok(v.kana.endsWith('ます'), 'động từ phải ở thể ます');
+  if (v.type === 'i') assert.ok(v.kana.endsWith('い'), 'tính từ い phải kết thúc bằng い');
+});
+check('25 bài', () => assert.equal(LESSONS.length, 25));
+for (const l of LESSONS) check('bài ' + l.no, () => {
+  assert.ok(l.vocab.length >= 12, 'ít từ vựng'); assert.ok(l.grammar.length >= 3); assert.ok(l.sentences.length >= 5);
+  assert.ok(l.sentences.some(s => s.tokens.some(t => PARTICLES.includes(t))), 'không có câu có trợ từ');
+});
+for (const s of SENTENCES) check('câu ' + s.id, () => {
+  assert.ok(s.tokens.length >= 2 && s.vi);
+  s.alts.forEach((a, i) => a.forEach(x => assert.ok(PARTICLES.includes(x) && PARTICLES.includes(s.tokens[i]), 'alt chỉ dành cho trợ từ')));
+});
+check('kana', () => { assert.equal(KANA.filter(k => k.script === 'h').length, 46 + 25 + 33); });
+
+console.log(`Từ vựng: ${VOCAB.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
+if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');

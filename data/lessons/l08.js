@@ -1,0 +1,55 @@
+export default {
+  no: 8, topic: 'Tính từ い và な',
+  vocab: `
+きれい||đẹp, sạch|na
+しずか|静か|yên tĩnh|na
+にぎやか||náo nhiệt|na
+ゆうめい|有名|nổi tiếng|na
+しんせつ|親切|tốt bụng|na
+げんき|元気|khỏe|na
+ひま|暇|rảnh|na
+べんり|便利|tiện lợi|na
+ハンサム||đẹp trai|na
+おおきい|大きい|to, lớn|i
+ちいさい|小さい|nhỏ|i
+あたらしい|新しい|mới|i
+ふるい|古い|cũ|i
+いい||tốt|i
+わるい|悪い|xấu, tệ|i
+あつい|暑い|nóng (thời tiết)|i
+さむい|寒い|lạnh (thời tiết)|i
+むずかしい|難しい|khó|i
+やさしい|易しい|dễ|i
+たかい|高い|đắt, cao|i
+やすい|安い|rẻ|i
+おもしろい||thú vị|i
+おいしい||ngon|i
+いそがしい|忙しい|bận|i
+たのしい|楽しい|vui|i
+しろい|白い|trắng|i
+くろい|黒い|đen|i
+あかい|赤い|đỏ|i
+やま|山|núi
+まち|町|thị trấn, phố
+たべもの|食べ物|đồ ăn
+どう||thế nào|x
+どんな||như thế nào (+N)|x
+とても||rất|x
+あまり||không ~ lắm (+phủ định)|x
+`,
+  grammar: [
+    { p: 'N は Aい です / Aな です', vi: 'Tính từ làm vị ngữ. Tính từ な bỏ な khi đứng trước です.', ex: 'さくら は きれい です', exVi: 'Hoa anh đào đẹp.' },
+    { p: 'Aい → Aくない です', vi: 'Phủ định tính từ い: bỏ い thêm くないです. Ngoại lệ: いい → よくないです.', ex: 'この ほん は おもしろくない です', exVi: 'Quyển sách này không thú vị.' },
+    { p: 'Aな → Aじゃ ありません', vi: 'Phủ định tính từ な.', ex: 'この まち は しずか じゃ ありません', exVi: 'Thị trấn này không yên tĩnh.' },
+    { p: 'Aい N / Aな N', vi: 'Tính từ bổ nghĩa cho danh từ: giữ い, giữ な.', ex: 'にぎやかな まち です', exVi: 'Là thị trấn náo nhiệt.' },
+    { p: 'あまり ～ません / ないです', vi: '"Không ... lắm". とても = rất (dùng câu khẳng định).', ex: 'あまり さむくない です', exVi: 'Không lạnh lắm.' },
+  ],
+  sentences: `
+さくら は きれい です|Hoa anh đào đẹp.
+にほん の たべもの は おいしい です|Đồ ăn Nhật ngon.
+この ほん は あまり おもしろくない です|Quyển sách này không thú vị lắm.
+ハノイ は にぎやかな まち です|Hà Nội là thành phố náo nhiệt.
+ふじさん は たかい やま です|Núi Phú Sĩ là ngọn núi cao.
+にほん の せいかつ は どう です か|Cuộc sống ở Nhật thế nào?
+`,
+};

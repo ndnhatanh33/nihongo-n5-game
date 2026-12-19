@@ -1,0 +1,49 @@
+export default {
+  no: 10, topic: 'Tồn tại & vị trí: あります・います',
+  vocab: `
+います||có, ở (người, động vật)|v2
+いろいろ||nhiều loại|na
+おとこのひと|男の人|người đàn ông
+おんなのひと|女の人|người phụ nữ
+おとこのこ|男の子|bé trai
+おんなのこ|女の子|bé gái
+いぬ|犬|con chó
+ねこ|猫|con mèo
+き|木|cây
+もの|物|đồ vật
+はこ|箱|cái hộp
+れいぞうこ|冷蔵庫|tủ lạnh
+テーブル||cái bàn
+ベッド||giường
+ドア||cửa
+まど|窓|cửa sổ
+こうえん|公園|công viên
+きっさてん|喫茶店|quán cà phê
+ほんや|本屋|hiệu sách
+うえ|上|trên
+した|下|dưới
+まえ|前|trước
+うしろ||sau
+みぎ|右|bên phải
+ひだり|左|bên trái
+なか|中|trong
+そと|外|ngoài
+となり|隣|bên cạnh
+ちかく|近く|gần
+あいだ|間|giữa
+`,
+  grammar: [
+    { p: 'N (nơi) に N が あります / います', vi: 'Ở đâu có cái gì / ai. あります: đồ vật, cây cối; います: người, động vật.', ex: 'こうえん に こども が います', exVi: 'Ở công viên có trẻ con.' },
+    { p: 'N は N (nơi) に あります / います', vi: 'Vật / người (đã biết) ở đâu.', ex: 'ねこ は ベッド の した に います', exVi: 'Con mèo ở dưới giường.' },
+    { p: 'N1 の うえ / した / なか / となり...', vi: 'Diễn đạt vị trí: trên, dưới, trong, bên cạnh N1.', ex: 'つくえ の うえ に ほん が あります', exVi: 'Trên bàn có quyển sách.' },
+    { p: 'N1 や N2 (など)', vi: 'Liệt kê không đầy đủ: N1, N2... v.v.', ex: 'はこ の なか に ペン や ノート が あります', exVi: 'Trong hộp có bút, vở...' },
+  ],
+  sentences: `
+つくえ の うえ に ほん が あります|Trên bàn có quyển sách.
+こうえん に こども が います|Ở công viên có trẻ con.
+ねこ は ベッド の した に います|Con mèo ở dưới giường.
+ぎんこう は どこ に あります か|Ngân hàng ở đâu?
+ほんや は えき の ちかく に あります|Hiệu sách ở gần nhà ga.
+れいぞうこ の なか に たまご や くだもの が あります|Trong tủ lạnh có trứng, hoa quả...
+`,
+};

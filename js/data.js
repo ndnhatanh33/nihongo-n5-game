@@ -1,0 +1,90 @@
+import { kanaToRomaji, toKatakana, sentenceToRomaji } from './romaji.js';
+import { BASIC, DAKUTEN, YOON } from '../data/kana.js';
+import l01 from '../data/lessons/l01.js'; import l02 from '../data/lessons/l02.js';
+import l03 from '../data/lessons/l03.js'; import l04 from '../data/lessons/l04.js';
+import l05 from '../data/lessons/l05.js'; import l06 from '../data/lessons/l06.js';
+import l07 from '../data/lessons/l07.js'; import l08 from '../data/lessons/l08.js';
+import l09 from '../data/lessons/l09.js'; import l10 from '../data/lessons/l10.js';
+import l11 from '../data/lessons/l11.js'; import l12 from '../data/lessons/l12.js';
+import l13 from '../data/lessons/l13.js'; import l14 from '../data/lessons/l14.js';
+import l15 from '../data/lessons/l15.js'; import l16 from '../data/lessons/l16.js';
+import l17 from '../data/lessons/l17.js'; import l18 from '../data/lessons/l18.js';
+import l19 from '../data/lessons/l19.js'; import l20 from '../data/lessons/l20.js';
+import l21 from '../data/lessons/l21.js'; import l22 from '../data/lessons/l22.js';
+import l23 from '../data/lessons/l23.js'; import l24 from '../data/lessons/l24.js';
+import l25 from '../data/lessons/l25.js';
+
+const RAW = [l01,l02,l03,l04,l05,l06,l07,l08,l09,l10,l11,l12,l13,l14,l15,l16,l17,l18,l19,l20,l21,l22,l23,l24,l25];
+
+export const TYPE_LABEL = { n: 'danh từ', v1: 'động từ nhóm I', v2: 'động từ nhóm II', v3: 'động từ nhóm III', i: 'tính từ い', na: 'tính từ な', x: 'từ khác / cụm từ' };
+export const PARTICLES = ['は','が','を','に','で','へ','と','も','の','か','から','まで','より','や'];
+
+const pad = n => String(n).padStart(2, '0');
+
+function parseVocab(no, text) {
+  return text.trim().split('\n').map((line, i) => {
+    const [kana, kanji = '', vi, type = 'n'] = line.split('|').map(s => s.trim());
+    return { id: `L${pad(no)}-${pad(i + 1)}`, lesson: no, kana, kanji, vi, type, romaji: kanaToRomaji(kana) };
+  });
+}
+
+// Token dạng "へ=に" nghĩa là đáp án へ, chấp nhận cả に.
+function parseSentences(no, text) {
+  return text.trim().split('\n').map((line, i) => {
+    const [jp, vi] = line.split('|');
+    const raw = jp.trim().split(/\s+/);
+    const tokens = [], alts = [];
+    raw.forEach(t => { const [main, ...rest] = t.split('='); tokens.push(main); alts.push(rest); });
+    return { id: `S${pad(no)}-${pad(i + 1)}`, lesson: no, tokens, alts, vi: vi.trim(), romaji: sentenceToRomaji(tokens) };
+  });
+}
+
+export const LESSONS = RAW.map(l => ({
+  no: l.no, topic: l.topic,
+  vocab: parseVocab(l.no, l.vocab),
+  grammar: l.grammar,
+  sentences: parseSentences(l.no, l.sentences),
+}));
+
+export const VOCAB = LESSONS.flatMap(l => l.vocab);
+export const VOCAB_BY_ID = Object.fromEntries(VOCAB.map(v => [v.id, v]));
+export const SENTENCES = LESSONS.flatMap(l => l.sentences);
+
+function splitRow(row) {
+  // Tách hàng kana: âm ghép (2 ký tự) hoặc ký tự đơn, bỏ khoảng trắng.
+  const out = [];
+  const chars = [...row];
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] === ' ') continue;
+    if ('ゃゅょ'.includes(chars[i + 1])) { out.push(chars[i] + chars[i + 1]); i++; }
+    else out.push(chars[i]);
+  }
+  return out;
+}
+
+function buildKana() {
+  const list = [];
+  const add = (rows, set) => rows.forEach(r => splitRow(r).forEach(h => {
+    list.push({ id: `H-${h}`, kana: h, romaji: kanaToRomaji(h), script: 'h', set });
+    const k = toKatakana(h);
+    list.push({ id: `K-${k}`, kana: k, romaji: kanaToRomaji(k), script: 'k', set });
+  }));
+  add(BASIC, 'basic'); add(DAKUTEN, 'daku'); add(YOON, 'yoon');
+  return list;
+}
+export const KANA = buildKana();
+export const KANA_BY_ID = Object.fromEntries(KANA.map(k => [k.id, k]));
+
+// Lấy item (từ vựng hoặc kana) theo id để hiển thị lịch sử.
+export const SENTENCE_BY_ID = Object.fromEntries(SENTENCES.map(x => [x.id, x]));
+export function itemById(id) { return VOCAB_BY_ID[id] || KANA_BY_ID[id] || SENTENCE_BY_ID[id] || null; }
+export const speakTextOf = it => it ? (it.tokens ? it.tokens.join('') : it.kana) : '';
+
+export function vocabFor(lessons, { types } = {}) {
+  const set = new Set(lessons);
+  return VOCAB.filter(v => set.has(v.lesson) && (!types || types.includes(v.type)));
+}
+export function sentencesFor(lessons) {
+  const set = new Set(lessons);
+  return SENTENCES.filter(s => set.has(s.lesson));
+}

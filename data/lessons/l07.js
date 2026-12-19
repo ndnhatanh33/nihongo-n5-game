@@ -1,0 +1,46 @@
+export default {
+  no: 7, topic: 'Công cụ, cho – nhận',
+  vocab: `
+きります|切ります|cắt|v1
+おくります|送ります|gửi|v1
+あげます||cho, tặng|v2
+もらいます||nhận|v1
+かします|貸します|cho mượn|v1
+かります|借ります|mượn|v2
+おしえます|教えます|dạy|v2
+ならいます|習います|học (từ ai đó)|v1
+かけます||gọi (điện thoại)|v2
+て|手|tay
+はし||đũa
+スプーン||thìa
+ナイフ||dao
+フォーク||dĩa
+はさみ||kéo
+パソコン||máy tính cá nhân
+メール||thư điện tử
+プレゼント||quà tặng
+にもつ|荷物|hành lý, đồ đạc
+おかね|お金|tiền
+きっぷ|切符|vé
+ちち|父|bố (tôi)
+はは|母|mẹ (tôi)
+おとうさん|お父さん|bố (người khác)
+おかあさん|お母さん|mẹ (người khác)
+もう||đã, rồi|x
+まだ||chưa|x
+`,
+  grammar: [
+    { p: 'N (công cụ) で V', vi: 'で chỉ công cụ, phương tiện, ngôn ngữ.', ex: 'はし で たべます', exVi: 'Tôi ăn bằng đũa.' },
+    { p: 'N (người) に あげます / かします / おしえます', vi: 'に chỉ người nhận hành động (cho ai, cho ai mượn, dạy ai).', ex: 'ともだち に ほん を あげます', exVi: 'Tôi tặng sách cho bạn.' },
+    { p: 'N (người) に / から もらいます / かります / ならいます', vi: 'Nhận / mượn / học TỪ ai: dùng に hoặc から.', ex: 'せんせい に にほんご を ならいます', exVi: 'Tôi học tiếng Nhật từ thầy giáo.' },
+    { p: 'もう V ました', vi: '"Đã ... rồi". Trả lời phủ định: いいえ、まだです.', ex: 'もう ひるごはん を たべました か', exVi: 'Bạn ăn trưa chưa?' },
+  ],
+  sentences: `
+わたし は はし で ごはん を たべます|Tôi ăn cơm bằng đũa.
+わたし は はは に プレゼント を あげました|Tôi đã tặng quà cho mẹ.
+ハンさん は ともだち に=から ほん を もらいました|Hân đã nhận sách từ bạn.
+もう ひるごはん を たべました か|Bạn đã ăn trưa chưa?
+にほんご で メール を かきます|Tôi viết email bằng tiếng Nhật.
+わたし は せんせい に にほんご を ならいます|Tôi học tiếng Nhật từ thầy giáo.
+`,
+};

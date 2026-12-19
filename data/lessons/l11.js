@@ -1,0 +1,47 @@
+export default {
+  no: 11, topic: 'Số đếm & lượng từ',
+  vocab: `
+かかります||mất, tốn (thời gian, tiền)|v1
+ひとつ|一つ|1 cái
+ふたつ|二つ|2 cái
+みっつ|三つ|3 cái
+よっつ|四つ|4 cái
+いつつ|五つ|5 cái
+むっつ|六つ|6 cái
+ななつ|七つ|7 cái
+やっつ|八つ|8 cái
+ここのつ|九つ|9 cái
+とお|十|10 cái
+いくつ||mấy cái|x
+ひとり|一人|1 người
+ふたり|二人|2 người
+りんご||quả táo
+みかん||quả quýt
+きって|切手|tem
+ふうとう|封筒|phong bì
+りょうしん|両親|bố mẹ
+きょうだい|兄弟|anh chị em
+あに|兄|anh trai (tôi)
+あね|姉|chị gái (tôi)
+おとうと|弟|em trai (tôi)
+いもうと|妹|em gái (tôi)
+がいこく|外国|nước ngoài
+どのくらい||bao lâu|x
+ぜんぶで|全部で|tổng cộng|x
+みんな||mọi người|x
+`,
+  grammar: [
+    { p: 'N を [số lượng] V', vi: 'Lượng từ đứng ngay trước động từ, không cần trợ từ.', ex: 'りんご を みっつ かいました', exVi: 'Tôi đã mua 3 quả táo.' },
+    { p: '～つ / ～にん / ～まい / ～だい', vi: 'Lượng từ: ~つ (đồ vật chung, đến 10), ~にん (người; 1 người=ひとり, 2=ふたり), ~まい (vật mỏng), ~だい (máy, xe).', ex: 'きって を ごまい ください', exVi: 'Cho tôi 5 con tem.' },
+    { p: '[khoảng thời gian] に ～かい', vi: 'Tần suất: trong bao lâu bao nhiêu lần.', ex: 'いっしゅうかん に にかい およぎます', exVi: 'Một tuần tôi bơi 2 lần.' },
+    { p: 'どのくらい かかります か / ～ぐらい', vi: 'Hỏi mất bao lâu; ぐらい = khoảng.', ex: 'ハノイ まで ひこうき で にじかん ぐらい かかります', exVi: 'Đến Hà Nội bằng máy bay mất khoảng 2 tiếng.' },
+  ],
+  sentences: `
+りんご を みっつ かいました|Tôi đã mua 3 quả táo.
+わたし は あね が ふたり います|Tôi có 2 chị gái.
+きって を ごまい ください|Cho tôi 5 con tem.
+うち から がっこう まで じてんしゃ で にじゅっぷん かかります|Từ nhà đến trường đi xe đạp mất 20 phút.
+いっしゅうかん に なんかい スーパー へ=に いきます か|Một tuần bạn đi siêu thị mấy lần?
+わたし は にほん に いちねん いました|Tôi đã ở Nhật 1 năm.
+`,
+};

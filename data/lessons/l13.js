@@ -1,0 +1,41 @@
+export default {
+  no: 13, topic: 'Mong muốn: ほしい・～たい',
+  vocab: `
+あそびます|遊びます|chơi|v1
+およぎます|泳ぎます|bơi|v1
+むかえます|迎えます|đón|v2
+つかれます|疲れます|mệt|v2
+けっこんします|結婚します|kết hôn|v3
+かいものします|買い物します|mua sắm|v3
+しょくじします|食事します|ăn cơm|v3
+さんぽします|散歩します|đi dạo|v3
+たいへん|大変|vất vả|na
+ほしい|欲しい|muốn có|i
+ひろい|広い|rộng|i
+せまい|狭い|chật, hẹp|i
+プール||bể bơi
+かわ|川|sông
+つり|釣り|câu cá
+スキー||trượt tuyết
+しゅうまつ|週末|cuối tuần
+おしょうがつ|お正月|Tết
+なにか|何か|cái gì đó|x
+どこか||đâu đó|x
+のどがかわきます|のどが渇きます|khát nước|v1
+おなかがすきます||đói bụng|v1
+`,
+  grammar: [
+    { p: 'わたし は N が ほしい です', vi: 'Muốn có cái gì (ほしい là tính từ い).', ex: 'わたし は くるま が ほしい です', exVi: 'Tôi muốn có ô tô.' },
+    { p: 'V(bỏ ます) たい です', vi: 'Muốn làm gì. Biến đổi như tính từ い: たくない, たかった.', ex: 'にほん へ いきたい です', exVi: 'Tôi muốn đi Nhật.' },
+    { p: 'N (nơi) へ V(bỏ ます) / N に いきます', vi: 'Đi đâu để làm gì (に chỉ mục đích).', ex: 'デパート へ かいもの に いきます', exVi: 'Tôi đi bách hóa để mua sắm.' },
+    { p: 'なにか / どこか', vi: 'Cái gì đó / đâu đó (thường lược bỏ を, へ phía sau).', ex: 'なにか たべたい です', exVi: 'Tôi muốn ăn gì đó.' },
+  ],
+  sentences: `
+わたし は あたらしい くるま が ほしい です|Tôi muốn có ô tô mới.
+わたし は にほん へ=に いきたい です|Tôi muốn đi Nhật.
+デパート へ=に かいもの に いきます|Tôi đi bách hóa để mua sắm.
+こうえん へ=に さんぽ に いきます|Tôi đi công viên để đi dạo.
+おなか が すきました|Tôi đói bụng rồi.
+しゅうまつ に うみ で およぎたい です|Cuối tuần tôi muốn bơi ở biển.
+`,
+};

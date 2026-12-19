@@ -1,0 +1,48 @@
+export default {
+  no: 16, topic: 'Nối câu bằng て, ～てから',
+  vocab: `
+のります|乗ります|lên (tàu, xe)|v1
+おります|降ります|xuống (tàu, xe)|v2
+のりかえます|乗り換えます|chuyển (tàu, xe)|v2
+あびます|浴びます|tắm (vòi sen)|v2
+いれます|入れます|cho vào|v2
+だします|出します|lấy ra, nộp|v1
+おろします|下ろします|rút (tiền)|v1
+やめます||bỏ, thôi|v2
+おします|押します|ấn, bấm|v1
+わかい|若い|trẻ|i
+ながい|長い|dài|i
+みじかい|短い|ngắn|i
+あかるい|明るい|sáng|i
+くらい|暗い|tối|i
+からだ|体|cơ thể
+あたま|頭|đầu
+かみ|髪|tóc
+かお|顔|mặt
+め|目|mắt
+みみ|耳|tai
+はな|鼻|mũi
+くち|口|miệng
+は|歯|răng
+おなか||bụng
+あし|足|chân
+せ|背|chiều cao
+シャワー||vòi sen
+みどり|緑|màu xanh lá
+どうやって||làm thế nào|x
+`,
+  grammar: [
+    { p: 'V1 て、V2 て、V3', vi: 'Nối nhiều hành động theo thứ tự thời gian. Thì của câu do động từ cuối quyết định.', ex: 'あさ おきて、シャワー を あびて、がっこう へ いきます', exVi: 'Sáng dậy, tắm rồi đi học.' },
+    { p: 'Aい → Aくて / Aな・N → で', vi: 'Nối tính từ, danh từ: "vừa... vừa...".', ex: 'この へや は ひろくて あかるい です', exVi: 'Căn phòng này rộng và sáng.' },
+    { p: 'V1 て から、V2', vi: 'Sau khi làm V1 thì làm V2.', ex: 'しごと が おわって から、のみ に いきます', exVi: 'Sau khi xong việc tôi đi uống.' },
+    { p: 'N1 は N2 が A', vi: 'Mô tả đặc điểm: N1 có N2 thế nào.', ex: 'ハンさん は かみ が ながい です', exVi: 'Hân có mái tóc dài.' },
+  ],
+  sentences: `
+あさ おきて シャワー を あびます|Sáng dậy tôi tắm vòi sen.
+うち へ=に かえって から ばんごはん を たべます|Sau khi về nhà tôi ăn tối.
+ハンさん は かみ が ながい です|Hân có mái tóc dài.
+この へや は ひろくて あかるい です|Căn phòng này rộng và sáng.
+どうやって だいがく へ=に いきます か|Bạn đến trường đại học bằng cách nào?
+えき で でんしゃ に のります|Tôi lên tàu điện ở nhà ga.
+`,
+};

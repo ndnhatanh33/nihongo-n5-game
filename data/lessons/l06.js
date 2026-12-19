@@ -1,0 +1,50 @@
+export default {
+  no: 6, topic: 'Hành động: を・で・～ませんか',
+  vocab: `
+たべます|食べます|ăn|v2
+のみます|飲みます|uống|v1
+すいます|吸います|hút (thuốc)|v1
+みます|見ます|xem, nhìn|v2
+ききます|聞きます|nghe|v1
+よみます|読みます|đọc|v1
+かきます|書きます|viết|v1
+かいます|買います|mua|v1
+とります|撮ります|chụp (ảnh)|v1
+します||làm, chơi|v3
+あいます|会います|gặp|v1
+ごはん||cơm, bữa ăn
+あさごはん|朝ごはん|bữa sáng
+ひるごはん|昼ごはん|bữa trưa
+ばんごはん|晩ごはん|bữa tối
+パン||bánh mì
+たまご|卵|trứng
+にく|肉|thịt
+さかな|魚|cá
+やさい|野菜|rau
+くだもの|果物|hoa quả
+みず|水|nước
+おちゃ|お茶|trà
+ジュース||nước ép
+てがみ|手紙|thư
+しゃしん|写真|ảnh
+えいが|映画|phim
+いっしょに||cùng nhau|x
+ときどき|時々|thỉnh thoảng|x
+いつも||luôn luôn|x
+`,
+  grammar: [
+    { p: 'N を V (ngoại động từ)', vi: 'を (đọc "o") chỉ đối tượng của hành động.', ex: 'パン を たべます', exVi: 'Tôi ăn bánh mì.' },
+    { p: 'なに を V か', vi: 'Hỏi "làm gì / ăn gì / mua gì?".', ex: 'なに を のみます か', exVi: 'Bạn uống gì?' },
+    { p: 'N (nơi chốn) で V', vi: 'で chỉ nơi xảy ra hành động.', ex: 'としょかん で べんきょうします', exVi: 'Tôi học ở thư viện.' },
+    { p: 'V ませんか', vi: 'Rủ rê lịch sự: "...không?"', ex: 'いっしょに えいが を みませんか', exVi: 'Cùng đi xem phim không?' },
+    { p: 'V ましょう', vi: 'Đề nghị: "Chúng ta hãy...".', ex: 'ちょっと やすみましょう', exVi: 'Chúng ta nghỉ một chút nhé.' },
+  ],
+  sentences: `
+わたし は まいあさ パン を たべます|Mỗi sáng tôi ăn bánh mì.
+ハンさん は としょかん で ほん を よみます|Hân đọc sách ở thư viện.
+いっしょに えいが を みませんか|Cùng xem phim với mình không?
+わたし は デパート で くつ を かいました|Tôi đã mua giày ở cửa hàng bách hóa.
+なに を のみます か|Bạn uống gì?
+えき で ともだち に あいます|Tôi gặp bạn ở nhà ga.
+`,
+};

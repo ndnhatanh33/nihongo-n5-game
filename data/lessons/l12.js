@@ -1,0 +1,50 @@
+export default {
+  no: 12, topic: 'Quá khứ tính từ & so sánh',
+  vocab: `
+かんたん|簡単|đơn giản|na
+ちかい|近い|gần|i
+とおい|遠い|xa|i
+はやい|速い|nhanh|i
+おそい|遅い|chậm, muộn|i
+おおい|多い|nhiều (người)|i
+すくない|少ない|ít (người)|i
+あたたかい|暖かい|ấm|i
+すずしい|涼しい|mát|i
+あまい|甘い|ngọt|i
+からい|辛い|cay|i
+おもい|重い|nặng|i
+かるい|軽い|nhẹ|i
+きせつ|季節|mùa
+はる|春|mùa xuân
+なつ|夏|mùa hè
+あき|秋|mùa thu
+ふゆ|冬|mùa đông
+てんき|天気|thời tiết
+あめ|雨|mưa
+ゆき|雪|tuyết
+ホテル||khách sạn
+くうこう|空港|sân bay
+うみ|海|biển
+パーティー||bữa tiệc
+おまつり|お祭り|lễ hội
+どちら||cái nào (trong 2)|x
+いちばん||nhất|x
+ずっと||(hơn) hẳn|x
+はじめて|初めて|lần đầu|x
+`,
+  grammar: [
+    { p: 'Aい → Aかった です / Aくなかった です', vi: 'Quá khứ tính từ い. いい → よかったです.', ex: 'きのう は さむかった です', exVi: 'Hôm qua trời lạnh.' },
+    { p: 'Aな / N → でした / じゃ ありませんでした', vi: 'Quá khứ tính từ な và danh từ.', ex: 'しけん は かんたん でした', exVi: 'Bài thi đã dễ.' },
+    { p: 'N1 は N2 より A です', vi: 'So sánh: N1 ... hơn N2.', ex: 'ベトナム は にほん より あつい です', exVi: 'Việt Nam nóng hơn Nhật.' },
+    { p: 'N1 と N2 と どちら が A ですか → N の ほう が A です', vi: 'Hỏi và trả lời so sánh giữa 2 thứ.', ex: 'なつ の ほう が すき です', exVi: 'Tôi thích mùa hè hơn.' },
+    { p: 'N1 の なか で なに / どこ / だれ が いちばん A ですか', vi: 'So sánh nhất trong một nhóm.', ex: 'きせつ の なか で はる が いちばん すき です', exVi: 'Trong các mùa tôi thích mùa xuân nhất.' },
+  ],
+  sentences: `
+きのう は さむかった です|Hôm qua trời lạnh.
+ベトナム は にほん より あつい です|Việt Nam nóng hơn Nhật.
+サッカー と やきゅう と どちら が すき です か|Bóng đá và bóng chày, bạn thích cái nào hơn?
+サッカー の ほう が すき です|Tôi thích bóng đá hơn.
+くだもの の なか で なに が いちばん すき です か|Trong các loại hoa quả bạn thích loại nào nhất?
+きのう の パーティー は たのしかった です|Bữa tiệc hôm qua rất vui.
+`,
+};

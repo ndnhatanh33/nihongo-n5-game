@@ -1,0 +1,33 @@
+export default {
+  no: 22, topic: 'Mệnh đề bổ nghĩa cho danh từ',
+  vocab: `
+きます|着ます|mặc (áo)|v2
+はきます||mặc (quần), đi (giày)|v1
+かぶります||đội (mũ)|v1
+かけます||đeo (kính)|v2
+うまれます|生まれます|được sinh ra|v2
+コート||áo khoác dài
+セーター||áo len
+スーツ||com-lê
+ぼうし|帽子|mũ
+めがね|眼鏡|kính
+やちん|家賃|tiền thuê nhà
+わしつ|和室|phòng kiểu Nhật
+ふとん|布団|chăn đệm
+アパート||căn hộ
+おめでとうございます||chúc mừng|x
+`,
+  grammar: [
+    { p: '[thể thông thường] + N', vi: 'Mệnh đề đứng TRƯỚC danh từ để bổ nghĩa (ngược với tiếng Việt).', ex: 'これ は わたし が とった しゃしん です', exVi: 'Đây là bức ảnh tôi đã chụp.' },
+    { p: 'Chủ ngữ trong mệnh đề dùng が', vi: 'Trong mệnh đề bổ nghĩa, chủ ngữ đi với が (không dùng は).', ex: 'ハンさん が うまれた ところ', exVi: 'Nơi Hân sinh ra' },
+    { p: 'V(từ điển) じかん / やくそく / ようじ', vi: 'Thời gian / lời hẹn / việc để làm gì.', ex: 'あさごはん を たべる じかん が ありません', exVi: 'Tôi không có thời gian ăn sáng.' },
+  ],
+  sentences: `
+これ は わたし が とった しゃしん です|Đây là bức ảnh tôi đã chụp.
+めがね を かけて いる ひと は だれ です か|Người đang đeo kính là ai?
+ハンさん が うまれた ところ は ハノイ です|Nơi Hân sinh ra là Hà Nội.
+わたし は あさごはん を たべる じかん が ありません|Tôi không có thời gian ăn sáng.
+ぼうし を かぶって いる ひと は わたし の あに です|Người đang đội mũ là anh trai tôi.
+きのう かった セーター は あたたかい です|Chiếc áo len hôm qua tôi mua rất ấm.
+`,
+};
