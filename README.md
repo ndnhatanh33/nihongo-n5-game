@@ -33,7 +33,7 @@ Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5
 
 Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mục tiêu XP mỗi ngày, huy hiệu (hoàn thành bài, chuỗi ngày, XP, số từ đã thuộc…) và pháo giấy khi xong bài (tắt nếu máy bật "Giảm chuyển động"). XP, huy hiệu và tiến độ bài nằm trong file sao lưu.
 
-**Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Lấy từ [Pixabay](https://pixabay.com/) (Pixabay Content License) và bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0). Với mỗi từ, ảnh của hai nguồn được so sánh và chọn tay ảnh đúng nghĩa hơn, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 10 MB). Từ trừu tượng (trợ từ, phó từ, số đếm, ngày tháng…) để trống thay vì gán ảnh gượng. Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
+**Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Lấy từ [Pixabay](https://pixabay.com/) (Pixabay Content License) và bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0). Với mỗi từ, ảnh của hai nguồn được so sánh và chọn tay ảnh đúng nghĩa hơn, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 16 MB). Tất cả 889 từ vựng đều có ảnh: từ trừu tượng (trợ từ, phó từ, こそあど, thán từ…) dùng ảnh mang tính gợi ý; số, giờ, ngày tháng và từ đếm dùng ảnh thật (lịch, đồng hồ, đồ vật) có chèn số hoặc chữ tiếng Việt (không chèn chữ Nhật để không lộ đáp án). Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
 
 ## Lưu lịch sử
 
@@ -43,7 +43,7 @@ Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mụ
 
 ## Phát âm
 
-Dùng giọng đọc có sẵn của thiết bị (Web Speech API, `ja-JP`).
+Dùng giọng đọc có sẵn của thiết bị (Web Speech API, `ja-JP`). Nút 🐢 đọc chậm và ngắt hơi sau mỗi trợ từ; chỉnh độ chậm ở **Cài đặt → 🐢 Tốc độ nghe chậm** (mặc định 0.45). Tốc độ thực tế tuỳ giọng đọc của máy (iPhone và Android khác nhau).
 - iPhone/iPad: thường có sẵn giọng tiếng Nhật.
 - Android: nếu không đọc được, vào **Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói** (tên menu khác nhau theo hãng) → cài gói giọng **Tiếng Nhật** của Google.
 

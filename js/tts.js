@@ -25,13 +25,25 @@ export const dialogVoiceCount = () => jaVoices.filter(v => !NOVELTY.test(v.name)
 
 const clean = text => String(text).replace(/\s+/g, '').replace(/[～~]/g, '');
 
+// Nghe chậm: tốc độ riêng (Cài đặt) + ngắt hơi sau mỗi cụm "từ + trợ từ".
+// Chỉ ngắt SAU trợ từ để máy vẫn đọc は/へ là "wa"/"e" (đứng riêng dễ bị đọc "ha"/"he").
+export const SLOW_DEFAULT = 0.45;
+export const slowRate = () => settings().ttsSlow ?? SLOW_DEFAULT;
+const PAUSE_AFTER = new Set(['は', 'が', 'を', 'に', 'へ', 'で', 'と', 'も', 'の', 'から', 'まで', 'や', 'より', 'ね', 'よ', 'か', 'には', 'では', 'とは', 'にも', 'でも', 'へは', 'までに', 'けど', 'が、', 'から、']);
+export function slowText(text) {
+  const toks = String(text).replace(/[～~]/g, '').trim().split(/\s+/);
+  return toks.map((t, i) => (i < toks.length - 1 && PAUSE_AFTER.has(t) ? t + '、' : t)).join('');
+}
+
+// rate = 'slow' → đọc chậm có ngắt hơi.
 export function speak(text, rate) {
   if (!synth || !text) return;
   synth.cancel();
-  const u = new SpeechSynthesisUtterance(clean(text));
+  const slow = rate === 'slow';
+  const u = new SpeechSynthesisUtterance(slow ? slowText(text) : clean(text));
   u.lang = 'ja-JP';
   if (voice) u.voice = voice;
-  u.rate = rate ?? settings().ttsRate ?? 0.85;
+  u.rate = slow ? slowRate() : rate ?? settings().ttsRate ?? 0.85;
   synth.speak(u);
 }
 
@@ -40,10 +52,11 @@ export function stopSpeaking() { try { synth?.cancel(); } catch { /* */ } }
 // Đọc một câu và chờ đọc xong. part = thứ tự vai trong hội thoại: mỗi vai một giọng
 // (máy có ≥2 giọng tiếng Nhật) hoặc một độ cao giọng khác nhau (máy chỉ có 1 giọng).
 const PITCH = [1.15, 0.85, 1.35, 0.7];
-export function speakAsync(text, { rate, part = 0 } = {}) {
+export function speakAsync(text, { rate, part = 0, slow = false } = {}) {
   return new Promise(resolve => {
     if (!synth || !text) return resolve();
-    const t = clean(text);
+    const t = slow ? slowText(text) : clean(text);
+    if (slow) rate = slowRate();
     const u = new SpeechSynthesisUtterance(t);
     u.lang = 'ja-JP';
     const usable = jaVoices.filter(v => !NOVELTY.test(v.name));

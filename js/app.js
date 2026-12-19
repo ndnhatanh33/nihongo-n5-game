@@ -2,7 +2,7 @@ import * as store from './storage.js';
 import { LESSONS, KANA, TYPE_LABEL, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
 import { PHOTOS } from '../data/photos.js';
 import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount } from './ui.js';
-import { speak, ttsSupported, hasJapaneseVoice } from './tts.js';
+import { speak, ttsSupported, hasJapaneseVoice, slowRate } from './tts.js';
 import { sfx } from './sfx.js';
 import { sentenceToRomaji } from './romaji.js';
 
@@ -269,6 +269,12 @@ function viewSettings() {
         h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: s.ttsRate, oninput: e => store.setSetting('ttsRate', +e.target.value) }),
         h('button', { class: 'btn', onclick: () => speak('こんにちは。よろしく おねがいします。') }, '🔊 Thử')),
       h('div', { class: 'muted small' }, voiceNote)),
+    h('div', { class: 'card setting col' },
+      h('b', {}, '🐢 Tốc độ nghe chậm'),
+      h('div', { class: 'row' },
+        h('input', { type: 'range', class: 'slow-rate', min: 0.25, max: 0.8, step: 0.05, value: slowRate(), oninput: e => store.setSetting('ttsSlow', +e.target.value) }),
+        h('button', { class: 'btn', onclick: () => speak('わたし は にほんご を べんきょう して います。', 'slow') }, '🐢 Thử')),
+      h('div', { class: 'muted small' }, 'Dùng cho các nút 🐢. Kéo sang trái để chậm hơn; câu dài được ngắt hơi sau mỗi cụm từ.')),
     h('label', { class: 'card setting' }, h('div', {}, h('b', {}, 'Mục tiêu mỗi ngày'), h('div', { class: 'muted small' }, 'Số XP cần đạt mỗi ngày (1 câu đúng ≈ 1 XP, xong 1 bước học = 5 XP).')),
       h('select', { class: 'input goal-select', onchange: e => store.setSetting('dailyGoal', +e.target.value) },
         ...[10, 20, 30, 50, 80].map(v => h('option', { value: v, selected: (s.dailyGoal || 20) === v }, `${v} XP`)))),

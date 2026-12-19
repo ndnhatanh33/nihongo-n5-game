@@ -10,7 +10,6 @@ import {
 } from '../speech.js';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const SLOW = 0.6;
 
 // Một dòng hội thoại dạng bong bóng tin nhắn. Vai thứ 1 bên trái, vai thứ 2 bên phải…
 export function bubble(line, d, { jp = true, vi = true, onclick, mine = false } = {}) {
@@ -125,7 +124,7 @@ export default {
       });
       async function playOne(l) {
         mark(l.id); heard.add(l.id);
-        await speakAsync(l.kana, { part: l.part, rate: slow ? SLOW : undefined });
+        await speakAsync(l.kana, { part: l.part, slow });
         if (my === session && !playing) mark(null);
       }
       async function playFrom(start) {
@@ -134,7 +133,7 @@ export default {
           if (my !== session || !playing) return;
           const l = d.lines[i];
           mark(l.id); heard.add(l.id);
-          await speakAsync(l.kana, { part: l.part, rate: slow ? SLOW : undefined });
+          await speakAsync(l.kana, { part: l.part, slow });
           await sleep(l.brk || d.lines[i + 1]?.brk ? 700 : 300);
         }
         if (my !== session) return;
@@ -217,7 +216,7 @@ export default {
           if (revealed) return; revealed = true;
           const nb = bubble(line, d, { jp: true, mine: true }); nb.classList.add('now'); b.replaceWith(nb); b = nb;
         };
-        const playModel = (slow = false) => speakAsync(line.kana, { part: line.part, rate: slow ? SLOW : undefined });
+        const playModel = (slow = false) => speakAsync(line.kana, { part: line.part, slow });
         const result = h('div', { class: 'rp-result', 'aria-live': 'polite' });
         const micBtn = h('button', { class: 'btn primary big mic', type: 'button', onclick: () => attempt() });
         const nextBtn = h('button', { class: 'btn primary rp-next', hidden: true, onclick: () => finishLine() }, 'Tiếp ▶');

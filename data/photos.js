@@ -200,6 +200,30 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/lovers-couple-goodbye-airport-2954208/",
 "t": "couple, airport, terminal, travel, departure, farewell, romance, love, embrace, "
 },
+"L01-01": {
+"f": "L01-01-c689dde4.webp",
+"a": "mahbubhasan2550",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-model-portrait-pose-style-6911545/",
+"t": "woman, model, portrait, pose, style, fashion, posing, young woman, girl, modelin"
+},
+"L01-02": {
+"f": "L01-02-f9279415.webp",
+"a": "PublicDomainPictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/brown-brunette-female-finger-18335/",
+"t": "woman, female, smile, pointing, gesture, finger, hand, beret, scarf, pink, brune"
+},
+"L01-03": {
+"f": "L01-03-ea118365.webp",
+"a": "cordallman",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/man-car-fashion-model-portrait-8493246/",
+"t": "man, car, fashion, car wallpapers, model, portrait, person, guy, human, body, ad"
+},
 "L01-04": {
 "f": "L01-04-8400b912.webp",
 "a": "14995841",
@@ -231,6 +255,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/man-office-computer-work-business-10379289/",
 "t": "man, office, computer, work, business, working, company, career, suit, young, co"
+},
+"L01-08": {
+"f": "L01-08-2edae20b.webp",
+"a": "Peggy_Marco",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/atm-money-euro-withdraw-cash-cash-1524871/",
+"t": "atm, cash, euro, bank-card, card, payment, withdrawal, transaction, banking, fin"
 },
 "L01-09": {
 "f": "L01-09-a75cd477.webp",
@@ -272,6 +304,22 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/donotlick/5936305758",
 "t": "Blake Wilbur Building - Stanford Hospital & Clinics"
 },
+"L01-14": {
+"f": "L01-14-f96aba81.webp",
+"a": "Anemone123",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/question-question-mark-opinion-poll-2736480/",
+"t": "question, question-mark, problem, solution, thinking, riddle, answer, help, unce"
+},
+"L01-15": {
+"f": "L01-15-a2586b8d.webp",
+"a": "Hans",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/celebration-date-of-birth-fourty-16301/",
+"t": "birthday, candle, forty, number, anniversary, celebration, cake-topper, clown, r"
+},
 "L01-16": {
 "f": "L01-16-6b8567f7.webp",
 "a": "ThuanJapan",
@@ -296,6 +344,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/woman-fashion-model-beautiful-5828787/",
 "t": "woman, fashion, model, beautiful, pretty, girl, female, beauty, pose, ao dai, bl"
 },
+"L01-19": {
+"f": "L01-19-b8f0fb7e.webp",
+"a": "sweetlouise",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hands-fingers-positive-bracelets-2227857/",
+"t": "thumb-up, hand, thumb, gesture, approval, positive, success, like, okay, yes, wr"
+},
+"L01-20": {
+"f": "L01-20-308cdb75.webp",
+"a": "sweetlouise",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/no-refuse-negative-disapprove-stop-6800696/",
+"t": "no, refuse, negative, disapprove, stop, reject, dislike, hand, refuse, refuse, r"
+},
 "L01-21": {
 "f": "L01-21-c0a91b22.webp",
 "a": "EnergieAgentur.NRW",
@@ -303,6 +367,46 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/energieagentur-nrw/14304222445",
 "t": "CarbonExpo 2014"
+},
+"L01-22": {
+"f": "L01-22-eccff49b.webp",
+"a": "089photoshootings",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/people-business-meeting-1979261/",
+"t": "business, meeting, handshake, office, team, coworker, colleague, professional, n"
+},
+"L01-23": {
+"f": "L01-23-26ca9b50.webp",
+"a": "Sohidullah007",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/office-worker-office-employee-10562967/",
+"t": "office worker, male employee, computer, monitor, desk, office chair, workspace, "
+},
+"L01-24": {
+"f": "L01-24-b52f1b74.webp",
+"a": "Gioseb",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/prom-suit-bowtie-male-teenager-4035992/",
+"t": "prom, suit, bowtie, male, teenager, gentleman, handsome, prom, gentleman, gentle"
+},
+"L01-25": {
+"f": "L01-25-dc6ad8a8.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/question-mark-board-ask-knowledge-2212771/",
+"t": "blackboard, chalkboard, question, question-mark, who, what, when, where, why, ho"
+},
+"L01-26": {
+"f": "L01-26-847c7562.webp",
+"a": "KRiemer",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/parcel-to-you-ribbon-give-away-1728372/",
+"t": "gift, bow, ribbon, present, wrapping, giftwrap, tag, name-tag, for-you, celebrat"
 },
 "L01-27": {
 "f": "L01-27-b18d547c.webp",
@@ -312,6 +416,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/liamsismile/3666859117",
 "t": "My Sweet Angel"
 },
+"L01-28": {
+"f": "L01-28-86198872.webp",
+"a": "truthseeker08",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hands-team-united-together-people-1917895/",
+"t": "hand, arm, grip, circle, unity, teamwork, support, cooperation, connection, toge"
+},
 "L01-29": {
 "f": "L01-29-8510a4f0.webp",
 "a": "BISEEISE",
@@ -319,6 +431,94 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/cake-berries-candle-sponge-cake-8470012/",
 "t": "cake, berries, candle, sponge cake, sweet, delicious, fruits, happy birthday, ce"
+},
+"L01-30": {
+"f": "L01-30-5c03ef80.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/birthday-cake-candles-birthday-cake-1835443/",
+"t": "birthday, cake, candle, birthday-cake, birthday-candle, flame, celebration, part"
+},
+"L01-31": {
+"f": "L01-31-468912a0.webp",
+"a": "JESHOOTS-com",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/airport-woman-flight-boarding-2373727/",
+"t": "airport, terminal, departure, arrival, traveler, woman, backpack, luggage, fligh"
+},
+"L01-32": {
+"f": "L01-32-89c5e8e7.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/question-question-mark-balloon-3838906/",
+"t": "question, question-mark, speech-bubble, businessman, man, hand, suit, office, co"
+},
+"L01-33": {
+"f": "L01-33-1e49d98f.webp",
+"a": "BenediktGeyer",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/business-card-hand-jacket-2918332/",
+"t": "business card, hand, jacket, professional, application, present, business card, "
+},
+"L01-34": {
+"f": "L01-34-1bc2b967.webp",
+"a": "WebTechExperts",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/meeting-workplace-team-office-5395615/",
+"t": "meeting, workplace, team, office, group, business, teamwork, conference, company"
+},
+"L02-01": {
+"f": "L02-01-52908035.webp",
+"a": "SabbraCadabra",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/smartphone-hand-medicine-medical-5305625/",
+"t": "smartphone, hand, medicine, medical, mobile, glove, phone, care, safety, infecti"
+},
+"L02-02": {
+"f": "L01-02-f9279415.webp",
+"a": "PublicDomainPictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/brown-brunette-female-finger-18335/",
+"t": "woman, female, smile, pointing, gesture, finger, hand, beret, scarf, pink, brune"
+},
+"L02-03": {
+"f": "L02-03-134e1056.webp",
+"a": "깜부기",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/boy-smile-point-pointing-6008608/",
+"t": "boy, smile, point, pointing, pointing finger, smiling, asian, portrait, asian bo"
+},
+"L02-04": {
+"f": "L02-04-b0b6a2b1.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/book-read-hands-literature-3531412/",
+"t": "book, read, hands, literature, education, knowledge, library, information, novel"
+},
+"L02-05": {
+"f": "L02-05-66daa6d7.webp",
+"a": "PublicDomainPictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/align-fingers-index-fingers-hands-71282/",
+"t": "hand, finger, index-finger, touch, connection, gesture, human, adult, child, clo"
+},
+"L02-06": {
+"f": "L01-01-c689dde4.webp",
+"a": "mahbubhasan2550",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-model-portrait-pose-style-6911545/",
+"t": "woman, model, portrait, pose, style, fashion, posing, young woman, girl, modelin"
 },
 "L02-07": {
 "f": "L02-07-165af5b2.webp",
@@ -448,6 +648,30 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/hhandr/13836924985",
 "t": "Palacio de Marquesa Taos Chair Detail"
 },
+"L02-23": {
+"f": "L02-23-c4cfa67b.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/man-thinking-doubt-question-mark-5723449/",
+"t": "man, thinking, doubt, question, mark, idea, problem, decision, creative, ask, fa"
+},
+"L02-24": {
+"f": "L02-24-c3c0065e.webp",
+"a": "niekverlaan",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/thumb-hand-arm-accompany-guide-422558/",
+"t": "thumb, thumb-up, hand, gesture, approval, agreement, success, positive, like, su"
+},
+"L02-25": {
+"f": "L02-25-357561b9.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cross-strikethrough-done-yes-2470536/",
+"t": "cross, x-mark, chalk, blackboard, chalkboard, symbol, mark, wrong, incorrect, ca"
+},
 "L02-26": {
 "f": "L02-26-b2a65566.webp",
 "a": "jarmoluk",
@@ -535,6 +759,118 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/girl-english-dictionary-read-2771936/",
 "t": "girl, english, dictionary, read, reading, studying, book, open, open book, stude"
+},
+"L02-37": {
+"f": "L02-37-3bef229f.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/writing-asian-japanese-pen-art-2580000/",
+"t": "writing, asian, japanese, pen, art, woman, hand, macro, drawing, attempt, pictur"
+},
+"L02-38": {
+"f": "L02-38-6c4ba237.webp",
+"a": "blickpixel",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/wooden-cubes-abc-cubes-letters-473703/",
+"t": "wooden-block, alphabet, letter, abc, cube, toy, education, learning, literacy, s"
+},
+"L02-39": {
+"f": "L02-39-0b5bde74.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/people-group-friends-concept-2569234/",
+"t": "teamwork, team, fist-bump, unity, cooperation, collaboration, support, friendshi"
+},
+"L02-40": {
+"f": "L02-40-5bb35a3a.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/compare-comparison-options-choice-5201278/",
+"t": "compare, comparison, options, choice, choose, value, doubt, question, mark, deci"
+},
+"L02-41": {
+"f": "L02-41-5868490b.webp",
+"a": "whitedaemon",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-towel-surprised-excited-2094172/",
+"t": "woman, portrait, towel, headwrap, scream, surprised, shocked, expression, face, "
+},
+"L02-42": {
+"f": "L02-42-f6941dfe.webp",
+"a": "na4ev",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/amsterdam-europe-city-989165/",
+"t": "open, sign, welcome, shop, store, business, retail, entrance, door, wooden, vint"
+},
+"L02-43": {
+"f": "L02-43-69b7efe5.webp",
+"a": "Ri_Ya",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/thank-you-thank-you-card-greeting-6727181/",
+"t": "thank you, thank you card, greeting, love, romance, appreciation, postcard, lett"
+},
+"L02-44": {
+"f": "L02-44-d6195706.webp",
+"a": "Norman_Gil",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ai-generated-therapy-counseling-10283023/",
+"t": "ai generated, therapy, counseling, psychology, psychotherapist, session, noteboo"
+},
+"L02-45": {
+"f": "L02-45-80c39ea9.webp",
+"a": "The-Adventurous-Duo",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-portrait-modeling-kitchen-10600875/",
+"t": "woman, kitchen, grocery bag, shopping, empty cupboard, cabinet, pantry, forgetfu"
+},
+"L03-01": {
+"f": "L03-01-e1b24258.webp",
+"a": "HARU_Creative",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ai-generated-location-marker-pin-9132000/",
+"t": "location pin, map marker, navigation, GPS, geolocation, location, waypoint, map,"
+},
+"L03-02": {
+"f": "L03-02-f39347ff.webp",
+"a": "zhivko",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hand-woman-female-man-touch-3035665/",
+"t": "hand, palm, finger, touch, reach, connection, support, help, care, gesture, huma"
+},
+"L03-03": {
+"f": "L03-03-a595c351.webp",
+"a": "Helix_Games",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cyclist-cycling-biking-bike-riding-5507225/",
+"t": "cyclist, cycling, biking, bike riding, road, pavement, highway, asphalt road, de"
+},
+"L03-04": {
+"f": "L03-04-d3633f2f.webp",
+"a": "Ylanite",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/compass-map-direction-degrees-2946959/",
+"t": "compass, map, world-map, navigation, direction, cartography, vintage, antique, o"
+},
+"L03-05": {
+"f": "L03-05-0bc10909.webp",
+"a": "Rodrigo_SalomonHC",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/receptionists-phone-call-hotel-5975962/",
+"t": "receptionists, phone call, hotel, reception, woman, man, work, attention, lobby,"
 },
 "L03-06": {
 "f": "L03-06-039a128d.webp",
@@ -680,6 +1016,54 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/label-kraft-brown-paper-tag-5300703/",
 "t": "label, kraft, brown, paper, tag, template, design, blank, empty, mockup, copy, r"
 },
+"L03-24": {
+"f": "L03-24-de42624b.webp",
+"a": "happylism",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/yen-cellphone-receiver-don-finance-1576311/",
+"t": "telephone, handset, receiver, corded, money, cash, yen, japanese-yen, banknote, "
+},
+"L03-25": {
+"f": "L03-25-39f77881.webp",
+"a": "happylism",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/yen-cellphone-receiver-don-finance-1576311/",
+"t": "telephone, handset, receiver, corded, money, cash, yen, japanese-yen, banknote, "
+},
+"L03-26": {
+"f": "L03-26-71da62f4.webp",
+"a": "Jasmin777",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/yen-japanese-money-japan-currency-2451993/",
+"t": "yen, banknote, cash, currency, money, japanese, japan, finance, payment, economy"
+},
+"L03-27": {
+"f": "L03-27-81f396b1.webp",
+"a": "RobinHiggins",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pointing-showing-woman-direction-2649315/",
+"t": "woman, pointing, gesture, finger, indicating, presentation, portrait, smile, fem"
+},
+"L03-28": {
+"f": "L03-28-4eafca1d.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/couple-lake-mountains-point-2179256/",
+"t": "couple, lake, mountain, alpine, hiking, backpack, travel, nature, landscape, ref"
+},
+"L03-29": {
+"f": "L03-29-a2fe20f9.webp",
+"a": "PixxlTeufel",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/new-year-decision-path-signpost-5291766/",
+"t": "new year, decision, path, signpost, crossing, chance, choice, direction, selecti"
+},
 "L03-30": {
 "f": "L03-30-a57a2baf.webp",
 "a": "12019",
@@ -712,6 +1096,22 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/nicholasjones/4384020822",
 "t": "Japanese vending machines, Sapporo"
 },
+"L03-34": {
+"f": "L03-34-36bd292d.webp",
+"a": "nakataza02",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/elevator-nice-view-building-door-939515/",
+"t": "elevator, lift, elevator-door, hallway, lobby, interior, building, office, floor"
+},
+"L03-35": {
+"f": "L03-35-83aad084.webp",
+"a": "kaisender",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/elevator-passenger-elevator-358249/",
+"t": "elevator, lift, button, panel, control-panel, floor, number, interior, metal, st"
+},
 "L03-36": {
 "f": "L03-36-4e215699.webp",
 "a": "happylism",
@@ -719,6 +1119,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/yen-cellphone-receiver-don-finance-1576311/",
 "t": "telephone, handset, receiver, corded, money, cash, yen, japanese-yen, banknote, "
+},
+"L03-37": {
+"f": "L03-37-328a1af7.webp",
+"a": "Alexas_Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/excuse-me-sorry-smiley-cute-5079442/",
+"t": "sorry, apology, apologetic, forgiveness, forgive, regret, remorse, emoji, emotic"
+},
+"L03-38": {
+"f": "L03-38-3786283b.webp",
+"a": "RobinHiggins",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/flattered-woman-happy-female-adult-2385793/",
+"t": "woman, female, portrait, smile, happy, gratitude, thankful, touched, sincere, em"
 },
 "L04-01": {
 "f": "L04-01-bcb3acd3.webp",
@@ -760,6 +1176,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/laptop-woman-education-study-young-3087585/",
 "t": "student, woman, laptop, stress, anxiety, study, learning, homework, education, g"
 },
+"L04-06": {
+"f": "L04-06-237f7eda.webp",
+"a": "Alexas_Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/the-end-enough-over-past-letters-3408301/",
+"t": "end, letter, word, wooden, alphabet, typography, text, symbol, message, concept,"
+},
 "L04-07": {
 "f": "L04-07-6bdd4246.webp",
 "a": "jarmoluk",
@@ -767,6 +1191,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/stairs-shopping-mall-store-shopping-906720/",
 "t": "shopping-mall, escalator, interior, retail, store, shopping, architecture, comme"
+},
+"L04-08": {
+"f": "L04-08-6d969ee3.webp",
+"a": "JamesQube",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/bank-money-shares-save-up-capital-2907728/",
+"t": "bank, facade, architecture, historic, classical, building, column, relief, sculp"
+},
+"L04-09": {
+"f": "L04-09-23c76a08.webp",
+"a": "PublicDomainPictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/mailbox-background-architecture-22149/",
+"t": "mailbox, postbox, pillar-box, post, letterbox, red, royal-mail, british, uk, eng"
 },
 "L04-10": {
 "f": "L04-10-d714320c.webp",
@@ -776,6 +1216,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/library-setup-books-read-stately-5219747/",
 "t": "library, bookshelf, book, interior, reading, armchair, window, wood, historic, v"
 },
+"L04-11": {
+"f": "L04-11-15bde41c.webp",
+"a": "PIRO4D",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/alarm-clock-2175382/",
+"t": "alarm-clock, clock, time, watch, vintage, retro, antique, old, rusty, metal, whi"
+},
 "L04-12": {
 "f": "L04-12-aa3d1e8e.webp",
 "a": "Michael Coté",
@@ -783,6 +1231,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/cote/328771600",
 "t": "Old Clock in Detroit Airport"
+},
+"L04-13": {
+"f": "L04-13-617e4189.webp",
+"a": "Alexas_Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/the-eleventh-hour-time-to-rethink-3101625/",
+"t": "the eleventh hour, time to rethink, catastrophe, time for a change, alarm clock,"
 },
 "L04-14": {
 "f": "L04-14-52c1738c.webp",
@@ -792,6 +1248,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/roglesby/11679083813",
 "t": "The View"
 },
+"L04-15": {
+"f": "L04-15-e7050987.webp",
+"a": "ThoughtCatalog",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/tea-time-reading-poetry-leisure-3240766/",
+"t": "tea, teacup, book, poetry, reading, flat-lay, cozy, still-life, flower, daisy, b"
+},
 "L04-16": {
 "f": "L04-16-87b9b782.webp",
 "a": "Damian Gadal",
@@ -799,6 +1263,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/23024164@N06/6262127237",
 "t": "There's a good chance"
+},
+"L04-17": {
+"f": "L04-17-eabfbefd.webp",
+"a": "va703b",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/food-eggs-ingredients-meal-plate-4936949/",
+"t": "food, eggs, ingredients, meal, plate, food, food, food, food, food, meal, plate,"
 },
 "L04-18": {
 "f": "L04-18-c6d1091a.webp",
@@ -815,6 +1287,62 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/tower-tokyo-night-city-lights-6044232/",
 "t": "tower, tokyo, night, city, lights, illuminated, buildings, skyscrapers, downtown"
+},
+"L04-20": {
+"f": "L04-20-b4e3d3d2.webp",
+"a": "MaeM",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-pay-number-year-date-2428560/",
+"t": "calendar, june, date, month, week, day, planning, appointment, agenda, schedule,"
+},
+"L04-21": {
+"f": "L04-21-67eb38cf.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apple-computer-browser-business-2568755/",
+"t": "workspace, desk, computer, calendar, office, interior, minimal, modern, chair, m"
+},
+"L04-22": {
+"f": "L04-22-3fdda77f.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L04-23": {
+"f": "L04-23-bd302420.webp",
+"a": "pixel2013",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/alarm-clock-coffee-pot-time-wake-up-2132264/",
+"t": "alarm-clock, coffee-cup, morning, breakfast, wake-up, time, clock, hot-drink, ca"
+},
+"L04-24": {
+"f": "L04-24-9ffddd9e.webp",
+"a": "matthiaskost",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/shops-night-illuminated-5992277/",
+"t": "shops, night, illuminated, establishments, stores, mirroring, nature, reflection"
+},
+"L04-25": {
+"f": "L04-25-a80c83a8.webp",
+"a": "jplenio",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sun-sky-blue-sunlight-sunbeam-3588618/",
+"t": "sun, sky, blue, sunlight, sunbeam, sun rays, atmosphere, warm, hot, nature, summ"
+},
+"L04-26": {
+"f": "L04-26-fb59038f.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/full-moon-night-sky-luna-moon-1869760/",
+"t": "moon, full-moon, lunar, satellite, astronomy, space, night, sky, night-sky, crat"
 },
 "L04-27": {
 "f": "L04-27-85354864.webp",
@@ -840,6 +1368,62 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/man-painting-paint-museum-artist-2590655/",
 "t": "museum, gallery, painting, artwork, visitor, man, exhibition, frame, interior, c"
 },
+"L04-30": {
+"f": "L04-30-bdfa345b.webp",
+"a": "PIRO4D",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/alarm-clock-2175382/",
+"t": "alarm-clock, clock, time, watch, vintage, retro, antique, old, rusty, metal, whi"
+},
+"L04-31": {
+"f": "L04-31-b00b9df7.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/vaccine-chemist-injection-stopwatch-4892059/",
+"t": "vaccine, chemist, injection, stopwatch, ampoule, outbreak, coronavirus, sars-cov"
+},
+"L04-32": {
+"f": "L04-32-d16e1ee3.webp",
+"a": "Alexas_Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/the-eleventh-hour-time-to-rethink-3101625/",
+"t": "the eleventh hour, time to rethink, catastrophe, time for a change, alarm clock,"
+},
+"L04-33": {
+"f": "L04-33-b26f78ca.webp",
+"a": "tigerlily713",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-date-time-month-week-660670/",
+"t": "calendar, date, schedule, planner, planning, timetable, month, week, day, deadli"
+},
+"L04-34": {
+"f": "L04-34-2d2dece3.webp",
+"a": "webandi",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-dates-schedule-days-1990453/",
+"t": "calendar, planner, schedule, planning, deadline, appointment, timetable, agenda,"
+},
+"L04-35": {
+"f": "L04-35-c005c30c.webp",
+"a": "calimiel",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/louvre-roller-shutter-open-gap-201173/",
+"t": "blind, window, sunrise, sunlight, silhouette, hand, finger, slat, peek, morning,"
+},
+"L04-36": {
+"f": "L04-36-4f27d323.webp",
+"a": "flowflog",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/candle-light-dinner-meal-table-101095/",
+"t": "candlelight, dinner, restaurant, table, tablesetting, romantic, riverside, river"
+},
 "L04-37": {
 "f": "L04-37-a25e2540.webp",
 "a": "HirokazuTouwaku",
@@ -856,6 +1440,94 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/ufv/6841528653",
 "t": "DSC_0006"
 },
+"L04-39": {
+"f": "L04-39-7dc2866f.webp",
+"a": "stevepb",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/toothbrush-toothpaste-healthcare-3191097/",
+"t": "toothbrush, toothpaste, oral-hygiene, dental, healthcare, bristle, toothpaste-ge"
+},
+"L04-40": {
+"f": "L04-40-ab990de5.webp",
+"a": "12019",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/fire-bonfire-night-evening-burning-123784/",
+"t": "bonfire, fire, flame, burning, campfire, brushwood, twig, wood, outdoor, night, "
+},
+"L04-41": {
+"f": "L04-41-cc6f57d4.webp",
+"a": "cocoparisienne",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/waterdrop-drops-raindrop-597109/",
+"t": "water-drop, splash, crown, water, droplet, ripple, reflection, macro, close-up, "
+},
+"L04-42": {
+"f": "L04-42-273b5c7b.webp",
+"a": "ArWeltAtty",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/oak-tree-nature-acorns-leaves-9661039/",
+"t": "oak, oak tree, tree, mature tree, canopy, branch, foliage, green, meadow, wildfl"
+},
+"L04-43": {
+"f": "L04-43-4029430d.webp",
+"a": "Stevebidmead",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/gold-ingots-treasure-bullion-513062/",
+"t": "gold, gold-bar, bullion, ingot, treasure, wealth, finance, investment, asset, lu"
+},
+"L04-44": {
+"f": "L04-44-ca3dd943.webp",
+"a": "anncapictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/earth-sprout-leaf-sustainability-3289810/",
+"t": "earth, sprout, leaf, sustainability, nature, plant, leaves, shoots, green, growt"
+},
+"L04-45": {
+"f": "L04-45-228e81d8.webp",
+"a": "FixiPixi_deluxe",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/paper-document-company-newspaper-3094347/",
+"t": "calendar, date, month, day, schedule, planner, time, deadline, organization, app"
+},
+"L04-46": {
+"f": "L04-46-85aefc7e.webp",
+"a": "8moments",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/europe-iceland-location-highway-9205818/",
+"t": "europe, iceland, location, highway, road, journey, travel, adventure, landscape,"
+},
+"L04-47": {
+"f": "L04-47-9c0ce40d.webp",
+"a": "u_ao8dln90c8",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/running-race-winner-sport-athlete-7708660/",
+"t": "running, race, winner, sport, athlete, man, champion, success, victory, winner, "
+},
+"L04-48": {
+"f": "L04-48-753440a9.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coffee-breakfast-bed-food-cake-6024401/",
+"t": "coffee, breakfast, bed, happy mothers day, food, cake, pastry, drink, beverage, "
+},
+"L04-49": {
+"f": "L04-49-deeec63c.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/",
+"t": "woman, office, work, laptop, stress, stressed, frustrated, burnout, fatigue, tir"
+},
 "L05-01": {
 "f": "L05-01-f1974934.webp",
 "a": "Surprising_Media",
@@ -863,6 +1535,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/people-couple-casual-walking-9271263/",
 "t": "people, street fashion, urban, pedestrian, walking, shopping, city, winter cloth"
+},
+"L05-02": {
+"f": "L05-02-cd2f74cf.webp",
+"a": "wal_172619",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/train-railroad-station-passengers-7859021/",
+"t": "train, railroad, station, passengers, travellers, regional train, train, train, "
+},
+"L05-03": {
+"f": "L05-03-21941e11.webp",
+"a": "ptrabattoni",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/dublin-home-house-ireland-europe-4955342/",
+"t": "dublin, home, house, ireland, europe, architecture, building, bricks, door, whit"
 },
 "L05-04": {
 "f": "L05-04-5a8e8017.webp",
@@ -992,6 +1680,62 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/bench-lake-lonely-alone-person-401881/",
 "t": "bench, lake, person, alone, solitude, waterfront, pier, boat, ferry, backpack, s"
 },
+"L05-20": {
+"f": "L05-20-1bf34bd2.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-date-events-planning-3073971/",
+"t": "calendar, date, appointment, schedule, planning, reminder, deadline, organizer, "
+},
+"L05-21": {
+"f": "L05-21-4abe504d.webp",
+"a": "kang_hojun",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/diary-pen-teacup-writing-calender-2116244/",
+"t": "planner, weekly-plan, notebook, pen, mug, coffee, desk, wooden, schedule, agenda"
+},
+"L05-22": {
+"f": "L05-22-abcb4d47.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apple-computer-browser-business-2568755/",
+"t": "workspace, desk, computer, calendar, office, interior, minimal, modern, chair, m"
+},
+"L05-23": {
+"f": "L05-23-3ebfbfee.webp",
+"a": "No-longer-here",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-icons-calendar-icons-month-925109/",
+"t": "calendar, icon, month, monthly, planner, schedule, date, reminder, organizer, te"
+},
+"L05-24": {
+"f": "L05-24-73f71b2a.webp",
+"a": "webandi",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-annual-calendar-office-1255953/",
+"t": "calendar, yearly-calendar, planner, schedule, date, deadline, appointment, plann"
+},
+"L05-25": {
+"f": "L05-25-df86ee0c.webp",
+"a": "hkama",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sylvester-new-years-eve-9865142/",
+"t": "sylvester, new year's eve, new beginning, change, resolutions, new year's day, t"
+},
+"L05-26": {
+"f": "L05-26-f075f82d.webp",
+"a": "Bru-nO",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sylvester-new-years-day-year-1004535/",
+"t": "new-year, happy-new-year, gauge, dial, pointer, time, year, 2016, past, future, "
+},
 "L05-27": {
 "f": "L05-27-244ccf3e.webp",
 "a": "Dean Johnson",
@@ -999,6 +1743,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/deanj/603178347",
 "t": "P1010038"
+},
+"L05-28": {
+"f": "L05-28-2789faa3.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ask-who-what-how-why-where-2998901/",
+"t": "question, interrogation, inquiry, communication, information, advice, consultati"
 },
 "L05-29": {
 "f": "L05-29-42997391.webp",
@@ -1015,6 +1767,182 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/zenjiro/14058301454",
 "t": "新幹線"
+},
+"L05-31": {
+"f": "L05-31-996eaf34.webp",
+"a": "webandi",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-annual-calendar-office-1255953/",
+"t": "calendar, yearly-calendar, planner, schedule, date, deadline, appointment, plann"
+},
+"L05-32": {
+"f": "L05-32-31209bba.webp",
+"a": "nck_gsl",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/new-years-eve-fireworks-city-sky-1953253/",
+"t": "firework, fireworks-display, celebration, festival, night, sky, cityscape, urban"
+},
+"L05-33": {
+"f": "L05-33-85e8af07.webp",
+"a": "Darkmoon_Art",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-a-book-date-year-day-3045963/",
+"t": "calendar, planner, agenda, diary, notebook, schedule, date, appointment, reminde"
+},
+"L05-34": {
+"f": "L05-34-ae486697.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/agenda-screen-social-phone-mobile-1928419/",
+"t": "calendar, planner, schedule, agenda, date, year, monthly, tablet, screen, digita"
+},
+"L05-35": {
+"f": "L05-35-27aa4ca6.webp",
+"a": "JessBaileyDesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/planner-2019-year-calendar-3820633/",
+"t": "planner, 2019, year, calendar, schedule, date, february, january, annual, decemb"
+},
+"L05-36": {
+"f": "L05-36-b39c4666.webp",
+"a": "JessBaileyDesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/planner-2019-year-calendar-3820633/",
+"t": "planner, 2019, year, calendar, schedule, date, february, january, annual, decemb"
+},
+"L05-37": {
+"f": "L05-37-bdda0405.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-38": {
+"f": "L05-38-f7fdf3bb.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-39": {
+"f": "L05-39-781b040a.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-40": {
+"f": "L05-40-d2ad9092.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-41": {
+"f": "L05-41-1fb63974.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-42": {
+"f": "L05-42-b7957c25.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-43": {
+"f": "L05-43-52f3750c.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-44": {
+"f": "L05-44-97694985.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-45": {
+"f": "L05-45-9514bb11.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-46": {
+"f": "L05-46-51cc59d7.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-47": {
+"f": "L05-47-be58c62b.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-48": {
+"f": "L05-48-73b17b10.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-49": {
+"f": "L05-49-99074328.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-50": {
+"f": "L05-50-18390f6a.webp",
+"a": "Basti93",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/meeting-calendar-saturday-weekend-273857/",
+"t": "calendar, date, day, schedule, planner, agenda, appointment, deadline, reminder,"
+},
+"L05-51": {
+"f": "L05-51-a41b595c.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L05-52": {
+"f": "L05-52-cc7e445f.webp",
+"a": "Maximilianovich",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/man-sign-paper-write-document-5710164/",
+"t": "man, sign, paper, write, document, contract, signing, agreement, signature, sign"
 },
 "L06-01": {
 "f": "L06-01-593141f3.webp",
@@ -1087,6 +2015,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/photographing-digital-camera-man-6389706/",
 "t": "photographing, digital camera, man, nature, photographer, camera, hobby, leisure"
+},
+"L06-10": {
+"f": "L06-10-99385d04.webp",
+"a": "FotoRieth",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/soap-bubbles-fun-girl-blowing-play-668950/",
+"t": "bubble, soap-bubble, bubble-wand, blowing, girl, child, play, playful, fun, outd"
 },
 "L06-11": {
 "f": "B01-eccff49b.webp",
@@ -1232,6 +2168,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/women-beauty-outdoors-casual-8509637/",
 "t": "women, beauty, outdoors, casual, looking, smartphone, sidewalk, winter, urban, l"
 },
+"L06-29": {
+"f": "L06-29-50254e47.webp",
+"a": "fietzfotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/rainbow-cloud-evening-sun-rain-4047523/",
+"t": "rainbow, cloud, stormcloud, rain, landscape, sky, weather, countryside, field, f"
+},
+"L06-30": {
+"f": "L06-30-6eba162f.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/alarm-clock-time-good-morning-2116008/",
+"t": "alarm-clock, clock, time, morning, wake-up, breakfast, coffee, cup, mug, white, "
+},
 "L06-31": {
 "f": "L06-31-843febb3.webp",
 "a": "falconp4",
@@ -1336,6 +2288,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/hiyang/6933875732",
 "t": "桜"
 },
+"L06-44": {
+"f": "L06-44-7874ed74.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ask-question-mark-write-blog-who-4304978/",
+"t": "ask, question mark, write, blog, who, what, how, why, where, board, means of com"
+},
 "L06-45": {
 "f": "L06-45-09f9822b.webp",
 "a": "geralt",
@@ -1343,6 +2303,38 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/hand-finger-thumb-index-finger-66631/",
 "t": "hand, finger, thumb, index-finger, gesture, pinch, small, little, tiny, measurem"
+},
+"L06-46": {
+"f": "L06-46-5380d605.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/business-the-next-step-next-success-4241792/",
+"t": "business, the next step, next, success, stairs, board, drawing, determination, c"
+},
+"L06-47": {
+"f": "L06-47-71479041.webp",
+"a": "PublicDomainPictures",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/approval-female-gesture-hand-happy-15914/",
+"t": "thumbs-up, woman, smile, portrait, approval, positive, success, gesture, hand, h"
+},
+"L06-48": {
+"f": "L06-48-b066ae04.webp",
+"a": "Ben_Kerckx",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/children-people-boy-girl-good-513684/",
+"t": "child, boy, girl, sibling, friend, people, portrait, smile, thumb-up, approval, "
+},
+"L06-49": {
+"f": "L06-49-ba8e282c.webp",
+"a": "RobinHiggins",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ok-a-ok-woman-yes-positive-symbol-2385794/",
+"t": "woman, adult, portrait, smile, happy, ok, okay, approval, gesture, hand, finger,"
 },
 "L07-01": {
 "f": "L07-01-cbbfbedb.webp",
@@ -1375,6 +2367,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/gift-present-concept-surprise-8041487/",
 "t": "gift, present, concept, surprise, celebration, tradition"
+},
+"L07-05": {
+"f": "L07-05-e72fec27.webp",
+"a": "communication-76",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/books-reading-book-delivery-bring-2816681/",
+"t": "book, reading, literature, novel, hardcover, hand, giving, receiving, exchange, "
+},
+"L07-06": {
+"f": "L07-06-7678c98b.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/loan-money-lend-borrow-euros-500-8012425/",
+"t": "loan, money, lend, borrow, euros, 500, bills, hands, ask, give, loan, loan, loan"
 },
 "L07-07": {
 "f": "L01-04-8400b912.webp",
@@ -1528,6 +2536,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/woman-mother-child-parent-2566854/",
 "t": "mother, daughter, child, girl, parent, family, love, affection, tenderness, embr"
 },
+"L07-26": {
+"f": "L07-26-a9e34d78.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/board-chalkboard-font-hook-2470512/",
+"t": "checkmark, tick, checkbox, approval, confirmation, success, done, completed, cor"
+},
+"L07-27": {
+"f": "L07-27-f8b39263.webp",
+"a": "oh0725",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/chair-seats-airport-4922358/",
+"t": "chair, seats, airport, chair, chair, airport, airport, airport, airport, airport"
+},
 "L07-28": {
 "f": "L07-28-23fe25bc.webp",
 "a": "JESHOOTS-com",
@@ -1535,6 +2559,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/iphone-smartphone-apps-apple-inc-410324/",
 "t": "smartphone, mobile-phone, cell-phone, touchscreen, hand, holding, screen, locksc"
+},
+"L07-29": {
+"f": "L07-29-59104364.webp",
+"a": "Alexandra_Koch",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/new-year-celebration-2023-greeting-7557427/",
+"t": "new year, celebration, 2023, greeting, happy new year, new year's day, new year'"
 },
 "L07-30": {
 "f": "L07-30-40f2f2fe.webp",
@@ -1599,6 +2631,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/christmas-background-christmas-1869902/",
 "t": "christmas, christmas-tree, gift, gift-box, present, ornament, bauble, decoration"
+},
+"L07-38": {
+"f": "L07-38-ffbeae0c.webp",
+"a": "qimono",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/doors-choices-choose-decision-1767562/",
+"t": "door, doorway, choice, decision, option, opportunity, entrance, exit, corridor, "
+},
+"L07-39": {
+"f": "L07-39-50806f99.webp",
+"a": "TheDigitalChronicles",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-fashion-beauty-glamour-1274056/",
+"t": "woman, portrait, fashion, beauty, blonde, long-hair, white-dress, dress, stair, "
 },
 "L08-01": {
 "f": "L08-01-bd3c4436.webp",
@@ -1704,6 +2752,22 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/richardfisher/7511110282",
 "t": "Swanage Railway"
 },
+"L08-14": {
+"f": "L08-14-f6ae1c45.webp",
+"a": "PDPics",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hand-thumb-up-sign-human-finger-166442/",
+"t": "thumb-up, hand, gesture, approval, success, positive, like, yes, agreement, supp"
+},
+"L08-15": {
+"f": "L08-15-68074517.webp",
+"a": "jplenio",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/lightning-thunderstorm-thunderbolt-3087117/",
+"t": "lightning, thunderstorm, storm, thunder, cloud, sky, storm-cloud, weather, bad-w"
+},
 "L08-16": {
 "f": "L08-16-ef2de51e.webp",
 "a": "geralt",
@@ -1727,6 +2791,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/math-boys-thinker-2814174/",
 "t": "child, boy, thinking, math, equation, problem, question, education, learning, sc"
+},
+"L08-19": {
+"f": "L08-19-6b57c678.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/puzzle-puzzle-pieces-to-play-4401125/",
+"t": "puzzle, puzzle pieces, to play, put together, placement game, share, game, natur"
 },
 "L08-20": {
 "f": "L08-20-309c4236.webp",
@@ -1776,6 +2848,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/hanniganagain/9432047259",
 "t": "Untitled"
 },
+"L08-26": {
+"f": "L08-26-98bdeab3.webp",
+"a": "12019",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/iceland-arctic-fox-fox-white-1979445/",
+"t": "arctic-fox, fox, white-fox, canine, mammal, wildlife, animal, winter, snow, cold"
+},
 "L08-27": {
 "f": "L08-27-6fc353e5.webp",
 "a": "ML Spooky",
@@ -1816,6 +2896,46 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/zoni-new-year-dishes-new-year-7709215/",
 "t": "zoni, new year dishes, new year, japanese food, japanese meal, japanese ware, ja"
 },
+"L08-32": {
+"f": "L08-32-30ae5cc9.webp",
+"a": "Peggy_Marco",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/question-question-mark-help-2309042/",
+"t": "question-mark, question, uncertainty, confusion, doubt, problem, solution, think"
+},
+"L08-33": {
+"f": "L08-33-dd4fd200.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ask-writing-who-what-how-why-3145370/",
+"t": "question, who, what, when, where, why, how, hand, card, paper, text, word, inqui"
+},
+"L08-34": {
+"f": "L08-34-a425dab0.webp",
+"a": "shahzadskk",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/elephant-nature-wildlife-safari-9772462/",
+"t": "elephant, nature, wildlife, safari, animal, mammal, pachyderm, trunk, man, afric"
+},
+"L08-35": {
+"f": "L08-35-da8eec92.webp",
+"a": "Pitsch",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/continental-bulldog-dog-animal-pet-2437110/",
+"t": "dog, bulldog, continental-bulldog, pet, canine, portrait, brown, tan, fur, pureb"
+},
+"L08-36": {
+"f": "L08-36-d214455e.webp",
+"a": "Antranias",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/rose-blossom-rosebuds-rose-blossom-8369834/",
+"t": "rose blossom, rosebuds, beautiful flowers, rose, flower wallpaper, blossom, bloo"
+},
 "L08-37": {
 "f": "L08-37-043822e7.webp",
 "a": "Bru-nO",
@@ -1823,6 +2943,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/ice-cubes-ice-frozen-cold-3506781/",
 "t": "ice cubes, ice, frozen, cold, nature, refreshment, cubes, water"
+},
+"L08-38": {
+"f": "L08-38-ef03adf4.webp",
+"a": "sijovarghese777",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/water-beach-sand-sea-ocean-4421122/",
+"t": "water, beach, sand, sea, ocean, landscape, shore, coast, nature, sky, fence, out"
 },
 "L08-39": {
 "f": "L08-39-38e831d9.webp",
@@ -1840,6 +2968,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/cherry-blossom-japanese-cherry-smell-1260641/",
 "t": "cherry-blossom, sakura, japanese-cherry, ornamental-cherry, flower, blossom, blo"
 },
+"L08-41": {
+"f": "L08-41-679ede99.webp",
+"a": "piviso",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/travel-pinned-pinning-maps-atlas-2650303/",
+"t": "travel, map, pushpin, pin, destination, navigation, planning, journey, route, ge"
+},
 "L08-42": {
 "f": "L08-42-8c10aaf6.webp",
 "a": "ernie114",
@@ -1856,6 +2992,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/restaurant-table-setting-table-449952/",
 "t": "restaurant, table-setting, dining, dinner, lunch, glassware, wineglass, plate, n"
 },
+"L08-44": {
+"f": "L08-44-a7abe91b.webp",
+"a": "drfuenteshernandez",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/kid-colors-blue-home-wood-young-5378696/",
+"t": "kid, colors, blue, home, wood, young, kids, creativity, little girl, family, lig"
+},
 "L08-45": {
 "f": "L08-45-b3f97ceb.webp",
 "a": "Harry Li",
@@ -1863,6 +3007,46 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/nightwing_26/2133873349",
 "t": "聖誕老公公, 這玩笑開大了啊"
+},
+"L08-46": {
+"f": "L08-46-5e134506.webp",
+"a": "ulleo",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pay-cookies-pastries-cute-3456736/",
+"t": "cookie, biscuit, equation, math, mathematics, addition, plus, equal, number, one"
+},
+"L08-47": {
+"f": "L08-47-0f9ef563.webp",
+"a": "coyot",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/avocado-halves-cross-section-seed-2115922/",
+"t": "avocado, half, halved, seed, pit, fruit, food, healthy, vegan, vegetarian, organ"
+},
+"L08-48": {
+"f": "L08-48-6007dbb0.webp",
+"a": "BhaktiCreative",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/girlfriends-sunset-vintage-bohemian-338449/",
+"t": "girlfriends, sunset, vintage, bohemian, fashion, goodbye, good morning, free spi"
+},
+"L09-01": {
+"f": "L09-01-50012e66.webp",
+"a": "pixel2013",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/firefly-composing-exhausted-break-3031704/",
+"t": "lightbulb, fairy, wing, fantasy, magic, miniature, woman, female, resting, tired"
+},
+"L09-02": {
+"f": "L09-02-636e58d1.webp",
+"a": "olkbp",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/key-keys-lock-wallet-wood-top-791641/",
+"t": "key, keys, lock, wallet, wood, top, brown key, key, key, key, keys, keys, keys, "
 },
 "L09-03": {
 "f": "L09-03-ece4208c.webp",
@@ -1872,6 +3056,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/erix/17817119",
 "t": "Wooden Heart"
 },
+"L09-04": {
+"f": "L09-04-ea64d4bd.webp",
+"a": "LiveLaughLove",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/child-disgusted-disgust-girl-young-1121178/",
+"t": "girl, child, portrait, face, expression, disgust, displeased, annoyed, grimace, "
+},
 "L09-05": {
 "f": "L09-05-60d015f7.webp",
 "a": "thuynhienbananachan",
@@ -1879,6 +3071,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/piano-pianist-music-musician-7891138/",
 "t": "piano, pianist, music, musician, musical instrument, black and white, piano, pia"
+},
+"L09-06": {
+"f": "L09-06-904907b0.webp",
+"a": "stevepb",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/mistake-spill-slip-up-accident-876597/",
+"t": "spill, coffee, document, paperwork, calculator, eyeglass, mug, accident, mess, o"
 },
 "L09-07": {
 "f": "L09-07-eecb75d4.webp",
@@ -1952,6 +3152,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/chinese-zodiac-signs-star-sign-rat-2417918/",
 "t": "chinese, zodiac, horoscope, astrology, calendar, symbol, sign, character, callig"
 },
+"L09-16": {
+"f": "L09-16-732cb6a3.webp",
+"a": "FranckinJapan",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pavement-crocodile-drawing-stop-1496530/",
+"t": "crocodile, alligator, pavement, road-marking, street-art, warning, stop, japan, "
+},
+"L09-17": {
+"f": "L09-17-761a3d0d.webp",
+"a": "UniBay",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/lamp-light-japan-white-light-950010/",
+"t": "japanese-lantern, lantern, paper-lantern, hanging, glowing, illumination, restau"
+},
 "L09-18": {
 "f": "L09-18-15bde41c.webp",
 "a": "PIRO4D",
@@ -1959,6 +3175,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/alarm-clock-2175382/",
 "t": "alarm-clock, clock, time, watch, vintage, retro, antique, old, rusty, metal, whi"
+},
+"L09-19": {
+"f": "L09-19-55bcc007.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/businessman-consulting-business-2798560/",
+"t": "businessman, clock, alarm-clock, time, schedule, deadline, punctuality, appointm"
+},
+"L09-20": {
+"f": "L09-20-1b2504bc.webp",
+"a": "cherylholt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pinky-swear-friendship-gesture-329329/",
+"t": "pinky-swear, pinky-promise, promise, friendship, gesture, hand, finger, hook, tr"
 },
 "L09-21": {
 "f": "L09-21-bd04d097.webp",
@@ -1983,6 +3215,54 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/kids-field-summer-village-5406782/",
 "t": "kids, field, summer, village, countryside, childhood, joy, happiness, nature, ba"
+},
+"L09-24": {
+"f": "L09-24-b7d9ca2b.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-job-task-the-back-monitor-2685460/",
+"t": "woman, office, computer, monitor, chair, back-view, relaxation, resting, stretch"
+},
+"L09-25": {
+"f": "L09-25-75f0d7b4.webp",
+"a": "stevepb",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/insurance-damage-repair-checklist-539659/",
+"t": "car, vehicle, damage, dent, repair, insurance, inspection, estimate, checklist, "
+},
+"L09-26": {
+"f": "L09-26-62f3c08c.webp",
+"a": "Georg_Wietschorke",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/black-headed-gulls-swarm-1731511/",
+"t": "gull, seabird, flock, bird, flight, sky, blue, wing, migration, wildlife, nature"
+},
+"L09-27": {
+"f": "L09-27-5b175781.webp",
+"a": "Topi_Pigula",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/salt-spice-caster-cooking-pink-8955103/",
+"t": "himalayan-salt, pink-salt, rock-salt, salt, crystal, coarse, seasoning, spice, m"
+},
+"L09-28": {
+"f": "L09-28-abc1fc57.webp",
+"a": "RandyJost",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/architecture-real-estate-property-5339245/",
+"t": "architecture, real estate, property, apartment, house, building, living room, ho"
+},
+"L09-29": {
+"f": "L09-29-57f61301.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/board-ask-who-what-how-why-where-3258933/",
+"t": "chalkboard, blackboard, question, question-mark, who, what, when, where, why, ho"
 },
 "L09-30": {
 "f": "L09-30-7ecdfe43.webp",
@@ -2040,6 +3320,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/people-beautiful-travel-culture-3210584/",
 "t": "kabuki, theater, actor, costume, makeup, mask, performance, japan, japanese, tra"
 },
+"L09-37": {
+"f": "L09-37-8dd139e3.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/fountain-pen-notebook-paper-writing-1854169/",
+"t": "fountain pen, notebook, paper, writing, write, pen, written, calligraphy, notes,"
+},
 "L09-38": {
 "f": "L09-38-dbde5478.webp",
 "a": "Christian Schnettelker",
@@ -2080,6 +3368,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/abbers13/19325640810",
 "t": "Schmidt_Wedding_NOLA-6160"
 },
+"L09-43": {
+"f": "L09-43-28183a16.webp",
+"a": "quangminh7617",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/couple-love-romance-together-6941526/",
+"t": "couple, love, romance, together, marriage"
+},
 "L09-44": {
 "f": "L09-44-996ec36c.webp",
 "a": "Drew And Merissa",
@@ -2087,6 +3383,70 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/drewandmerissa/226836906",
 "t": "DSC_CH002"
+},
+"L09-45": {
+"f": "L09-45-a20998a7.webp",
+"a": "flutie8211",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/turkey-baking-traditional-homemade-10583817/",
+"t": "woman, turkey, roast turkey, roasting, oven, cooking, kitchen, apron, oven mitt,"
+},
+"L09-46": {
+"f": "L09-46-9a134cc8.webp",
+"a": "DrZoltan",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cheetah-africa-namibia-cat-run-2859581/",
+"t": "cheetah, big-cat, feline, wildlife, predator, speed, sprint, running, chase, hun"
+},
+"L09-47": {
+"f": "L09-47-a6912a3c.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/brain-heart-emotion-rational-7314501/",
+"t": "brain, heart, emotion, rational, thinking, balance, psychology, mind, choices, s"
+},
+"L09-48": {
+"f": "L09-48-0a465ec9.webp",
+"a": "sasint",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-kid-rain-leaf-umbrella-1807533/",
+"t": "woman, girl, child, rain, banana-leaf, umbrella, water, pond, splash, smile, hap"
+},
+"L09-49": {
+"f": "L09-49-acef465c.webp",
+"a": "RO_OT",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/boy-cheerful-childhood-emotion-8446380/",
+"t": "boy, child, cheerful, joy, excited, smile, laughter, portrait, studio, red, whit"
+},
+"L09-50": {
+"f": "L09-50-a1e1be12.webp",
+"a": "Fotorech",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sadness-defeat-loss-football-sport-2667464/",
+"t": "despair, disappointment, sadness, frustration, failure, defeat, loss, stress, em"
+},
+"L10-01": {
+"f": "L10-01-b22a30a1.webp",
+"a": "3194556",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/puppy-dog-pet-collar-dog-collar-1903313/",
+"t": "puppy, dog, pet, canine, domestic-dog, white, collar, portrait, cute, adorable, "
+},
+"L10-02": {
+"f": "L10-02-b5c5a36b.webp",
+"a": "sarajuggernaut",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/stones-rocks-pebbles-colorful-167089/",
+"t": "pebble, stone, rock, colorful, multicolor, texture, background, abstract, patter"
 },
 "L10-03": {
 "f": "L10-03-264f9ee5.webp",
@@ -2143,6 +3503,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/tree-landscape-nature-bare-tree-164915/",
 "t": "tree, bare-tree, leafless, branch, silhouette, meadow, grassland, field, country"
+},
+"L10-10": {
+"f": "L10-10-73ef4014.webp",
+"a": "pixel2013",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/camera-wooden-camera-wood-1700110/",
+"t": "camera, wooden camera, wood, camera, camera, camera, camera, camera, wood"
 },
 "L10-11": {
 "f": "L10-11-4b6a6096.webp",
@@ -2215,6 +3583,102 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/library-books-education-literature-869061/",
 "t": "library, bookshelf, bookcase, bookstore, book, literature, reading, education, k"
+},
+"L10-20": {
+"f": "L10-20-d4cec31f.webp",
+"a": "eyyüperten",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cat-animal-nature-pet-9720087/",
+"t": "cat, domestic cat, long-haired cat, tabby, brown, white, feline, pet, sitting, c"
+},
+"L10-21": {
+"f": "L10-21-4d5c8a27.webp",
+"a": "ColorFullColombian",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cat-pet-tabby-animal-domestic-cat-5992327/",
+"t": "cat, tabby, domestic-cat, pet, feline, mammal, animal, striped-fur, brown, black"
+},
+"L10-22": {
+"f": "L05-03-21941e11.webp",
+"a": "ptrabattoni",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/dublin-home-house-ireland-europe-4955342/",
+"t": "dublin, home, house, ireland, europe, architecture, building, bricks, door, whit"
+},
+"L10-23": {
+"f": "L10-23-4cb42c09.webp",
+"a": "Bananayota",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/person-sit-bench-alone-sitting-5956897/",
+"t": "person, sit, bench, alone, sitting, human, city view, viewpoint, solitary, solit"
+},
+"L10-24": {
+"f": "L10-24-061bdb21.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ethics-right-wrong-ethical-moral-2991600/",
+"t": "right, wrong, ethics, moral, choice, decision, direction, arrow, sign, road-sign"
+},
+"L10-25": {
+"f": "L10-25-58b17dd6.webp",
+"a": "paulbr75",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/exit-sign-sign-direction-arrow-1744730/",
+"t": "exit, sign, exit-sign, arrow, left, direction, directional, guidance, wayfinding"
+},
+"L10-26": {
+"f": "L10-26-3f33ad79.webp",
+"a": "macminer",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/guinea-pig-amazon-delivery-parcel-5977807/",
+"t": "guinea pig, amazon, delivery, parcel, postage, pet, delivery box, package, amazo"
+},
+"L10-27": {
+"f": "L10-27-959f9fef.webp",
+"a": "Antranias",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/exit-entrance-light-rays-sunlight-419280/",
+"t": "door, doorway, open, exit, emergency-exit, entrance, interior, view, tree, lake,"
+},
+"L10-28": {
+"f": "L10-28-2308161a.webp",
+"a": "ykaiavu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/horses-standing-side-by-side-9446888/",
+"t": "horses, standing, 4k wallpaper 1920x1080, side by side, opposite direction, lapt"
+},
+"L10-29": {
+"f": "L10-29-0a673f09.webp",
+"a": "Wolfgang-1958",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/station-train-railroad-rail-city-7767132/",
+"t": "station, train, railroad, rail, city, architecture, berlin, germany, icc, capita"
+},
+"L10-30": {
+"f": "L10-30-9d80f53f.webp",
+"a": "TheVirtualDenise",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/family-walking-countryside-sunset-2485714/",
+"t": "family, parent, mother, father, child, daughter, toddler, walking, outdoor, natu"
+},
+"L10-31": {
+"f": "L10-31-f09a4468.webp",
+"a": "DariuszSankowski",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/book-glasses-watch-knowledge-1052014/",
+"t": "book, glasses, watch, knowledge, research, text, page, literary, textbook, infor"
 },
 "L10-32": {
 "f": "L10-32-c5032b77.webp",
@@ -2312,6 +3776,126 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/36749444@N06/5311121013",
 "t": "2011 ビックカメラカレンダー"
 },
+"L10-44": {
+"f": "L10-44-420f96c7.webp",
+"a": "romanov",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/fruits-food-produce-assortment-82524/",
+"t": "fruit, food, produce, assortment, grape, pineapple, lemon, orange, kiwi, pear, s"
+},
+"L11-01": {
+"f": "L11-01-3ff6d316.webp",
+"a": "Nile",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/new-year-background-hourglass-time-620397/",
+"t": "hourglass, timer, sandglass, time, countdown, deadline, urgency, passing, transi"
+},
+"L11-02": {
+"f": "L11-02-6d47fdcf.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apple-red-fruit-food-fresh-ripe-1834639/",
+"t": "apple, red, fruit, food, fresh, ripe, sweet, organic, isolated, single, whole, h"
+},
+"L11-03": {
+"f": "L11-03-b390e6c3.webp",
+"a": "ignartonosbg",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/fuji-apple-apples-fruits-food-pome-8228073/",
+"t": "fuji apple, apples, fruits, food, pome, red, fresh, organic, healthy, apples, ap"
+},
+"L11-04": {
+"f": "L11-04-6bcfec16.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-05": {
+"f": "L11-05-01d0fd48.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-06": {
+"f": "L11-06-05dae5e8.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-07": {
+"f": "L11-07-0ac9ebaf.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-08": {
+"f": "L11-08-3f194952.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-09": {
+"f": "L11-09-6a8109f2.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-10": {
+"f": "L11-10-05f76a97.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-11": {
+"f": "L11-11-346d39b0.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apples-red-apples-fruits-organic-8212695/",
+"t": "apples, red apples, fruits, organic, market, harvest, fresh, close up, organic, "
+},
+"L11-12": {
+"f": "L11-12-873ae91e.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/abacus-classroom-count-counter-1866497/",
+"t": "abacus, counting, math, mathematics, education, learning, school, classroom, pre"
+},
+"L11-13": {
+"f": "L11-13-2dc80379.webp",
+"a": "Antranias",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/person-bench-lake-bank-mountains-6076771/",
+"t": "person, bench, lake, bank, mountains, bike, lantern, solitude, solitary, alone, "
+},
+"L11-14": {
+"f": "L11-14-1588e9b2.webp",
+"a": "dinhduy3110",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/friends-love-people-the-same-5113875/",
+"t": "road, pedestrian, two people, young people, bicycle, walking, urban, street, apa"
+},
 "L11-15": {
 "f": "L11-15-f337d05a.webp",
 "a": "Pexels",
@@ -2376,6 +3960,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/siblings-brother-sister-friends-3315770/",
 "t": "sibling, brother, sister, child, boy, girl, portrait, outdoor, summer, happy, sm"
 },
+"L11-23": {
+"f": "L11-23-34e7e2d4.webp",
+"a": "460273",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/brothers-boys-affection-kids-baby-457234/",
+"t": "brother, sibling, newborn, baby, boy, child, family, love, affection, care, bond"
+},
+"L11-24": {
+"f": "L11-24-0c030950.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/children-sisters-cute-girls-1869265/",
+"t": "child, girl, sister, sibling, hug, embrace, smile, laugh, happy, joy, friendship"
+},
 "L11-25": {
 "f": "L11-25-732a64c1.webp",
 "a": "JoshuaWoroniecki",
@@ -2384,6 +3984,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/international-flags-worldwide-5299568/",
 "t": "flag, flagpole, international, country, nation, diplomacy, foreign, embassy, gov"
 },
+"L11-26": {
+"f": "L11-26-39c56177.webp",
+"a": "stevepb",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hourglass-clock-time-deadline-hour-1703330/",
+"t": "hourglass, sandglass, timer, timepiece, clock, time, countdown, deadline, urgenc"
+},
+"L11-27": {
+"f": "L11-27-53e7622e.webp",
+"a": "u_mevs2b9d3l",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/finance-money-business-receipts-8206242/",
+"t": "finance, money, business, receipts, finance, finance, finance, finance, finance"
+},
 "L11-28": {
 "f": "L11-28-332f0e8b.webp",
 "a": "Dimhou",
@@ -2391,6 +4007,54 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/young-people-group-friends-3575167/",
 "t": "friendship, friend, group, people, togetherness, support, bonding, outdoor, fiel"
+},
+"L11-29": {
+"f": "L11-29-1286796a.webp",
+"a": "Sunriseforever",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/picnic-family-kids-dad-father-5174643/",
+"t": "picnic, father, family, child, children, fatherhood, family-outing, nature, park"
+},
+"L11-30": {
+"f": "L11-30-b67fe992.webp",
+"a": "Life-Of-Pix",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/tree-hammocks-trees-grass-summer-413714/",
+"t": "hammock, tree, garden, meadow, shade, summer, relaxation, tranquil, peaceful, ou"
+},
+"L11-31": {
+"f": "L11-31-466bb2a1.webp",
+"a": "Dimhou",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/young-people-group-friends-3575167/",
+"t": "friendship, friend, group, people, togetherness, support, bonding, outdoor, fiel"
+},
+"L11-32": {
+"f": "L11-32-afea23b8.webp",
+"a": "binmassam",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/porsche-gt3-speed-car-911-fast-4795517/",
+"t": "porsche, gt3, speed, car, 911, fast, vehicle, supercar, auto, automotive, automo"
+},
+"L11-33": {
+"f": "L11-33-aa4631a0.webp",
+"a": "AIArtist07",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/paper-texture-background-sheets-10593518/",
+"t": "paper, paper-texture, stationery, sheet, stack, background, blank, surface, whit"
+},
+"L11-34": {
+"f": "L11-34-2386150e.webp",
+"a": "FunkyFocus",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hourglass-time-monk-buddhist-1875812/",
+"t": "hourglass, sandglass, time, deadline, countdown, urgency, passing-time, pink, mi"
 },
 "L11-35": {
 "f": "L11-35-2b86af02.webp",
@@ -2424,6 +4088,38 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/chrstphre/3833755141",
 "t": "w"
 },
+"L11-39": {
+"f": "L11-39-f3cf334f.webp",
+"a": "Sunriseforever",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/boys-kids-reading-summer-brothers-3396713/",
+"t": "child, boy, reading, book, outdoor, grass, meadow, summer, childhood, family, fr"
+},
+"L11-40": {
+"f": "L11-40-0cad22d7.webp",
+"a": "huweijie07170",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/portrait-girl-asian-young-woman-787522/",
+"t": "portrait, young-woman, woman, female, outdoor, sunset, golden-hour, backlit, sid"
+},
+"L11-41": {
+"f": "L11-41-81d65735.webp",
+"a": "VinhTran2711",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/smile-vietnam-children-portrait-7400381/",
+"t": "smile, vietnam, children, portrait, monochrome, boy, child, son, smile, smile, c"
+},
+"L11-42": {
+"f": "L11-42-d8ca0739.webp",
+"a": "themomentfreezer",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/kids-farm-fields-child-cute-4021239/",
+"t": "kids, farm, fields, child, cute, nature, girl, young, little, kid"
+},
 "L11-43": {
 "f": "L11-43-cca13c85.webp",
 "a": "Sprachschuleaktiv",
@@ -2439,6 +4135,94 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/fossasia/15792915810",
 "t": "FOSSASIA 2014, Phnom Penh Cambodia"
+},
+"L11-45": {
+"f": "L11-45-44ba4b3c.webp",
+"a": "obpia30",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/clock-time-alarm-clock-hours-650753/",
+"t": "clock, alarm-clock, analog-clock, timepiece, timer, deadline, schedule, morning,"
+},
+"L11-46": {
+"f": "L11-46-9cfe59e2.webp",
+"a": "vkaresz72",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/book-calendar-paper-1750740/",
+"t": "calendar, date, month, week, schedule, planner, agenda, time, deadline, appointm"
+},
+"L11-47": {
+"f": "L11-47-2067d234.webp",
+"a": "No-longer-here",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-icons-calendar-icons-month-925109/",
+"t": "calendar, icon, month, monthly, planner, schedule, date, reminder, organizer, te"
+},
+"L11-48": {
+"f": "L11-48-2a8cceeb.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/agenda-screen-social-phone-mobile-1928419/",
+"t": "calendar, planner, schedule, agenda, date, year, monthly, tablet, screen, digita"
+},
+"L11-49": {
+"f": "L11-49-4e481937.webp",
+"a": "jhenning",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/tape-measure-measurement-orange-10487253/",
+"t": "tape measure, measurement, orange, yellow, white, loop, details, tool, office, c"
+},
+"L11-50": {
+"f": "L11-50-1d49dc58.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/apple-fruit-selection-especially-1594742/",
+"t": "apple, fruit, red, color-pop, selective-color, standing-out, unique, individuali"
+},
+"L11-51": {
+"f": "L11-51-d2a6403d.webp",
+"a": "Rodrigo_SalomonHC",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/receptionist-man-hotel-work-5975961/",
+"t": "receptionist, man, hotel, work, attention, reception, lobby, person, necktie, em"
+},
+"L11-52": {
+"f": "L11-52-1c67a511.webp",
+"a": "Kanenori",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/landscape-waterfall-temple-pagoda-10551747/",
+"t": "Nachi Falls, Seigantoji, three-story pagoda, Buddhist temple, waterfall, pagoda,"
+},
+"L12-01": {
+"f": "L12-01-b79c1094.webp",
+"a": "PIRO4D",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/clover-four-leaf-clover-lucky-clover-1949981/",
+"t": "clover, shamrock, luck, lucky, game, tic-tac-toe, noughts-and-crosses, grid, str"
+},
+"L12-02": {
+"f": "L10-28-2308161a.webp",
+"a": "ykaiavu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/horses-standing-side-by-side-9446888/",
+"t": "horses, standing, 4k wallpaper 1920x1080, side by side, opposite direction, lapt"
+},
+"L12-03": {
+"f": "L12-03-4e3161d0.webp",
+"a": "DeniseHenze",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/clouds-mountains-landscape-nature-7813335/",
+"t": "clouds, mountains, landscape, nature, ravensberg, aerial view, aerial view, aeri"
 },
 "L12-04": {
 "f": "L12-04-16b22b98.webp",
@@ -2463,6 +4247,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/pedestrians-people-busy-movement-400811/",
 "t": "pedestrians, people, busy, movement, hectic, osaka, city, japan, street, asia, c"
+},
+"L12-07": {
+"f": "L12-07-eff3989c.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/architecture-avenue-buildings-city-1846023/",
+"t": "empty-street, city-street, urban, architecture, road, avenue, building, crosswal"
+},
+"L12-08": {
+"f": "L12-08-367c0529.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/adult-blur-close-up-eye-face-girl-2179093/",
+"t": "woman, portrait, close-up, profile, sunglasses, sunlight, sunny, orange, warm, g"
 },
 "L12-09": {
 "f": "L12-09-b9bc272d.webp",
@@ -2608,6 +4408,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/festival-japanese-japan-tradition-74471/",
 "t": "festival, matsuri, mikoshi, portable-shrine, japanese, tradition, culture, cerem"
 },
+"L12-27": {
+"f": "L12-27-af7553a3.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/arrows-barren-direction-road-1834859/",
+"t": "road-sign, arrow, direction, left, right, choice, crossroad, decision, desert, a"
+},
 "L12-28": {
 "f": "L12-28-a08616b3.webp",
 "a": "Lamerie",
@@ -2615,6 +4423,30 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/lamerie/74771768",
 "t": "trophycup7"
+},
+"L12-29": {
+"f": "L12-29-0282c074.webp",
+"a": "fotoblend",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/bottles-plastic-recycling-4251473/",
+"t": "bottles, plastic, recycling, environmental pollution, garbage, trashbin, circuit"
+},
+"L12-30": {
+"f": "L12-30-baf8c766.webp",
+"a": "79997",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/path-child-human-nature-hike-265212/",
+"t": "toddler, child, walking, path, gravel, outdoor, nature, grass, countryside, alon"
+},
+"L12-31": {
+"f": "L12-31-1477bb1a.webp",
+"a": "shixugang",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coffee-milk-sugar-cup-of-coffee-563797/",
+"t": "coffee, black-coffee, cup, coffee-cup, saucer, sugar-cube, spoon, creamer, milk,"
 },
 "L12-32": {
 "f": "L12-32-0d6c8e72.webp",
@@ -2704,6 +4536,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/maple-autumn-leaves-foliage-2999706/",
 "t": "maple, leaf, japanese-maple, foliage, autumn, fall, red, scarlet, branch, tree, "
 },
+"L12-43": {
+"f": "L12-43-a172a0a4.webp",
+"a": "karosieben",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/balloons-heaven-love-blue-romance-892806/",
+"t": "balloon, pink, sky, cloud, helium, romance, love, pair, celebration, birthday, a"
+},
 "L13-01": {
 "f": "L13-01-f2425361.webp",
 "a": "12194226",
@@ -2719,6 +4559,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/thewolf/3817797632",
 "t": "Milorad Čavić"
+},
+"L13-03": {
+"f": "L13-03-aeb15c41.webp",
+"a": "styles66",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/job-interview-interview-job-3410427/",
+"t": "job interview, interview, job, businesswoman, woman, handshake, mentor, job inte"
 },
 "L13-04": {
 "f": "L13-04-08e1b7d1.webp",
@@ -2768,6 +4616,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/construction-worker-steel-rod-10411397/",
 "t": "construction, construction worker, building site, house construction, reinforcem"
 },
+"L13-10": {
+"f": "L13-10-d4a414ba.webp",
+"a": "Surprising_Media",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/girls-jewelry-shop-outdoors-women-7922980/",
+"t": "girls, jewelry, shop, outdoors, women, window, showcase, glass case, show window"
+},
 "L13-11": {
 "f": "L13-11-bf63bba5.webp",
 "a": "MOHANN",
@@ -2816,6 +4672,38 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/man-skier-ski-skiing-snow-slopes-498473/",
 "t": "skier, ski, skiing, snow, slope, downhill, winter, sport, winter-sport, alpine, "
 },
+"L13-17": {
+"f": "L13-17-fbb1ff81.webp",
+"a": "igorovsyannykov",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/adult-asia-asian-bangkok-beautiful-2693054/",
+"t": "traveler, travel, tourism, map, backpack, park, grass, relaxation, vacation, out"
+},
+"L13-18": {
+"f": "L13-18-4479696e.webp",
+"a": "airtank",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/lantern-festival-decoration-6939870/",
+"t": "lantern, festival, decoration, traditional, asia, lunar new year, lantern, lante"
+},
+"L13-19": {
+"f": "L13-19-f76c3d1c.webp",
+"a": "image4you",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/gift-present-wood-package-gift-box-1420830/",
+"t": "gift, gift-box, present, wrapped, ribbon, bow, package, box, black, turquoise, w"
+},
+"L13-20": {
+"f": "L13-20-c11dbf7f.webp",
+"a": "Pamjpat",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/passport-map-world-trip-tourism-2714675/",
+"t": "passport, map, camera, travel, tourism, vacation, trip, planning, world, globe, "
+},
 "L13-21": {
 "f": "L13-21-cd2cc5fe.webp",
 "a": "5033181",
@@ -2839,6 +4727,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/man-painting-paint-museum-artist-2590655/",
 "t": "museum, gallery, painting, artwork, visitor, man, exhibition, frame, interior, c"
+},
+"L13-24": {
+"f": "L13-24-ad475678.webp",
+"a": "Alexas_Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/the-eleventh-hour-catastrophe-758723/",
+"t": "alarm-clock, clock, time, deadline, urgency, countdown, morning, red, grass, mea"
+},
+"L13-25": {
+"f": "L13-25-109f6a96.webp",
+"a": "flutie8211",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/handshake-agreement-business-meeting-10583806/",
+"t": "handshake, business, agreement, partnership, collaboration, teamwork, negotiatio"
 },
 "L14-01": {
 "f": "L10-35-4ef2bb50.webp",
@@ -3016,6 +4920,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/sugar-sweet-cubes-calories-5040276/",
 "t": "sugar, sweet, cubes, calories, white sugar, carbohydrate, sugar cubes, sugar, su"
 },
+"L14-23": {
+"f": "L14-23-03c82a01.webp",
+"a": "kamodayz",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/books-asia-book-store-education-860444/",
+"t": "book, stack, bookstore, bookshop, literature, reading, education, study, learnin"
+},
 "L14-24": {
 "f": "L14-24-4a3cc101.webp",
 "a": "MarkMurphy",
@@ -3023,6 +4935,46 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/tortoise-head-turtle-animal-4111985/",
 "t": "tortoise, head, turtle, animal, reptile, slow, nature, shell, zoo, wildlife, slo"
+},
+"L14-25": {
+"f": "L14-25-d73efdaf.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/stress-business-people-businessman-4156956/",
+"t": "stress, business people, businessman, clock, time, burnout, starting work, hecti"
+},
+"L14-26": {
+"f": "L14-26-d7103684.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/attempt-new-beginning-thumb-board-3385159/",
+"t": "try-again, roulette, casino, gambling, chance, risk, failure, retry, motivation,"
+},
+"L14-27": {
+"f": "L14-27-4717ace7.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/bulletin-board-stickies-note-3127287/",
+"t": "corkboard, bulletin-board, sticky-note, note, memo, reminder, planning, organiza"
+},
+"L14-28": {
+"f": "L14-28-1b86b025.webp",
+"a": "Myriams-Fotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/raspberry-sugar-spoon-meal-cute-4599580/",
+"t": "raspberry, sugar, spoon, meal, cute, fruit, food, diet, diabetes, sweet, crystal"
+},
+"L14-29": {
+"f": "L14-29-59675db2.webp",
+"a": "jackmac34",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/agenda-appointment-address-pen-2080420/",
+"t": "address-book, planner, organizer, notebook, binder, page, contact, directory, te"
 },
 "L14-30": {
 "f": "L14-30-48d618c4.webp",
@@ -3080,6 +5032,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/question-question-mark-opinion-poll-2736480/",
 "t": "question, question-mark, problem, solution, thinking, riddle, answer, help, unce"
 },
+"L14-37": {
+"f": "L14-37-2033c589.webp",
+"a": "eslfuntaiwan",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/quiz-test-exam-questionnaire-1373314/",
+"t": "question, quiz, test, exam, questionnaire, multiple-choice, answer, checklist, w"
+},
+"L14-38": {
+"f": "L14-38-f45b9c22.webp",
+"a": "Tho-Ge",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/handcraft-building-blocks-skill-8226964/",
+"t": "handcraft, building blocks, skill, to play, lego, lego, lego, lego, lego, lego"
+},
 "L14-39": {
 "f": "L14-39-b94ea526.webp",
 "a": "RyanMcGuire",
@@ -3087,6 +5055,38 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/road-landscape-countryside-pavement-238458/",
 "t": "road, highway, asphalt, pavement, countryside, landscape, scenic, travel, transp"
+},
+"L14-40": {
+"f": "L14-40-c01f3a5e.webp",
+"a": "Wow_Pho",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pizza-rolls-baked-food-pizza-rolls-712667/",
+"t": "pizza-roll, pinwheel, pastry, puff-pastry, appetizer, snack, baked, savory, chee"
+},
+"L14-41": {
+"f": "L14-41-aa86e3f1.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-face-head-hand-write-glass-737439/",
+"t": "woman, face, portrait, hand, marker, glass, text, let-go, motivation, mindset, m"
+},
+"L14-42": {
+"f": "L14-42-04070248.webp",
+"a": "422737",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/man-cap-an-eye-critical-masculine-1202407/",
+"t": "man, portrait, face, wink, winking, one-eye, hat, fedora, beard, stubble, expres"
+},
+"L15-01": {
+"f": "L15-01-27f80308.webp",
+"a": "Engin_Akyurt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coffee-beverage-drink-cup-caffeine-5589038/",
+"t": "coffee, beverage, drink, cup, coffee cup, caffeine, espresso, cappuccino, breakf"
 },
 "L15-02": {
 "f": "L15-02-3b27e69a.webp",
@@ -3103,6 +5103,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/sayot/15616490076",
 "t": "NISHIARAI Temple"
+},
+"L15-04": {
+"f": "L15-04-d589d545.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/knowledge-books-board-stack-4171793/",
+"t": "knowledge, books, board, stack, training, to learn, read, literature, school, in"
 },
 "L15-05": {
 "f": "L15-05-be31e1f8.webp",
@@ -3127,6 +5135,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/labor2008/2831212120",
 "t": "WI: Sept 4th National Day of Action, Madison walk"
+},
+"L15-08": {
+"f": "L15-08-353ed3a7.webp",
+"a": "Structuro",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/deutsche-bahn-station-rail-strike-494624/",
+"t": "departure-board, train-station, railway, platform, destination, cancellation, de"
 },
 "L15-09": {
 "f": "L15-09-30b8c7e8.webp",
@@ -3184,6 +5200,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/dentist-dental-care-dentistry-teeth-2530990/",
 "t": "dentist, dental, dentistry, tooth, oral, clinic, treatment, procedure, patient, "
 },
+"L15-16": {
+"f": "L15-16-35cb4a0f.webp",
+"a": "pixel2013",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sunset-tree-silhouette-dusk-lonely-3156176/",
+"t": "sunset, silhouette, bench, tree, bare-tree, man, senior, alone, solitude, twilig"
+},
 "L15-17": {
 "f": "L15-17-c68f06b7.webp",
 "a": "22612",
@@ -3208,6 +5232,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/computer-electronic-calculator-989507/",
 "t": "translator, electronic, device, portable, handheld, databank, keyboard, keypad, "
 },
+"L15-20": {
+"f": "L15-20-87ea0d62.webp",
+"a": "mahbubhasan2550",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-girl-female-student-prom-6920628/",
+"t": "woman, girl, female, student, prom, please, begging, help, favour, supplication,"
+},
 "L16-01": {
 "f": "L16-01-79b94ac3.webp",
 "a": "per egevad",
@@ -3215,6 +5247,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/egevad/4902147555",
 "t": "Library visit by tram"
+},
+"L16-02": {
+"f": "L16-02-d83400a8.webp",
+"a": "victoraf",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/train-station-platform-railway-3384786/",
+"t": "train, station, platform, railway, track, transport, travel, commuter, passenger"
 },
 "L16-03": {
 "f": "L16-03-a4f2483e.webp",
@@ -3255,6 +5295,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/atm-withdraw-cash-map-ec-card-1524870/",
 "t": "atm, cash-machine, bankomat, card, bank-card, debit-card, card-slot, cash-withdr"
+},
+"L16-08": {
+"f": "L16-08-a1745ba8.webp",
+"a": "HansMartinPaul",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/non-smoking-stop-smoking-glow-sticks-2497308/",
+"t": "cigarette, broken, quit-smoking, nonsmoking, smoking-cessation, tobacco, nicotin"
 },
 "L16-09": {
 "f": "L16-09-2b75e4b3.webp",
@@ -3304,6 +5352,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/tower-window-old-light-the-shade-4161416/",
 "t": "tower, window, old, light, the shade, mystical, building, masonry, grim, dark, t"
 },
+"L16-15": {
+"f": "L16-15-83b7f682.webp",
+"a": "Raman_Spirydonau",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/muscles-human-body-body-man-6820781/",
+"t": "muscles, human body, body, man, fitness, sport, gymnastics, handsome, guy, black"
+},
+"L16-16": {
+"f": "L16-16-15498341.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/headache-pain-migraine-man-6891133/",
+"t": "headache, pain, migraine, man, suffering, painkiller, health, symptoms, disease,"
+},
 "L16-17": {
 "f": "L16-17-5d8cc6e1.webp",
 "a": "Aveda Corporation",
@@ -3335,6 +5399,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/bengchye_loo/350454194",
 "t": "Goat-herder - Jiuzhaigou"
+},
+"L16-21": {
+"f": "L16-21-30c46ada.webp",
+"a": "krivitskiy",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/portrait-girl-studio-female-woman-4339180/",
+"t": "portrait, girl, studio, female, woman, profile, nose, chin, mouth, lips, eyes, s"
 },
 "L16-22": {
 "f": "L16-22-7fdd0959.webp",
@@ -3391,6 +5463,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/akaporn/4885505968",
 "t": "Angled Gourds (บวบ)"
+},
+"L16-29": {
+"f": "L16-29-cb28781e.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/who-how-what-where-why-when-ask-2985525/",
+"t": "who, how, what, where, why, when, ask, shelf, books, bookshelf, abstract, arrang"
 },
 "L16-30": {
 "f": "L16-30-9eca82e9.webp",
@@ -3472,6 +5552,62 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/fushimi-inari-shrine-torii-temple-1886975/",
 "t": "fushimi-inari, torii, torii-gate, shrine, shinto, kyoto, japan, pathway, corrido"
 },
+"L16-40": {
+"f": "L16-40-84cd791c.webp",
+"a": "AnnaER",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/gold-time-clock-count-brands-187679/",
+"t": "hotel, room-key, key-tag, number, numbered, brass, metal, vintage, retro, label,"
+},
+"L16-41": {
+"f": "L16-41-97a7ff45.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/business-staff-personnel-manager-2584721/",
+"t": "recruitment, hiring, selection, candidate, business, human-resource, employment,"
+},
+"L16-42": {
+"f": "L16-42-89f1abbf.webp",
+"a": "qimono",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/doors-choices-choose-open-decision-1767563/",
+"t": "door, choice, decision, opportunity, option, doorway, entrance, selection, chall"
+},
+"L16-43": {
+"f": "L16-43-ab87f853.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/wow-enthusiasm-applause-be-amazed-3569893/",
+"t": "wow, enthusiasm, applause, be amazed, ecstasy, delight, fascination, pleasure, f"
+},
+"L16-44": {
+"f": "L16-44-e17b4f22.webp",
+"a": "panqi",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/girlfriend-photos-youth-small-fresh-680286/",
+"t": "friend, friendship, woman, female, portrait, outdoor, grass, cover-face, shy, pl"
+},
+"L17-01": {
+"f": "L17-01-cc7c2a0d.webp",
+"a": "fotografierende",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/write-notebook-pen-hand-paper-4491416/",
+"t": "write, notebook, pen, hand, paper, phone wallpaper, notes, aesthetic wallpaper, "
+},
+"L17-02": {
+"f": "L17-02-38fd4d0d.webp",
+"a": "Tama66",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/automobile-car-junkyard-scrap-metal-3368094/",
+"t": "car, vintage, classic, rusty, abandoned, wreck, junkyard, forest, woodland, moss"
+},
 "L17-03": {
 "f": "L17-03-68d65b1b.webp",
 "a": "HOerwin56",
@@ -3479,6 +5615,54 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/key-keychain-key-pocket-house-keys-3358794/",
 "t": "key, keyring, pouch, wallet, zipper, house-key, metal, leather, blue, rock, ston"
+},
+"L17-04": {
+"f": "L17-04-2fa3d4e5.webp",
+"a": "nosheep",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/cash-register-drawer-cash-register-1885558/",
+"t": "cash-register, cash-drawer, money, currency, banknote, coin, dollar, cent, payme"
+},
+"L17-05": {
+"f": "L17-05-493acdb5.webp",
+"a": "CyberpunkLibrarian",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sign-signage-returns-library-735075/",
+"t": "sign, signage, returns, library, public library, brick, building, interior, info"
+},
+"L17-06": {
+"f": "L17-06-c3ef462e.webp",
+"a": "Chuotanhls",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-model-vietnam-langson-cute-9320647/",
+"t": "woman, model, vietnam, nature, langson, cute, sunny, female, sunset, portrait"
+},
+"L17-07": {
+"f": "L17-07-8c091930.webp",
+"a": "dimitrisvetsikas1969",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/door-window-wooden-blue-entrance-2096367/",
+"t": "blue, door, window, shutter, facade, wall, white, wooden, entrance, architecture"
+},
+"L17-08": {
+"f": "L17-08-c4d37fa0.webp",
+"a": "pen_ash",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/backpack-camera-bag-photographer-3784981/",
+"t": "backpack, camera bag, photographer, gray camera, camera bag, camera bag, camera "
+},
+"L17-09": {
+"f": "L17-09-921c3749.webp",
+"a": "blickpixel",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pink-gifts-boxes-presents-553149/",
+"t": "gift, gift-box, present, ribbon, bow, wrapped, packaging, box, celebration, birt"
 },
 "L17-10": {
 "f": "L17-10-15c0fa6d.webp",
@@ -3503,6 +5687,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/merry-christmas-boarding-pass-travel-5219496/",
 "t": "merry christmas, boarding pass, travel, airport, luggage, flight, plane, tourism"
+},
+"L17-13": {
+"f": "L17-13-6a6d4951.webp",
+"a": "GrownDiamond",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/diamond-precious-stone-5411447/",
+"t": "diamond, precious, stone, lab-grown diamond, lab created diamonds, man-made diam"
+},
+"L17-14": {
+"f": "L17-14-f8a80c1f.webp",
+"a": "congerdesign",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/teddy-teddy-bear-association-ill-562960/",
+"t": "teddybear, plush-toy, stuffed-animal, bandage, injury, sick, recovery, get-well,"
 },
 "L17-15": {
 "f": "L17-15-90787602.webp",
@@ -3560,6 +5760,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/jocke66/6802882674/",
 "t": "Untitled"
 },
+"L17-22": {
+"f": "L17-22-70e95803.webp",
+"a": "pen_ash",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/snow-monkey-monkey-onsen-hot-10115451/",
+"t": "snow monkey, monkey, onsen, hot, jigokudani snow monkey park, jigokudani, spa, s"
+},
 "L17-23": {
 "f": "L17-23-83a5f5f2.webp",
 "a": "HOCKULUS",
@@ -3575,6 +5783,54 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/health-card-health-wallet-491714/",
 "t": "health-insurance-card, health-insurance, insurance-card, card, chip-card, wallet"
+},
+"L17-25": {
+"f": "L17-25-9780e6d3.webp",
+"a": "192635",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/leg-dresses-underwear-nostalgia-362781/",
+"t": "bloomer, underwear, lingerie, vintage, retro, antique, laundry, clothesline, was"
+},
+"L17-26": {
+"f": "L17-26-546ff25d.webp",
+"a": "Basti93",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/meeting-calendar-saturday-weekend-273857/",
+"t": "calendar, date, day, schedule, planner, agenda, appointment, deadline, reminder,"
+},
+"L17-27": {
+"f": "L17-27-470daaa5.webp",
+"a": "robsonmelo",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/healthy-vitamins-apples-fruit-5146826/",
+"t": "healthy, vitamins, apples, fruit, fruit, fruit, fruit, fruit, fruit"
+},
+"L17-28": {
+"f": "L17-28-cc29a0c3.webp",
+"a": "webandi",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-annual-calendar-office-1255953/",
+"t": "calendar, yearly-calendar, planner, schedule, date, deadline, appointment, plann"
+},
+"L17-29": {
+"f": "L17-29-00c5ab53.webp",
+"a": "USA-Reiseblogger",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/conclusion-reason-final-end-5859031/",
+"t": "conclusion, reason, final, end, logical, final term, concept, recap, honor, word"
+},
+"L18-01": {
+"f": "L18-01-57617eaa.webp",
+"a": "marcelkessler",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/potter-pottery-vase-pot-art-craft-4682257/",
+"t": "potter, pottery, vase, pot, art, craft, ceramic, hub, rotate, design, potters, t"
 },
 "L18-02": {
 "f": "L18-02-9af261cb.webp",
@@ -3672,6 +5928,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/writing-writer-notes-pen-notebook-923882/",
 "t": "writing, handwriting, journal, notebook, pen, hand, woman, female, outdoor, gras"
 },
+"L18-14": {
+"f": "L18-14-ffd82bc7.webp",
+"a": "PeterpenPhoto",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/meeting-conference-teamwork-group-7564969/",
+"t": "meeting, conference, teamwork, group, host, presentation, company, employees, me"
+},
+"L18-15": {
+"f": "L18-15-753f9394.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/businesswoman-ceo-manager-454874/",
+"t": "chief executive officer, ceo, businesswoman, executive, manager, leadership, bus"
+},
 "L18-16": {
 "f": "L18-16-5d6f0512.webp",
 "a": "Ian McFegan",
@@ -3688,6 +5960,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/horse-stallion-equine-equestrian-6351668/",
 "t": "horse, black-horse, stallion, equine, gallop, running, meadow, grassland, pastur"
 },
+"L18-18": {
+"f": "L18-18-132d6815.webp",
+"a": "Khamkhor",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/girl-kid-attractive-student-3041391/",
+"t": "girl, child, student, female, thinking, worried, waiting, clock, wall-clock, pen"
+},
+"L18-19": {
+"f": "L09-20-1b2504bc.webp",
+"a": "cherylholt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pinky-swear-friendship-gesture-329329/",
+"t": "pinky-swear, pinky-promise, promise, friendship, gesture, hand, finger, hook, tr"
+},
 "L18-20": {
 "f": "L18-20-90059cd6.webp",
 "a": "Robynlou Kavanagh",
@@ -3703,6 +5991,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/man-elderly-man-blue-kimono-prayer-10283802/",
 "t": "man, elderly man, blue kimono, prayer, folded hands, traditional clothing, woode"
+},
+"L18-22": {
+"f": "L18-22-beb73181.webp",
+"a": "erwinbosman",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/young-man-business-suit-glasses-10490377/",
+"t": "business meeting, businessperson, conversation, interview, office, professional,"
 },
 "L18-23": {
 "f": "L07-16-c722adb6.webp",
@@ -3744,6 +6040,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/jwalsh_/2547917821",
 "t": "Vešeraj  express laundry  EUNEXT Beograd"
 },
+"L19-05": {
+"f": "L19-05-8a5f88fc.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/change-board-door-new-beginning-4056014/",
+"t": "change, board, door, new beginning, risk, sign, restart, renovation, innovation,"
+},
 "L19-06": {
 "f": "L19-06-c93577fe.webp",
 "a": "William Brawley",
@@ -3759,6 +6063,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/93889371@N07/20610418956",
 "t": "Young but Strong"
+},
+"L19-08": {
+"f": "L19-08-6ca52f35.webp",
+"a": "daha3131053",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/man-adult-young-break-corporate-7116367/",
+"t": "man, adult, young, break, corporate, asleep, business, analyst, workplace, perso"
 },
 "L19-09": {
 "f": "L19-09-3a836a81.webp",
@@ -3784,6 +6096,54 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/o_0/13621384755",
 "t": "Sumo tournament @ Yasukuni Shrine"
 },
+"L19-12": {
+"f": "L19-12-d2df0fcc.webp",
+"a": "Mojpe",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-blow-blowing-nose-blond-698964/",
+"t": "woman, female, adult, blonde, sick, illness, cold, flu, allergy, sneeze, nose, t"
+},
+"L19-13": {
+"f": "L19-13-859136d1.webp",
+"a": "blueMix",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/kid-finger-up-child-happy-iraq-677081/",
+"t": "child, boy, portrait, gesture, hand, finger, raised, pointing, one, smile, happy"
+},
+"L19-14": {
+"f": "L19-14-c854038e.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/board-school-task-hand-write-2470557/",
+"t": "chalkboard, blackboard, hand, chalk, writing, motivation, inspiration, encourage"
+},
+"L19-15": {
+"f": "L19-15-0fa4d887.webp",
+"a": "nattanan23",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/money-coin-investment-business-2724241/",
+"t": "money, coin, savings, investment, finance, growth, plant, seedling, jar, stack, "
+},
+"L19-16": {
+"f": "L19-16-911b669e.webp",
+"a": "RossMannYYC",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coming-soon-chalk-board-blackboard-2550190/",
+"t": "coming soon, chalkboard, blackboard, chalk, message, announcement, signboard, ba"
+},
+"L19-17": {
+"f": "L19-17-7d29412c.webp",
+"a": "Sophieja23",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-question-mark-person-decision-687560/",
+"t": "woman, question-mark, doubt, confusion, thinking, thoughtful, decision, choice, "
+},
 "L19-18": {
 "f": "L19-18-0c314ca5.webp",
 "a": "mosespreciado",
@@ -3799,6 +6159,30 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/matcha-powder-tea-matcha-whisk-6079526/",
 "t": "matcha, powder, tea, matcha whisk, chasen, chawan, tea jar, healthy, chashaku, t"
+},
+"L19-20": {
+"f": "L19-20-83d228ae.webp",
+"a": "ELG21",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/landscape-darling-clouds-moutains-5277704/",
+"t": "landscape, darling, nature, clouds, moutains, blue"
+},
+"L19-21": {
+"f": "L19-21-f8369a94.webp",
+"a": "sasint",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sunset-men-silhouettes-helping-1807524/",
+"t": "silhouette, sunset, sun, mountain, cliff, rock, climber, hiker, teamwork, suppor"
+},
+"L20-01": {
+"f": "L20-01-934c9983.webp",
+"a": "truthseeker08",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/begging-hands-poor-hope-charity-1922612/",
+"t": "hand, palm, cupped, open, gesture, begging, prayer, hope, help, support, charity"
 },
 "L20-02": {
 "f": "L20-02-8bd18743.webp",
@@ -3840,6 +6224,30 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/amani1306/3699844671",
 "t": "Membulatkan Mata"
 },
+"L20-07": {
+"f": "L20-07-b8025937.webp",
+"a": "stokpic",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/children-kids-school-little-boys-602977/",
+"t": "child, boy, student, school, portrait, face, classmate, education, childhood, sm"
+},
+"L20-08": {
+"f": "L20-08-8ba6e85d.webp",
+"a": "818376",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-portrait-model-smile-smiling-657753/",
+"t": "woman, portrait, smile, happy, female, adult, blonde, outdoor, closeup, face, na"
+},
+"L20-09": {
+"f": "L20-09-4a58ef76.webp",
+"a": "Leroy_Skalstad",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/portrait-child-male-looking-eyes-1601516/",
+"t": "portrait, boy, child, face, eye, gaze, looking, head-tilt, serious, thoughtful, "
+},
 "L20-10": {
 "f": "L20-10-ec13e087.webp",
 "a": "PDPics",
@@ -3864,6 +6272,14 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/codepo8/6643827281",
 "t": "IMG_20120105_092053"
 },
+"L20-13": {
+"f": "L20-13-607711ba.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/start-feet-road-challenge-courage-5699157/",
+"t": "start, feet, road, challenge, courage, dare, forward, start, start, start, start"
+},
 "L20-14": {
 "f": "L20-14-fc48ef4f.webp",
 "a": "MemoryCatcher",
@@ -3872,6 +6288,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/finish-end-completed-completion-1414156/",
 "t": "finish, end, completed, completion, finishing, stop, gray stop, finish, finish, "
 },
+"L20-15": {
+"f": "L03-02-f39347ff.webp",
+"a": "zhivko",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/hand-woman-female-man-touch-3035665/",
+"t": "hand, palm, finger, touch, reach, connection, support, help, care, gesture, huma"
+},
+"L20-16": {
+"f": "L20-16-7cdd5d8e.webp",
+"a": "beasternchen",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/compass-map-navigation-travel-8324516/",
+"t": "compass, map, navigation, travel, orientation, map of the world, earth, continen"
+},
 "L20-17": {
 "f": "L20-17-72cd3891.webp",
 "a": "תיכון הראל מבשרת ציון",
@@ -3879,6 +6311,46 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/tichonharel/5153296729",
 "t": "נבחרת כדורסל בנים - תמונה קבוצתית - נובמבר 2010"
+},
+"L20-18": {
+"f": "L20-18-5e46a899.webp",
+"a": "AdinaVoicu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/goose-friendliness-friend-joy-love-1339261/",
+"t": "friendship, friend, group, togetherness, happy, smile, hug, outdoor, nature, par"
+},
+"L20-19": {
+"f": "L20-19-f2538d36.webp",
+"a": "anaterate",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/night-mountain-men-moon-stars-5483690/",
+"t": "night, nature, mountain, men, moon, stars, silhouette, digital art, mountain pea"
+},
+"L20-20": {
+"f": "L20-20-dfa19f6f.webp",
+"a": "RyanMcGuire",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/suit-business-man-banana-business-673697/",
+"t": "banana, suit, businessman, man, portrait, comedy, humor, funny, gesture, pointin"
+},
+"L20-21": {
+"f": "L20-21-6f7cbaac.webp",
+"a": "StartupStockPhotos",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/entrepreneur-start-up-man-planning-593358/",
+"t": "man, writing, notebook, notepad, planning, business, office, freelancer, entrepr"
+},
+"L20-22": {
+"f": "L20-22-6716e3a7.webp",
+"a": "sasint",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/happy-valentines-day-couple-1807617/",
+"t": "couple, restaurant, date, dinner, romance, relationship, cheers, wine, food, mea"
 },
 "L21-01": {
 "f": "L21-01-952835c7.webp",
@@ -3904,6 +6376,54 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/trophy-award-winner-prize-cup-2754166/",
 "t": "trophy, cup, award, winner, prize, victory, achievement, success, champion, gold"
 },
+"L21-04": {
+"f": "L21-04-1c5a47f4.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/board-game-checkmate-chess-1846400/",
+"t": "chess, checkmate, king, pawn, board-game, strategy, tactic, competition, challen"
+},
+"L21-05": {
+"f": "L21-05-4346f115.webp",
+"a": "TiBine",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/tool-workbench-hammer-pliers-384740/",
+"t": "tool, workbench, hammer, plier, screwdriver, repair, diy, craft, workshop, metal"
+},
+"L21-06": {
+"f": "L21-06-14e15763.webp",
+"a": "khoinguyenfoto",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/garbage-landfill-truck-dump-truck-5400780/",
+"t": "garbage, landfill, truck, dump truck, humans, people, disposal, junk, litter, pi"
+},
+"L21-07": {
+"f": "L21-07-bb07f054.webp",
+"a": "sverneophx",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/out-of-order-not-in-service-order-453116/",
+"t": "not-in-service, sign, notice, warning, closed, shutdown, maintenance, out-of-ord"
+},
+"L21-08": {
+"f": "L21-08-b58c6ea0.webp",
+"a": "viarami",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/great-wall-of-china-beijing-china-5483516/",
+"t": "great wall of china, beijing, china, asia, chinese, travel, adventure, visit, de"
+},
+"L21-09": {
+"f": "L21-09-392ea735.webp",
+"a": "MarreKrisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/parliament-parliament-house-317085/",
+"t": "parliament, parliament-house, plenary-hall, legislature, government, politics, d"
+},
 "L21-10": {
 "f": "L21-10-8c8f07b6.webp",
 "a": "Rizwan Sagar 03458650886",
@@ -3928,6 +6448,30 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/audience-soccer-stadium-1866738/",
 "t": "stadium, football, soccer, arena, crowd, spectator, audience, bleacher, grandsta"
 },
+"L21-13": {
+"f": "L21-13-5963ba51.webp",
+"a": "pedroserapio",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/employee-restaurant-shanghai-1118183/",
+"t": "waitress, server, restaurant, cafe, worker, staff, uniform, apron, female, woman"
+},
+"L21-14": {
+"f": "L21-14-9fb76428.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/finger-feedback-report-back-3653375/",
+"t": "finger, feedback, report back, mac wallpaper, write a review, 4k wallpaper, ball"
+},
+"L21-15": {
+"f": "L21-15-3454b28e.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/happy-holidays-women-talking-laugh-2567915/",
+"t": "friend, woman, group, laugh, smile, conversation, outdoor, casual, togetherness,"
+},
 "L21-16": {
 "f": "L21-16-5eabe034.webp",
 "a": "xegxef",
@@ -3935,6 +6479,46 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/tokyo-streets-traffic-cars-rain-5772125/",
 "t": "tokyo, nature, streets, traffic, cars, rain, rainy, city, buildings, road, archi"
+},
+"L21-17": {
+"f": "L21-17-885c8b7d.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coffee-cup-drink-glass-magazine-1869772/",
+"t": "coffee, espresso, cup, saucer, beverage, drink, cafe, breakfast, morning, newspa"
+},
+"L21-18": {
+"f": "L21-18-0bc46634.webp",
+"a": "MolnarSzabolcsErdely",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/game-dice-roll-the-dice-board-game-7634718/",
+"t": "game, dice, roll the dice, board game, luck, play, gambling, cubes, black and wh"
+},
+"L21-19": {
+"f": "L21-19-cbf2c5f7.webp",
+"a": "26089",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/goal-target-arrow-center-755802/",
+"t": "goal, target, arrow, center, direct hit, archery, disc, shoot, career, meet, bow"
+},
+"L21-20": {
+"f": "L21-20-e76a30f1.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-presentation-poster-really-3271589/",
+"t": "woman, sign, poster, placard, question, question-mark, really, doubt, skepticism"
+},
+"L21-21": {
+"f": "L21-21-08a7308b.webp",
+"a": "taka0043",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/japan-festival-tradition-67106/",
+"t": "japan, festival, matsuri, float, parade, tradition, cultural, decoration, lanter"
 },
 "L21-22": {
 "f": "L21-22-369a1c68.webp",
@@ -3944,6 +6528,22 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/86530412@N02/7961186164",
 "t": "3D Metal Gears"
 },
+"L21-23": {
+"f": "L21-23-9cf03c5a.webp",
+"a": "RosZie",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/termination-dismissal-released-7386581/",
+"t": "termination, dismissal, released, suspension, reduction, unemployed, job loss, f"
+},
+"L21-24": {
+"f": "L21-24-76c23cba.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/important-rubber-stamp-imprint-2508599/",
+"t": "important, warning, attention, alert, caution, sign, symbol, exclamation, notice"
+},
 "L21-25": {
 "f": "L21-25-40e3f54b.webp",
 "a": "u_m643jm1yhc",
@@ -3952,6 +6552,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/woman-english-flag-student-8634498/",
 "t": "woman, english flag, student, confident, female, positive, proud, success, succe"
 },
+"L21-26": {
+"f": "L21-26-6ed6cb29.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/truth-lie-street-sign-contrast-257160/",
+"t": "truth, lie, sign, street-sign, direction, choice, decision, opposite, contrast, "
+},
+"L21-27": {
+"f": "L21-27-f5c5670b.webp",
+"a": "Schwerdhoefer",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/pinocchio-nose-lying-nose-long-lie-2917652/",
+"t": "pinocchio, nose, long-nose, lie, lying, fairy-tale, puppet, wooden, doll, figure"
+},
 "L21-28": {
 "f": "L21-28-7d3498c6.webp",
 "a": "David",
@@ -3959,6 +6575,22 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/4lkna/6212736114",
 "t": "Aston Martin V12 Vantage"
+},
+"L21-29": {
+"f": "L21-29-31fa41be.webp",
+"a": "reverent",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/supermarket-shelves-shopping-507295/",
+"t": "supermarket, aisle, shelf, retail, grocery, store, shopping, interior, merchandi"
+},
+"L21-30": {
+"f": "L21-30-4b7c8a84.webp",
+"a": "This_is_Engineering",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/engineer-engineering-broadcast-4922434/",
+"t": "engineer, engineering, broadcast, broadcast engineer, studio, tv, tv studio, tec"
 },
 "L21-31": {
 "f": "L21-31-45062a12.webp",
@@ -3984,6 +6616,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/plans-design-web-design-designer-1867745/",
 "t": "wireframe, mockup, ui, ux, web-design, prototype, notebook, sketch, planning, la"
 },
+"L21-34": {
+"f": "L21-34-7ef82c91.webp",
+"a": "ddimitrova",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/baby-girl-sleep-sleeping-asleep-1151351/",
+"t": "sleeping, child, girl, bed, pillow, blanket, nap, rest, dream, peaceful, cozy, b"
+},
+"L21-35": {
+"f": "L21-35-f592465a.webp",
+"a": "jarmoluk",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/strategy-chess-board-game-1080527/",
+"t": "chess, chessboard, board-game, chess-piece, king, strategy, tactic, move, player"
+},
 "L21-36": {
 "f": "L21-36-ff8c8870.webp",
 "a": "WikiImages",
@@ -3999,6 +6647,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/full-moon-night-sky-luna-moon-1869760/",
 "t": "moon, full-moon, lunar, satellite, astronomy, space, night, sky, night-sky, crat"
+},
+"L21-38": {
+"f": "L21-38-2aafba6f.webp",
+"a": "shixugang",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coffee-milk-coffee-beans-563800/",
+"t": "coffee, milk, coffee-bean, coffee-cup, cup, creamer, pouring, latte, espresso, c"
+},
+"L21-39": {
+"f": "L21-39-37b672b0.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/people-girls-women-students-2557396/",
+"t": "student, study, group, teamwork, brainstorming, meeting, discussion, education, "
 },
 "L22-01": {
 "f": "L22-01-a9f80538.webp",
@@ -4071,6 +6735,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/cap-straw-hat-summer-grain-spike-7278216/",
 "t": "cap, straw hat, summer, grain, spike, summer hat, summer feeling, nature, cap, s"
+},
+"L22-10": {
+"f": "L22-10-201ed93d.webp",
+"a": "topeasokere",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/glasses-eye-glasses-frame-wooden-5486967/",
+"t": "glasses, eye glasses, frame, wooden, texture, brown, vintage, old, retro, design"
 },
 "L22-11": {
 "f": "L22-11-f1fcf42e.webp",
@@ -4152,6 +6824,46 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/robot-technology-modern-white-2587571/",
 "t": "robot, humanoid, android, service-robot, assistant, technology, automation, arti"
 },
+"L22-21": {
+"f": "L21-15-3454b28e.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/happy-holidays-women-talking-laugh-2567915/",
+"t": "friend, woman, group, laugh, smile, conversation, outdoor, casual, togetherness,"
+},
+"L22-22": {
+"f": "L22-22-d6556a4d.webp",
+"a": "Ralf1403",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/calendar-meeting-planning-10045176/",
+"t": "calendar, meeting, planning, scheduling, time management, tasks, agenda, schedul"
+},
+"L22-23": {
+"f": "L22-23-c4a0bf0b.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/woman-jogging-running-exercise-2592247/",
+"t": "woman, runner, jogging, exercise, fitness, workout, outdoor, forest, sunlight, e"
+},
+"L22-24": {
+"f": "L22-24-aa0a697a.webp",
+"a": "olkbp",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/working-female-work-desk-office-791849/",
+"t": "businesswoman, office, desk, workspace, planning, thinking, notebook, clipboard,"
+},
+"L23-01": {
+"f": "L23-01-fc4405c5.webp",
+"a": "terimakasih0",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/ask-sign-design-creative-2341784/",
+"t": "ask, sign, neon, shop, storefront, street, urban, brick, building, lamp, hanging"
+},
 "L23-02": {
 "f": "L23-02-d9a92717.webp",
 "a": "Alan Levine",
@@ -4167,6 +6879,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/tug-of-war-game-rope-pulling-people-6314508/",
 "t": "tug-of-war, rope, team, competition, outdoor, sport, teamwork, strength, effort,"
+},
+"L23-04": {
+"f": "L23-04-de9c05c2.webp",
+"a": "geralt",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/change-new-beginning-risk-road-3256330/",
+"t": "change, time-for-change, sign, street-sign, message, motivation, transformation,"
 },
 "L23-05": {
 "f": "L23-05-e2f76773.webp",
@@ -4296,6 +7016,30 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/city-buildings-bridge-river-5677823/",
 "t": "city, buildings, bridge, river, cityscape, skyline, skyscrapers, high-rise, high"
 },
+"L23-21": {
+"f": "L23-21-d73240ca.webp",
+"a": "stux",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/coins-currency-euros-money-wealth-400286/",
+"t": "euro, coin, currency, money, cash, finance, metal, collection, numismatic, europ"
+},
+"L23-22": {
+"f": "L23-22-6600bae0.webp",
+"a": "susan-lu4esm",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/clock-time-hour-background-watches-4903265/",
+"t": "clock, time, wallpaper hd, hd wallpaper, hour, 4k wallpaper 1920x1080, full hd w"
+},
+"L23-23": {
+"f": "L23-23-ce0ef0e9.webp",
+"a": "Ajale",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/win-cup-competition-the-place-1474988/",
+"t": "trophy, award, cup, prize, winner, victory, competition, championship, sport, ra"
+},
 "L24-01": {
 "f": "L07-04-91adfd93.webp",
 "a": "ailecon",
@@ -4303,6 +7047,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/gift-present-concept-surprise-8041487/",
 "t": "gift, present, concept, surprise, celebration, tradition"
+},
+"L24-02": {
+"f": "L24-02-bd65a327.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/family-holding-hands-parents-child-1866868/",
+"t": "family, parent, child, daughter, girl, hand-in-hand, togetherness, parenthood, l"
+},
+"L24-03": {
+"f": "L24-03-41ea540d.webp",
+"a": "HuyNgan",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/girls-books-laughs-young-cute-5845644/",
+"t": "girls, books, laughs, young, cute, room, cheerful, smiling, playful, happy, port"
 },
 "L24-04": {
 "f": "L24-04-d7d7466d.webp",
@@ -4376,6 +7136,30 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/sakura-mochi-japanese-sweets-pink-2110491/",
 "t": "sakuramochi, wagashi, japanese-sweet, dessert, pink, cherry-blossom, sakura, lea"
 },
+"L24-13": {
+"f": "L24-13-b71b2ffc.webp",
+"a": "422737",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/puzzle-delimitation-exact-fit-654962/",
+"t": "puzzle, jigsaw, piece, interlocking, connection, fit, pattern, background, white"
+},
+"L24-14": {
+"f": "L24-14-23d61817.webp",
+"a": "Foundry",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/merry-christmas-knit-sew-craft-869221/",
+"t": "knitting, needle, yarn, wool, handmade, craft, hobby, textile, fabric, stitch, k"
+},
+"L24-15": {
+"f": "L24-15-9477ae81.webp",
+"a": "StockSnap",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/red-pink-mathematics-education-2570736/",
+"t": "math, mathematics, equation, addition, plus, equal, arithmetic, counting, learni"
+},
 "L24-16": {
 "f": "L24-16-5a80341c.webp",
 "a": "jarmoluk",
@@ -4400,6 +7184,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/to-read-aloud-grandmother-grandchild-813666/",
 "t": "grandmother, grandchild, child, boy, family, reading, read-aloud, book, picture-"
 },
+"L25-01": {
+"f": "L25-01-97c6feeb.webp",
+"a": "Pexels",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/concept-man-papers-person-plan-1868728/",
+"t": "man, back-view, whiteboard, brainstorming, planning, research, strategy, project"
+},
 "L25-02": {
 "f": "L25-02-e31ae87a.webp",
 "a": "jlaatz",
@@ -4407,6 +7199,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/advertisement-airport-departures-2462858/",
 "t": "airport, departure, arrivals, flight, flightboard, timetable, display, informati"
+},
+"L25-03": {
+"f": "L25-03-a5778b2c.webp",
+"a": "ColiN00B",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/water-glass-optimist-pessimist-4815298/",
+"t": "water, glass, optimist, pessimist, half, full, empty, imbalance, pure, clean, cl"
 },
 "L25-04": {
 "f": "L25-04-124de256.webp",
@@ -4424,6 +7224,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/rice-field-paddy-field-agriculture-7890204/",
 "t": "rice field, paddy field, agriculture, farming, farm, nature, green, rice field, "
 },
+"L25-06": {
+"f": "L25-06-1e471570.webp",
+"a": "Maxpinsoo",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/thailand-flag-symbol-car-builing-3815292/",
+"t": "thailand, flag, car wallpapers, symbol, car, builing"
+},
 "L25-07": {
 "f": "L22-17-8de4d6cd.webp",
 "a": "Michele Federico",
@@ -4432,6 +7240,46 @@ export const PHOTOS = {
 "u": "https://www.flickr.com/photos/cinemich/6057038276",
 "t": "Finali Volley 2011 - 51"
 },
+"L25-08": {
+"f": "L25-08-ac1b82ac.webp",
+"a": "Tumisu",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/sun-open-door-sunlight-light-5640543/",
+"t": "sun, open, door, sunlight, light, freedom, spirituality, symbol, escape, liberty"
+},
+"L25-09": {
+"f": "L25-09-4a848b1a.webp",
+"a": "Maklay62",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/money-dollars-success-business-1428594/",
+"t": "money, cash, dollar, banknote, hundred-dollar-bill, currency, wealth, finance, i"
+},
+"L25-10": {
+"f": "L25-10-93b64a89.webp",
+"a": "AshirvadPackers",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/moving-apartment-packing-8252172/",
+"t": "moving, apartment, packing, packers and movers, kankarbagh, india, moving, movin"
+},
+"L25-11": {
+"f": "L25-11-b332c5f6.webp",
+"a": "qimono",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/child-crossroad-kid-choice-1721906/",
+"t": "child, boy, maze, labyrinth, crossroad, path, choice, decision, direction, confu"
+},
+"L25-12": {
+"f": "L25-12-349811d5.webp",
+"a": "Barta4",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/money-cash-dollars-finance-7881948/",
+"t": "money, cash, dollars, finance, greenback, usd, bank, bank notes, money, money, m"
+},
 "L25-13": {
 "f": "L25-13-bfd5d0c2.webp",
 "a": "Alexas_Fotos",
@@ -4439,6 +7287,22 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/thank-you-feedback-letters-5077738/",
 "t": "thank you, feedback, letters, greeting card, date of birth, gratitude, word, wri"
+},
+"L25-14": {
+"f": "L25-14-3018c78a.webp",
+"a": "erwinbosman",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/elderly-man-10597757/",
+"t": "older man, senior, portrait, thoughtful, contemplation, hand on chin, gray beard"
+},
+"L25-15": {
+"f": "L25-15-8f23da67.webp",
+"a": "PDPics",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/definition-word-dictionary-text-390785/",
+"t": "definition, dictionary, entry, word, text, page, book, paper, language, vocabula"
 },
 "L25-16": {
 "f": "L25-16-2726f72b.webp",
@@ -4583,6 +7447,14 @@ export const PHOTOS = {
 "lu": "https://creativecommons.org/licenses/by/2.0/",
 "u": "https://www.flickr.com/photos/jkfjellestad/8063839208",
 "t": "Alarm clock"
+},
+"S04-02": {
+"f": "L04-08-6d969ee3.webp",
+"a": "JamesQube",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/bank-money-shares-save-up-capital-2907728/",
+"t": "bank, facade, architecture, historic, classical, building, column, relief, sculp"
 },
 "S04-03": {
 "f": "L04-05-7662341e.webp",
@@ -4840,6 +7712,22 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/alarm-clock-2175382/",
 "t": "alarm-clock, clock, time, watch, vintage, retro, antique, old, rusty, metal, whi"
 },
+"S09-05": {
+"f": "L05-03-21941e11.webp",
+"a": "ptrabattoni",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/dublin-home-house-ireland-europe-4955342/",
+"t": "dublin, home, house, ireland, europe, architecture, building, bricks, door, whit"
+},
+"S09-06": {
+"f": "L09-17-761a3d0d.webp",
+"a": "UniBay",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/lamp-light-japan-white-light-950010/",
+"t": "japanese-lantern, lantern, paper-lantern, hanging, glowing, illumination, restau"
+},
 "S10-01": {
 "f": "S10-01-4446abfd.webp",
 "a": "lil_foot_",
@@ -4863,6 +7751,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/finnish-lapphund-dog-puppy-lapphund-8355620/",
 "t": "finnish lapphund, dog, nature, puppy, lapphund, pet, animal, young dog, domestic"
+},
+"S10-04": {
+"f": "L04-08-6d969ee3.webp",
+"a": "JamesQube",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/bank-money-shares-save-up-capital-2907728/",
+"t": "bank, facade, architecture, historic, classical, building, column, relief, sculp"
 },
 "S10-05": {
 "f": "L10-19-801dd20a.webp",
@@ -5360,6 +8256,14 @@ export const PHOTOS = {
 "u": "https://pixabay.com/photos/puddle-water-rain-splash-2584378/",
 "t": "rain, raindrop, ripple, water, puddle, splash, wet, surface, reflection, circula"
 },
+"S21-02": {
+"f": "L21-29-31fa41be.webp",
+"a": "reverent",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/supermarket-shelves-shopping-507295/",
+"t": "supermarket, aisle, shelf, retail, grocery, store, shopping, interior, merchandi"
+},
 "S21-03": {
 "f": "L04-28-46e4eb1f.webp",
 "a": "vidhyarthidarpan",
@@ -5367,6 +8271,14 @@ export const PHOTOS = {
 "lu": "https://pixabay.com/service/license-summary/",
 "u": "https://pixabay.com/photos/education-learning-engineering-4796952/",
 "t": "education, learning, engineering, study, knowledge, college, university, books, "
+},
+"S21-04": {
+"f": "L21-18-0bc46634.webp",
+"a": "MolnarSzabolcsErdely",
+"l": "Pixabay Content License",
+"lu": "https://pixabay.com/service/license-summary/",
+"u": "https://pixabay.com/photos/game-dice-roll-the-dice-board-game-7634718/",
+"t": "game, dice, roll the dice, board game, luck, play, gambling, cubes, black and wh"
 },
 "S21-05": {
 "f": "L21-16-5eabe034.webp",

@@ -46,7 +46,7 @@ export default {
           h('div', { class: 'center' },
             h('button', { class: 'btn listen-btn', onclick: () => speak(v.kana) }, '🔊'),
             h('div', { class: 'row center' },
-              h('button', { class: 'btn ghost', onclick: () => speak(v.kana, 0.6) }, '🐢 Nghe chậm'))),
+              h('button', { class: 'btn ghost', onclick: () => speak(v.kana, 'slow') }, '🐢 Nghe chậm'))),
           reveal, grid);
         setTimeout(() => speak(v.kana), 250);
       }
