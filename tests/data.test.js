@@ -150,18 +150,27 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
 }
 
 
-// Mọi hình minh hoạ đều có file ảnh
+// Ảnh chụp thật: đủ file, đủ thông tin tác giả/giấy phép, mã hợp lệ
 {
   const { existsSync } = await import('node:fs');
-  const { EMOJI, SENT_EMOJI } = await import('../data/emoji.js');
-  const { LESSON_SCENE } = await import('../js/art.js').catch(() => ({ LESSON_SCENE: null }));
-  const { picSrc, picList } = await import('../js/pic.js').catch(() => ({}));
-  check('mọi hình có file ảnh', () => {
-    const all = [...Object.values(EMOJI), ...Object.values(SENT_EMOJI), ...Object.values(LESSON_SCENE || {})];
-    for (const v of all) for (const g of picList(v)) assert.ok(existsSync(new URL('../' + picSrc(g), import.meta.url)), `thiếu ảnh ${g} (${picSrc(g)})`);
+  const { PHOTOS } = await import('../data/photos.js');
+  check('ảnh: có file, tác giả, giấy phép tự do, link gốc', () => {
+    for (const [k, p] of Object.entries(PHOTOS)) {
+      assert.ok(existsSync(new URL('../img/ph/' + p.f, import.meta.url)), `thiếu file ${p.f}`);
+      assert.ok(p.a && p.u && /^https:\/\/(www\.flickr\.com|commons\.wikimedia\.org)\//.test(p.u), `${k} thiếu tác giả/link`);
+      assert.ok(/^https:\/\/creativecommons\.org\/|^$/.test(p.lu || ''), `${k} link giấy phép`);
+      assert.ok(/CC0|Public domain|PD|CC BY/i.test(p.l) && !/NC|ND/.test(p.l), `${k} giấy phép ${p.l}`);
+    }
   });
-  check('25 bài có tranh tình huống', () => assert.equal(Object.keys(LESSON_SCENE).length, 25));
-  check('mã câu có hình đều tồn tại', () => { for (const k of Object.keys(SENT_EMOJI)) assert.ok(SENTENCES.some(s => s.id === k), k); });
+  {
+    const { readFileSync } = await import('node:fs');
+    const list = JSON.parse(readFileSync(new URL('../img/ph/list.json', import.meta.url), 'utf8'));
+    const used = [...new Set(Object.values(PHOTOS).map(p => p.f))].sort();
+    check('ảnh: list.json đủ file để tải offline', () => assert.deepEqual([...list].sort(), used));
+  }
+  check('ảnh: mã từ/câu/bài tồn tại', () => {
+    for (const k of Object.keys(PHOTOS)) assert.ok(VOCAB_BY_ID[k] || SENTENCES.some(s => s.id === k) || /^B(0[1-9]|1\d|2[0-5])$/.test(k), k);
+  });
 }
 
 

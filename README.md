@@ -25,7 +25,7 @@ Ngoài ra: mục **Học** (lộ trình từng bài, bảng chữ cái có phát
 
 Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5 bước, đi lần lượt hoặc nhảy bước tuỳ ý:
 
-1. 🃏 **Từ vựng**: thẻ lật (chạm để lật, vuốt phải "Đã nhớ" / trái "Chưa nhớ", đồng bộ với Flashcard SRS) hoặc xem danh sách. Từ cụ thể có emoji minh hoạ.
+1. 🃏 **Từ vựng**: thẻ lật (chạm để lật, vuốt phải "Đã nhớ" / trái "Chưa nhớ", đồng bộ với Flashcard SRS) hoặc xem danh sách. Từ cụ thể có ảnh chụp thật minh hoạ.
 2. 📐 **Ngữ pháp**: mỗi mẫu câu có một câu hỏi nhanh (chọn trợ từ, xếp lại câu ví dụ).
 3. 💬 **Câu mẫu**: chạm thẻ để nghe và xem nghĩa.
 4. ✅ **Kiểm tra**: 8 câu. Đúng ≥4 câu là qua bước, chấm ⭐ (≥4), ⭐⭐ (≥6), ⭐⭐⭐ (8/8).
@@ -33,7 +33,7 @@ Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5
 
 Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mục tiêu XP mỗi ngày, huy hiệu (hoàn thành bài, chuỗi ngày, XP, số từ đã thuộc…) và pháo giấy khi xong bài (tắt nếu máy bật "Giảm chuyển động"). XP, huy hiệu và tiến độ bài nằm trong file sao lưu.
 
-**Hình minh hoạ:** dùng bộ [Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji) của Microsoft (giấy phép MIT, xem `img/fx/LICENSE`), chuyển sẵn sang WebP 160px (`img/fx/`, khoảng 2,5 MB), nên iPhone và Android hiển thị giống nhau. Hình đã được rà theo nghĩa từng từ; từ trừu tượng (trợ từ, phó từ, từ chỉ thời gian…) để trống thay vì gán hình gượng. Hình câu mẫu chọn tay theo nghĩa cả câu. Cờ Nhật, Việt Nam, Anh vẽ riêng bằng SVG vì bộ Fluent không có cờ. Tranh tình huống đầu mỗi bài ghép 3 hình theo bối cảnh hội thoại (`js/art.js`). Ảnh được lưu sẵn ở nền để học offline vẫn có hình. Sửa hình của từ: `data/emoji.js` (theo mã từ, nhiều hình cách nhau bằng dấu cách); cần thêm hình mới thì tải từ bộ Fluent, đổi tên theo mã Unicode (vd. `1f34e.webp`) và thêm vào `img/fx/list.json`.
+**Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Phần lớn lấy từ bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0), một số từ Wikimedia Commons. Ảnh được chọn tay theo nghĩa từng từ, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 7 MB). Từ trừu tượng (trợ từ, phó từ, số đếm, ngày tháng…) để trống thay vì gán ảnh gượng. Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
 
 ## Lưu lịch sử
 
@@ -85,8 +85,8 @@ js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
 js/art.js          # tranh tình huống đầu bài (ghép hình)
 js/pic.js          # hiển thị hình minh hoạ
 js/reading.js      # đổi câu nghe được (chữ Hán, số) về kana để chấm nói
-data/emoji.js      # hình cho từng từ vựng và câu mẫu
-img/fx/            # ảnh Fluent Emoji 3D (MIT) + cờ SVG
+data/photos.js     # ảnh cho từng từ/câu/bài: file, tác giả, giấy phép, link gốc
+img/ph/            # ảnh chụp thật (WebP) + list.json để tải offline
 js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs
