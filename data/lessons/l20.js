@@ -24,6 +24,11 @@ export default {
 ～けど||~ nhưng (thân mật của が)|x
 おなかがいっぱいです||(tôi) no rồi|x|onaka ga ippai desu
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+よかったら||nếu anh/chị thích thì|x|yokattara
+いろいろ||nhiều thứ|x|iroiro
+`,
   grammar: [
     { p: 'Thể lịch sự ↔ thể thông thường (động từ)', vi: 'いきます→いく, いきません→いかない, いきました→いった, いきませんでした→いかなかった.', ex: 'あした どこ へ いく?', exVi: 'Mai cậu đi đâu?' },
     { p: 'Tính từ / danh từ thể thông thường', vi: 'Aい: たかい / たかくない / たかかった. Aな・N: ひまだ / ひまじゃない / ひまだった.', ex: 'きょう は ひま だ', exVi: 'Hôm nay tớ rảnh.' },

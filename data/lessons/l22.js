@@ -26,15 +26,26 @@ export default {
 よく||thường, hay (tần suất)|x
 えーと||ừ, à (khi đang nghĩ)|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+おさがしですか|お探しですか|Anh/chị tìm ~ à?|x|osagashi desu ka
+では||Thế, vậy (nhé)|x|dewa
+こちら||đây, cái này (lịch sự của これ)|x|kochira
+やちん|家賃|tiền thuê nhà|x|yachin
+ダイニングキッチン||bếp kèm phòng ăn|x|dainingu kicchin
+わしつ|和室|phòng kiểu Nhật|x|washitsu
+おしいれ|押し入れ|tủ để chăn đệm trong phòng kiểu Nhật|x|oshiire
+ふとん|布団|chăn, đệm kiểu Nhật|x|futon
+`,
   grammar: [
     { p: '[thể thông thường] + N', vi: 'Mệnh đề đứng TRƯỚC danh từ để bổ nghĩa (ngược với tiếng Việt).', ex: 'これ は わたし が とった しゃしん です', exVi: 'Đây là bức ảnh tôi đã chụp.' },
-    { p: 'Chủ ngữ trong mệnh đề dùng が', vi: 'Trong mệnh đề bổ nghĩa, chủ ngữ đi với が (không dùng は).', ex: 'ハンさん が うまれた ところ', exVi: 'Nơi Hân sinh ra' },
+    { p: 'Chủ ngữ trong mệnh đề dùng が', vi: 'Trong mệnh đề bổ nghĩa, chủ ngữ đi với が (không dùng は).', ex: 'ミラーさん が うまれた ところ', exVi: 'Nơi anh Miller sinh ra' },
     { p: 'V(từ điển) じかん / やくそく / ようじ', vi: 'Thời gian / lời hẹn / việc để làm gì.', ex: 'あさごはん を たべる じかん が ありません', exVi: 'Tôi không có thời gian ăn sáng.' },
   ],
   sentences: `
 これ は わたし が とった しゃしん です|Đây là bức ảnh tôi đã chụp.
 めがね を かけて いる ひと は だれ です か|Người đang đeo kính là ai?
-ハンさん が うまれた ところ は ハノイ です|Nơi Hân sinh ra là Hà Nội.
+ミラーさん が うまれた ところ は ニューヨーク です|Nơi anh Miller sinh ra là New York.
 わたし は あさごはん を たべる じかん が ありません|Tôi không có thời gian ăn sáng.
 ぼうし を かぶって いる ひと は わたし の あに です|Người đang đội mũ là anh trai tôi.
 きのう かった セーター は あたたかい です|Chiếc áo len hôm qua tôi mua rất ấm.

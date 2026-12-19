@@ -20,6 +20,10 @@ export default {
 おじいちゃん||ông (thân mật)
 おばあちゃん||bà (thân mật)
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ほかに||ngoài ra, bên cạnh đó|x|hoka ni
+`,
   grammar: [
     { p: '(ひと が) わたし に N を くれます', vi: 'Ai đó cho TÔI (hoặc người nhà tôi) cái gì.', ex: 'ともだち が わたし に ほん を くれました', exVi: 'Bạn đã cho tôi quyển sách.' },
     { p: 'V て あげます', vi: 'Làm gì cho người khác (tránh dùng trực tiếp với người trên).', ex: 'いもうと に しゅくだい を おしえて あげました', exVi: 'Tôi đã dạy bài tập cho em gái.' },
@@ -32,6 +36,6 @@ export default {
 はは が わたし に セーター を おくって くれました|Mẹ đã gửi cho tôi chiếc áo len.
 わたし は ともだち に しゃしん を とって もらいました|Tôi được bạn chụp ảnh cho.
 せんせい が えき まで つれていって くれました|Thầy giáo đã dẫn tôi đến nhà ga.
-ハンさん が まち を あんないして くれました|Hân đã dẫn tôi đi tham quan phố.
+ミラーさん が まち を あんないして くれました|Anh Miller đã dẫn tôi đi tham quan phố.
 `,
 };

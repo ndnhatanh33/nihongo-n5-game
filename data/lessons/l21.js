@@ -41,6 +41,13 @@ export default {
 そんなに||(không) ~ lắm, đến mức đó|x
 ～について||về ~|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ひさしぶりですね|久しぶりですね|Đã lâu không gặp anh/chị|x|hisashiburi desu ne
+～でも のみませんか|～でも 飲みませんか|Anh/chị uống ~ nhé?|x|~demo nomimasen ka
+もちろん||tất nhiên, dĩ nhiên|x|mochiron
+もう かえらないと…|もう 帰らないと…|Tôi phải về bây giờ không thì…|x|mou kaeranai to
+`,
   grammar: [
     { p: '[thể thông thường] と おもいます', vi: 'Tôi nghĩ là... (phỏng đoán hoặc ý kiến).', ex: 'あした は あめ が ふる と おもいます', exVi: 'Tôi nghĩ mai trời sẽ mưa.' },
     { p: 'N について どう おもいます か', vi: 'Hỏi ý kiến về N.', ex: 'にほん の こうつう に ついて どう おもいます か', exVi: 'Bạn nghĩ sao về giao thông Nhật?' },

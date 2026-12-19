@@ -46,6 +46,13 @@ export default {
 けん|県|tỉnh
 ～や～など||~ và ~, v.v.|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+どうも すみません||Cám ơn|x|doumo sumimasen
+ナンプラー||nampla, nước mắm|x|nanpuraa
+コーナー||góc, khu vực|x|koonaa
+いちばん した|いちばん 下|ở dưới cùng|x|ichiban shita
+`,
   grammar: [
     { p: 'N (nơi) に N が あります / います', vi: 'Ở đâu có cái gì / ai. あります: đồ vật, cây cối; います: người, động vật.', ex: 'こうえん に こども が います', exVi: 'Ở công viên có trẻ con.' },
     { p: 'N は N (nơi) に あります / います', vi: 'Vật / người (đã biết) ở đâu.', ex: 'ねこ は ベッド の した に います', exVi: 'Con mèo ở dưới giường.' },

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES } from '../js/data.js';
+import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES, KAIWA, VOCAB_BY_ID } from '../js/data.js';
 import { kanaToRomaji } from '../js/romaji.js';
 import { conjugate, distractors } from '../js/conjugate.js';
 
@@ -52,6 +52,13 @@ for (const v of VOCAB) check('vocab ' + v.id, () => {
 });
 check('không trùng từ trong một bài', () => { for (const l of LESSONS) { const k = l.vocab.map(v => v.kana + '|' + v.vi); assert.equal(new Set(k).size, k.length, 'bài ' + l.no); } });
 check('25 bài', () => assert.equal(LESSONS.length, 25));
+for (const v of KAIWA) check('会話 ' + v.id, () => {
+  assert.ok(v.kana && v.vi && v.kaiwa, 'thiếu kana/nghĩa');
+  assert.match(v.romaji, /^[a-z\-'~ ]+$/, 'romaji lạ: ' + v.romaji);
+  assert.equal(VOCAB_BY_ID[v.id], v, 'id trùng');
+});
+check('会話 có ở các bài 2–22, 24, 25', () => { for (const l of LESSONS) assert.equal(l.kaiwa.length > 0, ![1, 23].includes(l.no), 'bài ' + l.no); });
+check('id từ vựng + 会話 không trùng', () => assert.equal(Object.keys(VOCAB_BY_ID).length, VOCAB.length + KAIWA.length));
 for (const l of LESSONS) check('bài ' + l.no, () => {
   assert.ok(l.vocab.length >= 12, 'ít từ vựng'); assert.ok(l.grammar.length >= 3); assert.ok(l.sentences.length >= 5);
   assert.ok(l.sentences.some(s => s.tokens.some(t => PARTICLES.includes(t))), 'không có câu có trợ từ');
@@ -62,5 +69,5 @@ for (const s of SENTENCES) check('câu ' + s.id, () => {
 });
 check('kana', () => { assert.equal(KANA.filter(k => k.script === 'h').length, 46 + 25 + 33); });
 
-console.log(`Từ vựng: ${VOCAB.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
+console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');

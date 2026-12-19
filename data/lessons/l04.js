@@ -51,6 +51,12 @@ export default {
 ～と～||~ và ~ (nối danh từ)|x
 たいへんですね|大変ですね|anh/chị vất vả quá|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ばんごう|番号|số|x|bangou
+なんばん|何番|số bao nhiêu, số mấy|x|nanban
+そちら||ông/bà, phía ông/bà|x|sochira
+`,
   grammar: [
     { p: 'いま ～じ ～ふん です', vi: 'Nói giờ. Chú ý: 4じ=よじ, 7じ=しちじ, 9じ=くじ.', ex: 'いま ごご よじ はん です', exVi: 'Bây giờ là 4 giờ rưỡi chiều.' },
     { p: 'V ます / ません / ました / ませんでした', vi: 'Hiện tại–tương lai khẳng định / phủ định; quá khứ khẳng định / phủ định.', ex: 'きのう べんきょうしませんでした', exVi: 'Hôm qua tôi đã không học.' },
@@ -61,7 +67,7 @@ export default {
 わたし は まいあさ ろくじ に おきます|Mỗi sáng tôi dậy lúc 6 giờ.
 ぎんこう は くじ から さんじ まで です|Ngân hàng mở từ 9 giờ đến 3 giờ.
 わたし は きのう べんきょうしました|Hôm qua tôi đã học bài.
-ハンさん は じゅういちじ に ねます|Hân đi ngủ lúc 11 giờ.
+ミラーさん は じゅういちじ に ねます|Anh Miller đi ngủ lúc 11 giờ.
 あした は やすみ です|Ngày mai là ngày nghỉ.
 しけん は なんじ に おわります か|Kỳ thi kết thúc lúc mấy giờ?
 `,

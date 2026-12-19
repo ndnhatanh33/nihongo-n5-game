@@ -249,3 +249,10 @@ input[type="range"] { flex: 1; accent-color: var(--primary); }
 .result-score { font-size: 1.4rem; } .result-score b { font-size: 2.6rem; color: var(--primary); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Màn nhập tên lần đầu */
+body.no-tabbar .tabbar { display: none; }
+.welcome { display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; margin-top: 24px; }
+.welcome-icon { font-size: 3rem; }
+.welcome h2 { margin: 0; }
+.input.big { max-width: none; font-size: 1.15rem; padding: 12px 14px; text-align: center; }

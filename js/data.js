@@ -21,11 +21,12 @@ export const PARTICLES = ['は','が','を','に','で','へ','と','も','の',
 
 const pad = n => String(n).padStart(2, '0');
 
-function parseVocab(no, text) {
+function parseVocab(no, text, tag = '') {
+  if (!text || !text.trim()) return [];
   return text.trim().split('\n').map((line, i) => {
     const [kana, kanji = '', vi, type = 'n', romaji = ''] = line.split('|').map(s => s.trim());
     // id theo thứ tự dòng: chỉ thêm từ mới vào CUỐI danh sách để giữ tiến độ đã lưu
-    return { id: `L${pad(no)}-${pad(i + 1)}`, lesson: no, kana, kanji, vi, type: type || 'n', romaji: romaji || kanaToRomaji(kana) };
+    return { id: `L${pad(no)}-${tag}${pad(i + 1)}`, lesson: no, ...(tag ? { kaiwa: true } : {}), kana, kanji, vi, type: type || 'n', romaji: romaji || kanaToRomaji(kana) };
   });
 }
 
@@ -43,12 +44,15 @@ function parseSentences(no, text) {
 export const LESSONS = RAW.map(l => ({
   no: l.no, topic: l.topic,
   vocab: parseVocab(l.no, l.vocab),
+  kaiwa: parseVocab(l.no, l.kaiwa, 'K'),
   grammar: l.grammar,
   sentences: parseSentences(l.no, l.sentences),
 }));
 
 export const VOCAB = LESSONS.flatMap(l => l.vocab);
-export const VOCAB_BY_ID = Object.fromEntries(VOCAB.map(v => [v.id, v]));
+// Thẻ 会話 (hội thoại) là nhóm riêng: không trộn vào VOCAB của các game từ vựng.
+export const KAIWA = LESSONS.flatMap(l => l.kaiwa);
+export const VOCAB_BY_ID = Object.fromEntries([...VOCAB, ...KAIWA].map(v => [v.id, v]));
 export const SENTENCES = LESSONS.flatMap(l => l.sentences);
 
 function splitRow(row) {
@@ -79,7 +83,7 @@ export const KANA_BY_ID = Object.fromEntries(KANA.map(k => [k.id, k]));
 // Lấy item (từ vựng hoặc kana) theo id để hiển thị lịch sử.
 export const SENTENCE_BY_ID = Object.fromEntries(SENTENCES.map(x => [x.id, x]));
 export function itemById(id) { return VOCAB_BY_ID[id] || KANA_BY_ID[id] || SENTENCE_BY_ID[id] || null; }
-export const speakTextOf = it => it ? (it.tokens ? it.tokens.join('') : it.kana) : '';
+export const speakTextOf = it => it ? (it.tokens ? it.tokens.join('') : it.kana.replace(/[～〜…]/g, ' ')) : '';
 
 export function vocabFor(lessons, { types } = {}) {
   const set = new Set(lessons);

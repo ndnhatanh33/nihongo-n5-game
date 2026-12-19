@@ -2,7 +2,7 @@
 const KEY = 'n5game.v1';
 const DEFAULT = () => ({
   version: 1,
-  settings: { name: 'Hân', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1] },
+  settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1] },
   srs: {},        // itemId -> { box: 1..5, due: timestamp }
   stats: {},      // itemId -> { c: đúng, w: sai }
   sessions: [],   // { t, game, lessons, score, total, wrong: [ids] }

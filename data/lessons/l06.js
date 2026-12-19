@@ -51,6 +51,11 @@ export default {
 いいですね||được đấy nhỉ, hay quá|x
 わかりました||tôi hiểu rồi, vâng ạ|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+なんですか|何ですか|Có gì đấy ạ? / Vâng, có tôi.|x|nan desu ka
+じゃ、また あした|じゃ、また 明日|Hẹn gặp lại ngày mai|x|ja mata ashita
+`,
   grammar: [
     { p: 'N を V (ngoại động từ)', vi: 'を (đọc "o") chỉ đối tượng của hành động.', ex: 'パン を たべます', exVi: 'Tôi ăn bánh mì.' },
     { p: 'なに を V か', vi: 'Hỏi "làm gì / ăn gì / mua gì?".', ex: 'なに を のみます か', exVi: 'Bạn uống gì?' },
@@ -60,7 +65,7 @@ export default {
   ],
   sentences: `
 わたし は まいあさ パン を たべます|Mỗi sáng tôi ăn bánh mì.
-ハンさん は としょかん で ほん を よみます|Hân đọc sách ở thư viện.
+ミラーさん は としょかん で ほん を よみます|Anh Miller đọc sách ở thư viện.
 いっしょに えいが を みませんか|Cùng xem phim với mình không?
 わたし は デパート で くつ を かいました|Tôi đã mua giày ở cửa hàng bách hóa.
 なに を のみます か|Bạn uống gì?

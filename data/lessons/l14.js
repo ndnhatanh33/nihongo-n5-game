@@ -44,6 +44,12 @@ export default {
 さあ||nào, thôi (thúc giục)|x
 あれ？||ơ! (ngạc nhiên)|x|are
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+しんごうを みぎへ まがって ください|信号を 右へ 曲がって ください|Hãy rẽ phải ở chỗ đèn tín hiệu|x|shingou o migi e magatte kudasai
+これで おねがいします|これで お願いします|Gửi anh tiền này|x|kore de onegaishimasu
+おつり|お釣り|tiền thừa, tiền thối lại|x|otsuri
+`,
   grammar: [
     { p: 'Thể て (nhóm I)', vi: 'い・ち・り→って; み・び・に→んで; き→いて; ぎ→いで; し→して. Ngoại lệ: いきます→いって.', ex: 'かきます → かいて、 のみます → のんで', exVi: 'viết → viết (thể て), uống → uống (thể て)' },
     { p: 'Thể て (nhóm II, III)', vi: 'Nhóm II: bỏ ます + て. Nhóm III: します→して, きます→きて.', ex: 'たべます → たべて、 します → して', exVi: '' },
@@ -54,7 +60,7 @@ export default {
   sentences: `
 まど を あけて ください|Hãy mở cửa sổ ra.
 ちょっと まって ください|Xin đợi một chút.
-ハンさん は いま ほん を よんで います|Hân đang đọc sách.
+ミラーさん は いま ほん を よんで います|Anh Miller đang đọc sách.
 しお を とって ください|Lấy giúp tôi lọ muối.
 そと は あめ が ふって います|Ngoài trời đang mưa.
 もうすこし ゆっくり はなして ください|Xin hãy nói chậm hơn một chút.

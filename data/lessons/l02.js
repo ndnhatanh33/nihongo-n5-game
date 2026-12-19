@@ -47,6 +47,11 @@ export default {
 そうですか||thế à|x
 あ||Ôi! (khi nhận ra điều gì)|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+これから おせわに なります|これから お世話に なります|Từ nay rất mong được anh/chị giúp đỡ|x|korekara osewa ni narimasu
+こちらこそ よろしく おねがいします|こちらこそ よろしく お願いします|Chính tôi mới mong được anh/chị giúp đỡ (đáp lại よろしく)|x|kochira koso yoroshiku onegaishimasu
+`,
   grammar: [
     { p: 'これ / それ / あれ は N です', vi: 'Đại từ chỉ định đứng một mình: cái này / cái đó / cái kia.', ex: 'これ は じしょ です', exVi: 'Đây là quyển từ điển.' },
     { p: 'この / その / あの N', vi: 'Luôn đi kèm danh từ phía sau: quyển sách này, chiếc xe kia...', ex: 'この ほん は わたし の です', exVi: 'Quyển sách này là của tôi.' },
@@ -59,6 +64,6 @@ export default {
 これ は なん です か|Đây là cái gì?
 この かばん は だれ の です か|Cái cặp này là của ai?
 あれ は せんせい の くるま です|Kia là xe ô tô của thầy giáo.
-その とけい は ハンさん の です|Cái đồng hồ đó là của Hân.
+その とけい は ミラーさん の です|Cái đồng hồ đó là của anh Miller.
 `,
 };

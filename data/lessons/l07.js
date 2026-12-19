@@ -41,6 +41,15 @@ export default {
 これから||từ bây giờ, sau đây|x
 すてきですね||hay nhỉ, đẹp nhỉ|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+いらっしゃい||Rất hoan nghênh anh/chị đã đến chơi|x|irasshai
+どうぞ おあがり ください|どうぞ お上がり ください|Mời anh/chị vào (nhà)|x|douzo oagari kudasai
+しつれいします|失礼します|Xin phép tôi vào / xin phép ~|x|shitsurei shimasu
+～は いかがですか||Anh/chị dùng ~ nhé?|x|~wa ikaga desu ka
+いただきます||Mời mọi người dùng (trước khi ăn uống)|x|itadakimasu
+ごちそうさまでした||Cám ơn vì bữa ăn ngon (sau khi ăn)|x|gochisousama deshita
+`,
   grammar: [
     { p: 'N (công cụ) で V', vi: 'で chỉ công cụ, phương tiện, ngôn ngữ.', ex: 'はし で たべます', exVi: 'Tôi ăn bằng đũa.' },
     { p: 'N (người) に あげます / かします / おしえます', vi: 'に chỉ người nhận hành động (cho ai, cho ai mượn, dạy ai).', ex: 'ともだち に ほん を あげます', exVi: 'Tôi tặng sách cho bạn.' },
@@ -50,7 +59,7 @@ export default {
   sentences: `
 わたし は はし で ごはん を たべます|Tôi ăn cơm bằng đũa.
 わたし は はは に プレゼント を あげました|Tôi đã tặng quà cho mẹ.
-ハンさん は ともだち に=から ほん を もらいました|Hân đã nhận sách từ bạn.
+ミラーさん は ともだち に=から ほん を もらいました|Anh Miller đã nhận sách từ bạn.
 もう ひるごはん を たべました か|Bạn đã ăn trưa chưa?
 にほんご で メール を かきます|Tôi viết email bằng tiếng Nhật.
 わたし は せんせい に にほんご を ならいます|Tôi học tiếng Nhật từ thầy giáo.

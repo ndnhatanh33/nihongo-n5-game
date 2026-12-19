@@ -25,6 +25,15 @@ export default {
 ぶちょう|部長|trưởng phòng
 インターネット||internet
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+とくに|特に|đặc biệt là|x|toku ni
+へえ||Thế á! (ngạc nhiên)|x|hee
+それは おもしろいですね||Cái đó hay thật nhỉ|x|sore wa omoshiroi desu ne
+なかなか||khó mà, mãi mà (+ phủ định)|x|nakanaka
+ほんとうですか||Thật không ạ?|x|hontou desu ka
+ぜひ||nhất định|x|zehi
+`,
   grammar: [
     { p: 'Thể từ điển', vi: 'Nhóm I: âm cuối cột い→う (かきます→かく). Nhóm II: bỏ ます + る. Nhóm III: する, くる.', ex: 'よみます → よむ、 みます → みる', exVi: '' },
     { p: 'N / V(từ điển) こと が できます', vi: 'Có thể làm gì (khả năng hoặc điều kiện cho phép).', ex: 'わたし は ピアノ を ひく こと が できます', exVi: 'Tôi có thể chơi piano.' },
@@ -37,6 +46,6 @@ export default {
 ねる まえ に にっき を かきます|Trước khi ngủ tôi viết nhật ký.
 ここ で カード で はらう こと が できます か|Ở đây có thể trả bằng thẻ không?
 しょくじ の まえ に て を あらいます|Trước bữa ăn tôi rửa tay.
-ハンさん は くるま を うんてんする こと が できます|Hân có thể lái ô tô.
+ミラーさん は くるま を うんてんする こと が できます|Anh Miller có thể lái ô tô.
 `,
 };

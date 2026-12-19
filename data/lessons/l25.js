@@ -18,6 +18,15 @@ export default {
 いみ|意味|nghĩa, ý nghĩa
 もしもし||a-lô|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+てんきん|転勤|chuyển nơi làm việc|x|tenkin
+こと||việc, chuyện|x|koto
+ひま|暇|thời gian rảnh|x|hima
+いろいろ おせわに なりました|いろいろ お世話に なりました|Cám ơn anh/chị đã giúp đỡ tôi nhiều|x|iroiro osewa ni narimashita
+がんばります|頑張ります|cố, cố gắng|x|ganbarimasu
+どうぞ おげんきで|どうぞ お元気で|Chúc anh/chị mạnh khỏe|x|douzo ogenki de
+`,
   grammar: [
     { p: '[thể た] ら、～', vi: 'Nếu... thì (giả định). Aい→かったら, Aな/N→だったら.', ex: 'あめ が ふったら、いきません', exVi: 'Nếu trời mưa thì tôi không đi.' },
     { p: 'V たら、～ (khi chắc chắn xảy ra)', vi: 'Sau khi / khi... thì (sự việc chắc chắn sẽ xảy ra).', ex: 'えき に ついたら、でんわして ください', exVi: 'Khi đến ga thì gọi điện cho tôi nhé.' },

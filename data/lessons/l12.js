@@ -45,6 +45,13 @@ export default {
 もみじ|紅葉|lá đỏ, cây lá đỏ
 どちらも||cả hai|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ただいま||Tôi đã về đây|x|tadaima
+おかえりなさい|お帰りなさい|Anh/chị đã về đấy à|x|okaerinasai
+わあ、すごい ひとですね|わあ、すごい 人ですね|Ôi, đông người quá nhỉ!|x|waa sugoi hito desu ne
+つかれました|疲れました|Tôi mệt rồi|x|tsukaremashita
+`,
   grammar: [
     { p: 'Aい → Aかった です / Aくなかった です', vi: 'Quá khứ tính từ い. いい → よかったです.', ex: 'きのう は さむかった です', exVi: 'Hôm qua trời lạnh.' },
     { p: 'Aな / N → でした / じゃ ありませんでした', vi: 'Quá khứ tính từ な và danh từ.', ex: 'しけん は かんたん でした', exVi: 'Bài thi đã dễ.' },

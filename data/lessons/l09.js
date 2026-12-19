@@ -52,6 +52,14 @@ export default {
 いいですよ||được chứ, được ạ|x
 ざんねんです|残念です|tiếc quá, đáng tiếc là…|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ああ||À, ôi|x|aa
+いっしょに いかがですか|一緒に いかがですか|Anh/chị cùng ~ với tôi không?|x|issho ni ikaga desu ka
+～は ちょっと…||~ thì có lẽ không được rồi (từ chối khéo)|x|~wa chotto
+だめですか||Không được à?|x|dame desu ka
+また こんど おねがいします|また 今度 お願いします|Hẹn anh/chị lần sau vậy (từ chối khéo)|x|mata kondo onegaishimasu
+`,
   grammar: [
     { p: 'N が すき / きらい / じょうず / へた です', vi: 'Đối tượng của thích, ghét, giỏi, kém đi với が.', ex: 'わたし は おんがく が すき です', exVi: 'Tôi thích âm nhạc.' },
     { p: 'N が わかります / あります', vi: 'Hiểu cái gì, có cái gì cũng dùng が.', ex: 'かんじ が わかります', exVi: 'Tôi hiểu chữ Hán.' },
@@ -60,7 +68,7 @@ export default {
   ],
   sentences: `
 わたし は おんがく が すき です|Tôi thích âm nhạc.
-ハンさん は りょうり が じょうず です|Hân nấu ăn giỏi.
+ミラーさん は りょうり が じょうず です|Anh Miller nấu ăn giỏi.
 わたし は かんじ が すこし わかります|Tôi hiểu chữ Hán một chút.
 わたし は きょう じかん が ありません|Hôm nay tôi không có thời gian.
 ようじ が あります から かえります|Vì có việc bận nên tôi về.

@@ -54,6 +54,16 @@ export default {
 なんにち|何日|ngày mấy, mấy ngày|x
 そうですね||ừ, nhỉ|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+どうも ありがとう ございました||Xin cám ơn anh/chị rất nhiều|x|doumo arigatou gozaimashita
+どう いたしまして||Không có gì đâu|x|dou itashimashite
+～ばんせん|～番線|sân ga số ~|x|~bansen
+つぎの|次の|tiếp theo|x|tsugi no
+ふつう|普通|tàu thường (dừng mọi ga)|x|futsuu
+きゅうこう|急行|tàu tốc hành|x|kyuukou
+とっきゅう|特急|tàu tốc hành đặc biệt|x|tokkyuu
+`,
   grammar: [
     { p: 'N (nơi chốn) へ いきます / きます / かえります', vi: 'へ (đọc "e") chỉ hướng di chuyển. Có thể thay bằng に.', ex: 'あした がっこう へ いきます', exVi: 'Ngày mai tôi đi đến trường.' },
     { p: 'N (phương tiện) で いきます', vi: 'で chỉ phương tiện. Đi bộ thì nói あるいて (không có で).', ex: 'でんしゃ で いきます', exVi: 'Tôi đi bằng tàu điện.' },
@@ -62,7 +72,7 @@ export default {
   ],
   sentences: `
 わたし は あした がっこう へ=に いきます|Ngày mai tôi đi đến trường.
-ハンさん は でんしゃ で うち へ=に かえります|Hân về nhà bằng tàu điện.
+ミラーさん は でんしゃ で うち へ=に かえります|Anh Miller về nhà bằng tàu điện.
 わたし は ともだち と スーパー へ=に いきます|Tôi đi siêu thị cùng bạn.
 かれ は らいしゅう にほん へ=に きます|Tuần sau anh ấy sẽ đến Nhật.
 たんじょうび は いつ です か|Sinh nhật bạn là khi nào?

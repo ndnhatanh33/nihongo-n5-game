@@ -1,4 +1,4 @@
-# 🌸 Nihongo N5 — Game học tiếng Nhật cho Hân
+# 🌸 Nihongo N5 — Game học tiếng Nhật theo Minna no Nihongo
 
 Bộ mini-game học tiếng Nhật trình độ **JLPT N5**, bám theo phạm vi **Minna no Nihongo I (bài 1–25)** và bảng chữ Hiragana/Katakana.
 Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android (Chrome)**, cài được như app (PWA), chơi offline, **tự lưu lịch sử học**.
@@ -14,8 +14,11 @@ Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android
 | 🧩 **Điền trợ từ** | は・が・を・に・で・へ・と・も・の… | Từ bài 1, ôn sau mỗi bài |
 | 🧱 **Xếp câu** | Trật tự câu và mẫu câu từng bài | Sau khi học ngữ pháp bài |
 | 🔄 **Chia động từ** | ます → て / ない / từ điển / た | Từ bài 14 trở đi |
+| 💬 **Hội thoại 会話** | Câu giao tiếp trong phần 会話 của sách (chào hỏi, mời, cảm ơn…) | Sau khi đọc hội thoại của bài |
 
-Ngoài ra: mục **Học** (ngữ pháp tóm tắt, từ vựng, câu mẫu từng bài, bảng chữ cái có phát âm), **Tiến độ** (chuỗi ngày học 🔥, tỉ lệ đúng, từ hay sai, lịch sử), **Cài đặt** (bật/tắt romaji, tốc độ đọc, giao diện sáng/tối).
+Lần đầu mở app sẽ hỏi **tên người học** (đổi lại được trong Cài đặt).
+
+Ngoài ra: mục **Học** (ngữ pháp tóm tắt, từ vựng, 会話, câu mẫu từng bài, bảng chữ cái có phát âm), **Tiến độ** (chuỗi ngày học 🔥, tỉ lệ đúng, từ hay sai, lịch sử), **Cài đặt** (bật/tắt romaji, tốc độ đọc, giao diện sáng/tối).
 
 ## Lưu lịch sử
 
@@ -52,7 +55,7 @@ js/storage.js      # lưu tiến độ, SRS, lịch sử, xuất/nhập JSON
 js/data.js         # đọc dữ liệu bài học, sinh bảng kana
 js/romaji.js       # kana → romaji (Hepburn)
 js/conjugate.js    # luật chia động từ nhóm I/II/III
-js/games/*.js      # 7 trò chơi
+js/games/*.js      # 8 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
 ```
@@ -72,6 +75,6 @@ Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận
 
 ## Nguồn nội dung & bản quyền
 
-- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng cả 25 bài đã đối chiếu và bổ sung theo mục "I. Từ vựng" của *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt), gồm cả phần 練習C; **không** đưa vào tên riêng/tên giả định và câu 会話. Nhóm động từ đã kiểm theo bảng "Biến đổi động từ" ở phụ lục sách.
+- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng cả 25 bài đã đối chiếu và bổ sung theo mục "I. Từ vựng" của *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt), gồm cả phần 練習C; tên riêng/tên giả định không đưa vào. Câu 会話 nằm ở trường `kaiwa` riêng của mỗi bài (Bài 1 và 23 không có mục 会話 trong sách). Nhóm động từ đã kiểm theo bảng "Biến đổi động từ" ở phụ lục sách.
 - Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
 - Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

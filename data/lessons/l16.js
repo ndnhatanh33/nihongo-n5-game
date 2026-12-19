@@ -46,16 +46,27 @@ export default {
 すごいですね||tuyệt quá nhỉ! / kinh quá nhỉ!|x
 いいえ、まだまだです||không, tôi còn phải cố nhiều (khiêm tốn khi được khen)|x|iie madamada desu
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+おひきだしですか|お引き出しですか|Anh/chị rút tiền ạ?|x|ohikidashi desu ka
+まず||trước hết, đầu tiên|x|mazu
+つぎに|次に|tiếp theo, sau đó|x|tsugi ni
+キャッシュカード||thẻ rút tiền, thẻ ATM|x|kyasshukaado
+あんしょうばんごう|暗証番号|mã số bí mật|x|anshou bangou
+きんがく|金額|số tiền, khoản tiền|x|kingaku
+かくにん|確認|sự xác nhận, kiểm tra lại|x|kakunin
+ボタン||nút|x|botan
+`,
   grammar: [
     { p: 'V1 て、V2 て、V3', vi: 'Nối nhiều hành động theo thứ tự thời gian. Thì của câu do động từ cuối quyết định.', ex: 'あさ おきて、シャワー を あびて、がっこう へ いきます', exVi: 'Sáng dậy, tắm rồi đi học.' },
     { p: 'Aい → Aくて / Aな・N → で', vi: 'Nối tính từ, danh từ: "vừa... vừa...".', ex: 'この へや は ひろくて あかるい です', exVi: 'Căn phòng này rộng và sáng.' },
     { p: 'V1 て から、V2', vi: 'Sau khi làm V1 thì làm V2.', ex: 'しごと が おわって から、のみ に いきます', exVi: 'Sau khi xong việc tôi đi uống.' },
-    { p: 'N1 は N2 が A', vi: 'Mô tả đặc điểm: N1 có N2 thế nào.', ex: 'ハンさん は かみ が ながい です', exVi: 'Hân có mái tóc dài.' },
+    { p: 'N1 は N2 が A', vi: 'Mô tả đặc điểm: N1 có N2 thế nào.', ex: 'ミラーさん は かみ が ながい です', exVi: 'Anh Miller có mái tóc dài.' },
   ],
   sentences: `
 あさ おきて シャワー を あびます|Sáng dậy tôi tắm vòi sen.
 うち へ=に かえって から ばんごはん を たべます|Sau khi về nhà tôi ăn tối.
-ハンさん は かみ が ながい です|Hân có mái tóc dài.
+ミラーさん は かみ が ながい です|Anh Miller có mái tóc dài.
 この へや は ひろくて あかるい です|Căn phòng này rộng và sáng.
 どうやって だいがく へ=に いきます か|Bạn đến trường đại học bằng cách nào?
 えき で でんしゃ に のります|Tôi lên tàu điện ở nhà ga.

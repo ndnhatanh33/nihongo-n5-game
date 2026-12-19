@@ -50,6 +50,15 @@ export default {
 ～が、～||~, nhưng ~|x|~ga ~
 おげんきですか|お元気ですか|anh/chị có khỏe không?|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+もう いっぱい いかがですか|もう 一杯 いかがですか|Anh/chị dùng thêm một chén/ly nữa nhé?|x|mou ippai ikaga desu ka
+いいえ、けっこうです|いいえ、結構です|Không, đủ rồi ạ|x|iie kekkou desu
+もう ～ですね||Đã ~ rồi nhỉ|x|mou ~ desu ne
+そろそろ しつれいします|そろそろ 失礼します|Đã đến lúc tôi phải xin phép về|x|sorosoro shitsurei shimasu
+いいえ||Không có gì, không sao cả|x|iie
+また いらっしゃって ください||Lần sau anh/chị lại đến chơi nhé|x|mata irasshatte kudasai
+`,
   grammar: [
     { p: 'N は Aい です / Aな です', vi: 'Tính từ làm vị ngữ. Tính từ な bỏ な khi đứng trước です.', ex: 'さくら は きれい です', exVi: 'Hoa anh đào đẹp.' },
     { p: 'Aい → Aくない です', vi: 'Phủ định tính từ い: bỏ い thêm くないです. Ngoại lệ: いい → よくないです.', ex: 'この ほん は おもしろくない です', exVi: 'Quyển sách này không thú vị.' },

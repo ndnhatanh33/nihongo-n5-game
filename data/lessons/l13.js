@@ -27,6 +27,15 @@ export default {
 ～ごろ||khoảng ~ (thời điểm)|x
 そうしましょう||nhất trí, hãy làm vậy đi|x|sou shimashou
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+ごちゅうもんは|ご注文は|Anh/chị dùng món gì ạ?|x|gochuumon wa
+ていしょく|定食|cơm suất, cơm phần|x|teishoku
+ぎゅうどん|牛どん|cơm thịt bò|x|gyuudon
+しょうしょう おまち ください|少々 お待ち ください|Xin vui lòng đợi một chút|x|shoushou omachi kudasai
+～で ございます||(lịch sự của です)|x|~de gozaimasu
+べつべつに|別々に|riêng, riêng ra|x|betsubetsu ni
+`,
   grammar: [
     { p: 'わたし は N が ほしい です', vi: 'Muốn có cái gì (ほしい là tính từ い).', ex: 'わたし は くるま が ほしい です', exVi: 'Tôi muốn có ô tô.' },
     { p: 'V(bỏ ます) たい です', vi: 'Muốn làm gì. Biến đổi như tính từ い: たくない, たかった.', ex: 'にほん へ いきたい です', exVi: 'Tôi muốn đi Nhật.' },

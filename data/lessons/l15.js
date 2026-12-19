@@ -22,6 +22,11 @@ export default {
 でんしじしょ|電子辞書|kim từ điển (từ điển điện tử)
 すみません||xin lỗi|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+おもいだします|思い出します|nhớ lại, hồi tưởng|x|omoidashimasu
+いらっしゃいます||(kính ngữ của います)|x|irasshaimasu
+`,
   grammar: [
     { p: 'V て も いい です か', vi: 'Xin phép: "Tôi ... có được không?"', ex: 'しゃしん を とって も いい です か', exVi: 'Tôi chụp ảnh có được không?' },
     { p: 'V て は いけません', vi: 'Cấm: "Không được làm...".', ex: 'ここ で たばこ を すって は いけません', exVi: 'Không được hút thuốc ở đây.' },

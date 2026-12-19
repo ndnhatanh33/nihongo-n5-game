@@ -23,6 +23,13 @@ export default {
 ひ|日|ngày
 おかげさまで||nhờ trời / nhờ anh chị mà... (cảm ơn sự giúp đỡ)|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+かんぱい|乾杯|Cạn chén! Nâng cốc!|x|kanpai
+ダイエット||ăn kiêng, giảm cân|x|daietto
+むり|無理|không thể, quá sức|x|muri
+からだに いい|体に いい|tốt cho sức khỏe|x|karada ni ii
+`,
   grammar: [
     { p: 'Thể た', vi: 'Cách tạo giống thể て, chỉ đổi て→た, で→だ: かいて→かいた, のんで→のんだ.', ex: 'いきます → いった、 します → した', exVi: '' },
     { p: 'V た こと が あります', vi: 'Đã từng làm gì (kinh nghiệm).', ex: 'ふじさん に のぼった こと が あります', exVi: 'Tôi đã từng leo núi Phú Sĩ.' },
@@ -33,7 +40,7 @@ export default {
 わたし は ふじさん に のぼった こと が あります|Tôi đã từng leo núi Phú Sĩ.
 にちようび は そうじしたり せんたくしたり します|Chủ nhật tôi dọn dẹp, giặt giũ...
 だんだん さむく なりました|Trời dần dần trở lạnh.
-ハンさん は にほんご が じょうず に なりました|Tiếng Nhật của Hân đã giỏi lên.
+ミラーさん は にほんご が じょうず に なりました|Tiếng Nhật của anh Miller đã giỏi lên.
 わたし は すもう を みた こと が ありません|Tôi chưa từng xem sumo.
 らいねん だいがくせい に なります|Năm sau tôi sẽ thành sinh viên.
 `,

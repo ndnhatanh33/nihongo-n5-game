@@ -54,6 +54,17 @@ export default {
 かしこまりました||tôi đã rõ rồi ạ (lịch sự)|x
 います||ở (Nhật) — にほんに～|v2
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+いい おてんきですね|いい お天気ですね|Trời đẹp nhỉ|x|ii otenki desu ne
+おでかけですか|お出かけですか|Anh/chị đi ra ngoài đấy à?|x|odekake desu ka
+ちょっと ～まで||Tôi đi ~ một chút|x|chotto ~made
+いって らっしゃい|行って らっしゃい|Anh/chị đi nhé|x|itte rasshai
+いって きます|行って きます|Tôi đi đây|x|itte kimasu
+ふなびん|船便|(gửi) bằng đường biển|x|funabin
+こうくうびん|航空便|(gửi) bằng đường hàng không (エアメール)|x|koukuubin
+おねがいします|お願いします|Nhờ anh/chị|x|onegaishimasu
+`,
   grammar: [
     { p: 'N を [số lượng] V', vi: 'Lượng từ đứng ngay trước động từ, không cần trợ từ.', ex: 'りんご を みっつ かいました', exVi: 'Tôi đã mua 3 quả táo.' },
     { p: '～つ / ～にん / ～まい / ～だい', vi: 'Lượng từ: ~つ (đồ vật chung, đến 10), ~にん (người; 1 người=ひとり, 2=ふたり), ~まい (vật mỏng), ~だい (máy, xe).', ex: 'きって を ごまい ください', exVi: 'Cho tôi 5 con tem.' },

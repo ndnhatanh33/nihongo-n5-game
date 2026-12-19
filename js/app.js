@@ -12,8 +12,9 @@ import listen from './games/listen.js';
 import particle from './games/particle.js';
 import sentence from './games/sentence.js';
 import conjugateGame from './games/conjugate.js';
+import kaiwaGame from './games/kaiwa.js';
 
-export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame];
+export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame];
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const app = document.getElementById('app');
@@ -29,6 +30,30 @@ function setTitle(text, showBack) {
   title.textContent = text;
   backBtn.hidden = !showBack;
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', location.hash.startsWith(a.getAttribute('href')) || (a.getAttribute('href') === '#/home' && (location.hash === '' || location.hash === '#/'))));
+}
+
+// ---------- Lần đầu mở app: nhập tên ----------
+function viewWelcome() {
+  setTitle('Chào mừng', false);
+  document.body.classList.add('no-tabbar');
+  const input = h('input', { type: 'text', class: 'input big', maxlength: 20, placeholder: 'Ví dụ: Lan', autocomplete: 'given-name', 'aria-label': 'Tên của bạn' });
+  const err = h('p', { class: 'pill bad', hidden: true }, 'Hãy nhập tên của bạn nhé');
+  const submit = e => {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (!name) { err.hidden = false; input.focus(); return; }
+    store.setSetting('name', name);
+    document.body.classList.remove('no-tabbar');
+    location.hash = '#/home'; route();
+  };
+  mount(app, h('form', { class: 'card welcome', onsubmit: submit },
+    h('div', { class: 'welcome-icon', lang: 'ja' }, '🌸'),
+    h('h2', {}, 'はじめまして！'),
+    h('p', {}, 'Chào bạn! Bạn tên là gì? Tên sẽ hiện ở trang chủ và có thể đổi lại trong Cài đặt.'),
+    input, err,
+    h('button', { class: 'btn primary big', type: 'submit' }, 'Bắt đầu học ▶'),
+    h('p', { class: 'muted small' }, 'Đã có file sao lưu? Sau khi vào app, mở trang Tiến độ → Nhập file.')));
+  setTimeout(() => input.focus(), 50);
 }
 
 // ---------- Trang chủ ----------
@@ -93,7 +118,7 @@ function viewLearn() {
     h('h3', { class: 'section-title' }, 'Minna no Nihongo I — Bài 1–25'),
     LESSONS.map(l => h('a', { class: 'card list-item', href: `#/lesson/${l.no}` },
       h('span', { class: 'badge' }, l.no),
-      h('div', {}, h('b', {}, l.topic), h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu ngữ pháp`)))),
+      h('div', {}, h('b', {}, l.topic), h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.kaiwa.length ? l.kaiwa.length + ' câu 会話 · ' : ''}${l.grammar.length} mẫu ngữ pháp`)))),
   );
 }
 
@@ -105,7 +130,7 @@ function viewLesson(no) {
   let tab = 'grammar';
   const body = h('div');
   const tabs = h('div', { class: 'tabs' },
-    ...[['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng'], ['sent', 'Câu mẫu']].map(([k, label]) =>
+    ...[['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng'], ['kaiwa', '会話'], ['sent', 'Câu mẫu']].map(([k, label]) =>
       h('button', { class: 'tab' + (k === tab ? ' on' : ''), 'data-k': k, onclick: e => { tab = k; tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === k)); render(); } }, label)));
   function render() {
     if (tab === 'grammar') mount(body, ...l.grammar.map(g => h('div', { class: 'card grammar' },
@@ -115,6 +140,10 @@ function viewLesson(no) {
         h('div', { lang: 'ja' }, g.ex, ' ', speakBtn(g.ex)),
         romaji && !/[\u4e00-\u9fff]/.test(g.ex) ? h('div', { class: 'romaji' }, sentenceToRomaji(g.ex.replace(/[、。]/g, ' ').split(/\s+/).filter(Boolean))) : null,
         g.exVi ? h('div', { class: 'muted' }, g.exVi) : null) : null)));
+    else if (tab === 'kaiwa') mount(body, l.kaiwa.length
+      ? h('div', { class: 'vocab-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
+          jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
+      : h('p', { class: 'muted center' }, 'Bài này không có mục 会話 trong sách.'));
     else if (tab === 'vocab') mount(body, h('div', { class: 'vocab-list' }, l.vocab.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
       jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type]))))));
     else mount(body, ...l.sentences.map(s => h('div', { class: 'card', onclick: () => speak(s.tokens.join('')) },
@@ -216,14 +245,14 @@ function viewSettings() {
     : 'Chưa thấy giọng tiếng Nhật. Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói → tải gói tiếng Nhật. iPhone: thường có sẵn.';
   mount(app, 
     h('label', { class: 'card setting' }, h('b', {}, 'Tên người học'),
-      h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => store.setSetting('name', e.target.value.trim() || 'Hân') })),
+      h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => { const v = e.target.value.trim(); if (v) { store.setSetting('name', v); toast('Đã lưu tên'); } else e.target.value = store.settings().name; } })),
     toggle('romaji', 'Hiện romaji', 'Phiên âm La-tinh dưới chữ kana. Tắt đi khi đã thuộc kana.'),
     toggle('sfx', 'Âm thanh hiệu ứng'),
     h('div', { class: 'card setting col' },
       h('b', {}, 'Tốc độ phát âm'),
       h('div', { class: 'row' },
         h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: s.ttsRate, oninput: e => store.setSetting('ttsRate', +e.target.value) }),
-        h('button', { class: 'btn', onclick: () => speak('こんにちは。わたしはハンです。') }, '🔊 Thử')),
+        h('button', { class: 'btn', onclick: () => speak('こんにちは。よろしく おねがいします。') }, '🔊 Thử')),
       h('div', { class: 'muted small' }, voiceNote)),
     h('label', { class: 'card setting' }, h('b', {}, 'Giao diện'),
       h('select', { class: 'input', onchange: e => { store.setSetting('theme', e.target.value); applyTheme(); } },
@@ -282,6 +311,8 @@ function route() {
   window.speechSynthesis?.cancel();
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   window.scrollTo(0, 0);
+  if (!String(store.settings().name || '').trim()) return viewWelcome();
+  document.body.classList.remove('no-tabbar');
   switch (parts[0]) {
     case 'learn': return viewLearn();
     case 'lesson': return viewLesson(+parts[1]);

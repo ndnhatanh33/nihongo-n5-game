@@ -40,6 +40,13 @@ export default {
 すみません||xin lỗi|x
 どうも||cảm ơn|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+いらっしゃいませ||Xin chào quý khách, mời quý khách vào|x|irasshaimase
+～を みせて ください|～を 見せて ください|Cho tôi xem ~|x|~o misete kudasai
+じゃ||Thế thì, vậy thì|x|ja
+～を ください||Cho tôi ~|x|~o kudasai
+`,
   grammar: [
     { p: 'ここ / そこ / あそこ は N です', vi: 'Chỉ nơi chốn: chỗ này / chỗ đó / chỗ kia là N.', ex: 'ここ は きょうしつ です', exVi: 'Đây là phòng học.' },
     { p: 'N は どこ です か', vi: 'Hỏi vị trí "ở đâu?".', ex: 'トイレ は どこ です か', exVi: 'Nhà vệ sinh ở đâu?' },
@@ -52,6 +59,6 @@ export default {
 かいぎしつ は あそこ です|Phòng họp ở đằng kia.
 この くつ は いくら です か|Đôi giày này bao nhiêu tiền?
 これ は にほん の ワイン です|Đây là rượu vang của Nhật.
-ハンさん の かいしゃ は どこ です か|Công ty của Hân ở đâu?
+ミラーさん の かいしゃ は どこ です か|Công ty của anh Miller ở đâu?
 `,
 };

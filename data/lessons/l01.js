@@ -41,12 +41,12 @@ export default {
     { p: 'N1 は N2 じゃ ありません', vi: 'N1 không phải là N2 (phủ định của です).', ex: 'わたし は いしゃ じゃ ありません', exVi: 'Tôi không phải là bác sĩ.' },
     { p: 'Câu + か', vi: 'Thêm か cuối câu để thành câu hỏi. Trả lời: はい / いいえ.', ex: 'あなた は せんせい です か', exVi: 'Bạn là giáo viên phải không?' },
     { p: 'N も', vi: 'も = "cũng", thay cho は khi thông tin giống câu trước.', ex: 'わたし も がくせい です', exVi: 'Tôi cũng là sinh viên.' },
-    { p: '～さん / ～ちゃん', vi: 'Gắn sau họ hoặc tên người khác để lịch sự; không dùng cho chính mình. Với trẻ em dùng ～ちゃん. Khi đã biết tên người nghe, gọi tên + さん thay cho あなた.', ex: 'ハンさん は がくせい です か', exVi: 'Hân là sinh viên phải không?' },
+    { p: '～さん / ～ちゃん', vi: 'Gắn sau họ hoặc tên người khác để lịch sự; không dùng cho chính mình. Với trẻ em dùng ～ちゃん. Khi đã biết tên người nghe, gọi tên + さん thay cho あなた.', ex: 'ミラーさん は がくせい です か', exVi: 'Anh Miller là sinh viên phải không?' },
     { p: 'N1 の N2', vi: 'の nối hai danh từ: N2 thuộc về / của N1.', ex: 'わたし は さくらだいがく の がくせい です', exVi: 'Tôi là sinh viên trường ĐH Sakura.' },
   ],
   sentences: `
 わたし は ベトナムじん です|Tôi là người Việt Nam.
-ハンさん は がくせい です か|Bạn Hân là sinh viên phải không?
+ミラーさん は がくせい です か|Anh Miller là sinh viên phải không?
 ミラーさん は せんせい じゃ ありません|Anh Miller không phải là giáo viên.
 わたし も かいしゃいん です|Tôi cũng là nhân viên công ty.
 あの ひと は だれ です か|Người kia là ai vậy?

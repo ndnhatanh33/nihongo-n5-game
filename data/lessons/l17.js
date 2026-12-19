@@ -31,6 +31,15 @@ export default {
 ～までに||trước ~ (hạn thời gian)|x
 ですから||vì thế, vì vậy|x
 `,
+  // 会話: câu/từ trong phần hội thoại của sách. Chỉ thêm vào CUỐI để giữ tiến độ.
+  kaiwa: `
+どう しましたか||Anh/chị bị làm sao? (bác sĩ hỏi)|x|dou shimashita ka
+のど||họng|x|nodo
+～が いたいです|～が 痛いです|Tôi bị đau ~|x|~ga itai desu
+かぜ||cảm, cúm|x|kaze
+それから||và, sau đó|x|sorekara
+おだいじに|お大事に|Anh/chị nhớ giữ gìn sức khỏe|x|odaiji ni
+`,
   grammar: [
     { p: 'Thể ない', vi: 'Nhóm I: âm cuối cột い→あ + ない (い→わ: かいます→かわない). Nhóm II: bỏ ます + ない. Nhóm III: しない, こない.', ex: 'のみます → のまない、 たべます → たべない', exVi: '' },
     { p: 'V ないで ください', vi: 'Xin đừng làm...', ex: 'ここ で しゃしん を とらないで ください', exVi: 'Xin đừng chụp ảnh ở đây.' },
