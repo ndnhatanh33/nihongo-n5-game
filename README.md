@@ -59,7 +59,8 @@ tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
 
 ### Sửa / thêm từ vựng
 
-Mỗi bài là một file `data/lessons/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại`
+Mỗi bài là một file `data/lessons/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại|romaji` (romaji không bắt buộc; chỉ ghi khi tự sinh sai, ví dụ cụm có trợ từ は).
+- **Chỉ thêm từ mới vào CUỐI danh sách** của bài, không chèn giữa hay xoá dòng: mã của từ đi theo thứ tự dòng, đổi thứ tự sẽ làm lệch tiến độ flashcard đã lưu.
 - `loại`: `n` danh từ (mặc định), `v1` `v2` `v3` động từ nhóm I/II/III (viết ở **thể ます**), `i` tính từ い, `na` tính từ な, `x` từ khác/cụm từ.
 - Câu mẫu: các từ cách nhau bằng **dấu cách**, trợ từ đứng riêng; `へ=に` nghĩa là đáp án へ nhưng chấp nhận cả に. Sau dấu `|` là nghĩa tiếng Việt.
 
@@ -71,6 +72,6 @@ Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận
 
 ## Nguồn nội dung & bản quyền
 
-- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng chỉ lấy **phần chính** của mỗi bài, chưa đầy đủ như sách.
+- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Bài 1 đã đối chiếu và bổ sung theo *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt); bài 2–25 hiện chỉ có **phần từ chính**, chưa đối chiếu với sách.
 - Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
 - Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

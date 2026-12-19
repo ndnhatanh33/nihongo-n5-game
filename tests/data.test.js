@@ -46,10 +46,11 @@ const TYPES = ['n','v1','v2','v3','i','na','x'];
 for (const v of VOCAB) check('vocab ' + v.id, () => {
   assert.ok(v.kana && v.vi, 'thiếu kana/nghĩa');
   assert.ok(TYPES.includes(v.type), 'type lạ: ' + v.type);
-  assert.match(v.romaji, /^[a-z\-' ]+$/, 'romaji lạ: ' + v.romaji);
+  assert.match(v.romaji, /^[a-z\-'~ ]+$/, 'romaji lạ: ' + v.romaji);
   if (v.type.startsWith('v')) assert.ok(v.kana.endsWith('ます'), 'động từ phải ở thể ます');
   if (v.type === 'i') assert.ok(v.kana.endsWith('い'), 'tính từ い phải kết thúc bằng い');
 });
+check('không trùng từ trong một bài', () => { for (const l of LESSONS) { const k = l.vocab.map(v => v.kana + '|' + v.vi); assert.equal(new Set(k).size, k.length, 'bài ' + l.no); } });
 check('25 bài', () => assert.equal(LESSONS.length, 25));
 for (const l of LESSONS) check('bài ' + l.no, () => {
   assert.ok(l.vocab.length >= 12, 'ít từ vựng'); assert.ok(l.grammar.length >= 3); assert.ok(l.sentences.length >= 5);

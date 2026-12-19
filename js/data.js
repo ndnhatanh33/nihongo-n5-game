@@ -23,8 +23,9 @@ const pad = n => String(n).padStart(2, '0');
 
 function parseVocab(no, text) {
   return text.trim().split('\n').map((line, i) => {
-    const [kana, kanji = '', vi, type = 'n'] = line.split('|').map(s => s.trim());
-    return { id: `L${pad(no)}-${pad(i + 1)}`, lesson: no, kana, kanji, vi, type, romaji: kanaToRomaji(kana) };
+    const [kana, kanji = '', vi, type = 'n', romaji = ''] = line.split('|').map(s => s.trim());
+    // id theo thứ tự dòng: chỉ thêm từ mới vào CUỐI danh sách để giữ tiến độ đã lưu
+    return { id: `L${pad(no)}-${pad(i + 1)}`, lesson: no, kana, kanji, vi, type: type || 'n', romaji: romaji || kanaToRomaji(kana) };
   });
 }
 

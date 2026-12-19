@@ -2,9 +2,9 @@ export default {
   no: 1, topic: 'Giới thiệu bản thân',
   vocab: `
 わたし|私|tôi
-あなた||bạn, anh, chị
+あなた||anh, chị, ông, bà, bạn (ngôi thứ hai)
 あのひと|あの人|người kia
-せんせい|先生|thầy, cô giáo
+せんせい|先生|thầy, cô (không dùng khi nói nghề của chính mình)
 きょうし|教師|giáo viên
 がくせい|学生|học sinh, sinh viên
 かいしゃいん|会社員|nhân viên công ty
@@ -22,13 +22,26 @@ export default {
 はい||vâng, có|x
 いいえ||không|x
 はじめまして||rất hân hạnh (lần đầu gặp)|x
-どうぞよろしく||rất mong được giúp đỡ|x
+どうぞよろしく||rất mong được giúp đỡ (câu kết khi tự giới thiệu)|x
+しゃいん|社員|nhân viên công ty ~ (đi kèm tên công ty)
+あのかた|あの方|vị kia (lịch sự của あのひと)
+どなた||vị nào (lịch sự của だれ)|x
+～さん||anh, chị, ông, bà ~ (gắn sau tên người khác)|x
+～ちゃん||bé ~ (gắn sau tên trẻ em)|x
+～じん|～人|người nước ~|x
+～さい|～歳|~ tuổi|x
+おいくつ||bao nhiêu tuổi (lịch sự của なんさい)|x
+～からきました|～から来ました|tôi đến từ ~|x
+しつれいですが|失礼ですが|xin lỗi, cho hỏi… (khi hỏi tên, địa chỉ)|x
+おなまえは|お名前は|tên anh/chị là gì?|x|onamae wa
+こちらは～さんです||đây là anh/chị ~|x|kochira wa ~san desu
 `,
   grammar: [
     { p: 'N1 は N2 です', vi: 'N1 là N2. Trợ từ は (đọc "wa") đánh dấu chủ đề câu.', ex: 'わたし は がくせい です', exVi: 'Tôi là sinh viên.' },
     { p: 'N1 は N2 じゃ ありません', vi: 'N1 không phải là N2 (phủ định của です).', ex: 'わたし は いしゃ じゃ ありません', exVi: 'Tôi không phải là bác sĩ.' },
     { p: 'Câu + か', vi: 'Thêm か cuối câu để thành câu hỏi. Trả lời: はい / いいえ.', ex: 'あなた は せんせい です か', exVi: 'Bạn là giáo viên phải không?' },
     { p: 'N も', vi: 'も = "cũng", thay cho は khi thông tin giống câu trước.', ex: 'わたし も がくせい です', exVi: 'Tôi cũng là sinh viên.' },
+    { p: '～さん / ～ちゃん', vi: 'Gắn sau họ hoặc tên người khác để lịch sự; không dùng cho chính mình. Với trẻ em dùng ～ちゃん. Khi đã biết tên người nghe, gọi tên + さん thay cho あなた.', ex: 'ハンさん は がくせい です か', exVi: 'Hân là sinh viên phải không?' },
     { p: 'N1 の N2', vi: 'の nối hai danh từ: N2 thuộc về / của N1.', ex: 'わたし は さくらだいがく の がくせい です', exVi: 'Tôi là sinh viên trường ĐH Sakura.' },
   ],
   sentences: `
