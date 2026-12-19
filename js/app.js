@@ -141,7 +141,7 @@ function viewLesson(no) {
         romaji && !/[\u4e00-\u9fff]/.test(g.ex) ? h('div', { class: 'romaji' }, sentenceToRomaji(g.ex.replace(/[、。]/g, ' ').split(/\s+/).filter(Boolean))) : null,
         g.exVi ? h('div', { class: 'muted' }, g.exVi) : null) : null)));
     else if (tab === 'kaiwa') mount(body, l.kaiwa.length
-      ? h('div', { class: 'vocab-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
+      ? h('div', { class: 'vocab-list kaiwa-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
           jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
       : h('p', { class: 'muted center' }, 'Bài này không có mục 会話 trong sách.'));
     else if (tab === 'vocab') mount(body, h('div', { class: 'vocab-list' }, l.vocab.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },

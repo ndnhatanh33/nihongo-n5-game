@@ -48,7 +48,9 @@ async function playGame(page, id) {
     const ans = (await page.locator('.reveal .sent-jp').textContent()).replace('Đáp án: ', '');
     const order = await page.evaluate(async a => (await import('./js/games/sentence.js')).chunksOf(a.split(' ')).map(c => c.text), ans);
     while (await page.locator('.answer-line .chunk').count()) await page.locator('.answer-line .chunk').first().click();
-    for (const t of order) await page.locator('.bank .chunk', { hasText: t }).first().click();
+    // Khớp đúng nguyên khối (tránh "います" khớp nhầm "かいます")
+    // khối có thể kèm romaji (<small>), nên so phần chữ Nhật = text node đầu tiên
+    for (const t of order) await page.evaluate(t => [...document.querySelectorAll('.bank .chunk')].find(b => b.firstChild.textContent === t).click(), t);
     await page.locator('button', { hasText: 'Kiểm tra' }).click();
   });
   return (await page.locator('.result-score').textContent()).trim();

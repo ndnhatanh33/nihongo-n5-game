@@ -38,6 +38,8 @@ export function conjugate(masu, type, form) {
   if (type === 'v1') {
     const head = stem.slice(0, -1);
     const last = stem.slice(-1);
+    // Âm cuối không thuộc cột い (vd. かんがえ) thì không chia theo nhóm I được
+    if (!(last in TO_U)) throw new Error('Không chia nhóm I được: ' + masu);
     if (form === 'dict') return head + TO_U[last];
     if (form === 'nai') return masu === 'あります' ? 'ない' : head + TO_A[last] + 'ない';
     let te = stem.endsWith('いき') ? head + 'って' : head + TE1[last]; // 行きます → 行って
@@ -64,7 +66,7 @@ export function ruleHint(masu, type, form) {
 export function distractors(masu, type, form) {
   const correct = conjugate(masu, type, form);
   const set = new Set();
-  const tryAdd = fn => { try { const v = fn(); if (v && v !== correct) set.add(v); } catch { /* bỏ qua */ } };
+  const tryAdd = fn => { try { const v = fn(); if (v && !/undefined|null/.test(v) && v !== correct) set.add(v); } catch { /* bỏ qua */ } };
   for (const g of ['v1', 'v2']) if (g !== type) tryAdd(() => conjugate(masu, g, form));
   for (const f of Object.keys(FORMS)) if (f !== form) tryAdd(() => conjugate(masu, type, f));
   const stem = stemOf(masu);

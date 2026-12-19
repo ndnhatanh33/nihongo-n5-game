@@ -256,3 +256,9 @@ body.no-tabbar .tabbar { display: none; }
 .welcome-icon { font-size: 3rem; }
 .welcome h2 { margin: 0; }
 .input.big { max-width: none; font-size: 1.15rem; padding: 12px 14px; text-align: center; }
+
+/* Câu tiếng Nhật có dấu cách: chỉ xuống dòng ở dấu cách, không cắt giữa từ (お元 / 気で) */
+.jp-word .jp-main, .jp-word .jp-reading, .opt[lang="ja"] { word-break: keep-all; overflow-wrap: anywhere; }
+/* Tab 会話: câu dài → xếp dọc, chữ Nhật ở trên, nghĩa ở dưới */
+.kaiwa-list .vocab-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+.kaiwa-list .vocab-vi { text-align: left; }

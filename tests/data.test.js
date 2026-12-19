@@ -39,6 +39,8 @@ for (const v of VOCAB.filter(v => v.type.startsWith('v')))
   for (const f of ['te','ta','nai','dict']) check(`verb ${v.id} ${v.kana} ${f}`, () => {
     conjugate(v.kana, v.type, f);
     assert.ok(distractors(v.kana, v.type, f).length >= 3, 'thiếu đáp án nhiễu');
+    for (const d of distractors(v.kana, v.type, f)) assert.match(d, /^[\u3040-\u30ff]+$/, 'đáp án nhiễu lạ: ' + d);
+    assert.match(conjugate(v.kana, v.type, f), /^[\u3040-\u30ff]+$/, 'kết quả chia lạ');
   });
 
 // Dữ liệu từ vựng
