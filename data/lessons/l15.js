@@ -18,6 +18,9 @@ export default {
 はいしゃ|歯医者|nha sĩ
 どくしん|独身|độc thân
 みなさん|皆さん|mọi người, các bạn
+カタログ||ca-ta-lô
+でんしじしょ|電子辞書|kim từ điển (từ điển điện tử)
+すみません||xin lỗi|x
 `,
   grammar: [
     { p: 'V て も いい です か', vi: 'Xin phép: "Tôi ... có được không?"', ex: 'しゃしん を とって も いい です か', exVi: 'Tôi chụp ảnh có được không?' },

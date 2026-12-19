@@ -31,6 +31,25 @@ export default {
 いっしょに||cùng nhau|x
 ときどき|時々|thỉnh thoảng|x
 いつも||luôn luôn|x
+こうちゃ|紅茶|trà đen
+ぎゅうにゅう|牛乳|sữa bò (ミルク)
+ビール||bia
+おさけ|お酒|rượu, rượu sake
+たばこ||thuốc lá
+レポート||báo cáo
+ビデオ||băng video, đầu video
+みせ|店|cửa hàng, tiệm
+にわ|庭|vườn
+しゅくだい|宿題|bài tập về nhà
+テニス||quần vợt
+サッカー||bóng đá
+おはなみ|お花見|ngắm hoa anh đào
+なに|何|cái gì|x
+ちょっと||một chút|x
+それから||sau đó, tiếp theo|x
+ええ||vâng, được|x
+いいですね||được đấy nhỉ, hay quá|x
+わかりました||tôi hiểu rồi, vâng ạ|x
 `,
   grammar: [
     { p: 'N を V (ngoại động từ)', vi: 'を (đọc "o") chỉ đối tượng của hành động.', ex: 'パン を たべます', exVi: 'Tôi ăn bánh mì.' },

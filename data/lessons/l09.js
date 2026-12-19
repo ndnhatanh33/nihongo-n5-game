@@ -30,6 +30,27 @@ export default {
 すこし|少し|một chút|x
 ぜんぜん|全然|hoàn toàn (không)|x
 どうして||tại sao|x
+ダンス||nhảy, khiêu vũ
+りょこう|旅行|du lịch
+クラシック||nhạc cổ điển
+ジャズ||nhạc jazz
+コンサート||buổi hòa nhạc
+カラオケ||karaoke
+かぶき|歌舞伎|Kabuki (ca kịch truyền thống Nhật)
+じ|字|chữ
+ローマじ|ローマ字|chữ La Mã (romaji)
+こまかいおかね|細かいお金|tiền lẻ
+チケット||vé
+アルバイト||việc làm thêm
+ごしゅじん|ご主人|chồng (người khác)
+しゅじん|主人|chồng (tôi)
+おくさん|奥さん|vợ (người khác)
+かない|家内|vợ (tôi)
+はやく|早く|sớm, nhanh|x
+～から||vì ~|x
+かしてください|貸してください|hãy cho tôi mượn|x
+いいですよ||được chứ, được ạ|x
+ざんねんです|残念です|tiếc quá, đáng tiếc là…|x
 `,
   grammar: [
     { p: 'N が すき / きらい / じょうず / へた です', vi: 'Đối tượng của thích, ghét, giỏi, kém đi với が.', ex: 'わたし は おんがく が すき です', exVi: 'Tôi thích âm nhạc.' },

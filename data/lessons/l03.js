@@ -27,6 +27,18 @@ export default {
 ひゃく|百|một trăm
 せん|千|một nghìn
 まん|万|mười nghìn
+そちら||phía đó, chỗ đó (lịch sự của そこ)|x
+あちら||phía kia, chỗ kia (lịch sự của あそこ)|x
+どちら||phía nào, ở đâu (lịch sự của どこ)|x
+ロビー||hành lang, đại sảnh
+へや|部屋|căn phòng
+エスカレーター||thang cuốn
+じどうはんばいき|自動販売機|máy bán hàng tự động
+～かい|～階|tầng thứ ~|x
+なんがい|何階|tầng mấy|x
+～えん|～円|~ yên|x
+すみません||xin lỗi|x
+どうも||cảm ơn|x
 `,
   grammar: [
     { p: 'ここ / そこ / あそこ は N です', vi: 'Chỉ nơi chốn: chỗ này / chỗ đó / chỗ kia là N.', ex: 'ここ は きょうしつ です', exVi: 'Đây là phòng học.' },

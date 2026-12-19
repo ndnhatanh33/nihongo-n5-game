@@ -18,6 +18,11 @@ export default {
 こっち||phía này (thân mật)|x
 どっち||phía nào (thân mật)|x
 みんなで||mọi người cùng|x
+～くん|～君|anh ~, cậu ~ (thân mật, thường cho nam)|x
+そっち||phía đó (thân mật của そちら)|x
+あっち||phía kia (thân mật của あちら)|x
+～けど||~ nhưng (thân mật của が)|x
+おなかがいっぱいです||(tôi) no rồi|x|onaka ga ippai desu
 `,
   grammar: [
     { p: 'Thể lịch sự ↔ thể thông thường (động từ)', vi: 'いきます→いく, いきません→いかない, いきました→いった, いきませんでした→いかなかった.', ex: 'あした どこ へ いく?', exVi: 'Mai cậu đi đâu?' },

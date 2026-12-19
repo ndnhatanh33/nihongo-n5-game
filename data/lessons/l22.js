@@ -16,6 +16,15 @@ export default {
 ふとん|布団|chăn đệm
 アパート||căn hộ
 おめでとうございます||chúc mừng|x
+します||đeo (cà vạt) — ネクタイを～|v3
+わたしたち||chúng tôi, chúng ta
+ケーキ||bánh ngọt
+おべんとう|お弁当|cơm hộp
+ロボット||rô bốt
+ユーモア||sự hài hước
+つごう|都合|sự thuận tiện, thích hợp (thời gian)
+よく||thường, hay (tần suất)|x
+えーと||ừ, à (khi đang nghĩ)|x
 `,
   grammar: [
     { p: '[thể thông thường] + N', vi: 'Mệnh đề đứng TRƯỚC danh từ để bổ nghĩa (ngược với tiếng Việt).', ex: 'これ は わたし が とった しゃしん です', exVi: 'Đây là bức ảnh tôi đã chụp.' },

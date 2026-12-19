@@ -26,6 +26,26 @@ export default {
 なん|何|cái gì|x
 そうです||đúng vậy|x
 ちがいます|違います|không phải, sai rồi|x
+カード||thẻ (tín dụng), card
+シャープペンシル||bút chì kim, bút chì bấm
+シーディー|CD|đĩa CD|n|shiidii
+テレビ||tivi
+ラジオ||radio
+カメラ||máy ảnh
+コンピューター||máy vi tính
+チョコレート||sô-cô-la
+コーヒー||cà phê
+おみやげ|お土産|quà (mang về khi đi xa, khi thăm nhà ai)
+えいご|英語|tiếng Anh
+にほんご|日本語|tiếng Nhật
+～ご|～語|tiếng ~|x
+そう||vậy|x
+あのう||à, ờ… (ngập ngừng)|x
+えっ||Hả? (ngạc nhiên)|x|e'
+どうぞ||xin mời|x
+どうもありがとうございます||xin cảm ơn rất nhiều|x
+そうですか||thế à|x
+あ||Ôi! (khi nhận ra điều gì)|x
 `,
   grammar: [
     { p: 'これ / それ / あれ は N です', vi: 'Đại từ chỉ định đứng một mình: cái này / cái đó / cái kia.', ex: 'これ は じしょ です', exVi: 'Đây là quyển từ điển.' },

@@ -30,6 +30,21 @@ export default {
 シャワー||vòi sen
 みどり|緑|màu xanh lá
 どうやって||làm thế nào|x
+はいります|入ります|vào (đại học) — だいがくに～|v1
+でます|出ます|ra, tốt nghiệp (đại học) — だいがくを～|v2
+のみます|飲みます|uống (bia, rượu)|v1
+はじめます|始めます|bắt đầu|v2
+けんがくします|見学します|tham quan kiến tập|v3
+でんわします|電話します|gọi điện thoại|v3
+サービス||dịch vụ
+ジョギング||chạy bộ
+おてら|お寺|chùa
+じんじゃ|神社|đền thờ Thần đạo
+～ばん|～番|số ~|x
+どの～||~ nào (từ 3 cái trở lên)|x
+どれ||cái nào (từ 3 cái trở lên)|x
+すごいですね||tuyệt quá nhỉ! / kinh quá nhỉ!|x
+いいえ、まだまだです||không, tôi còn phải cố nhiều (khiêm tốn khi được khen)|x|iie madamada desu
 `,
   grammar: [
     { p: 'V1 て、V2 て、V3', vi: 'Nối nhiều hành động theo thứ tự thời gian. Thì của câu do động từ cuối quyết định.', ex: 'あさ おきて、シャワー を あびて、がっこう へ いきます', exVi: 'Sáng dậy, tắm rồi đi học.' },

@@ -29,6 +29,30 @@ export default {
 どのくらい||bao lâu|x
 ぜんぶで|全部で|tổng cộng|x
 みんな||mọi người|x
+います||có (con) — こどもが～|v2
+やすみます|休みます|nghỉ (làm việc) — かいしゃを～|v1
+～にん|～人|~ người|x
+～だい|～台|~ chiếc (máy móc, xe cộ)|x
+～まい|～枚|~ tờ, tấm (vật mỏng)|x
+～かい|～回|~ lần|x
+サンドイッチ||bánh sandwich
+カレーライス||cơm cà ri
+アイスクリーム||kem
+はがき||bưu thiếp
+おにいさん|お兄さん|anh trai (của người khác)
+おねえさん|お姉さん|chị gái (của người khác)
+おとうとさん|弟さん|em trai (của người khác)
+いもうとさん|妹さん|em gái (của người khác)
+りゅうがくせい|留学生|lưu học sinh
+クラス||lớp học
+～じかん|～時間|~ tiếng (giờ)|x
+～しゅうかん|～週間|~ tuần|x
+～かげつ|～か月|~ tháng|x
+～ねん|～年|~ năm|x
+～ぐらい||khoảng ~|x
+～だけ||chỉ ~|x
+かしこまりました||tôi đã rõ rồi ạ (lịch sự)|x
+います||ở (Nhật) — にほんに～|v2
 `,
   grammar: [
     { p: 'N を [số lượng] V', vi: 'Lượng từ đứng ngay trước động từ, không cần trợ từ.', ex: 'りんご を みっつ かいました', exVi: 'Tôi đã mua 3 quả táo.' },

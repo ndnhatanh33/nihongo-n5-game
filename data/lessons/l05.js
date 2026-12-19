@@ -29,6 +29,30 @@ export default {
 らいねん|来年|năm sau
 たんじょうび|誕生日|sinh nhật
 いつ||khi nào|x
+ちかてつ|地下鉄|tàu điện ngầm
+しんかんせん|新幹線|tàu Shinkansen
+こんげつ|今月|tháng này
+ことし|今年|năm nay
+～ねん|～年|năm ~|x
+なんねん|何年|mấy năm, năm nào|x
+～がつ|～月|tháng ~|x
+なんがつ|何月|tháng mấy|x
+ついたち|1日|ngày mồng 1
+ふつか|2日|ngày mồng 2, 2 ngày
+みっか|3日|ngày mồng 3, 3 ngày
+よっか|4日|ngày mồng 4, 4 ngày
+いつか|5日|ngày mồng 5, 5 ngày
+むいか|6日|ngày mồng 6, 6 ngày
+なのか|7日|ngày mồng 7, 7 ngày
+ようか|8日|ngày mồng 8, 8 ngày
+ここのか|9日|ngày mồng 9, 9 ngày
+とおか|10日|ngày mồng 10, 10 ngày
+じゅうよっか|14日|ngày 14, 14 ngày
+はつか|20日|ngày 20, 20 ngày
+にじゅうよっか|24日|ngày 24, 24 ngày
+～にち|～日|ngày ~, ~ ngày|x
+なんにち|何日|ngày mấy, mấy ngày|x
+そうですね||ừ, nhỉ|x
 `,
   grammar: [
     { p: 'N (nơi chốn) へ いきます / きます / かえります', vi: 'へ (đọc "e") chỉ hướng di chuyển. Có thể thay bằng に.', ex: 'あした がっこう へ いきます', exVi: 'Ngày mai tôi đi đến trường.' },

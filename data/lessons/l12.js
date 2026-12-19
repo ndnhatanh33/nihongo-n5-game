@@ -31,6 +31,19 @@ export default {
 いちばん||nhất|x
 ずっと||(hơn) hẳn|x
 はじめて|初めて|lần đầu|x
+いい||chọn, dùng (cà phê) — コーヒーが～|i
+せかい|世界|thế giới
+すきやき|すき焼き|sukiyaki (lẩu thịt bò, rau)
+さしみ|刺身|sashimi (gỏi cá sống)
+すし||sushi
+てんぷら||tempura (hải sản, rau tẩm bột chiên)
+ぶたにく|豚肉|thịt lợn
+とりにく|とり肉|thịt gà
+ぎゅうにく|牛肉|thịt bò
+レモン||chanh
+いけばな|生け花|nghệ thuật cắm hoa
+もみじ|紅葉|lá đỏ, cây lá đỏ
+どちらも||cả hai|x
 `,
   grammar: [
     { p: 'Aい → Aかった です / Aくなかった です', vi: 'Quá khứ tính từ い. いい → よかったです.', ex: 'きのう は さむかった です', exVi: 'Hôm qua trời lạnh.' },

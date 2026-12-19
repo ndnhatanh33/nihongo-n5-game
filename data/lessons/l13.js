@@ -23,6 +23,9 @@ export default {
 どこか||đâu đó|x
 のどがかわきます|のどが渇きます|khát nước|v1
 おなかがすきます||đói bụng|v1
+びじゅつ|美術|mỹ thuật
+～ごろ||khoảng ~ (thời điểm)|x
+そうしましょう||nhất trí, hãy làm vậy đi|x|sou shimashou
 `,
   grammar: [
     { p: 'わたし は N が ほしい です', vi: 'Muốn có cái gì (ほしい là tính từ い).', ex: 'わたし は くるま が ほしい です', exVi: 'Tôi muốn có ô tô.' },

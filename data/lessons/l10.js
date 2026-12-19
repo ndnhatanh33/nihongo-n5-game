@@ -31,6 +31,20 @@ export default {
 となり|隣|bên cạnh
 ちかく|近く|gần
 あいだ|間|giữa
+あります||có, ở (tồn tại, dùng cho đồ vật)|v1
+パンダ||gấu trúc
+ぞう|象|con voi
+でんち|電池|pin
+スイッチ||công tắc
+たな|棚|giá sách, kệ
+ポスト||hòm thư, hộp thư
+ビル||tòa nhà
+エーティーエム|ATM|máy rút tiền tự động
+コンビニ||cửa hàng tiện lợi
+～や|～屋|hiệu ~, cửa hàng ~|x
+のりば|乗り場|điểm đón (taxi, tàu...)
+けん|県|tỉnh
+～や～など||~ và ~, v.v.|x
 `,
   grammar: [
     { p: 'N (nơi) に N が あります / います', vi: 'Ở đâu có cái gì / ai. あります: đồ vật, cây cối; います: người, động vật.', ex: 'こうえん に こども が います', exVi: 'Ở công viên có trẻ con.' },

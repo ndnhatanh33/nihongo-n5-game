@@ -72,6 +72,6 @@ Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận
 
 ## Nguồn nội dung & bản quyền
 
-- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Bài 1 đã đối chiếu và bổ sung theo *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt); bài 2–25 hiện chỉ có **phần từ chính**, chưa đối chiếu với sách.
+- Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng cả 25 bài đã đối chiếu và bổ sung theo mục "I. Từ vựng" của *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt), gồm cả phần 練習C; **không** đưa vào tên riêng/tên giả định và câu 会話. Nhóm động từ đã kiểm theo bảng "Biến đổi động từ" ở phụ lục sách.
 - Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
 - Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

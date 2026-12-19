@@ -28,6 +28,18 @@ export default {
 おかあさん|お母さん|mẹ (người khác)
 もう||đã, rồi|x
 まだ||chưa|x
+ケータイ||điện thoại di động
+ねんがじょう|年賀状|thiệp mừng năm mới
+パンチ||cái đục lỗ
+ホッチキス||cái dập ghim
+セロテープ||băng dính
+けしゴム|消しゴム|cục tẩy
+かみ|紙|giấy
+はな|花|hoa
+シャツ||áo sơ mi
+クリスマス||Giáng sinh
+これから||từ bây giờ, sau đây|x
+すてきですね||hay nhỉ, đẹp nhỉ|x
 `,
   grammar: [
     { p: 'N (công cụ) で V', vi: 'で chỉ công cụ, phương tiện, ngôn ngữ.', ex: 'はし で たべます', exVi: 'Tôi ăn bằng đũa.' },

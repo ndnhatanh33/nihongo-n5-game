@@ -21,6 +21,15 @@ export default {
 くすり|薬|thuốc
 おふろ|お風呂|bồn tắm
 うわぎ|上着|áo khoác
+のみます|飲みます|uống (thuốc) — くすりを～|v1
+はいります|入ります|tắm bồn — おふろに～|v1
+きんえん|禁煙|cấm hút thuốc
+けんこうほけんしょう|健康保険証|thẻ bảo hiểm y tế
+したぎ|下着|quần áo lót
+にさんにち|2、3日|2, 3 ngày, vài ngày|x|ni san nichi
+にさん～|2、3～|2, 3 ~, vài ~|x|ni san ~
+～までに||trước ~ (hạn thời gian)|x
+ですから||vì thế, vì vậy|x
 `,
   grammar: [
     { p: 'Thể ない', vi: 'Nhóm I: âm cuối cột い→あ + ない (い→わ: かいます→かわない). Nhóm II: bỏ ます + ない. Nhóm III: しない, こない.', ex: 'のみます → のまない、 たべます → たべない', exVi: '' },

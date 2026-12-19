@@ -29,6 +29,27 @@ export default {
 げつようび|月曜日|thứ Hai
 やすみ|休み|nghỉ, ngày nghỉ
 しけん|試験|kỳ thi
+びじゅつかん|美術館|bảo tàng mỹ thuật
+～じ|～時|~ giờ|x
+～ふん|～分|~ phút (～ふん/～ぷん)|x
+なんぷん|何分|mấy phút|x
+おととい||hôm kia
+あさって||ngày kia
+けさ|今朝|sáng nay
+こんばん|今晩|tối nay
+ひるやすみ|昼休み|nghỉ trưa
+かいぎ|会議|cuộc họp, hội nghị
+まいにち|毎日|hàng ngày, mỗi ngày
+かようび|火曜日|thứ Ba
+すいようび|水曜日|thứ Tư
+もくようび|木曜日|thứ Năm
+きんようび|金曜日|thứ Sáu
+どようび|土曜日|thứ Bảy
+なんようび|何曜日|thứ mấy
+～から||~ từ|x
+～まで||~ đến|x
+～と～||~ và ~ (nối danh từ)|x
+たいへんですね|大変ですね|anh/chị vất vả quá|x
 `,
   grammar: [
     { p: 'いま ～じ ～ふん です', vi: 'Nói giờ. Chú ý: 4じ=よじ, 7じ=しちじ, 9じ=くじ.', ex: 'いま ごご よじ はん です', exVi: 'Bây giờ là 4 giờ rưỡi chiều.' },

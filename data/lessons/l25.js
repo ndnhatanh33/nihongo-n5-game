@@ -3,7 +3,7 @@ export default {
   vocab: `
 かんがえます|考えます|suy nghĩ|v2
 つきます|着きます|đến nơi|v1
-たります|足ります|đủ|v1
+たります|足ります|đủ|v2
 がんばります|頑張ります|cố gắng|v1
 いなか|田舎|quê, nông thôn
 たいしかん|大使館|đại sứ quán
@@ -14,6 +14,9 @@ export default {
 もし||nếu|x
 いくら||dù bao nhiêu (đi với ～ても)|x
 おせわになりました|お世話になりました|cảm ơn đã giúp đỡ|x
+とります|取ります|thêm (tuổi) — としを～|v1
+いみ|意味|nghĩa, ý nghĩa
+もしもし||a-lô|x
 `,
   grammar: [
     { p: '[thể た] ら、～', vi: 'Nếu... thì (giả định). Aい→かったら, Aな/N→だったら.', ex: 'あめ が ふったら、いきません', exVi: 'Nếu trời mưa thì tôi không đi.' },

@@ -14,12 +14,16 @@ export default {
 げんきん|現金|tiền mặt
 しゅみ|趣味|sở thích
 にっき|日記|nhật ký
-かちょう|課長|trưởng phòng
+かちょう|課長|tổ trưởng
 しゃちょう|社長|giám đốc
 どうぶつ|動物|động vật
 うま|馬|con ngựa
 なかなか||mãi mà (không)|x
 ぜひ||nhất định|x
+～メートル||~ mét|x
+おいのり|お祈り|việc cầu nguyện
+ぶちょう|部長|trưởng phòng
+インターネット||internet
 `,
   grammar: [
     { p: 'Thể từ điển', vi: 'Nhóm I: âm cuối cột い→う (かきます→かく). Nhóm II: bỏ ます + る. Nhóm III: する, くる.', ex: 'よみます → よむ、 みます → みる', exVi: '' },

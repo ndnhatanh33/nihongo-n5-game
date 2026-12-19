@@ -29,6 +29,20 @@ export default {
 また||lại|x
 あとで||sau|x
 もうすこし|もう少し|thêm chút nữa|x
+おしえます|教えます|nói, cho biết (địa chỉ) — じゅうしょを～|v2
+でんき|電気|điện, đèn điện
+エアコン||máy điều hòa
+パスポート||hộ chiếu
+なまえ|名前|tên
+じゅうしょ|住所|địa chỉ
+ちず|地図|bản đồ
+もんだい|問題|câu hỏi, vấn đề
+こたえ|答え|câu trả lời
+～かた|～方|cách ~|x
+まっすぐ||thẳng|x
+もう～||thêm ~|x
+さあ||nào, thôi (thúc giục)|x
+あれ？||ơ! (ngạc nhiên)|x|are
 `,
   grammar: [
     { p: 'Thể て (nhóm I)', vi: 'い・ち・り→って; み・び・に→んで; き→いて; ぎ→いで; し→して. Ngoại lệ: いきます→いって.', ex: 'かきます → かいて、 のみます → のんで', exVi: 'viết → viết (thể て), uống → uống (thể て)' },

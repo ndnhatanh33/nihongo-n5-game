@@ -21,6 +21,25 @@ export default {
 たぶん||có lẽ|x
 きっと||chắc chắn|x
 ほんとうに||thật sự|x
+あります||(lễ hội) được tổ chức — おまつりが～|v1
+うごきます|動きます|chuyển động, chạy (máy)|v1
+やめます||bỏ, thôi (việc công ty) — かいしゃを～|v2
+きをつけます|気をつけます|chú ý, cẩn thận|v2|ki o tsukemasu
+りゅうがくします|留学します|du học|v3
+ほんとう||sự thật
+うそ||sự giả dối, nói dối
+じどうしゃ|自動車|ô tô
+ぶっか|物価|vật giá, giá cả
+ほうそう|放送|phát thanh, truyền hình
+アニメ||phim hoạt hình (Nhật)
+マンガ||truyện tranh
+デザイン||thiết kế
+ゆめ|夢|giấc mơ
+てんさい|天才|thiên tài
+ちきゅう|地球|trái đất
+つき|月|mặt trăng
+そんなに||(không) ~ lắm, đến mức đó|x
+～について||về ~|x
 `,
   grammar: [
     { p: '[thể thông thường] と おもいます', vi: 'Tôi nghĩ là... (phỏng đoán hoặc ý kiến).', ex: 'あした は あめ が ふる と おもいます', exVi: 'Tôi nghĩ mai trời sẽ mưa.' },

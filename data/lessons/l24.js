@@ -16,6 +16,9 @@ export default {
 ぜんぶ|全部|toàn bộ|x
 じぶんで|自分で|tự mình|x
 ほかに||ngoài ra|x
+なおします|直します|chữa, sửa|v1
+おじいちゃん||ông (thân mật)
+おばあちゃん||bà (thân mật)
 `,
   grammar: [
     { p: '(ひと が) わたし に N を くれます', vi: 'Ai đó cho TÔI (hoặc người nhà tôi) cái gì.', ex: 'ともだち が わたし に ほん を くれました', exVi: 'Bạn đã cho tôi quyển sách.' },

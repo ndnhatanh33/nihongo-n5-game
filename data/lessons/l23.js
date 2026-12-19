@@ -21,6 +21,9 @@ export default {
 はし|橋|cây cầu
 ちゅうしゃじょう|駐車場|bãi đỗ xe
 たてもの|建物|tòa nhà
+でます|出ます|(tiền thừa) ra — おつりが～|v2
+なんかいも|何回も|nhiều lần|x
+～め|～目|thứ ~, số ~ (thứ tự)|x
 `,
   grammar: [
     { p: 'V / Aい / Aな / N の + とき、～', vi: 'Khi..., lúc...', ex: 'ひまな とき、えいが を みます', exVi: 'Khi rảnh tôi xem phim.' },

@@ -36,6 +36,19 @@ export default {
 どんな||như thế nào (+N)|x
 とても||rất|x
 あまり||không ~ lắm (+phủ định)|x
+すてき||đẹp, hay|na
+つめたい|冷たい|lạnh, buốt (cảm giác)|i
+ひくい|低い|thấp|i
+あおい|青い|xanh da trời|i
+さくら|桜|anh đào (hoa, cây)
+ところ|所|nơi, chỗ
+りょう|寮|ký túc xá
+レストラン||nhà hàng
+せいかつ|生活|cuộc sống, sinh hoạt
+しごと|仕事|công việc
+そして||và, thêm nữa (nối hai câu)|x
+～が、～||~, nhưng ~|x|~ga ~
+おげんきですか|お元気ですか|anh/chị có khỏe không?|x
 `,
   grammar: [
     { p: 'N は Aい です / Aな です', vi: 'Tính từ làm vị ngữ. Tính từ な bỏ な khi đứng trước です.', ex: 'さくら は きれい です', exVi: 'Hoa anh đào đẹp.' },

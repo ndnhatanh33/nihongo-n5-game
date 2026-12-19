@@ -19,6 +19,9 @@ export default {
 もうすぐ||sắp|x
 でも||nhưng|x
 ダイエット||ăn kiêng
+おちゃ|お茶|trà đạo
+ひ|日|ngày
+おかげさまで||nhờ trời / nhờ anh chị mà... (cảm ơn sự giúp đỡ)|x
 `,
   grammar: [
     { p: 'Thể た', vi: 'Cách tạo giống thể て, chỉ đổi て→た, で→だ: かいて→かいた, のんで→のんだ.', ex: 'いきます → いった、 します → した', exVi: '' },
