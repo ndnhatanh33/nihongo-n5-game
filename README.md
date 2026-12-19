@@ -33,7 +33,7 @@ Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5
 
 Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mục tiêu XP mỗi ngày, huy hiệu (hoàn thành bài, chuỗi ngày, XP, số từ đã thuộc…) và pháo giấy khi xong bài (tắt nếu máy bật "Giảm chuyển động"). XP, huy hiệu và tiến độ bài nằm trong file sao lưu.
 
-**Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Phần lớn lấy từ bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0), một số từ Wikimedia Commons. Ảnh được chọn tay theo nghĩa từng từ, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 7 MB). Từ trừu tượng (trợ từ, phó từ, số đếm, ngày tháng…) để trống thay vì gán ảnh gượng. Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
+**Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Lấy từ [Pixabay](https://pixabay.com/) (Pixabay Content License) và bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0). Với mỗi từ, ảnh của hai nguồn được so sánh và chọn tay ảnh đúng nghĩa hơn, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 10 MB). Từ trừu tượng (trợ từ, phó từ, số đếm, ngày tháng…) để trống thay vì gán ảnh gượng. Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
 
 ## Lưu lịch sử
 

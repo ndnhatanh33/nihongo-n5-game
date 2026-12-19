@@ -291,7 +291,7 @@ function viewSettings() {
 // Ảnh minh hoạ: tải sẵn để học offline + link trang nguồn ảnh.
 function photoSettings() {
   const n = new Set(Object.values(PHOTOS).map(p => p.f)).size;
-  const status = h('div', { class: 'muted small photo-status' }, `${n} ảnh chụp thật (Open Images/Flickr, Wikimedia Commons). Ảnh được tải khi xem lần đầu; muốn học offline đầy đủ thì tải sẵn (khoảng ${Math.max(1, Math.round(n * 0.018))} MB).`);
+  const status = h('div', { class: 'muted small photo-status' }, `${n} ảnh chụp thật (Pixabay, Open Images/Flickr). Ảnh được tải khi xem lần đầu; muốn học offline đầy đủ thì tải sẵn (khoảng ${Math.max(1, Math.round(n * 0.018))} MB).`);
   const btn = h('button', { class: 'btn photo-cache', onclick: async () => {
     const reg = await navigator.serviceWorker?.ready.catch(() => null);
     if (!reg?.active) { toast('Máy này chưa hỗ trợ lưu offline'); return; }
@@ -308,7 +308,7 @@ function viewCredits() {
   setTitle('Nguồn ảnh', true);
   const label = k => VOCAB_BY_ID[k] ? `${VOCAB_BY_ID[k].kanji || VOCAB_BY_ID[k].kana} — ${VOCAB_BY_ID[k].vi}` : k.startsWith('B') ? `Bài ${+k.slice(1)} (ảnh đầu bài)` : `Câu mẫu ${k}`;
   mount(app,
-    h('div', { class: 'card left' }, h('p', { class: 'small' }, 'Ảnh chụp thật, phần lớn lấy từ bộ dữ liệu Google Open Images (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0), một số từ Wikimedia Commons. Giấy phép ghi bên dưới mỗi ảnh. Ảnh đã được thu nhỏ và cắt khung để hiển thị trong app; bấm vào tên ảnh để xem trang gốc.')),
+    h('div', { class: 'card left' }, h('p', { class: 'small' }, 'Ảnh chụp thật lấy từ Pixabay (giấy phép Pixabay Content License) và bộ dữ liệu Google Open Images (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0). Nguồn và giấy phép ghi bên dưới mỗi ảnh. Ảnh đã được thu nhỏ và cắt khung để hiển thị trong app; bấm vào tên ảnh để xem trang gốc.')),
     h('div', { class: 'credits' }, Object.entries(PHOTOS).map(([k, p]) => h('div', { class: 'credit-row' },
       h('img', { src: 'img/ph/' + p.f, alt: '', loading: 'lazy', class: 'credit-img' }),
       h('div', { class: 'small' }, h('b', {}, label(k)), h('br'),

@@ -1,4 +1,4 @@
-// Ảnh minh hoạ chụp thật (Open Images/Flickr, Wikimedia Commons). Xem data/photos.js và trang #/credits.
+// Ảnh minh hoạ chụp thật (Pixabay, Open Images/Flickr). Xem data/photos.js và trang #/credits.
 import { h } from './ui.js';
 import { PHOTOS } from '../data/photos.js';
 

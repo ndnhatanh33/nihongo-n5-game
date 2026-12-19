@@ -157,9 +157,9 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   check('ảnh: có file, tác giả, giấy phép tự do, link gốc', () => {
     for (const [k, p] of Object.entries(PHOTOS)) {
       assert.ok(existsSync(new URL('../img/ph/' + p.f, import.meta.url)), `thiếu file ${p.f}`);
-      assert.ok(p.a && p.u && /^https:\/\/(www\.flickr\.com|commons\.wikimedia\.org)\//.test(p.u), `${k} thiếu tác giả/link`);
-      assert.ok(/^https:\/\/creativecommons\.org\/|^$/.test(p.lu || ''), `${k} link giấy phép`);
-      assert.ok(/CC0|Public domain|PD|CC BY/i.test(p.l) && !/NC|ND/.test(p.l), `${k} giấy phép ${p.l}`);
+      assert.ok(p.a && p.u && /^https:\/\/(www\.flickr\.com|pixabay\.com)\//.test(p.u), `${k} thiếu tác giả/link`);
+      assert.ok(/^https:\/\/(creativecommons\.org|pixabay\.com)\//.test(p.lu || ''), `${k} link giấy phép`);
+      assert.ok(/CC0|Public domain|PD|CC BY|^Pixabay Content License$/i.test(p.l) && !/NC|ND/.test(p.l), `${k} giấy phép ${p.l}`);
     }
   });
   {

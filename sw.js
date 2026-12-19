@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v12';
+const VERSION = 'n5-v13';
 const ASSETS = [
   "./",
   "index.html",
@@ -62,7 +62,7 @@ const ASSETS = [
 ];
 
 // Ảnh minh hoạ ít đổi: cache riêng, không xoá khi tăng VERSION. Đổi IMG khi thay bộ ảnh.
-const IMG = 'n5-photo-v1';
+const IMG = 'n5-photo-v2';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
