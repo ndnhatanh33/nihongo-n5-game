@@ -367,3 +367,8 @@ body.no-tabbar .tabbar { display: none; }
 .reward-pop.show { opacity: 1; transform: translate(-50%, 0); }
 .rp-icon { font-size: 2rem; }
 .dialog-card .scene { margin-bottom: 8px; }
+
+/* Tô màu câu mẫu sau khi chấm nói */
+.diff-line { font-size: 1.25rem; letter-spacing: .02em; margin: .4rem 0 .1rem; line-height: 1.6; word-break: break-all; }
+.diff-line .d-ok { color: var(--ok, #2e9d5b); }
+.diff-line .d-miss { color: var(--bad, #d6455d); text-decoration: underline wavy; text-underline-offset: 4px; font-weight: 700; }

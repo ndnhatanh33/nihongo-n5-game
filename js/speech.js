@@ -1,5 +1,6 @@
 // Luyện nói: nhận giọng nói (nếu trình duyệt có), ghi âm, và chấm độ giống câu mẫu.
 import { toHiragana } from './romaji.js';
+import { readingsOf, lineDict } from './reading.js';
 
 // ---------- Chấm điểm (hàm thuần, test được bằng Node) ----------
 // Chuẩn hoá: katakana → hiragana, chữ/số toàn góc → bán góc, bỏ dấu câu, dấu cách, dấu kéo dài.
@@ -32,20 +33,46 @@ export function similarity(a, b) {
   return 1 - levenshtein(x, y) / Math.max([...x].length, [...y].length);
 }
 
-// So các câu máy nghe được với cả dạng kana lẫn dạng chữ Hán của câu mẫu, lấy điểm cao nhất.
+// So các câu máy nghe được với câu mẫu. Mỗi câu nghe được đổi về kana (số, chữ Hán theo chính câu mẫu
+// và từ vựng của app) rồi so với dạng kana; cũng so trực tiếp với dạng chữ Hán. Lấy điểm cao nhất.
 export function scoreSpeech(heard, line) {
+  return bestMatch(heard, line).score;
+}
+export function bestMatch(heard, line) {
+  const local = lineDict(line);
   const targets = [line.kana, line.text].filter(Boolean);
-  let best = 0;
-  for (const h of [].concat(heard || [])) for (const t of targets) best = Math.max(best, similarity(h, t));
+  let best = { score: 0, heard: '', kana: '' };
+  for (const h of [].concat(heard || [])) {
+    for (const t of targets) { const sc = similarity(h, t); if (sc > best.score) best = { score: sc, heard: h, kana: '' }; }
+    for (const r of readingsOf(h, local)) {
+      const sc = similarity(r, line.kana);
+      if (sc > best.score || (sc === best.score && !best.kana)) best = { score: sc, heard: h, kana: r };
+    }
+  }
   return best;
+}
+
+// Tô màu câu mẫu theo phần đã nói khớp: trả về [{ ch, ok }] trên chuỗi kana chuẩn hoá của câu mẫu.
+export function diffChars(said, target) {
+  const a = [...normalizeJa(said)], b = [...normalizeJa(target)];
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+    dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (j < b.length) {
+    if (i < a.length && a[i] === b[j]) { out.push({ ch: b[j], ok: true }); i++; j++; }
+    else if (i < a.length && dp[i + 1][j] >= dp[i][j + 1]) i++;
+    else { out.push({ ch: b[j], ok: false }); j++; }
+  }
+  return out;
 }
 
 export const GOOD = 0.8, NEAR = 0.5;
 export const gradeOf = s => s >= GOOD ? 'good' : s >= NEAR ? 'near' : 'retry';
 
 // ---------- Nhận giọng nói ----------
-const SR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
-export const recognitionSupported = () => !!SR;
+const getSR = () => typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+export const recognitionSupported = () => !!getSR();
 
 const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 
@@ -56,7 +83,7 @@ const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 // quả tạm làm dự phòng; khi hết giờ thì stop() (không abort) để còn nhận kết quả cuối.
 export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0 } = {}) {
   let rec, timer, grace, startTimer, done = false;
-  let finish;
+  let finish, softStop;
   const stage = { audio: false, sound: false };
   const result = new Promise((resolve, reject) => {
     let finals = [], interim = [];
@@ -70,12 +97,13 @@ export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0 } 
       else if (heard.length) resolve(heard);
       else reject(Object.assign(err('no-speech'), { stage: stage.sound ? 'sound' : stage.audio ? 'audio' : 'no-audio' }));
     };
-    const softStop = () => {
+    softStop = () => {
       try { rec?.stop(); } catch { /* */ }
       clearTimeout(grace);
       grace = setTimeout(() => finish(), 1500); // chờ kết quả cuối sau stop()
     };
     try {
+      const SR = getSR();
       rec = new SR();
       rec.lang = lang;
       rec.interimResults = true;

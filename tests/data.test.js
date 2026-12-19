@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES, KAIWA, VOCAB_BY_ID, DIALOGS, DIALOG_LINE_BY_ID, itemById } from '../js/data.js';
-import { normalizeJa, similarity, scoreSpeech, gradeOf, levenshtein } from '../js/speech.js';
+import { normalizeJa, similarity, scoreSpeech, gradeOf, levenshtein, bestMatch, diffChars, startRecognition } from '../js/speech.js';
+import { readingsOf, numToKana } from '../js/reading.js';
 import { parseBookFile } from '../js/dialogs.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { kanaToRomaji } from '../js/romaji.js';
@@ -120,6 +121,33 @@ if (existsSync(BOOK)) check('file hội thoại sách', () => {
     assert.ok(l.text && l.vi, `bài ${x.lesson} thiếu text/vi`);
   }
 });
+
+
+// Đổi câu nghe được về kana để chấm
+check('đọc số', () => { assert.equal(numToKana(3800), 'さんぜんはっぴゃく'); assert.equal(numToKana(12000), 'いちまんにせん'); });
+check('đọc số + đơn vị', () => {
+  for (const [a, b] of [['4時', 'よじ'], ['8,000円', 'はっせんえん'], ['3階', 'さんがい'], ['1つ', 'ひとつ'], ['20歳', 'はたち'], ['6分', 'ろっぷん'], ['2人', 'ふたり']])
+    assert.ok(readingsOf(a).includes(b), `${a} → ${readingsOf(a)} (cần ${b})`);
+});
+check('chữ Hán → kana theo từ vựng', () => assert.ok(readingsOf('私は日本語を勉強しています').includes('わたしはにほんごをべんきょうしています')));
+check('máy viết chữ Hán, câu mẫu viết kana vẫn 100%', () =>
+  assert.equal(scoreSpeech(['私は学生です'], { kana: 'わたしは がくせいです。', text: 'わたしは がくせいです。' }), 1));
+check('mọi câu hội thoại: nghe đúng dạng chữ Hán → ≥ 95%', () => {
+  for (const d of DIALOGS) for (const l of d.lines) { const sc = bestMatch([l.text.replace(/[、。]/g, '')], l).score; assert.ok(sc >= 0.95, `${l.id} ${sc}`); }
+});
+check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃいませ', 'いらっしゃいませ。なにを').filter(x => !x.ok).map(x => x.ch).join(''), 'なにを'));
+
+// Nút dừng: stop() phải kết thúc ngay cả khi máy không tự gọi onend (iPhone)
+{
+  let inst;
+  globalThis.window = { SpeechRecognition: class { start() { inst = this; this.onaudiostart?.(); setTimeout(() => this.onresult?.({ results: [Object.assign([{ transcript: 'はい' }], { isFinal: false })] }), 5); } stop() {} abort() {} } };
+  const r = startRecognition({ timeout: 60000 });
+  const t = Date.now();
+  setTimeout(() => r.stop(), 30);
+  await r.result.then(h => check('dừng nghe trả kết quả tạm', () => { assert.deepEqual(h, ['はい']); assert.ok(Date.now() - t < 3000, 'dừng quá chậm'); }),
+    e => check('dừng nghe', () => assert.fail(e.message)));
+  delete globalThis.window;
+}
 
 console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);

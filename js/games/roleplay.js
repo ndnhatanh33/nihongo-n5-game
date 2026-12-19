@@ -6,7 +6,7 @@ import { sfx } from '../sfx.js';
 import { dialogsFor, dialogById, bookInfo } from '../dialogs.js';
 import {
   recognitionSupported, recorderSupported, startRecognition, startRecording,
-  scoreSpeech, gradeOf, NEAR, micHelp,
+  scoreSpeech, bestMatch, diffChars, normalizeJa, gradeOf, NEAR, micHelp,
 } from '../speech.js';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -231,13 +231,20 @@ export default {
         scroll(panel);
         if (!roleMode) playModel();
 
-        function showScore(s, heardText) {
-          const g = gradeOf(s);
+        function showScore(m, prevBest) {
+          const s = m.score, g = gradeOf(s);
           const pct = Math.round(s * 100);
+          const diff = diffChars(m.kana || m.heard, line.kana);
+          const missed = s >= 0.3 ? diff.filter(x => !x.ok).length : 0; // nói khác hẳn thì tô màu không có ích
           mount(result,
             h('div', { class: 'pill big ' + (g === 'good' ? 'ok' : g === 'near' ? 'warn' : 'bad') },
               g === 'good' ? `Tốt lắm! ${pct}%` : g === 'near' ? `Gần đúng ${pct}%` : `Thử lại nhé ${pct}%`),
-            h('div', { class: 'muted small' }, 'Máy nghe được: ', h('span', { lang: 'ja' }, `「${heardText}」`)));
+            h('div', { class: 'muted small' }, 'Máy nghe được: ', h('span', { lang: 'ja' }, `「${m.heard}」`),
+              m.kana && normalizeJa(m.kana) !== normalizeJa(m.heard) ? h('span', { lang: 'ja' }, ` → ${m.kana}`) : null),
+            missed ? h('div', { class: 'diff-line', lang: 'ja', 'aria-label': 'Câu mẫu, phần đỏ là chỗ máy chưa nghe khớp' },
+              diff.map(x => h('span', { class: x.ok ? 'd-ok' : 'd-miss' }, x.ch))) : null,
+            missed ? h('div', { class: 'muted small' }, 'Chữ đỏ: chỗ máy chưa nghe khớp, nghe mẫu và nói lại phần đó.') : null,
+            prevBest > s ? h('div', { class: 'muted small' }, `Lần tốt nhất: ${Math.round(prevBest * 100)}%`) : null);
           if (g === 'good') sfx.ok(); else if (g === 'retry') sfx.bad();
         }
 
@@ -255,15 +262,15 @@ export default {
           tries++;
           if (engine === 'sr') {
             const r = startRecognition({ delay: isIOS() ? 400 : 0 }); // iPhone: chờ loa nhả audio sau giọng đọc
-            stopper = () => r.stop();
+            stopper = () => { stopper = () => {}; micBtn.textContent = '⏳ Đang chấm…'; r.stop(); };
             micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang nghe… (chạm để dừng)';
             mount(result, h('p', { class: 'muted small' }, 'Nói câu tiếng Nhật ngay bây giờ…'));
             try {
               const heard = await r.result;
               if (!alive()) return;
-              const s = scoreSpeech(heard, line);
-              if (s >= best) showScore(s, heard[0]);
-              best = Math.max(best, s);
+              const m = bestMatch(heard, line);
+              showScore(m, best);
+              best = Math.max(best, m.score);
               reveal();
               if (best >= NEAR) { nextBtn.hidden = false; skipBtn.hidden = true; }
             } catch (e) {
