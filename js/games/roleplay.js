@@ -161,6 +161,7 @@ export default {
       const steps = d.lines.map(l => ({ line: l, mine: !roleMode || l.role === role }));
       const total = steps.filter(s => s.mine).length;
       let engine = engineFor(settings().speechMode);
+      let noHear = 0;
       let i = 0, score = 0, done = 0;
       const correct = [], wrong = [];
       const chat = h('div', { class: 'chat' });
@@ -253,7 +254,7 @@ export default {
           if (stopper) { stopper(); return; } // bấm lần nữa = dừng
           tries++;
           if (engine === 'sr') {
-            const r = startRecognition();
+            const r = startRecognition({ delay: isIOS() ? 400 : 0 }); // iPhone: chờ loa nhả audio sau giọng đọc
             stopper = () => r.stop();
             micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang nghe… (chạm để dừng)';
             mount(result, h('p', { class: 'muted small' }, 'Nói câu tiếng Nhật ngay bây giờ…'));
@@ -268,7 +269,15 @@ export default {
             } catch (e) {
               if (!alive()) return;
               if (e.code === 'no-speech' || e.code === 'aborted') {
-                mount(result, h('p', { class: 'pill warn' }, 'Không nghe thấy gì. Bấm 🎤 rồi nói to, rõ hơn nhé.'));
+                noHear++;
+                const toRec = () => { engine = recorderSupported() ? 'rec' : 'self'; setSetting('speechMode', 'record'); micLabel(); mount(result, h('p', { class: 'muted small' }, 'Đã chuyển sang ghi âm, tự chấm. Bấm 🎤 để nói.')); };
+                mount(result,
+                  h('p', { class: 'pill warn' }, e.stage === 'no-audio'
+                    ? 'Máy chưa nhận được tiếng từ micro.'
+                    : e.stage === 'sound' ? 'Máy nghe có tiếng nhưng chưa nhận ra chữ. Nói to, rõ, sát micro hơn nhé.'
+                    : 'Không nghe thấy gì. Bấm 🎤 rồi nói to, rõ hơn nhé.'),
+                  noHear >= 2 && isIOS() ? h('p', { class: 'muted small' }, iosSrHelp()) : null,
+                  noHear >= 2 ? h('div', { class: 'row center' }, h('button', { class: 'btn small rp-to-rec', onclick: toRec }, '🎙️ Chuyển sang ghi âm, tự chấm')) : null);
               } else {
                 engine = recorderSupported() ? 'rec' : 'self';
                 mount(result, h('p', { class: 'pill warn' }, e.code === 'network'
@@ -340,3 +349,12 @@ export default {
     }
   },
 };
+
+function isIOS() {
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function iosSrHelp() {
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  return (standalone ? 'Bạn đang mở app từ màn hình chính: nhận giọng nói trên iPhone ở chế độ này hay lỗi, hãy thử mở trang trong Safari. ' : '')
+    + 'Kiểm tra iPhone: Cài đặt → Cài đặt chung → Bàn phím → bật "Đọc chính tả" (Dictation); có mạng; không đang gọi điện hay dùng micro ở app khác. Vẫn không được thì dùng chế độ ghi âm, tự chấm.';
+}

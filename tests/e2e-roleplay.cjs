@@ -60,6 +60,7 @@ async function play(page, { mode, roleText, expectAll = true }) {
       const label = await mic.textContent();
       await mic.click().catch(() => {});
       if (/Ghi âm|Ghi lại/.test(label)) { await wait(400); await page.locator('.mic').click().catch(() => {}); }
+      else await page.waitForFunction(() => !document.querySelector('.mic.listening'), null, { timeout: 15000 }).catch(() => {});
     }
     await wait(150);
   }

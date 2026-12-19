@@ -50,40 +50,62 @@ export const recognitionSupported = () => !!SR;
 const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 
 // Trả về { result: Promise<string[]>, stop() }. Lỗi có .code: no-speech, not-allowed, network, ...
-export function startRecognition({ lang = 'ja-JP', timeout = 12000 } = {}) {
-  let rec, timer, done = false;
+// Lỗi no-speech có thêm .stage: 'no-audio' (không nhận được tiếng từ micro), 'sound' (có âm thanh
+// nhưng không ra chữ), để báo người dùng cụ thể hơn.
+// iPhone (Safari): kết quả cuối đôi khi không về trước onend, nên bật interimResults và giữ kết
+// quả tạm làm dự phòng; khi hết giờ thì stop() (không abort) để còn nhận kết quả cuối.
+export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0 } = {}) {
+  let rec, timer, grace, startTimer, done = false;
   let finish;
+  const stage = { audio: false, sound: false };
   const result = new Promise((resolve, reject) => {
-    const heard = [];
+    let finals = [], interim = [];
     finish = e => {
       if (done) return;
       done = true;
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(grace); clearTimeout(startTimer);
       try { rec?.abort(); } catch { /* */ }
-      if (e) reject(e); else if (heard.length) resolve(heard); else reject(err('no-speech'));
+      const heard = finals.length ? finals : interim;
+      if (e && !heard.length) reject(e);
+      else if (heard.length) resolve(heard);
+      else reject(Object.assign(err('no-speech'), { stage: stage.sound ? 'sound' : stage.audio ? 'audio' : 'no-audio' }));
+    };
+    const softStop = () => {
+      try { rec?.stop(); } catch { /* */ }
+      clearTimeout(grace);
+      grace = setTimeout(() => finish(), 1500); // chờ kết quả cuối sau stop()
     };
     try {
       rec = new SR();
       rec.lang = lang;
-      rec.interimResults = false;
+      rec.interimResults = true;
       rec.continuous = false;
       rec.maxAlternatives = 5;
+      rec.onaudiostart = () => { stage.audio = true; };
+      rec.onsoundstart = rec.onspeechstart = () => { stage.audio = stage.sound = true; };
       rec.onresult = e => {
+        const f = [], t = [];
         for (let i = 0; i < e.results.length; i++) {
           const r = e.results[i];
-          for (let k = 0; k < r.length; k++) if (r[k]?.transcript) heard.push(r[k].transcript);
+          for (let k = 0; k < r.length; k++) {
+            const tr = r[k]?.transcript?.trim();
+            if (tr) (r.isFinal ? f : t).push(tr);
+          }
         }
-        if (heard.length) finish();
+        stage.audio = stage.sound = true;
+        if (t.length) interim = t;
+        if (f.length) { finals = f; finish(); }
       };
       rec.onerror = e => finish(err(e.error || 'error'));
       rec.onend = () => finish();
-      timer = setTimeout(() => finish(), timeout);
-      rec.start();
+      timer = setTimeout(softStop, timeout);
+      const go = () => { if (done) return; try { rec.start(); } catch (e) { finish(err('start-failed', e.message)); } };
+      if (delay) startTimer = setTimeout(go, delay); else go();
     } catch (e) {
       finish(err('start-failed', e.message));
     }
   });
-  return { result, stop: () => { try { rec?.stop(); } catch { /* */ } } };
+  return { result, stop: () => { if (done) return; clearTimeout(startTimer); if (!rec) return finish(); softStop(); } };
 }
 
 // ---------- Ghi âm ----------
