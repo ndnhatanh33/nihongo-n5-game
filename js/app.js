@@ -13,7 +13,9 @@ import particle from './games/particle.js';
 import sentence from './games/sentence.js';
 import conjugateGame from './games/conjugate.js';
 import kaiwaGame from './games/kaiwa.js';
-import roleplay, { bubble, sceneBreak } from './games/roleplay.js';
+import roleplay from './games/roleplay.js';
+import { viewLesson, lessonStatus, firstOpenStep, starText } from './lesson.js';
+import { reward, BADGES } from './rewards.js';
 import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
 
 export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay];
@@ -23,10 +25,25 @@ const app = document.getElementById('app');
 const title = document.getElementById('page-title');
 const backBtn = document.getElementById('back-btn');
 
+const themeBtn = document.getElementById('theme-btn');
+const isDark = () => document.documentElement.dataset.theme === 'dark' ||
+  (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 function applyTheme() {
   const t = store.settings().theme;
   document.documentElement.dataset.theme = t === 'auto' ? '' : t;
+  if (themeBtn) {
+    const dark = isDark();
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark() ? '#8f2f55' : '#e85d8a');
 }
+themeBtn?.addEventListener('click', () => {
+  store.setSetting('theme', isDark() ? 'light' : 'dark');
+  applyTheme();
+  if (location.hash.startsWith('#/settings')) route();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
 function setTitle(text, showBack) {
   title.textContent = text;
@@ -67,6 +84,11 @@ function viewHome() {
   const today = new Date().toDateString();
   const todayCount = sessions.filter(x => new Date(x.t).toDateString() === today).length;
   const due = Object.values(store.srsAll()).filter(x => x.due <= Date.now()).length;
+  const goal = s.dailyGoal || 20, xp = store.xpToday();
+  // Học tiếp: bài đang học dở → bài đang chọn chưa xong → bài đầu tiên chưa xong.
+  const open = LESSONS.filter(l => !lessonStatus(l.no).complete);
+  const nextLesson = open.find(l => lessonStatus(l.no).done > 0) || open.find(l => s.lessons.includes(l.no)) || open[0] || LESSONS[LESSONS.length - 1];
+  const ns = lessonStatus(nextLesson.no);
 
   mount(app, 
     h('section', { class: 'hero' },
@@ -74,6 +96,15 @@ function viewHome() {
         h('h2', {}, `こんにちは, ${s.name}! 👋`),
         h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
+    h('section', { class: 'card goal' },
+      h('div', { class: 'goal-top' }, h('b', {}, '🎯 Mục tiêu hôm nay'), h('span', { class: 'goal-num' }, `${Math.min(xp, goal)}/${goal} XP`)),
+      h('div', { class: 'mini-bar big' }, h('div', { style: `width:${Math.min(100, xp / goal * 100)}%` })),
+      h('div', { class: 'muted small' }, xp >= goal ? 'Đã đạt mục tiêu 🎉 Học thêm để lên huy hiệu nhé!' : 'Trả lời đúng và hoàn thành các bước học để nhận XP.')),
+    h('a', { class: 'card continue', href: `#/lesson/${nextLesson.no}/${firstOpenStep(nextLesson.no)}` },
+      h('span', { class: 'badge' }, nextLesson.no),
+      h('div', { class: 'grow' }, h('div', { class: 'muted small' }, ns.done ? 'Học tiếp' : 'Bắt đầu học'), h('b', {}, nextLesson.topic),
+        h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
+      h('span', { class: 'go' }, '▶')),
     due ? h('a', { class: 'banner', href: '#/game/flashcard' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
     h('section', { class: 'card lesson-pick' },
       h('div', {}, h('div', { class: 'muted small' }, 'Đang ôn'), h('b', {}, lessonLabel(s.lessons))),
@@ -118,62 +149,16 @@ function viewLearn() {
   mount(app, 
     h('a', { class: 'card list-item', href: '#/kana' }, h('span', { class: 'badge' }, 'あ'), h('div', {}, h('b', {}, 'Bảng chữ cái'), h('div', { class: 'muted small' }, 'Hiragana · Katakana — chạm để nghe'))),
     h('h3', { class: 'section-title' }, 'Minna no Nihongo I — Bài 1–25'),
-    LESSONS.map(l => h('a', { class: 'card list-item', href: `#/lesson/${l.no}` },
-      h('span', { class: 'badge' }, l.no),
-      h('div', {}, h('b', {}, l.topic), h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.kaiwa.length ? l.kaiwa.length + ' câu 会話 · ' : ''}${l.grammar.length} mẫu ngữ pháp`)))),
+    LESSONS.map(l => {
+      const st = lessonStatus(l.no);
+      return h('a', { class: 'card list-item' + (st.complete ? ' complete' : ''), href: `#/lesson/${l.no}` },
+        h('span', { class: 'badge' }, st.complete ? '✓' : l.no),
+        h('div', { class: 'grow' }, h('b', {}, `${l.no}. ${l.topic}`),
+          h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu · hội thoại`),
+          h('div', { class: 'lesson-meta' }, h('div', { class: 'mini-bar' }, h('div', { style: `width:${st.done / st.total * 100}%` })),
+            h('span', { class: 'small' }, `${st.done}/5`), h('span', { class: 'stars-inline small' }, starText(st.stars)))));
+    }),
   );
-}
-
-function viewLesson(no) {
-  const l = LESSONS.find(x => x.no === no);
-  if (!l) return viewLearn();
-  setTitle(`Bài ${no}`, true);
-  const romaji = store.settings().romaji;
-  let tab = 'grammar';
-  const body = h('div');
-  const tabs = h('div', { class: 'tabs' },
-    ...[['grammar', 'Ngữ pháp'], ['vocab', 'Từ vựng'], ['kaiwa', '会話'], ['sent', 'Câu mẫu']].map(([k, label]) =>
-      h('button', { class: 'tab' + (k === tab ? ' on' : ''), 'data-k': k, onclick: e => { tab = k; tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === k)); render(); } }, label)));
-  function render() {
-    if (tab === 'grammar') mount(body, ...l.grammar.map(g => h('div', { class: 'card grammar' },
-      h('div', { class: 'pattern', lang: 'ja' }, g.p),
-      h('p', {}, g.vi),
-      g.ex ? h('div', { class: 'example' },
-        h('div', { lang: 'ja' }, g.ex, ' ', speakBtn(g.ex)),
-        romaji && !/[\u4e00-\u9fff]/.test(g.ex) ? h('div', { class: 'romaji' }, sentenceToRomaji(g.ex.replace(/[、。]/g, ' ').split(/\s+/).filter(Boolean))) : null,
-        g.exVi ? h('div', { class: 'muted' }, g.exVi) : null) : null)));
-    else if (tab === 'kaiwa') {
-      const book = bookDialogs().filter(d => d.lesson === no);
-      mount(body,
-        l.dialog ? dialogCard(l.dialog, '🗣️ Hội thoại luyện tập', 'Hội thoại tự soạn theo tình huống của bài, để luyện nghe – nói.') : null,
-        book.map(d => dialogCard(d, '📖 Hội thoại sách', 'Từ file hội thoại sách bạn đã nhập (chỉ lưu trên máy này).')),
-        h('h3', { class: 'section-title' }, 'Thẻ câu 会話'),
-        l.kaiwa.length
-          ? h('div', { class: 'vocab-list kaiwa-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
-              jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
-          : h('p', { class: 'muted center' }, 'Bài này không có thẻ câu 会話 trong sách.'));
-    }
-    else if (tab === 'vocab') mount(body, h('div', { class: 'vocab-list' }, l.vocab.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
-      jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type]))))));
-    else mount(body, ...l.sentences.map(s => h('div', { class: 'card', onclick: () => speak(s.tokens.join('')) },
-      h('div', { lang: 'ja', class: 'sent-jp' }, s.tokens.join(' ')),
-      romaji ? h('div', { class: 'romaji' }, s.romaji) : null,
-      h('div', { class: 'muted' }, s.vi))));
-  }
-  render();
-  mount(app, h('p', { class: 'lesson-topic' }, l.topic), tabs, body,
-    h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt và câu ví dụ được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
-}
-
-// Thẻ hội thoại trong trang bài: chạm câu để nghe, nút mở game luyện hội thoại.
-function dialogCard(d, heading, note) {
-  return h('section', { class: 'card dialog-card', 'data-dialog': d.id },
-    h('div', { class: 'muted small' }, heading),
-    h('h3', {}, d.title, d.titleJa ? h('span', { class: 'muted small', lang: 'ja' }, ` ${d.titleJa}`) : null),
-    d.scene ? h('p', { class: 'muted small' }, d.scene) : null,
-    h('div', { class: 'chat' }, d.lines.flatMap(x => [x.brk ? sceneBreak() : null, bubble(x, d, { onclick: () => speak(x.kana) })])),
-    h('p', { class: 'muted small' }, note),
-    h('div', { class: 'row center' }, h('a', { class: 'btn primary', href: `#/game/roleplay/${d.id}` }, '🗣️ Luyện hội thoại này')));
 }
 
 function viewKana() {
@@ -217,7 +202,16 @@ function viewStats() {
       stat('🔥', store.currentStreak(), 'ngày liên tiếp'),
       stat('🎮', sessions.length, 'lượt chơi'),
       stat('✅', totalQ ? Math.round(totalOk / totalQ * 100) + '%' : '–', 'tỉ lệ đúng'),
-      stat('🧠', learned, 'từ đã thuộc (hộp 4–5)')),
+      stat('🧠', learned, 'từ đã thuộc (hộp 4–5)'),
+      stat('⭐', store.xpTotal(), 'XP tổng'),
+      stat('📘', LESSONS.filter(l => lessonStatus(l.no).complete).length + '/25', 'bài hoàn thành')),
+    h('section', { class: 'card' },
+      h('h3', {}, `Huy hiệu (${BADGES.filter(b => store.badges()[b.id]).length}/${BADGES.length})`),
+      h('div', { class: 'badge-grid' }, BADGES.map(b => {
+        const got = store.badges()[b.id];
+        return h('div', { class: 'badge-item' + (got ? ' got' : ''), title: b.desc },
+          h('div', { class: 'badge-icon' }, got ? b.icon : '🔒'), h('b', { class: 'small' }, b.name), h('div', { class: 'muted tiny' }, b.desc));
+      }))),
     h('section', { class: 'card' },
       h('h3', {}, 'Flashcard SRS — số thẻ theo hộp'),
       h('div', { class: 'boxes' }, boxes.map((n, i) => h('div', { class: 'box' },
@@ -231,7 +225,7 @@ function viewStats() {
     h('section', { class: 'card' },
       h('h3', {}, 'Lịch sử gần đây'),
       sessions.length ? h('ul', { class: 'plain history' }, sessions.slice(0, 20).map(s => {
-        const g = GAME_BY_ID[s.game];
+        const g = s.game === 'lesson' ? { icon: '📘', name: `Kiểm tra Bài ${s.lessons?.[0] ?? ''}` } : GAME_BY_ID[s.game];
         return h('li', {}, h('span', {}, `${g?.icon ?? ''} ${g?.name ?? s.game}`),
           h('span', { class: 'muted small' }, new Date(s.t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
           h('b', {}, `${s.score}/${s.total}`), h('span', {}, '⭐'.repeat(starsFor(s.score, s.total))));
@@ -274,7 +268,10 @@ function viewSettings() {
         h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: s.ttsRate, oninput: e => store.setSetting('ttsRate', +e.target.value) }),
         h('button', { class: 'btn', onclick: () => speak('こんにちは。よろしく おねがいします。') }, '🔊 Thử')),
       h('div', { class: 'muted small' }, voiceNote)),
-    h('label', { class: 'card setting' }, h('b', {}, 'Giao diện'),
+    h('label', { class: 'card setting' }, h('div', {}, h('b', {}, 'Mục tiêu mỗi ngày'), h('div', { class: 'muted small' }, 'Số XP cần đạt mỗi ngày (1 câu đúng ≈ 1 XP, xong 1 bước học = 5 XP).')),
+      h('select', { class: 'input goal-select', onchange: e => store.setSetting('dailyGoal', +e.target.value) },
+        ...[10, 20, 30, 50, 80].map(v => h('option', { value: v, selected: (s.dailyGoal || 20) === v }, `${v} XP`)))),
+    h('label', { class: 'card setting' }, h('div', {}, h('b', {}, 'Giao diện'), h('div', { class: 'muted small' }, 'Đổi nhanh bằng nút ☀️/🌙 ở góc trên.')),
       h('select', { class: 'input', onchange: e => { store.setSetting('theme', e.target.value); applyTheme(); } },
         ...[['auto', 'Theo hệ thống'], ['light', 'Sáng'], ['dark', 'Tối']].map(([v, l]) => h('option', { value: v, selected: s.theme === v }, l)))),
     h('div', { class: 'card setting col' },
@@ -327,6 +324,8 @@ function viewGame(id, param) {
 
 function showResult(g, { score, total, correct = [], wrong = [], extra }) {
   const { isBest } = store.recordSession({ game: g.id, lessons: store.settings().lessons, score, total, correct, wrong });
+  const gained = score + 2;
+  reward(gained);
   const stars = starsFor(score, total);
   if (stars >= 2) sfx.win();
   const uniqWrong = [...new Set(wrong)];
@@ -335,6 +334,7 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
     h('h2', {}, ['Cố lên nhé!', 'Khá lắm!', 'Giỏi quá!', 'Xuất sắc! すごい！'][stars]),
     h('div', { class: 'result-score' }, h('b', {}, score), ` / ${total}`),
     extra ? h('p', { class: 'muted' }, extra) : null,
+    h('p', { class: 'pill ok' }, `+${gained} XP · hôm nay ${store.xpToday()}/${store.settings().dailyGoal || 20}`),
     isBest && score > 0 ? h('p', { class: 'pill ok big' }, '🏆 Kỷ lục mới!') : null,
     uniqWrong.length ? h('section', { class: 'card left' }, h('h3', {}, 'Cần ôn lại'),
       h('ul', { class: 'plain' }, uniqWrong.map(id => {
@@ -356,7 +356,7 @@ function route() {
   document.body.classList.remove('no-tabbar');
   switch (parts[0]) {
     case 'learn': return viewLearn();
-    case 'lesson': return viewLesson(+parts[1]);
+    case 'lesson': return viewLesson(app, +parts[1], parts[2], setTitle) === false ? viewLearn() : undefined;
     case 'kana': return viewKana();
     case 'stats': return viewStats();
     case 'settings': return viewSettings();

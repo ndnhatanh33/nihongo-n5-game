@@ -2,12 +2,16 @@
 const KEY = 'n5game.v1';
 const DEFAULT = () => ({
   version: 1,
-  settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1], speechMode: 'auto' },
+  settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1], speechMode: 'auto', dailyGoal: 20 },
   srs: {},        // itemId -> { box: 1..5, due: timestamp }
   stats: {},      // itemId -> { c: đúng, w: sai }
   sessions: [],   // { t, game, lessons, score, total, wrong: [ids] }
   best: {},       // game -> điểm cao nhất
   streak: { count: 0, last: null },
+  progress: {},   // số bài -> { steps: { vocab, grammar, sent, quiz, dialog: thời điểm xong }, stars }
+  xp: { total: 0, days: {} },   // điểm kinh nghiệm, theo ngày
+  goalDays: {},   // ngày -> đã đạt mục tiêu
+  badges: {},     // mã huy hiệu -> thời điểm nhận
 });
 
 let state = null;
@@ -16,6 +20,8 @@ function merge(base, data) {
   const s = { ...base, ...data };
   s.settings = { ...base.settings, ...(data.settings || {}) };
   s.streak = { ...base.streak, ...(data.streak || {}) };
+  s.xp = { ...base.xp, ...(data.xp || {}) };
+  s.xp.days = { ...(data.xp?.days || {}) };
   return s;
 }
 
@@ -32,7 +38,7 @@ function persist() {
 export const settings = () => load().settings;
 export function setSetting(k, v) { load().settings[k] = v; persist(); }
 
-const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
 function touchStreak() {
   const s = load().streak;
@@ -92,3 +98,50 @@ const BOOK_KEY = 'n5game.bookDialogs';
 export function getBookRaw() { try { return localStorage.getItem(BOOK_KEY); } catch { return null; } }
 export function setBookRaw(text) { localStorage.setItem(BOOK_KEY, text); }
 export function clearBookRaw() { try { localStorage.removeItem(BOOK_KEY); } catch { /* */ } }
+
+// ---------- Lộ trình bài học, XP, huy hiệu ----------
+export const STEP_KEYS = ['vocab', 'grammar', 'sent', 'quiz', 'dialog'];
+export function lessonProgress(no) {
+  const p = load().progress[no] || {};
+  return { steps: { ...(p.steps || {}) }, stars: p.stars || 0 };
+}
+export const isLessonDone = no => STEP_KEYS.every(k => lessonProgress(no).steps[k]);
+// Trả về true nếu bước này vừa được đánh dấu lần đầu.
+export function markStep(no, key) {
+  const st = load();
+  const p = (st.progress[no] ||= { steps: {}, stars: 0 });
+  p.steps ||= {};
+  if (p.steps[key]) return false;
+  p.steps[key] = Date.now();
+  persist();
+  return true;
+}
+export function setLessonStars(no, stars) {
+  const st = load();
+  const p = (st.progress[no] ||= { steps: {}, stars: 0 });
+  if (stars > (p.stars || 0)) { p.stars = stars; persist(); return true; }
+  return false;
+}
+export function addXP(n) {
+  const st = load();
+  const d = dayKey();
+  st.xp.total += n;
+  st.xp.days[d] = (st.xp.days[d] || 0) + n;
+  touchStreak();
+  persist();
+  return st.xp.days[d];
+}
+export const xpToday = () => load().xp.days[dayKey()] || 0;
+export const xpTotal = () => load().xp.total;
+export function markGoalDay() {
+  const st = load(); const d = dayKey();
+  if (st.goalDays[d]) return false;
+  st.goalDays[d] = true; persist(); return true;
+}
+export const goalDayCount = () => Object.keys(load().goalDays).length;
+export const badges = () => load().badges;
+export function awardBadge(id) {
+  const st = load();
+  if (st.badges[id]) return false;
+  st.badges[id] = Date.now(); persist(); return true;
+}

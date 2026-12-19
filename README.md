@@ -19,7 +19,21 @@ Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android
 
 Lần đầu mở app sẽ hỏi **tên người học** (đổi lại được trong Cài đặt).
 
-Ngoài ra: mục **Học** (ngữ pháp tóm tắt, từ vựng, 会話, câu mẫu từng bài, bảng chữ cái có phát âm), **Tiến độ** (chuỗi ngày học 🔥, tỉ lệ đúng, từ hay sai, lịch sử), **Cài đặt** (bật/tắt romaji, tốc độ đọc, giao diện sáng/tối).
+Ngoài ra: mục **Học** (lộ trình từng bài, bảng chữ cái có phát âm), **Tiến độ** (chuỗi ngày học 🔥, XP, huy hiệu, tỉ lệ đúng, từ hay sai, lịch sử), **Cài đặt** (bật/tắt romaji, tốc độ đọc, giao diện, mục tiêu XP mỗi ngày). Nút ☀️/🌙 trên thanh trên cùng đổi nhanh giao diện sáng/tối.
+
+## Học theo lộ trình
+
+Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5 bước, đi lần lượt hoặc nhảy bước tuỳ ý:
+
+1. 🃏 **Từ vựng**: thẻ lật (chạm để lật, vuốt phải "Đã nhớ" / trái "Chưa nhớ", đồng bộ với Flashcard SRS) hoặc xem danh sách. Từ cụ thể có emoji minh hoạ.
+2. 📐 **Ngữ pháp**: mỗi mẫu câu có một câu hỏi nhanh (chọn trợ từ, xếp lại câu ví dụ).
+3. 💬 **Câu mẫu**: chạm thẻ để nghe và xem nghĩa.
+4. ✅ **Kiểm tra**: 8 câu. Đúng ≥4 câu là qua bước, chấm ⭐ (≥4), ⭐⭐ (≥6), ⭐⭐⭐ (8/8).
+5. 🗣️ **Hội thoại**: nghe cả bài hoặc vào luyện nói.
+
+Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mục tiêu XP mỗi ngày, huy hiệu (hoàn thành bài, chuỗi ngày, XP, số từ đã thuộc…) và pháo giấy khi xong bài (tắt nếu máy bật "Giảm chuyển động"). XP, huy hiệu và tiến độ bài nằm trong file sao lưu.
+
+**Hình minh hoạ:** emoji là ký tự Unicode, hiển thị theo bộ emoji của máy (iPhone và Android trông khác nhau); từ trừu tượng (trợ từ, phó từ…) không có emoji. Tranh tình huống là SVG tự vẽ trong `js/art.js`, không lấy từ sách.
 
 ## Lưu lịch sử
 
@@ -65,9 +79,13 @@ js/romaji.js       # kana → romaji (Hepburn)
 js/conjugate.js    # luật chia động từ nhóm I/II/III
 js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu mẫu
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
+js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
+js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
+js/art.js          # tranh tình huống SVG tự vẽ
+data/emoji.js      # emoji cho từng từ vựng (theo mã từ)
 js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
-tests/             # kiểm thử dữ liệu (node) và E2E (Playwright)
+tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs
 ```
 
 ### Sửa / thêm từ vựng

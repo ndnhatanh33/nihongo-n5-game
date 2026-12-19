@@ -122,7 +122,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     const info = await page.locator('.book-settings .muted').textContent();
     console.log('Sau khi nhập file sách:', info.slice(0, 90));
     const bookLesson = JSON.parse(fs.readFileSync(BOOK, 'utf8')).dialogs[0].lesson;
-    await page.goto(URL + '#/lesson/' + bookLesson); await page.locator('.tab', { hasText: '会話' }).click();
+    await page.goto(URL + '#/lesson/' + bookLesson + '/dialog'); await page.waitForSelector('.dialog-card');
     const cards = await page.locator('.dialog-card').evaluateAll(els => els.map(e => e.dataset.dialog));
     console.log(`Bài ${bookLesson} tab 会話:`, cards.join(', '));
     if (!(cards.includes(`D${String(bookLesson).padStart(2, '0')}`) && cards.includes(`B${String(bookLesson).padStart(2, '0')}`))) errors.push('Không thấy đủ 2 mục hội thoại');
@@ -141,7 +141,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     page.once('dialog', d => d.accept());
     await page.locator('.book-clear').click();
     await page.waitForSelector('.book-import');
-    await page.goto(URL + '#/lesson/' + bookLesson); await page.locator('.tab', { hasText: '会話' }).click();
+    await page.goto(URL + '#/lesson/' + bookLesson + '/dialog'); await page.waitForSelector('.dialog-card');
     const left = await page.locator('.dialog-card').count();
     console.log('Sau khi xoá: còn', left, 'mục hội thoại');
     if (left !== 1) errors.push('Xoá hội thoại sách không đúng');
@@ -168,7 +168,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     console.log('Nói theo D03 (ghi âm, tự chấm):', await play(page, { mode: 'shadow' }));
     // Tất cả các bài: mở được và không tràn
     for (let no = 1; no <= 25; no++) {
-      await page.goto(URL + '#/lesson/' + no); await page.locator('.tab', { hasText: '会話' }).click();
+      await page.goto(URL + '#/lesson/' + no + '/dialog'); await page.waitForSelector('.dialog-card');
       const t = await page.locator('#app').textContent();
       if (/undefined|null|NaN/.test(t)) errors.push(`Bài ${no}: có chữ undefined/null`);
       if (!(await noOverflow(page))) errors.push(`Bài ${no}: tràn ngang`);

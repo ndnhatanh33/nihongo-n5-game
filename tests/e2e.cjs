@@ -115,7 +115,7 @@ async function enterName(page, nm) {
         await page.screenshot({ path: `${OUT}/${name}-play-${id}.png` });
       }
       await page.goto(URL + '#/lesson/14'); await page.screenshot({ path: `${OUT}/${name}-lesson14.png`, fullPage: false });
-      await page.goto(URL + '#/lesson/7'); await page.locator('.tab', { hasText: '会話' }).click();
+      await page.goto(URL + '#/lesson/7/dialog'); await page.waitForSelector('.dialog-card');
       const kw = await page.locator('.kaiwa-list .vocab-row').count();
       console.log('Bài 7 tab 会話:', kw, 'thẻ');
       if (kw < 3) errors.push('Tab 会話 trống');

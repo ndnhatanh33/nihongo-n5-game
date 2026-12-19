@@ -1,5 +1,6 @@
 import { kanaToRomaji, toKatakana, sentenceToRomaji, dialogRomaji } from './romaji.js';
 import { BASIC, DAKUTEN, YOON } from '../data/kana.js';
+import { EMOJI } from '../data/emoji.js';
 import l01 from '../data/lessons/l01.js'; import l02 from '../data/lessons/l02.js';
 import l03 from '../data/lessons/l03.js'; import l04 from '../data/lessons/l04.js';
 import l05 from '../data/lessons/l05.js'; import l06 from '../data/lessons/l06.js';
@@ -26,7 +27,8 @@ function parseVocab(no, text, tag = '') {
   return text.trim().split('\n').map((line, i) => {
     const [kana, kanji = '', vi, type = 'n', romaji = ''] = line.split('|').map(s => s.trim());
     // id theo thứ tự dòng: chỉ thêm từ mới vào CUỐI danh sách để giữ tiến độ đã lưu
-    return { id: `L${pad(no)}-${tag}${pad(i + 1)}`, lesson: no, ...(tag ? { kaiwa: true } : {}), kana, kanji, vi, type: type || 'n', romaji: romaji || kanaToRomaji(kana) };
+    const id = `L${pad(no)}-${tag}${pad(i + 1)}`;
+    return { id, lesson: no, ...(tag ? { kaiwa: true } : {}), kana, kanji, vi, type: type || 'n', romaji: romaji || kanaToRomaji(kana), emoji: EMOJI[id] || '' };
   });
 }
 
@@ -84,6 +86,23 @@ export const VOCAB = LESSONS.flatMap(l => l.vocab);
 export const KAIWA = LESSONS.flatMap(l => l.kaiwa);
 export const VOCAB_BY_ID = Object.fromEntries([...VOCAB, ...KAIWA].map(v => [v.id, v]));
 export const SENTENCES = LESSONS.flatMap(l => l.sentences);
+
+// Minh hoạ câu: emoji của các từ trong câu (ưu tiên từ của cùng bài), tối đa 3.
+{
+  const byKana = new Map();
+  for (const v of VOCAB) if (v.emoji) { const a = byKana.get(v.kana) || []; a.push(v); byKana.set(v.kana, a); }
+  for (const s of SENTENCES) {
+    const out = [];
+    for (const t of s.tokens) {
+      if (PARTICLES.includes(t)) continue;
+      const c = byKana.get(t.replace(/さん$/, ''));
+      if (!c) continue;
+      const v = c.find(x => x.lesson === s.lesson) || c[0];
+      if (!out.includes(v.emoji) && !['❓', '⭕', '❌', '👉', '🙏', '🙇', '🙋', '🧍'].includes(v.emoji)) out.push(v.emoji);
+    }
+    s.emoji = out.slice(0, 3);
+  }
+}
 export const DIALOGS = LESSONS.map(l => l.dialog).filter(Boolean);
 export const DIALOG_LINE_BY_ID = Object.fromEntries(DIALOGS.flatMap(d => d.lines).map(x => [x.id, x]));
 // Mục thêm lúc chạy (dòng hội thoại sách đã nhập) để màn kết quả / thống kê hiện được.
