@@ -216,3 +216,13 @@ export function unlockQuestItems(p) {
   }
   return out;
 }
+
+// ---------- Lệnh đã dạy Mochi ----------
+// Trả về { fresh: true } nếu đây là lần đầu Mochi làm được lệnh này.
+export function learnCommand(p, id, now = Date.now()) {
+  const fresh = !(p.cmds || {})[id];
+  p.cmds = { ...(p.cmds || {}), [id]: (p.cmds || {})[id] || now };
+  addHappy(p, fresh ? 5 : 1, now);
+  return { fresh };
+}
+export const commandCount = p => Object.keys(p.cmds || {}).length;

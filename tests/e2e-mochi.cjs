@@ -120,6 +120,23 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     ok(!overflow, 'trang Mochi không tràn ngang');
     await page.screenshot({ path: `${OUT}/mochi-${name}-shop.png`, fullPage: true });
 
+    // 3b) Dạy lệnh: chạm thẻ → Mochi đổi dáng; giả lập nhận giọng nói 「お手」 → bắt tay
+    await page.locator('.cmd[data-cmd="down"]').click();
+    ok(await page.locator('.stage-mochi').evaluate(e => e._pose) === 'down', 'chạm thẻ ふせ → Mochi nằm xuống');
+    st = await state(page);
+    ok(st.pet.cmds?.down, 'ghi nhận lệnh đã dạy');
+    await page.evaluate(() => { window.SpeechRecognition = class { start() { setTimeout(() => { this.onaudiostart?.(); this.onresult?.({ results: [Object.assign([{ transcript: 'お手' }], { isFinal: true })] }); this.onend?.(); }, 200); } stop() {} abort() {} }; });
+    await page.goto(URL + '#/'); await page.goto(URL + '#/mochi'); await page.waitForSelector('.mic-btn');
+    await page.locator('.mic-btn').click();
+    await page.waitForFunction(() => document.querySelector('.stage-mochi')?._pose === 'paw', null, { timeout: 5000 }).catch(() => {});
+    ok(await page.locator('.stage-mochi').evaluate(e => e._pose) === 'paw', 'nói 「お手」 → Mochi bắt tay');
+    ok((await page.locator('.cmd-card .qc-head').textContent()).includes('2/8'), 'đếm 2/8 lệnh đã dạy');
+    await page.evaluate(() => { window.SpeechRecognition = class { start() { setTimeout(() => { this.onresult?.({ results: [Object.assign([{ transcript: 'こんにちは' }], { isFinal: true })] }); this.onend?.(); }, 200); } stop() {} abort() {} }; });
+    await page.goto(URL + '#/'); await page.goto(URL + '#/mochi'); await page.waitForSelector('.mic-btn');
+    await page.locator('.mic-btn').click();
+    await page.waitForFunction(() => document.querySelector('.stage-mochi')?._pose === 'surprise', null, { timeout: 5000 }).catch(() => {});
+    ok(await page.locator('.stage-mochi').evaluate(e => e._pose) === 'surprise', 'câu không phải lệnh → Mochi ngạc nhiên');
+
     // 4) Trong trò chơi: Mochi nhỏ phản ứng đúng/sai, rồi màn kết quả có Mochi
     await page.goto(URL + '#/game/listen');
     await page.locator('.setup .btn.primary').click();
@@ -136,6 +153,23 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     await page.waitForSelector('.result .result-mochi img');
     ok(await page.locator('.result .mochi-bubble').isVisible(), 'màn kết quả có Mochi và lời khen/động viên');
     await page.screenshot({ path: `${OUT}/mochi-${name}-result.png` });
+
+    // 4b) Mochi bắt xương: chơi hết 10 lượt
+    await page.goto(URL + '#/game/catch');
+    await page.locator('.setup .btn.primary').click();
+    await page.waitForSelector('.catch-bone');
+    const bone = page.locator('.catch-bone[data-ok="1"]');
+    await wait(1600);   // chờ xương rơi vào sân (lúc đầu còn ở trên mép, bị che)
+    await bone.click({ force: true });
+    await wait(450);
+    const dp = await page.locator('.catch-dog').evaluate(e => e._pose);
+    ok(dp === 'eat' || dp === 'run', `chạm đúng xương → Mochi chạy tới bắt (${dp})`);
+    for (let k = 0; k < 40 && !(await page.locator('.result').count()); k++) {
+      await wait(1300);
+      await page.locator('.catch-bone[data-ok="1"]:not([disabled])').first().click({ force: true, timeout: 3000 }).catch(() => {});
+    }
+    ok(await page.locator('.result').count() === 1, 'chơi hết Mochi bắt xương → màn kết quả');
+    ok((await page.locator('.result-score').textContent()).includes('10'), 'bắt đúng cả 10 xương');
     await page.goto(URL + '#/');
     ok(!(await page.locator('#mochi-mini').isVisible()), 'Mochi nhỏ ẩn ngoài trò chơi');
 

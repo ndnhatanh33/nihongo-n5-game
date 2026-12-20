@@ -38,6 +38,7 @@ async function playGame(page, id) {
     await page.locator('.opt').first().click({ timeout: 3000 }).catch(() => {});
     await page.locator('.kw-next:visible').click({ timeout: 3000 }).catch(() => {});
   });
+  if (id === 'catch') await until(page, R, async () => { await wait(1300); await page.locator('.catch-bone[data-ok="1"]:not([disabled])').first().click({ timeout: 4000, force: true }).catch(() => {}); await wait(1500); });
   if (id === 'roleplay') { await wait(500); await page.locator('.rp-finish').click(); await page.waitForSelector(R); }
   if (id === 'sentence') await until(page, R, async () => {
     const next = page.locator('button', { hasText: 'Câu tiếp' });
@@ -81,7 +82,7 @@ async function enterName(page, nm) {
     await enterName(page, name === 'iphone13' ? 'Lan' : 'Minh');
     await page.screenshot({ path: `${OUT}/${name}-home.png` });
     if (name === 'iphone13') {
-      for (const id of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay']) {
+      for (const id of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) {
         const s = await playGame(page, id);
         console.log(`${name} ${id}: ${s}`);
         await page.screenshot({ path: `${OUT}/${name}-result-${id}.png` });
@@ -90,7 +91,7 @@ async function enterName(page, nm) {
       await page.reload();
       const n = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).sessions.length);
       console.log('Số lượt đã lưu sau reload:', n);
-      if (n !== 9) errors.push('Lịch sử không đủ 9 lượt');
+      if (n !== 10) errors.push('Lịch sử không đủ 10 lượt');
       // Xuất → xoá → nhập
       await page.goto(URL + '#/stats');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Xuất file' }).click()]);
@@ -103,7 +104,7 @@ async function enterName(page, nm) {
       await wait(500);
       const n2 = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).sessions.length);
       console.log('Số lượt sau khi nhập lại file:', n2);
-      if (n2 !== 9) errors.push('Nhập file không khôi phục đúng');
+      if (n2 !== 10) errors.push('Nhập file không khôi phục đúng');
       const nm = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).settings.name);
       if (nm !== 'Lan') errors.push('Nhập file không khôi phục tên: ' + nm);
       await page.screenshot({ path: `${OUT}/${name}-stats.png`, fullPage: true });

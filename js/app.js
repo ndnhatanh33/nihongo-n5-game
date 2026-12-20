@@ -15,15 +15,18 @@ import sentence from './games/sentence.js';
 import conjugateGame from './games/conjugate.js';
 import kaiwaGame from './games/kaiwa.js';
 import roleplay from './games/roleplay.js';
+import catchGame from './games/catch.js';
 import { viewLesson, lessonStatus, firstOpenStep, starText } from './lesson.js';
 import { reward, BADGES, popup } from './rewards.js';
 import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
-import { NAME, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone } from './mochi.js';
+import { NAME, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone, doCommand, confused } from './mochi.js';
+import { COMMANDS, matchCommand } from './commands.js';
+import { startRecognition, recognitionSupported, micHelp } from './speech.js';
 import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday,
-  quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP } from './pet.js';
+  quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP, learnCommand, commandCount } from './pet.js';
 import { photo } from './photo.js';
 
-export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay];
+export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay, catchGame];
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const app = document.getElementById('app');
@@ -303,7 +306,55 @@ function viewMochi() {
         (() => { const b = h('button', { class: 'btn primary feed-btn', type: 'button' }, `🦴 Cho ăn (${BONE_PRICE} XP)`); dragBone(b, el, () => doFeed(el, bub, redraw)); return b; })(),
         h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện')),
       h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
+    commandSection(el, bub, () => stats.replaceChildren(petBar(p))),
     shop);
+}
+
+// ---------- Dạy Mochi nghe lệnh tiếng Nhật ----------
+function commandSection(el, bub, onChange) {
+  const sec = h('section', { class: 'card cmd-card' });
+  const canMic = recognitionSupported();
+  let rec = null;
+  const say = (...kids) => { bub.replaceChildren(...kids); el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); };
+  const perform = (cmd, byVoice, heard) => {
+    doCommand(el, cmd);
+    const r = learnCommand(store.pet(), cmd.id); store.savePet(); onChange?.();
+    if (r.fresh) sfx.win(); else sfx.ok();
+    say(h('b', { lang: 'ja' }, `${cmd.jp}！`), ' — ', `${NAME} ${cmd.vi.toLowerCase()} `,
+      byVoice ? `(nghe được: 「${heard}」) ` : '',
+      r.fresh ? `🎉 ${NAME} học được lệnh mới!` : 'わん！');
+    render();
+  };
+  const listen = btn => {
+    if (rec) { rec.stop(); return; }
+    btn.classList.add('listening'); btn.textContent = '⏹ Đang nghe… nói lệnh đi';
+    say(`${NAME} đang vểnh tai nghe… 👂`);
+    rec = startRecognition({ timeout: 6000 });
+    rec.result.then(heard => {
+      const m = matchCommand(heard);
+      if (m.cmd) perform(m.cmd, true, m.heard);
+      else { confused(el); sfx.bad(); say(`${NAME} chưa hiểu「${heard[0]}」… Chạm vào thẻ lệnh để nghe mẫu rồi nói lại nhé!`); }
+    }, e => {
+      confused(el);
+      say(e.code === 'not-allowed' || e.code === 'service-not-allowed' ? `Chưa có quyền micro. ${micHelp()}`
+        : e.code === 'network' ? 'Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi thử lại nhé.'
+          : `${NAME} chưa nghe thấy gì… Bấm 🎤 rồi nói to, rõ lệnh nhé.`);
+    }).finally(() => { rec = null; btn.classList.remove('listening'); btn.textContent = '🎤 Nói lệnh'; });
+  };
+  function render() {
+    const learned = store.pet().cmds || {};
+    mount(sec,
+      h('div', { class: 'qc-head' }, h('b', {}, `🗣️ Dạy ${NAME} nghe lệnh`), h('span', { class: 'muted small' }, `${commandCount(store.pet())}/${COMMANDS.length} lệnh`)),
+      h('p', { class: 'muted small' }, canMic
+        ? `Bấm 🎤 rồi nói một lệnh tiếng Nhật, ${NAME} sẽ làm theo. Chạm vào thẻ để nghe mẫu và xem ${NAME} làm. Nhận giọng nói cần có mạng.`
+        : `Máy này chưa nhận được giọng nói, nên chạm vào thẻ để ${NAME} làm theo. Nhớ đọc to lệnh theo mẫu nhé!`),
+      canMic ? h('button', { class: 'btn primary mic-btn', type: 'button', onclick: e => listen(e.currentTarget) }, '🎤 Nói lệnh') : null,
+      h('div', { class: 'cmd-grid' }, COMMANDS.map(c => h('button', { class: 'cmd' + (learned[c.id] ? ' learned' : ''), type: 'button', 'data-cmd': c.id,
+        onclick: () => { speak(c.jp); perform(c, false); } },
+        h('b', { lang: 'ja' }, c.jp), h('small', {}, c.romaji), h('span', {}, c.vi), learned[c.id] ? h('i', { class: 'cmd-ok' }, '✓') : null))));
+  }
+  render();
+  return sec;
 }
 
 function openLessonPicker() {

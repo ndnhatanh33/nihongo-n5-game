@@ -272,6 +272,27 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
     const q0 = P.questsFor('x')[0];
     assert.ok(!P.claimQuest(fresh(), none, q0.id, now).ok, 'chưa xong thì không nhận');
   });
+  {
+    const { matchCommand, COMMANDS } = await import('../js/commands.js');
+    check('lệnh Mochi: nhận đúng kana, katakana, chữ Hán, câu dài chứa lệnh', () => {
+      assert.equal(matchCommand(['おすわり']).cmd.id, 'sit');
+      assert.equal(matchCommand(['お座り']).cmd.id, 'sit');
+      assert.equal(matchCommand(['オテ']).cmd.id, 'paw');
+      assert.equal(matchCommand(['伏せ']).cmd.id, 'down');
+      assert.equal(matchCommand(['じゃんぷ']).cmd.id, 'jump');
+      assert.equal(matchCommand(['モチ、回って！']).cmd.id, 'spin');
+      assert.equal(matchCommand(['ばんざーい']).cmd.id, 'banzai');
+      assert.equal(matchCommand(['こんにちは']).cmd, null);
+      assert.equal(matchCommand([]).cmd, null);
+      assert.equal(new Set(COMMANDS.map(c => c.id)).size, COMMANDS.length);
+    });
+    check('lệnh Mochi: dạy lần đầu mới tính là lệnh mới', () => {
+      const p = fresh();
+      assert.ok(P.learnCommand(p, 'sit', now).fresh);
+      assert.ok(!P.learnCommand(p, 'sit', now).fresh);
+      assert.equal(P.commandCount(p), 1);
+    });
+  }
   check('pet: món nào trong SHOP cũng có nhóm hợp lệ, giá > 0, id không trùng', () => {
     const cats = new Set(P.CATS.map(c => c.id));
     assert.equal(new Set(P.SHOP.map(i => i.id)).size, P.SHOP.length);

@@ -12,7 +12,7 @@ const DEFAULT = () => ({
   xp: { total: 0, days: {} },   // điểm kinh nghiệm, theo ngày
   goalDays: {},   // ngày -> đã đạt mục tiêu
   badges: {},     // mã huy hiệu -> thời điểm nhận
-  pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0, bonus: 0, pats: null, quiz: null, quests: null, questDays: {} },   // Mochi: XP đã tiêu, đồ đã mua/đang mặc, độ vui
+  pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0, bonus: 0, pats: null, quiz: null, quests: null, questDays: {}, cmds: {} },   // Mochi: XP đã tiêu, đồ đã mua/đang mặc, độ vui
 });
 
 let state = null;

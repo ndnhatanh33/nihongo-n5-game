@@ -15,6 +15,12 @@ const AN = {
   eat:   { eyes: [50, 38.5, 65], neck: [50, 53.5, 58], chest: null, head: [50, 23, 50], top: [50, 1, 26] },
   wave:  { eyes: [50, 38.5, 57], neck: [50, 57.5, 52], chest: [50, 71, 30], head: [50, 23, 44], top: [50, 1, 24] },
   sleep: { eyes: [37.5, 61, 44, -20], neck: null, chest: null, head: null, top: null },
+  run:      { nocape: true, eyes: [76, 40, 42, -3], neck: [70, 66, 44, -10], chest: null, head: [72, 25, 40, -6], top: [66, 8, 22, -8] },
+  down:     { eyes: [50, 40, 50], neck: [50, 62.5, 50], chest: [50, 76, 28], head: [50, 24, 46], top: [50, 4, 24] },
+  paw:      { eyes: [54, 39, 58], neck: [54, 61.5, 52], chest: [54, 76, 30], head: [55, 22, 46], top: [55, 4, 24] },
+  back:     { nocape: true, eyes: [32, 38.5, 48, -4], neck: [38, 60, 46, -6], chest: null, head: [33, 23, 44, -8], top: [40, 6, 22, -10] },
+  jump:     { eyes: [50.5, 34, 52], neck: [50, 54.5, 46], chest: [50, 68, 28], head: [50, 19, 44], top: [50, 2, 22] },
+  surprise: { eyes: [50.5, 39, 56], neck: [50, 60, 50], chest: null, head: [50, 22, 46], top: [50, 3, 24] },
 };
 
 // ---------- Hình phụ kiện (SVG) ----------
@@ -104,7 +110,7 @@ export function setPose(el, pose) {
   const headLayer = head === 'hd-crown' ? layer(head, A.top, -60)
     : head === 'hd-sakura' ? (A.head ? layer(head, [A.head[0] + A.head[2] * 0.42, A.head[1] - 6, 14], -50) : null)
       : layer(head, A.head, -50);
-  const body = eq.body;
+  const body = A.nocape && eq.body === 'bd-cape' ? null : eq.body;
   el.replaceChildren(...[
     body === 'bd-cape' && A.neck ? layer(body, [A.neck[0], A.neck[1] - 1, A.neck[2] * 1.9], -4, 'z-index:0') : null,
     body === 'bd-cape' && A.neck && !eq.neck ? layer('bd-cape-front', A.neck, -28) : null,
@@ -115,7 +121,7 @@ export function setPose(el, pose) {
     headLayer,
   ].filter(Boolean));
 }
-const poseLabel = { idle: 'đang cười', happy: 'vui', sad: 'buồn', sleep: 'đang ngủ', eat: 'đang ăn', wave: 'vẫy tay' };
+const poseLabel = { idle: 'đang cười', happy: 'vui', sad: 'buồn', sleep: 'đang ngủ', eat: 'đang ăn', wave: 'vẫy tay', run: 'đang chạy', down: 'nằm', paw: 'bắt tay', back: 'quay lưng', jump: 'nhảy', surprise: 'ngạc nhiên' };
 
 // ---------- Bong bóng lời nói ----------
 export function bubble(text, cls = '') { return h('div', { class: 'mochi-bubble ' + cls, role: 'status' }, text); }
@@ -316,4 +322,31 @@ export function dragBone(btn, el, feed) {
   btn.addEventListener('pointerup', finish);
   btn.addEventListener('pointercancel', () => { near = false; finish(); });
   btn.addEventListener('click', () => { if (btn._skipClick) return; feed(); });
+}
+
+// ---------- Làm theo lệnh ----------
+// cmd: một lệnh trong js/commands.js. Trả về thời gian (ms) Mochi giữ dáng.
+export function doCommand(el, cmd) {
+  if (!el || !cmd) return 0;
+  ['hop', 'spin', 'jumpup', 'runin', 'drop', 'tickle', 'shake'].forEach(c => el.classList.remove(c));
+  void el.offsetWidth;
+  if (cmd.id === 'spin') {
+    setPose(el, 'back'); el.classList.add('spin');
+    setTimeout(() => { if (el.isConnected) setPose(el, 'happy'); }, 650);
+  } else {
+    setPose(el, cmd.pose);
+    if (cmd.anim) el.classList.add(cmd.anim);
+    if (cmd.id === 'come') setTimeout(() => { if (el.isConnected) setPose(el, 'happy'); }, 900);
+  }
+  const hold = cmd.id === 'sleep' || cmd.id === 'down' ? 4000 : 2600;
+  clearTimeout(el._cmdT);
+  el._cmdT = setTimeout(() => { if (el.isConnected) { setPose(el, moodPose()); ['spin', 'jumpup', 'runin', 'drop'].forEach(c => el.classList.remove(c)); } }, hold);
+  return hold;
+}
+// Không hiểu lệnh: nghiêng đầu ngạc nhiên.
+export function confused(el) {
+  if (!el) return;
+  setPose(el, 'surprise'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  clearTimeout(el._cmdT);
+  el._cmdT = setTimeout(() => { if (el.isConnected) setPose(el, moodPose()); }, 2200);
 }

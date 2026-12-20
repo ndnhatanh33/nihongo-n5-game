@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v17';
+const VERSION = 'n5-v18';
 const ASSETS = [
   "./",
   "index.html",
@@ -13,6 +13,12 @@ const ASSETS = [
   "img/mochi/sleep.webp",
   "img/mochi/eat.webp",
   "img/mochi/wave.webp",
+  "img/mochi/run.webp",
+  "img/mochi/down.webp",
+  "img/mochi/paw.webp",
+  "img/mochi/back.webp",
+  "img/mochi/jump.webp",
+  "img/mochi/surprise.webp",
   "js/pet.js",
   "js/mochi.js",
   "icons/icon-180.png",
@@ -31,6 +37,7 @@ const ASSETS = [
   "js/games/flashcard.js",
   "js/games/kaiwa.js",
   "js/games/roleplay.js",
+  "js/games/catch.js",
   "js/speech.js",
   "js/reading.js",
   "js/dialogs.js",

@@ -16,7 +16,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(t => localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: { name: 'Hân', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
     const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
     for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
-    for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay']) routes.push('game/' + g, 'game/' + g + '#start');
+    for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');
     for (const r of routes) {
       cur = r; const start = r.endsWith('#start'); const rr = r.replace('#start', '');
       await p.goto(URL + '#/' + rr); await wait(350);

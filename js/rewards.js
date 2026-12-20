@@ -27,7 +27,7 @@ export const BADGES = [
   { id: 'xp2000', icon: '💫', name: '2000 XP', desc: 'Tích được 2000 XP', test: () => store.xpTotal() >= 2000 },
   { id: 'words50', icon: '🧠', name: 'Nhớ 50 từ', desc: '50 thẻ lên hộp 4–5 trong SRS', test: () => learned() >= 50 },
   { id: 'talker', icon: '🗣️', name: 'Dám nói', desc: 'Chơi một lượt Luyện hội thoại', test: () => games().has('roleplay') },
-  { id: 'explorer', icon: '🧭', name: 'Nhà thám hiểm', desc: 'Thử hết các trò chơi', test: () => ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay'].every(g => games().has(g)) },
+  { id: 'explorer', icon: '🧭', name: 'Nhà thám hiểm', desc: 'Thử hết các trò chơi', test: () => ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch'].every(g => games().has(g)) },
 ];
 
 // Cộng XP, kiểm tra mục tiêu ngày và huy hiệu. Trả về { xp, goal, badges }.

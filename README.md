@@ -16,6 +16,7 @@ Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android
 | 🔄 **Chia động từ** | ます → て / ない / từ điển / た | Từ bài 14 trở đi |
 | 💬 **Hội thoại 会話** | Câu giao tiếp trong phần 会話 của sách (chào hỏi, mời, cảm ơn…) | Sau khi đọc hội thoại của bài |
 | 🗣️ **Luyện hội thoại** | Nghe cả bài (mỗi vai một giọng), nói theo từng câu, nhập vai một nhân vật. Chấm nói bằng nhận dạng giọng nói nếu máy có, không thì ghi âm → nghe lại → tự chấm | Luyện nghe – nói sau khi học xong bài |
+| 🦴 **Mochi bắt xương** | Nghe từ, chạm nhanh cục xương mang nghĩa đúng trước khi rơi (rơi nhanh dần) | Ôn phản xạ nghe từ vựng |
 
 Lần đầu mở app sẽ hỏi **tên người học** (đổi lại được trong Cài đặt).
 
@@ -44,10 +45,12 @@ Chú corgi **Mochi** đeo tai nghe đi cùng người học:
 - **Vuốt ve:** vuốt qua lại trên đầu Mochi để xoa đầu (tim bay lên, +2 độ vui, tối đa 5 lần/ngày). Chạm nhanh 5 lần thì Mochi nhột. **Kéo cục xương 🦴 thả vào miệng Mochi** để cho ăn (chạm nút cũng được).
 - **Mochi đố bạn:** mỗi ngày 3 từ (ưu tiên từ đến hạn ôn trong các bài đang học): nghe rồi chọn nghĩa. Đúng hết 3 câu được 1 xương miễn phí (không trừ ví).
 - **Nhiệm vụ của Mochi:** mỗi ngày 3 nhiệm vụ (cố định trong ngày), xong mỗi cái bấm Nhận +10 XP. Xong đủ 3 nhiệm vụ trong 7 / 14 / 21 ngày (không cần liên tiếp) thì mở đồ hiếm: Khăn vàng 金, Tai nghe cầu vồng, Băng đô ninja 忍. Đồ hiếm không mua được bằng XP.
+- **Dạy Mochi nghe lệnh (tab Mochi):** bấm 🎤 rồi nói một trong 8 lệnh tiếng Nhật (おすわり ngồi, ふせ nằm, おて bắt tay, まわって xoay, ジャンプ nhảy, おいで lại đây, ねんね ngủ, ばんざい vạn tuế), Mochi làm theo. Nhận giọng nói dùng Web Speech của trình duyệt (cần mạng; iPhone có thể không ổn định); chạm thẻ lệnh để nghe mẫu và cho Mochi làm.
+- **Trò chơi "Mochi bắt xương":** nghe một từ, chạm cục xương mang nghĩa đúng trước khi rơi xuống đất; 10 lượt, rơi nhanh dần.
 - **Tủ đồ (tab Mochi):** dùng XP mua tai nghe nhiều màu, kính, khăn quàng, nơ, chuông, băng đô, vương miện, áo… Chạm món để mặc thử miễn phí; đồ đã mua thì bấm để mặc/cởi.
 - **Ví XP = XP đã kiếm − XP đã tiêu.** Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày.
 - **Cài đặt:** tắt được Mochi trong trò chơi và giọng nói khi chạm. Không có thông báo đẩy; lời nhắc chỉ hiện khi mở app.
-- Ảnh Mochi: `img/mochi/*.webp` (6 dáng: idle, happy, sad, sleep, eat, wave); phụ kiện vẽ bằng SVG trong `js/mochi.js`. Logo app ở `icons/`.
+- Ảnh Mochi: `img/mochi/*.webp` (12 dáng: idle, happy, sad, sleep, eat, wave, run, down, paw, back, jump, surprise); phụ kiện vẽ bằng SVG trong `js/mochi.js`. Logo app ở `icons/`.
 
 ## Lưu lịch sử
 
@@ -104,7 +107,8 @@ js/pic.js          # hiển thị hình minh hoạ
 js/reading.js      # đổi câu nghe được (chữ Hán, số) về kana để chấm nói
 data/photos.js     # ảnh cho từng từ/câu/bài: file, tác giả, giấy phép, link gốc
 img/ph/            # ảnh chụp thật (WebP) + list.json để tải offline
-js/games/*.js      # 9 trò chơi
+js/games/*.js      # 10 trò chơi
+js/commands.js     # lệnh tiếng Nhật cho Mochi + so khớp giọng nói
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-audit.cjs (dò lỗi toàn app)
 ```
