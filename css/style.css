@@ -406,3 +406,62 @@ body.no-tabbar .tabbar { display: none; }
 .credits { display: flex; flex-direction: column; gap: 8px; }
 .credit-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border-radius: 12px; padding: 8px; word-break: break-word; }
 .credit-img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; }
+
+/* ---------- Mochi (corgi đồng hành) ---------- */
+.mochi { position: relative; flex: none; height: fit-content; align-self: center; user-select: none; -webkit-user-select: none; }
+.mochi-img { display: block; width: 100%; height: auto; position: relative; z-index: 1; -webkit-user-drag: none; filter: drop-shadow(0 4px 6px rgba(120, 40, 70, .18)); }
+.mochi-acc { position: absolute; z-index: 2; pointer-events: none; line-height: 0; }
+.mochi-acc svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mochi.tappable { cursor: pointer; }
+.mochi.hop { animation: mochi-hop .55s ease; }
+.mochi.shake { animation: mochi-shake .45s ease; }
+@keyframes mochi-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-14%) scale(1.04); } 60% { transform: translateY(0) scale(.98, 1.02); } }
+@keyframes mochi-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6%) rotate(-4deg); } 75% { transform: translateX(6%) rotate(4deg); } }
+.mochi-bubble { position: relative; background: var(--surface); color: var(--text); border: 2px solid var(--primary); border-radius: 16px; padding: 8px 12px; font-size: .92rem; line-height: 1.35; box-shadow: var(--shadow); }
+.mochi-bubble b[lang="ja"] { font-family: var(--jp); color: var(--primary-d); }
+
+.mochi-home { display: flex; gap: 10px; align-items: center; padding: 12px; background: linear-gradient(135deg, var(--surface) 55%, rgba(232, 93, 138, .10)); }
+.mh-stage { flex: none; display: flex; align-items: flex-end; justify-content: center; width: 112px; }
+.mh-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.home-bub { cursor: pointer; }
+.home-bub::before { content: ''; position: absolute; left: -9px; top: 18px; border: 8px solid transparent; border-right-color: var(--primary); border-left: 0; }
+.mh-actions { margin-top: 2px; gap: 6px; }
+.small-btn { padding: 6px 10px; font-size: .85rem; min-height: 36px; }
+.pet-stats { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .8rem; color: var(--muted); }
+.pet-lv { font-weight: 600; color: var(--primary-d); }
+:root[data-theme="dark"] .pet-lv { color: #ff9cbd; }
+.pet-happy { display: inline-flex; align-items: center; gap: 4px; }
+.mini-bar.heart { display: inline-block; width: 60px; height: 7px; margin: 0; }
+.mini-bar.heart > span { display: block; height: 100%; background: linear-gradient(90deg, #ff8fb1, #e63946); border-radius: inherit; }
+
+.mochi-mini { background: none; border: 0; padding: 0 2px; margin-left: auto; line-height: 0; }
+.mochi-mini + .theme-btn { margin-left: 0; }
+.mochi.tiny .mochi-img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
+.mochi-bubble.mini-say { position: fixed; top: calc(54px + var(--safe-t)); right: 10px; z-index: 40; max-width: 70vw; animation: say-in .25s ease; }
+.mochi-bubble.mini-say::before { content: ''; position: absolute; top: -9px; right: 52px; border: 8px solid transparent; border-bottom-color: var(--primary); border-top: 0; }
+.mochi-bubble.out { opacity: 0; transition: opacity .3s; }
+@keyframes say-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.welcome-mochi { margin: 0 auto 4px; }
+.result-mochi-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px; }
+.result-bub { max-width: 340px; }
+.result-bub::before { content: ''; position: absolute; top: -9px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom-color: var(--primary); border-top: 0; }
+.reward-pop .mochi { width: 44px; }
+
+.mochi-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: radial-gradient(circle at 50% 35%, rgba(232, 93, 138, .16), var(--surface) 65%); }
+.stage-mochi { margin-top: 18px; }
+.stage-bub { max-width: 360px; }
+.stage-bub::before { content: ''; position: absolute; top: -9px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom-color: var(--primary); border-top: 0; }
+.mochi-stage .pet-stats { justify-content: center; font-size: .88rem; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.shop-item { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 2px solid transparent; cursor: pointer; }
+.shop-item.on { border-color: var(--ok); }
+.shop-item.trying { border-color: var(--primary); border-style: dashed; }
+.shop-svg { width: 64px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.shop-svg svg { max-width: 100%; max-height: 100%; }
+.swatch { width: 40px; height: 40px; border-radius: 50%; margin: 4px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), 0 0 0 3px var(--line); }
+.shop-name { font-size: .78rem; line-height: 1.25; font-weight: 600; min-height: 2.4em; display: flex; align-items: center; }
+.shop-item .btn { width: 100%; padding: 5px 4px; font-size: .78rem; min-height: 32px; }
+.buy-btn:disabled { opacity: .55; }
+@media (max-width: 360px) { .mochi-home { flex-direction: column; } .home-bub::before { display: none; } .mini-bar.heart { width: 44px; } }
+@media (prefers-reduced-motion: reduce) { .mochi.hop, .mochi.shake { animation: none; } }

@@ -2,6 +2,7 @@
 import * as store from './storage.js';
 import { h } from './ui.js';
 import { sfx } from './sfx.js';
+import { petOnXP, mochiEl } from './mochi.js';
 
 const lessonsDone = () => Array.from({ length: 25 }, (_, i) => i + 1).filter(store.isLessonDone).length;
 const stepsDone = () => Array.from({ length: 25 }, (_, i) => i + 1).reduce((a, n) => a + Object.keys(store.lessonProgress(n).steps).length, 0);
@@ -33,11 +34,12 @@ export const BADGES = [
 export function reward(xp = 0) {
   const before = store.xpToday();
   const today = xp > 0 ? store.addXP(xp) : before;
+  if (xp > 0) petOnXP(xp);
   const goal = store.settings().dailyGoal || 20;
   let goalHit = false;
   if (before < goal && today >= goal && store.markGoalDay()) goalHit = true;
   const fresh = BADGES.filter(b => !store.badges()[b.id] && safe(b.test) && store.awardBadge(b.id));
-  if (goalHit) { celebrate(); popup('🎯', 'Đạt mục tiêu hôm nay!', `${today}/${goal} XP — giỏi lắm!`); }
+  if (goalHit) { celebrate(); popup(mochiEl('happy', { size: 44 }), 'Đạt mục tiêu hôm nay!', `${today}/${goal} XP — Mochi vui lắm!`); }
   fresh.forEach(b => popup(b.icon, 'Huy hiệu mới: ' + b.name, b.desc));
   if (fresh.length && !goalHit) celebrate();
   return { xp, goal: goalHit, badges: fresh };

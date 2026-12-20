@@ -35,9 +35,20 @@ Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mụ
 
 **Ảnh minh hoạ:** ảnh chụp thật cho từ vựng, câu mẫu và ảnh đầu mỗi bài. Lấy từ [Pixabay](https://pixabay.com/) (Pixabay Content License) và bộ dữ liệu [Google Open Images](https://storage.googleapis.com/openimages/web/index.html) (ảnh gốc đăng trên Flickr, giấy phép CC BY 2.0). Với mỗi từ, ảnh của hai nguồn được so sánh và chọn tay ảnh đúng nghĩa hơn, cắt khung 4:3 và chuyển sang WebP 480×360 (`img/ph/`, khoảng 16 MB). Tất cả 889 từ vựng đều có ảnh: từ trừu tượng (trợ từ, phó từ, こそあど, thán từ…) dùng ảnh mang tính gợi ý; số, giờ, ngày tháng và từ đếm dùng ảnh thật (lịch, đồng hồ, đồ vật) có chèn số hoặc chữ tiếng Việt (không chèn chữ Nhật để không lộ đáp án). Tác giả, giấy phép và link trang gốc của từng ảnh nằm trong `data/photos.js` và hiện ở trang **Cài đặt → Nguồn ảnh** (`#/credits`). Ảnh tải khi xem lần đầu; muốn học offline đủ ảnh thì bấm **Cài đặt → Tải ảnh để học offline**.
 
+## 🐶 Mochi — bạn đồng hành
+
+Chú corgi **Mochi** đeo tai nghe đi cùng người học:
+- **Trang chủ:** Mochi nhắc giữ chuỗi ngày học, báo thẻ cần ôn và số XP còn thiếu cho mục tiêu ngày, chào theo giờ. Chạm Mochi để Mochi nói một câu tiếng Nhật ngắn (giọng đọc của máy). Chạm bong bóng để xem lời nhắc khác. Để yên 30 giây thì Mochi ngủ, chạm vào là dậy.
+- **Trong trò chơi:** Mochi nhỏ ở góc trên vui khi trả lời đúng, khen khi đúng liên tiếp, động viên khi sai. Màn kết quả có Mochi khen hoặc an ủi theo số sao.
+- **Nuôi Mochi:** học được XP thì Mochi vui lên, bỏ học lâu thì buồn dần. Cho ăn xương 10 XP một cục, tối đa 5 cục mỗi ngày. Cho ăn đủ thì Mochi lên cấp (Cún con → Cún N5).
+- **Tủ đồ (tab Mochi):** dùng XP mua tai nghe nhiều màu, kính, khăn quàng, nơ, chuông, băng đô, vương miện, áo… Chạm món để mặc thử miễn phí; đồ đã mua thì bấm để mặc/cởi.
+- **Ví XP = XP đã kiếm − XP đã tiêu.** Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày.
+- **Cài đặt:** tắt được Mochi trong trò chơi và giọng nói khi chạm. Không có thông báo đẩy; lời nhắc chỉ hiện khi mở app.
+- Ảnh Mochi: `img/mochi/*.webp` (6 dáng: idle, happy, sad, sleep, eat, wave); phụ kiện vẽ bằng SVG trong `js/mochi.js`. Logo app ở `icons/`.
+
 ## Lưu lịch sử
 
-- Tiến độ lưu trong `localStorage` của trình duyệt trên máy đang dùng (không cần tài khoản, không gửi dữ liệu đi đâu).
+- Tiến độ (cả Mochi và đồ đã mua) lưu trong `localStorage` của trình duyệt trên máy đang dùng (không cần tài khoản, không gửi dữ liệu đi đâu).
 - **Lưu ý:** xoá dữ liệu duyệt web / dùng tab ẩn danh sẽ mất tiến độ. Vào **Tiến độ → Xuất file** để sao lưu, **Nhập file** để khôi phục hoặc chuyển sang máy khác.
 - iPhone: Safari có thể xoá dữ liệu của trang web không mở trong nhiều ngày; cài ra màn hình chính (bên dưới) giúp ổn định hơn và vẫn nên xuất file định kỳ.
 
@@ -82,6 +93,9 @@ js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu m�
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
+js/pet.js          # Mochi: ví XP, cho ăn, độ vui, cửa hàng phụ kiện (logic thuần)
+js/mochi.js        # Mochi: ảnh + phụ kiện SVG, lời nhắc, Mochi nhỏ trong trò chơi
+img/mochi/         # 6 dáng Mochi (WebP nền trong suốt)
 js/art.js          # tranh tình huống đầu bài (ghép hình)
 js/pic.js          # hiển thị hình minh hoạ
 js/reading.js      # đổi câu nghe được (chữ Hán, số) về kana để chấm nói
@@ -89,7 +103,7 @@ data/photos.js     # ảnh cho từng từ/câu/bài: file, tác giả, giấy p
 img/ph/            # ảnh chụp thật (WebP) + list.json để tải offline
 js/games/*.js      # 9 trò chơi
 data/lessons/lNN.js# dữ liệu từng bài
-tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-audit.cjs (dò lỗi toàn app)
+tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng
@@ -111,4 +125,5 @@ Rồi tăng `VERSION` trong `sw.js` (vd `n5-v2`) để máy đã cài app nhận
 - Phạm vi từ vựng và mẫu ngữ pháp theo trình tự giáo trình *Minna no Nihongo Shokyū I* (3A Corporation). Từ vựng cả 25 bài đã đối chiếu và bổ sung theo mục "I. Từ vựng" của *Giải thích ngữ pháp và từ vựng* (bản tiếng Việt), gồm cả phần 練習C; tên riêng/tên giả định không đưa vào. Câu 会話 nằm ở trường `kaiwa` riêng của mỗi bài (Bài 1 và 23 không có mục 会話 trong sách). Nhóm động từ đã kiểm theo bảng "Biến đổi động từ" ở phụ lục sách.
 - Hội thoại luyện tập trong repo là **tự soạn**. Hội thoại nguyên văn của sách không đưa vào repo hay trang web; chỉ nhập riêng trên máy người học.
 - Giải thích ngữ pháp và **toàn bộ câu ví dụ được viết lại** để luyện tập, không sao chép nguyên văn sách. Nên dùng game song song với sách và giáo viên.
+- Hình chú corgi Mochi (và logo app ghép từ hình này) do chủ dự án tạo bằng **Google Gemini** rồi cung cấp; đã cắt nền, bỏ biểu tượng ✦ ở góc khi ghép vào app.
 - Nếu phát hiện từ/nghĩa chưa chính xác, sửa trực tiếp trong file bài tương ứng.

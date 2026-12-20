@@ -1,11 +1,20 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v15';
+const VERSION = 'n5-v16';
 const ASSETS = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/style.css",
-  "icons/icon.svg",
+  "icons/favicon-64.png",
+  "icons/icon-maskable-512.png",
+  "img/mochi/idle.webp",
+  "img/mochi/happy.webp",
+  "img/mochi/sad.webp",
+  "img/mochi/sleep.webp",
+  "img/mochi/eat.webp",
+  "img/mochi/wave.webp",
+  "js/pet.js",
+  "js/mochi.js",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",

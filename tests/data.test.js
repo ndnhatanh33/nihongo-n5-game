@@ -184,6 +184,49 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   delete globalThis.window;
 }
 
+// Mochi: ví XP, cho ăn, mua/mặc đồ, độ vui
+{
+  const P = await import('../js/pet.js');
+  const fresh = () => ({ spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0 });
+  const now = new Date(2026, 11, 20, 10).getTime();
+  check('pet: ví = XP tổng − đã tiêu, không âm', () => {
+    assert.equal(P.wallet(100, { spent: 30 }), 70); assert.equal(P.wallet(5, { spent: 30 }), 0);
+  });
+  check('pet: cho ăn trừ 10 XP, tối đa 5 lần/ngày, thiếu XP thì từ chối', () => {
+    const p = fresh();
+    assert.equal(P.feed(p, 5, now).reason, 'money');
+    for (let i = 0; i < P.FEED_PER_DAY; i++) assert.ok(P.feed(p, 1000, now).ok);
+    assert.equal(P.feed(p, 1000, now).reason, 'full');
+    assert.equal(p.spent, P.FEED_PER_DAY * P.BONE_PRICE);
+    assert.equal(P.levelOf(p), 2);
+    assert.ok(P.feed(p, 1000, now + 86400000).ok, 'sang ngày mới cho ăn tiếp được');
+    assert.ok(!P.isHungry(p, now + 86400000 + 3600000));
+  });
+  check('pet: mua tự mặc, cùng nhóm thì thay, chạm lại để cởi', () => {
+    const p = fresh();
+    assert.equal(P.buy(p, 50, 'hp-black').reason, 'money');
+    assert.ok(P.buy(p, 500, 'hp-pink').ok); assert.equal(p.equip.hp, 'hp-pink');
+    assert.equal(P.buy(p, 500, 'hp-pink').reason, 'owned');
+    assert.ok(P.buy(p, 500, 'hp-red').ok); assert.equal(p.equip.hp, 'hp-red');
+    P.equip(p, 'hp-red'); assert.equal(p.equip.hp, undefined);
+    assert.equal(P.equip(p, 'gl-sun'), false, 'chưa mua thì không mặc được');
+    assert.equal(p.spent, 120);
+  });
+  check('pet: độ vui giảm theo giờ, trong 0–100, tăng khi học', () => {
+    const p = fresh(); p.t = now; p.happy = 70;
+    const later = P.happyNow(p, now + 10 * 3.6e6);
+    assert.ok(later < 70 && later >= 0, String(later));
+    assert.equal(P.happyNow(p, now + 1000 * 3.6e6), 0);
+    P.onXP(p, 500, now); assert.equal(P.happyNow(p, now), 100);
+    assert.equal(P.moodOf(80), 'happy'); assert.equal(P.moodOf(50), 'idle'); assert.equal(P.moodOf(10), 'sad');
+  });
+  check('pet: món nào trong SHOP cũng có nhóm hợp lệ, giá > 0, id không trùng', () => {
+    const cats = new Set(P.CATS.map(c => c.id));
+    assert.equal(new Set(P.SHOP.map(i => i.id)).size, P.SHOP.length);
+    for (const it of P.SHOP) { assert.ok(cats.has(it.cat), it.id); assert.ok(it.price > 0 && it.name, it.id); }
+  });
+}
+
 console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');

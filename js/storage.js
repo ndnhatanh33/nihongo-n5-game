@@ -12,6 +12,7 @@ const DEFAULT = () => ({
   xp: { total: 0, days: {} },   // điểm kinh nghiệm, theo ngày
   goalDays: {},   // ngày -> đã đạt mục tiêu
   badges: {},     // mã huy hiệu -> thời điểm nhận
+  pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0 },   // Mochi: XP đã tiêu, đồ đã mua/đang mặc, độ vui
 });
 
 let state = null;
@@ -22,6 +23,7 @@ function merge(base, data) {
   s.streak = { ...base.streak, ...(data.streak || {}) };
   s.xp = { ...base.xp, ...(data.xp || {}) };
   s.xp.days = { ...(data.xp?.days || {}) };
+  s.pet = { ...base.pet, ...(data.pet || {}) };
   return s;
 }
 
@@ -145,3 +147,7 @@ export function awardBadge(id) {
   if (st.badges[id]) return false;
   st.badges[id] = Date.now(); persist(); return true;
 }
+
+// Mochi (thú cưng): lưu chung trong file sao lưu.
+export const pet = () => load().pet;
+export const savePet = () => persist();
