@@ -41,6 +41,9 @@ Chú corgi **Mochi** đeo tai nghe đi cùng người học:
 - **Trang chủ:** Mochi nhắc giữ chuỗi ngày học, báo thẻ cần ôn và số XP còn thiếu cho mục tiêu ngày, chào theo giờ. Chạm Mochi để Mochi nói một câu tiếng Nhật ngắn (giọng đọc của máy). Chạm bong bóng để xem lời nhắc khác. Để yên 30 giây thì Mochi ngủ, chạm vào là dậy.
 - **Trong trò chơi:** Mochi nhỏ ở góc trên vui khi trả lời đúng, khen khi đúng liên tiếp, động viên khi sai. Màn kết quả có Mochi khen hoặc an ủi theo số sao.
 - **Nuôi Mochi:** học được XP thì Mochi vui lên, bỏ học lâu thì buồn dần. Cho ăn xương 10 XP một cục, tối đa 5 cục mỗi ngày. Cho ăn đủ thì Mochi lên cấp (Cún con → Cún N5).
+- **Vuốt ve:** vuốt qua lại trên đầu Mochi để xoa đầu (tim bay lên, +2 độ vui, tối đa 5 lần/ngày). Chạm nhanh 5 lần thì Mochi nhột. **Kéo cục xương 🦴 thả vào miệng Mochi** để cho ăn (chạm nút cũng được).
+- **Mochi đố bạn:** mỗi ngày 3 từ (ưu tiên từ đến hạn ôn trong các bài đang học): nghe rồi chọn nghĩa. Đúng hết 3 câu được 1 xương miễn phí (không trừ ví).
+- **Nhiệm vụ của Mochi:** mỗi ngày 3 nhiệm vụ (cố định trong ngày), xong mỗi cái bấm Nhận +10 XP. Xong đủ 3 nhiệm vụ trong 7 / 14 / 21 ngày (không cần liên tiếp) thì mở đồ hiếm: Khăn vàng 金, Tai nghe cầu vồng, Băng đô ninja 忍. Đồ hiếm không mua được bằng XP.
 - **Tủ đồ (tab Mochi):** dùng XP mua tai nghe nhiều màu, kính, khăn quàng, nơ, chuông, băng đô, vương miện, áo… Chạm món để mặc thử miễn phí; đồ đã mua thì bấm để mặc/cởi.
 - **Ví XP = XP đã kiếm − XP đã tiêu.** Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày.
 - **Cài đặt:** tắt được Mochi trong trò chơi và giọng nói khi chạm. Không có thông báo đẩy; lời nhắc chỉ hiện khi mở app.

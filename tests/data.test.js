@@ -220,10 +220,62 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
     P.onXP(p, 500, now); assert.equal(P.happyNow(p, now), 100);
     assert.equal(P.moodOf(80), 'happy'); assert.equal(P.moodOf(50), 'idle'); assert.equal(P.moodOf(10), 'sad');
   });
+  check('pet: xoa đầu +2 vui, tối đa 5 lần/ngày', () => {
+    const p = fresh(); p.t = now; p.happy = 50;
+    for (let i = 0; i < P.PAT_PER_DAY; i++) assert.equal(P.pat(p, now).gain, 2);
+    assert.equal(P.pat(p, now).gain, 0);
+    assert.equal(P.happyNow(p, now), 60);
+    assert.equal(P.pat(p, now + 86400000).gain, 2, 'sang ngày mới xoa tiếp được');
+  });
+  check('pet: đố vui cố định theo ngày, ưu tiên từ đến hạn, đúng hết được xương không trừ ví', () => {
+    const ids = Array.from({ length: 30 }, (_, i) => 'L01-' + i);
+    const due = new Set(['L01-7', 'L01-21']);
+    const a = P.quizPick(ids, due, '2026-12-20'), b = P.quizPick(ids, due, '2026-12-20');
+    assert.deepEqual(a, b); assert.equal(a.length, 3);
+    assert.deepEqual(new Set(a.slice(0, 2)), due);
+    const p = fresh();
+    P.quizToday(p, ids, due, now);
+    assert.ok(!P.quizDone(p, now));
+    P.quizAnswer(p, true, now); P.quizAnswer(p, true, now);
+    const r = P.quizAnswer(p, true, now);
+    assert.ok(r.done && r.perfect); assert.ok(P.quizDone(p, now));
+    assert.equal(p.spent, 0); assert.equal(p.fedTotal, 1);
+    assert.equal(P.quizAnswer(p, true, now).perfect, false, 'không nhận xương 2 lần');
+    const p2 = fresh(); P.quizToday(p2, ids, due, now);
+    P.quizAnswer(p2, true, now); P.quizAnswer(p2, false, now);
+    assert.equal(P.quizAnswer(p2, true, now).perfect, false); assert.equal(p2.fedTotal, 0);
+  });
+  check('pet: nhiệm vụ ngày cố định, có 1 nhiệm vụ chung, tính tiến độ đúng', () => {
+    const q1 = P.questsFor('2026-12-20');
+    assert.deepEqual(q1.map(q => q.id), P.questsFor('2026-12-20').map(q => q.id));
+    assert.equal(new Set(q1.map(q => q.id)).size, 3);
+    assert.ok(['play2', 'right15', 'xp20'].includes(q1[0].id));
+    const ctx = { sessions: [{ game: 'listen', score: 10, total: 10 }, { game: 'roleplay', score: 6, total: 9 }], xp: 25, steps: 1, quiz: true };
+    for (const q of P.QUESTS) assert.equal(q.prog(ctx) >= q.goal, !['flash', 'sentence', 'particle'].includes(q.id), q.id);
+  });
+  check('pet: nhận thưởng nhiệm vụ 1 lần; xong 7 ngày thì mở đồ hiếm, không mua được bằng XP', () => {
+    const p = fresh();
+    const all = { sessions: P.QUESTS.map(() => ({ game: 'x', score: 10, total: 10 })).concat(['listen', 'flashcard', 'roleplay', 'sentence', 'particle'].map(g => ({ game: g, score: 9, total: 10 }))), xp: 99, steps: 3, quiz: true };
+    assert.equal(P.buy(p, 9999, 'nk-gold').reason, 'quest');
+    for (let d = 0; d < 7; d++) {
+      const t = now + d * 86400000;
+      const qs = P.questState(p, all, t);
+      let last;
+      for (const q of qs) { last = P.claimQuest(p, all, q.id, t); assert.ok(last.ok); assert.equal(last.xp, P.QUEST_XP); }
+      assert.ok(!P.claimQuest(p, all, qs[0].id, t).ok, 'không nhận lại');
+      assert.ok(last.allDone);
+      if (d === 6) assert.deepEqual(last.unlocked, ['nk-gold']); else assert.deepEqual(last.unlocked, []);
+    }
+    assert.equal(P.questDayCount(p), 7);
+    assert.ok(p.owned['nk-gold'] && !p.owned['hp-rainbow']);
+    const none = { sessions: [], xp: 0, steps: 0, quiz: false };
+    const q0 = P.questsFor('x')[0];
+    assert.ok(!P.claimQuest(fresh(), none, q0.id, now).ok, 'chưa xong thì không nhận');
+  });
   check('pet: món nào trong SHOP cũng có nhóm hợp lệ, giá > 0, id không trùng', () => {
     const cats = new Set(P.CATS.map(c => c.id));
     assert.equal(new Set(P.SHOP.map(i => i.id)).size, P.SHOP.length);
-    for (const it of P.SHOP) { assert.ok(cats.has(it.cat), it.id); assert.ok(it.price > 0 && it.name, it.id); }
+    for (const it of P.SHOP) { assert.ok(cats.has(it.cat), it.id); assert.ok((it.quest ? it.price === 0 : it.price > 0) && it.name, it.id); }
   });
 }
 

@@ -1,7 +1,7 @@
 import * as store from './storage.js';
 import { LESSONS, KANA, TYPE_LABEL, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
 import { PHOTOS } from '../data/photos.js';
-import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount } from './ui.js';
+import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount, vocabPool, options } from './ui.js';
 import { speak, ttsSupported, hasJapaneseVoice, slowRate } from './tts.js';
 import { sfx } from './sfx.js';
 import { sentenceToRomaji } from './romaji.js';
@@ -16,10 +16,12 @@ import conjugateGame from './games/conjugate.js';
 import kaiwaGame from './games/kaiwa.js';
 import roleplay from './games/roleplay.js';
 import { viewLesson, lessonStatus, firstOpenStep, starText } from './lesson.js';
-import { reward, BADGES } from './rewards.js';
+import { reward, BADGES, popup } from './rewards.js';
 import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
-import { NAME, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG } from './mochi.js';
-import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday } from './pet.js';
+import { NAME, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone } from './mochi.js';
+import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday,
+  quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP } from './pet.js';
+import { photo } from './photo.js';
 
 export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay];
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
@@ -100,6 +102,8 @@ function viewHome() {
         h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
     mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
+    questCard(),
+    quizCard(),
     h('section', { class: 'card goal' },
       h('div', { class: 'goal-top' }, h('b', {}, '🎯 Mục tiêu hôm nay'), h('span', { class: 'goal-num' }, `${Math.min(xp, goal)}/${goal} XP`)),
       h('div', { class: 'mini-bar big' }, h('div', { style: `width:${Math.min(100, xp / goal * 100)}%` })),
@@ -156,18 +160,106 @@ function mochiHome(ctx) {
   const refresh = () => stats.replaceChildren(petBar(store.pet()));
   let idle = 0;
   const wake = () => { clearTimeout(idle); idle = setTimeout(() => { if (el.isConnected) { setPose(el, 'sleep'); bub.textContent = `zZz… ${NAME} ngủ quên rồi. Chạm để gọi dậy!`; } }, 30000); };
-  el.addEventListener('click', () => { talk(el, bub); wake(); setTimeout(() => { if (el.isConnected && el._pose === 'wave') setPose(el, moodPose()); }, 2200); });
+  interact(el, bub, { onChange: refresh, after: wake });
   bub.addEventListener('click', () => { mi = (mi + 1) % msgs.length; bub.textContent = msgs[mi]; wake(); });
   const onAny = () => { if (el._pose === 'sleep') { setPose(el, moodPose()); bub.textContent = msgs[mi]; } wake(); };
   document.addEventListener('pointerdown', onAny);
   activeCleanup = () => { clearTimeout(idle); document.removeEventListener('pointerdown', onAny); };
   wake();
+  const bone = h('button', { class: 'btn small-btn feed-btn', type: 'button', title: `${BONE_PRICE} XP một cục xương — kéo vào miệng ${NAME} hoặc chạm` }, '🦴 Cho ăn');
+  dragBone(bone, el, () => doFeed(el, bub, refresh));
   return h('section', { class: 'card mochi-home' },
     h('div', { class: 'mh-stage' }, el),
     h('div', { class: 'mh-side' }, bub, stats,
-      h('div', { class: 'row mh-actions' },
-        h('button', { class: 'btn small-btn feed-btn', title: `${BONE_PRICE} XP một cục xương`, onclick: () => doFeed(el, bub, refresh) }, '🦴 Cho ăn'),
+      h('div', { class: 'row mh-actions' }, bone,
         h('a', { class: 'btn small-btn', href: '#/mochi' }, '🛍️ Tủ đồ'))));
+}
+
+// ---------- Mochi đố từ mỗi ngày ----------
+function quizCard() {
+  const p = store.pet();
+  const pool = vocabPool(store.settings().lessons, 8);
+  const now = Date.now();
+  const due = new Set(Object.entries(store.srsAll()).filter(([, x]) => x.due <= now).map(([id]) => id));
+  const q = quizToday(p, pool.map(v => v.id), due);
+  store.savePet();
+  const card = h('section', { class: 'card quiz-card' });
+  const head = (extra) => h('div', { class: 'qc-head' }, h('b', {}, `❓ ${NAME} đố bạn`), h('span', { class: 'muted small' }, extra));
+  const done = () => {
+    const n = q.ans.filter(Boolean).length;
+    mount(card, head(`${n}/${q.ids.length} đúng`),
+      h('p', { class: 'muted small' }, n === q.ids.length ? `✓ Hôm nay xong rồi! ${NAME} được thưởng 🦴 miễn phí.` : `✓ Hôm nay xong. Mai ${NAME} đố tiếp nha!`));
+  };
+  const ask = () => {
+    const i = q.ans.length;
+    if (i >= q.ids.length) return done();
+    const v = VOCAB_BY_ID[q.ids[i]];
+    if (!v) { quizAnswer(p, true); store.savePet(); return ask(); }
+    const opts = options(v, pool, 4, x => x.vi);
+    const reveal = h('div', { class: 'qc-reveal' });
+    let answered = false;
+    const grid = h('div', { class: 'opt-grid qc-opts' }, opts.map(o => h('button', { class: 'opt', type: 'button', onclick: e => {
+      if (answered) return; answered = true;
+      const ok = o.id === v.id || o.vi === v.vi;
+      e.currentTarget.classList.add(ok ? 'ok' : 'bad');
+      [...grid.children].forEach((b, k) => { if (opts[k].id === v.id) b.classList.add('ok'); });
+      ok ? sfx.ok() : sfx.bad();
+      store.srsAnswer(v.id, ok);
+      const r = quizAnswer(p, ok); store.savePet();
+      mount(reveal, photo(v.id, 'ph-thumb'), jpWord(v), h('div', { class: 'small' }, v.vi));
+      if (r.done && r.perfect) { sfx.win(); toast(`Đúng hết 3 câu! ${NAME} được thưởng 🦴 miễn phí`); }
+      setTimeout(() => { if (card.isConnected) ask(); }, ok ? 1300 : 2300);
+    } }, o.vi)));
+    mount(card, head(`Câu ${i + 1}/${q.ids.length} · đúng hết được 🦴`),
+      h('div', { class: 'row center' },
+        h('button', { class: 'btn listen-btn small', type: 'button', 'aria-label': 'Nghe từ', onclick: () => speak(v.kana) }, '🔊'),
+        h('button', { class: 'btn ghost small-btn', type: 'button', onclick: () => speak(v.kana, 'slow') }, '🐢')),
+      reveal, grid);
+    setTimeout(() => speak(v.kana), 200);
+  };
+  if (quizDone(p)) done();
+  else if (q.ans.length) ask();
+  else mount(card, head(`${q.ids.length} từ mỗi ngày`),
+    h('p', { class: 'muted small' }, `Nghe ${NAME} đọc rồi chọn nghĩa. Đúng hết ${q.ids.length} câu được thưởng 1 cục xương miễn phí 🦴`),
+    h('button', { class: 'btn primary quiz-start', type: 'button', onclick: ask }, 'Đố đi ▶'));
+  return card;
+}
+
+// ---------- Nhiệm vụ ngày ----------
+function questCtx() {
+  const today = new Date().toDateString();
+  const isToday = t => t && new Date(t).toDateString() === today;
+  const sessions = store.sessions().filter(x => isToday(x.t));
+  const prog = store.load().progress;
+  const steps = Object.values(prog).reduce((n, l) => n + Object.values(l.steps || {}).filter(isToday).length, 0);
+  return { sessions, xp: store.xpToday(), steps, quiz: quizDone(store.pet()) };
+}
+function questCard() {
+  const card = h('section', { class: 'card quest-card' });
+  const render = () => {
+    const p = store.pet();
+    const qs = questState(p, questCtx());
+    const days = questDayCount(p);
+    const nextRare = SHOP.filter(it => it.quest && !p.owned[it.id]).sort((a, b) => a.quest - b.quest)[0];
+    mount(card,
+      h('div', { class: 'qc-head' }, h('b', {}, `📋 Nhiệm vụ của ${NAME}`), h('span', { class: 'muted small' }, `${qs.filter(q => q.claimed).length}/${qs.length}`)),
+      h('ul', { class: 'quest-list' }, qs.map(q => h('li', { class: 'quest' + (q.claimed ? ' claimed' : q.done ? ' done' : ''), 'data-q': q.id },
+        h('div', { class: 'grow' }, h('div', {}, q.text),
+          h('div', { class: 'mini-bar' }, h('div', { style: `width:${q.n / q.goal * 100}%` }))),
+        q.claimed ? h('span', { class: 'quest-ok' }, '✓')
+          : q.done ? h('button', { class: 'btn primary small-btn claim-btn', type: 'button', onclick: () => {
+              const r = claimQuest(store.pet(), questCtx(), q.id);
+              if (!r.ok) return;
+              store.savePet(); reward(r.xp); sfx.win();
+              if (r.allDone) toast(`Xong hết nhiệm vụ hôm nay! (${questDayCount(store.pet())} ngày)`);
+              r.unlocked.forEach(id => popup(mochiEl('happy', { size: 44, equip: { ...store.pet().equip, [ITEM[id].cat]: id } }), 'Mở khoá đồ hiếm!', `${ITEM[id].name} — vào Tủ đồ để mặc nhé`));
+              render();
+            } }, `Nhận +${QUEST_XP} XP`)
+            : h('span', { class: 'small muted' }, `${q.n}/${q.goal}`)))),
+      nextRare ? h('p', { class: 'muted small' }, `🎁 Xong đủ nhiệm vụ ${nextRare.quest} ngày → ${nextRare.name} (đã ${days}/${nextRare.quest} ngày)`) : h('p', { class: 'muted small' }, `🏆 Đã mở hết đồ hiếm! Đã xong nhiệm vụ ${days} ngày.`));
+  };
+  render();
+  return card;
 }
 
 // ---------- Trang Mochi: tủ đồ & cửa hàng ----------
@@ -177,13 +269,13 @@ function viewMochi() {
   let tryOn = null;   // { cat, id } đang thử
   const el = mochiEl(moodPose(), { size: 190, cls: 'tappable stage-mochi' });
   const bub = bubble(`Chào ${store.settings().name}! Chạm vào đồ bên dưới để thử, thích thì mua nhé 🛍️`, 'stage-bub');
-  el.addEventListener('click', () => talk(el, bub));
   const stats = h('div', {});
+  interact(el, bub, { onChange: () => stats.replaceChildren(petBar(p)) });
   const shop = h('div', {});
   const curEquip = () => tryOn ? { ...p.equip, [tryOn.cat]: tryOn.id } : p.equip;
   const redraw = () => { el._equip = curEquip(); setPose(el, el._pose === 'wave' || el._pose === 'eat' ? moodPose() : el._pose); stats.replaceChildren(petBar(p)); renderShop(); };
   const thumb = it => it.cat === 'hp'
-    ? h('span', { class: 'swatch', style: `background:${it.hue === 'black' ? '#2b2b33' : `hsl(${it.hue} 75% 55%)`}` })
+    ? h('span', { class: 'swatch', style: `background:${it.hue === 'black' ? '#2b2b33' : it.hue === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)' : `hsl(${it.hue} 75% 55%)`}` })
     : h('span', { class: 'shop-svg', html: itemSVG(it.id) });
   function renderShop() {
     const money = wallet(store.xpTotal(), p);
@@ -193,13 +285,14 @@ function viewMochi() {
         const own = !!p.owned[it.id], on = p.equip[c.id] === it.id, trying = tryOn?.id === it.id;
         const btn = own
           ? h('button', { class: 'btn small-btn' + (on ? ' primary' : ''), onclick: e => { e.stopPropagation(); equip(p, it.id); store.savePet(); tryOn = null; bub.textContent = on ? `Đã cởi ${it.name}.` : `${NAME} mặc ${it.name} đẹp không? ✨`; redraw(); } }, on ? '✓ Đang mặc' : 'Mặc')
+          : it.quest ? h('button', { class: 'btn small-btn', disabled: true, title: 'Đồ hiếm: chỉ nhận qua nhiệm vụ' }, `🔒 ${Math.min(questDayCount(p), it.quest)}/${it.quest} ngày`)
           : h('button', { class: 'btn small-btn buy-btn', disabled: money < it.price, onclick: e => {
               e.stopPropagation();
               const r = buy(p, store.xpTotal(), it.id);
               if (r.ok) { store.savePet(); sfx.win(); tryOn = null; setPose(el, 'happy'); bub.textContent = `Cảm ơn ${store.settings().name}! ${NAME} thích ${it.name} lắm 💖`; redraw(); }
             } }, money < it.price ? `Thiếu ${it.price - money} XP` : `Mua ${it.price} XP`);
         return h('div', { class: 'shop-item' + (on ? ' on' : '') + (trying ? ' trying' : ''), 'data-id': it.id, role: 'button', tabindex: 0,
-          onclick: () => { tryOn = trying ? null : { cat: c.id, id: it.id }; bub.textContent = tryOn ? `Thử ${it.name}…${own ? '' : ` (${it.price} XP)`}` : 'Bỏ thử đồ.'; redraw(); } },
+          onclick: () => { tryOn = trying ? null : { cat: c.id, id: it.id }; bub.textContent = tryOn ? `Thử ${it.name}…${own ? '' : it.quest ? ` (xong nhiệm vụ ${it.quest} ngày để nhận)` : ` (${it.price} XP)`}` : 'Bỏ thử đồ.'; redraw(); } },
           thumb(it), h('div', { class: 'shop-name' }, it.name), btn);
       })))));
   }
@@ -207,9 +300,9 @@ function viewMochi() {
   mount(app,
     h('section', { class: 'card mochi-stage' }, el, bub, stats,
       h('div', { class: 'row center' },
-        h('button', { class: 'btn primary feed-btn', onclick: () => doFeed(el, bub, redraw) }, `🦴 Cho ăn (${BONE_PRICE} XP)`),
+        (() => { const b = h('button', { class: 'btn primary feed-btn', type: 'button' }, `🦴 Cho ăn (${BONE_PRICE} XP)`); dragBone(b, el, () => doFeed(el, bub, redraw)); return b; })(),
         h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện')),
-      h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
+      h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
     shop);
 }
 

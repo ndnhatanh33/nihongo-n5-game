@@ -2,7 +2,7 @@
 import * as store from './storage.js';
 import { h, pick } from './ui.js';
 import { speak, ttsSupported } from './tts.js';
-import { ITEM, happyNow, moodOf, wallet, isHungry, onXP } from './pet.js';
+import { ITEM, happyNow, moodOf, wallet, isHungry, onXP, pat } from './pet.js';
 
 export const NAME = 'Mochi';
 const IMG = p => `img/mochi/${p}.webp`;
@@ -33,6 +33,8 @@ const SVG = {
   'bd-a': '<svg viewBox="0 0 100 84"><path d="M8 0 H92 V40 Q92 82 50 82 Q8 82 8 40Z" fill="#4f86c6" stroke="#2c5f99" stroke-width="2"/><text x="50" y="54" font-size="38" font-weight="700" fill="#fff" text-anchor="middle" font-family="Hiragino Sans,Noto Sans JP,sans-serif">あ</text></svg>',
   'bd-cape': '<svg viewBox="0 0 100 64"><path d="M30 0 H70 L100 58 Q50 70 0 58Z" fill="#d62839" stroke="#9e1b28" stroke-width="2"/><path d="M36 3 L10 56" stroke="#b51f2e" stroke-width="3"/><path d="M64 3 L90 56" stroke="#b51f2e" stroke-width="3"/></svg>',
   'bd-cape-front': '<svg viewBox="0 0 100 30"><path d="M4 4 Q50 18 96 4 L96 11 Q50 25 4 11Z" fill="#d62839" stroke="#9e1b28" stroke-width="1.5"/><circle cx="50" cy="16" r="6" fill="#ffd166" stroke="#c99400" stroke-width="2"/><path d="M50 16 l-3 -3 h6z" fill="#c99400"/></svg>',
+  'nk-gold': '<svg viewBox="0 0 100 46"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#f6c443"/><stop offset=".5" stop-color="#fff1a8"/><stop offset="1" stop-color="#e0a81e"/></linearGradient></defs><path d="M3 5 Q50 24 97 5 L97 17 Q50 35 3 17Z" fill="url(#gd)" stroke="#b07d0a" stroke-width="1.5"/><path d="M63 22 L57 44 L71 44 L76 20Z" fill="#f2b92e" stroke="#b07d0a" stroke-width="1.5"/><circle cx="36" cy="20" r="8" fill="#d62839"/><text x="36" y="24" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">金</text></svg>',
+  'hd-ninja': '<svg viewBox="0 0 100 30"><path d="M1 8 Q50 1 99 8 L99 22 Q50 15 1 22Z" fill="#26345a" stroke="#111a33" stroke-width="1.5"/><rect x="36" y="5" width="28" height="15" rx="3" fill="#c9d1db" stroke="#6b7685" stroke-width="1.5"/><text x="50" y="17" font-size="11" font-weight="700" fill="#26345a" text-anchor="middle">忍</text><path d="M99 10 L100 26 L92 19Z" fill="#26345a"/></svg>',
 };
 export const itemSVG = id => SVG[id] || '';
 
@@ -58,6 +60,7 @@ function tintedSrc(pose, hue) {
           const s = dl / mx, v = mx;
           let nh = hue, ns = s, nv = v;
           if (hue === 'black') { nh = 240; ns = s * 0.15; nv = v * 0.45; }
+          else if (hue === 'rainbow') { nh = ((i / 4) % c.width) / c.width * 420 % 360; ns = Math.max(s, 0.7); }
           const [R, G, B] = hsv2rgb(nh, ns, nv);
           a[i] = R; a[i + 1] = G; a[i + 2] = B;
         }
@@ -150,7 +153,7 @@ export function homeMessages(ctx) {
   if (ctx.xp >= ctx.goal) out.push(`Hôm nay đạt mục tiêu rồi! ${NAME} tự hào về ${ctx.name} lắm 🎉`);
   else if (ctx.xp > 0) out.push(`Còn ${ctx.goal - ctx.xp} XP nữa là đạt mục tiêu hôm nay. Cố lên!`);
   if (!out.length || hour >= 22) out.push(hour >= 22 ? `Khuya rồi, học xíu rồi ngủ sớm nha ${ctx.name} 😴` : `${hi}, ${ctx.name}! Hôm nay mình học gì nhỉ?`);
-  out.push(`Chạm vào ${NAME} để nghe ${NAME} nói tiếng Nhật nha!`);
+  out.push(`Chạm vào ${NAME} để nghe ${NAME} nói tiếng Nhật nha!`, `Vuốt qua lại trên đầu ${NAME} để xoa đầu nè 🥰`, `Kéo cục xương 🦴 thả vào miệng ${NAME} để cho ăn nha!`);
   return out;
 }
 
@@ -213,4 +216,104 @@ function react(kind) {
     else if (miss === 4) sayMini('Nghe lại 🔊 rồi đoán nhé!');
   }
   miniTimer = setTimeout(() => { if (m.isConnected) setPose(m, 'idle'); }, 1400);
+}
+
+// ---------- Vuốt ve & chạm ----------
+const PAT_LINES = [['きもちいい〜', 'Dễ chịu quá~'], ['もっと もっと！', 'Nữa đi, nữa đi!'], ['うれしい！', 'Vui quá!']];
+function hearts(el, n = 3) {
+  for (let k = 0; k < n; k++) {
+    const s = h('span', { class: 'heart-fx', 'aria-hidden': 'true', style: `left:${30 + Math.random() * 40}%;animation-delay:${k * 0.12}s` }, '❤️');
+    el.append(s); setTimeout(() => s.remove(), 1400);
+  }
+}
+const say = (bub, [jp, vi]) => { if (bub) bub.replaceChildren(h('b', { lang: 'ja' }, jp), ' — ', vi); if (store.settings().mochiVoice !== false && ttsSupported()) speak(jp); };
+// Gắn tương tác: vuốt qua lại trên đầu = xoa đầu; chạm = nói; chạm nhanh 5 lần = nhột.
+// opts.onChange(): gọi sau khi độ vui đổi (để vẽ lại thanh ❤️).
+export function interact(el, bub, { onChange, after } = {}) {
+  el.classList.add('pettable');
+  let sx = 0, lastX = 0, dir = 0, flips = 0, moved = false, active = false, cool = 0, taps = [];
+  el.addEventListener('pointerdown', e => {
+    const r = el.getBoundingClientRect();
+    active = e.clientY - r.top < r.height * 0.5;   // nửa trên = đầu
+    sx = lastX = e.clientX; dir = 0; flips = 0; moved = false;
+  });
+  el.addEventListener('pointermove', e => {
+    if (!active || e.buttons === 0 && e.pointerType === 'mouse') return;
+    const dx = e.clientX - lastX;
+    if (Math.abs(e.clientX - sx) > 8) moved = true;
+    if (Math.abs(dx) < 6) return;
+    const d = Math.sign(dx);
+    if (dir && d !== dir) flips++;
+    dir = d; lastX = e.clientX;
+    if (flips >= 3 && Date.now() > cool) {
+      cool = Date.now() + 1200; flips = 0;
+      const r = pat(store.pet()); store.savePet();
+      setPose(el, 'happy'); hearts(el, r.gain ? 3 : 1);
+      say(bub, pick(PAT_LINES));
+      onChange?.();
+      setTimeout(() => { if (el.isConnected && el._pose === 'happy') setPose(el, moodPose()); after?.(); }, 1800);
+    }
+  });
+  const end = () => { active = false; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('click', () => {
+    if (moved) { moved = false; return; }   // vừa vuốt, không tính là chạm
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 2000).concat(now);
+    if (taps.length >= 5) {
+      taps = [];
+      setPose(el, 'happy'); el.classList.remove('tickle'); void el.offsetWidth; el.classList.add('tickle');
+      hearts(el, 2); say(bub, ['くすぐったい！', 'Nhột quá!']);
+    } else talk(el, bub);
+    after?.();
+    setTimeout(() => { if (el.isConnected && (el._pose === 'wave' || el._pose === 'happy')) setPose(el, moodPose()); }, 2200);
+  });
+}
+
+// ---------- Kéo xương vào miệng để cho ăn ----------
+// btn: nút cục xương; el: hình Mochi; feed(): hàm cho ăn. Chạm (không kéo) cũng cho ăn.
+export function dragBone(btn, el, feed) {
+  btn.classList.add('bone-btn');
+  let ghost = null, sx = 0, sy = 0, down = false, dragging = false, near = false, prevPose = null;
+  const mouth = () => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.5, rad: r.width * 0.38 }; };
+  btn.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    sx = e.clientX; sy = e.clientY; down = true; dragging = false; near = false;
+    btn.setPointerCapture?.(e.pointerId);
+  });
+  btn.addEventListener('pointermove', e => {
+    if (!down) return;
+    if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+      dragging = true; prevPose = el._pose;
+      ghost = h('div', { class: 'bone-ghost', 'aria-hidden': 'true' }, '🦴');
+      document.body.append(ghost); btn.classList.add('dragging');
+    }
+    if (!dragging) return;
+    e.preventDefault();
+    ghost.style.transform = `translate(${e.clientX - 22}px, ${e.clientY - 22}px)`;
+    const m = mouth(), isNear = Math.hypot(e.clientX - m.x, e.clientY - m.y) < m.rad;
+    if (isNear !== near) { near = isNear; setPose(el, near ? 'happy' : prevPose); el.classList.toggle('want', near); }
+  });
+  const finish = e => {
+    down = false; btn.classList.remove('dragging'); el.classList.remove('want');
+    if (!dragging) return;
+    dragging = false;
+    const g = ghost; ghost = null;
+    if (near) {
+      const m = mouth();
+      g.style.transition = 'transform .25s ease-in, opacity .25s'; g.style.transform = `translate(${m.x - 22}px, ${m.y - 22}px) scale(.3)`; g.style.opacity = '0';
+      setTimeout(() => g.remove(), 260);
+      feed();
+    } else {
+      setPose(el, prevPose);
+      const r = btn.getBoundingClientRect();
+      g.style.transition = 'transform .3s ease-out'; g.style.transform = `translate(${r.left + r.width / 2 - 22}px, ${r.top + r.height / 2 - 22}px)`;
+      setTimeout(() => g.remove(), 310);
+    }
+    btn._skipClick = true; setTimeout(() => { btn._skipClick = false; }, 50);
+    e?.preventDefault?.();
+  };
+  btn.addEventListener('pointerup', finish);
+  btn.addEventListener('pointercancel', () => { near = false; finish(); });
+  btn.addEventListener('click', () => { if (btn._skipClick) return; feed(); });
 }

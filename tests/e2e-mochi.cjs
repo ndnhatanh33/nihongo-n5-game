@@ -45,6 +45,61 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     ok((await page.locator('.mochi-home .pet-wallet').textContent()).includes('110'), 'ví còn 110 XP sau khi cho ăn');
     await page.screenshot({ path: `${OUT}/mochi-${name}-home.png` });
 
+    // 2b) Vuốt đầu → tim + độ vui; kéo xương vào miệng / thả ngoài; đố vui; nhiệm vụ
+    await page.evaluate(() => {
+      const d = new Date(), k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, t = Date.now();
+      const games = ['listen', 'flashcard', 'roleplay', 'sentence', 'particle', 'kana'];
+      localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 120, days: { [k]: 40 } },
+        sessions: games.map(g => ({ t, game: g, lessons: [1], score: 10, total: 10, wrong: [] })),
+        progress: { 1: { steps: { vocab: t }, stars: 0 } }, pet: { happy: 50, t } }));
+    });
+    await page.reload();
+    await page.waitForSelector('.mochi-home .mochi img');
+    await page.evaluate(() => scrollTo(0, 0));
+    const mb = await page.locator('.mochi-home .mochi').boundingBox();
+    const y = mb.y + mb.height * 0.25;
+    await page.mouse.move(mb.x + mb.width * 0.3, y); await page.mouse.down();
+    for (let k = 0; k < 3; k++) { await page.mouse.move(mb.x + mb.width * 0.7, y, { steps: 3 }); await page.mouse.move(mb.x + mb.width * 0.3, y, { steps: 3 }); }
+    await page.mouse.up();
+    ok(await page.locator('.mochi-home .heart-fx').count() > 0, 'vuốt đầu Mochi → tim bay lên');
+    st = await state(page);
+    ok(st.pet.pats?.n === 1 && st.pet.happy > 50, 'xoa đầu tăng độ vui');
+    const drag = async (tx, ty) => {
+      const bb = await page.locator('.mochi-home .feed-btn').boundingBox();
+      await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down();
+      await page.mouse.move(tx, ty, { steps: 8 }); await page.mouse.up(); await wait(400);
+    };
+    await drag(mb.x + mb.width / 2, mb.y + mb.height * 0.5);
+    st = await state(page);
+    ok(st.pet.spent === 10, 'kéo xương thả vào miệng → cho ăn, ví −10');
+    await wait(1900);
+    await drag(5, 5);
+    st = await state(page);
+    ok(st.pet.spent === 10 && !(await page.locator('.bone-ghost').count()), 'thả xương ra ngoài → không cho ăn');
+
+    // Nhiệm vụ: dữ liệu mẫu đủ điều kiện → nhận cả 3
+    const xp0 = (await state(page)).xp.total;
+    for (let k = 0; k < 3; k++) { const b = page.locator('.quest-card .claim-btn').first(); if (await b.count()) { await b.click(); await wait(150); } }
+    st = await state(page);
+    const quizQuest = await page.locator('.quest[data-q="quiz"]').count();
+    ok(await page.locator('.quest-card .quest-ok').count() === 3 - quizQuest && st.xp.total === xp0 + 10 * (3 - quizQuest), 'nhận thưởng nhiệm vụ đã xong (+10 XP mỗi cái)');
+
+    // Đố vui: chọn đúng cả 3 → được xương miễn phí, ví không đổi
+    await page.locator('.quiz-start').click();
+    for (let k = 0; k < 3; k++) {
+      await page.waitForSelector('.quiz-card .opt:not(.ok):not(.bad)');
+      const vi = await page.evaluate(async () => { const s = JSON.parse(localStorage.getItem('n5game.v1')); const { VOCAB_BY_ID } = await import('./js/data.js'); return VOCAB_BY_ID[s.pet.quiz.ids[s.pet.quiz.ans.length]].vi; });
+      await page.locator('.quiz-card .opt', { hasText: vi }).first().click();
+      await wait(1500);
+    }
+    st = await state(page);
+    ok(st.pet.quiz.ans.length === 3 && st.pet.quiz.ans.every(Boolean) && st.pet.bonus === 1 && st.pet.spent === 10, 'đố đúng 3/3 → được 🦴 miễn phí, ví không bị trừ');
+    ok((await page.locator('.quiz-card').textContent()).includes('Hôm nay xong'), 'thẻ đố thu gọn khi xong');
+    if (quizQuest) { await page.reload(); await page.locator('.quest-card .claim-btn').first().click(); }
+    st = await state(page);
+    ok(Object.keys(st.pet.questDays || {}).length === 1, 'xong đủ 3 nhiệm vụ → tính 1 ngày cho đồ hiếm');
+    await page.screenshot({ path: `${OUT}/mochi-${name}-home2.png`, fullPage: true });
+
     // 3) Tủ đồ: thử, mua, cởi, thiếu XP
     await page.locator('.tabbar a[href="#/mochi"]').click();
     await page.waitForSelector('.shop-item');
@@ -54,7 +109,8 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     ok(!st.pet.owned?.['gl-sun'], 'mặc thử không mất XP');
     await page.locator('.shop-item[data-id="gl-sun"] .buy-btn').click();
     st = await state(page);
-    ok(st.pet.owned['gl-sun'] && st.pet.equip.glasses === 'gl-sun' && st.pet.spent === 90, 'mua kính 80 XP → tự mặc, ví còn 30');
+    ok(st.pet.owned['gl-sun'] && st.pet.equip.glasses === 'gl-sun' && st.pet.spent === 90, 'mua kính 80 XP → tự mặc');
+    ok(await page.locator('.shop-item[data-id="nk-gold"] .btn').isDisabled(), 'đồ hiếm khoá, không mua bằng XP');
     ok(await page.locator('.shop-item[data-id="hd-crown"] .buy-btn').isDisabled(), 'món đắt hơn ví thì nút mua bị khoá');
     await page.locator('.shop-item[data-id="gl-sun"] .btn').click();
     st = await state(page);
