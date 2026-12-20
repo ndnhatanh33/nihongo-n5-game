@@ -159,7 +159,8 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     await page.locator('.setup .btn.primary').click();
     await page.waitForSelector('.catch-bone');
     const bone = page.locator('.catch-bone[data-ok="1"]');
-    await wait(1600);   // chờ xương rơi vào sân (lúc đầu còn ở trên mép, bị che)
+    // chờ xương rơi vào sân (lúc đầu còn ở trên mép, bị che)
+    await page.waitForFunction(() => { const b = document.querySelector('.catch-bone[data-ok="1"]'), f = document.querySelector('.catch-field'); return b && f && b.getBoundingClientRect().top > f.getBoundingClientRect().top + 10; });
     await bone.click({ force: true });
     await wait(450);
     const dp = await page.locator('.catch-dog').evaluate(e => e._pose);
