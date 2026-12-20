@@ -19,11 +19,14 @@ import catchGame from './games/catch.js';
 import { viewLesson, lessonStatus, firstOpenStep, starText } from './lesson.js';
 import { reward, BADGES, popup } from './rewards.js';
 import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
-import { NAME, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone, doCommand, confused } from './mochi.js';
+import { NAME, chu, Chu, xung, ADDRESS, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone, doCommand, confused, activeEvents } from './mochi.js';
+import { roomEl, roomSVG } from './room.js';
+import { MILESTONES, checkAlbum } from './album.js';
+import { EVENT_BY_ID } from './events.js';
 import { COMMANDS, matchCommand } from './commands.js';
 import { startRecognition, recognitionSupported, micHelp } from './speech.js';
 import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday,
-  quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP, learnCommand, commandCount } from './pet.js';
+  quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP, learnCommand, commandCount, birthdayGift } from './pet.js';
 import { photo } from './photo.js';
 
 export const GAMES = [kanaFall, memory, flashcard, listen, particle, sentence, conjugateGame, kaiwaGame, roleplay, catchGame];
@@ -59,25 +62,44 @@ function setTitle(text, showBack) {
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', location.hash.startsWith(a.getAttribute('href')) || (a.getAttribute('href') === '#/home' && (location.hash === '' || location.hash === '#/'))));
 }
 
+// Chọn cách Mochi gọi người học (lưu settings.call: 'co' | 'cau' | '').
+const CALL_OPTS = [['co', '👩 Nữ'], ['cau', '👨 Nam'], ['', '🙂 Không muốn nói']];
+function callPicker(onPick) {
+  const cur = store.settings().call;
+  const seg = h('div', { class: 'seg call-seg', role: 'radiogroup', 'aria-label': 'Giới tính' }, CALL_OPTS.map(([v, l]) =>
+    h('button', { class: 'seg-btn' + (cur === v ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': cur === v, 'data-call': v, onclick: () => {
+      seg.querySelectorAll('.seg-btn').forEach(b => { const on = b.dataset.call === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      onPick(v);
+    } }, l)));
+  return seg;
+}
+
 // ---------- Lần đầu mở app: nhập tên ----------
 function viewWelcome() {
   setTitle('Chào mừng', false);
   document.body.classList.add('no-tabbar');
   const input = h('input', { type: 'text', class: 'input big', maxlength: 20, placeholder: 'Ví dụ: Lan', autocomplete: 'given-name', 'aria-label': 'Tên của bạn' });
   const err = h('p', { class: 'pill bad', hidden: true }, 'Hãy nhập tên của bạn nhé');
+  let call = null;
+  const err2 = h('p', { class: 'pill bad', hidden: true }, 'Chọn một ô để Mochi biết gọi bạn là gì nhé');
+  const hint = h('p', { class: 'muted small' }, 'Mochi sẽ gọi bạn là “cô chủ”, “cậu chủ” hoặc “chủ nhân”.');
+  const picker = callPicker(v => { call = v; err2.hidden = true; hint.textContent = `Mochi sẽ gọi bạn là “${ADDRESS[v]}” 🐾`; });
   const submit = e => {
     e.preventDefault();
     const name = input.value.trim();
     if (!name) { err.hidden = false; input.focus(); return; }
+    if (call === null) { err2.hidden = false; return; }
     store.setSetting('name', name);
+    store.setSetting('call', call);
     document.body.classList.remove('no-tabbar');
     location.hash = '#/home'; route();
   };
   mount(app, h('form', { class: 'card welcome', onsubmit: submit },
     mochiEl('wave', { size: 120, cls: 'welcome-mochi' }),
     h('h2', {}, 'はじめまして！'),
-    h('p', {}, `Mình là ${NAME} 🐶, chú corgi sẽ học tiếng Nhật cùng bạn mỗi ngày. Bạn tên là gì? (Đổi lại được trong Cài đặt.)`),
+    h('p', {}, `Gâu gâu! Em là ${NAME} 🐶, chú corgi sẽ ngoan ngoãn học tiếng Nhật cùng ${chu()} mỗi ngày. ${Chu()} tên là gì ạ? (Đổi lại được trong Cài đặt.)`),
     input, err,
+    h('b', {}, 'Bạn là…'), picker, hint, err2,
     h('button', { class: 'btn primary big', type: 'submit' }, 'Bắt đầu học ▶'),
     h('p', { class: 'muted small' }, 'Đã có file sao lưu? Sau khi vào app, mở trang Tiến độ → Nhập file.')));
   setTimeout(() => input.focus(), 50);
@@ -105,6 +127,7 @@ function viewHome() {
         h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
     mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
+    store.settings().call === undefined ? callCard() : null,
     questCard(),
     quizCard(),
     h('section', { class: 'card goal' },
@@ -128,6 +151,7 @@ function viewHome() {
         h('div', { class: 'game-desc' }, g.desc),
         store.best()[g.id] != null ? h('div', { class: 'game-best' }, `🏆 ${store.best()[g.id]}`) : null))),
   );
+  albumCheck();
 }
 
 // ---------- Mochi ở Trang chủ ----------
@@ -138,6 +162,15 @@ function petBar(p) {
     h('span', { class: 'pet-happy', title: 'Độ vui của Mochi' }, '❤️', h('span', { class: 'mini-bar heart' }, h('span', { style: `width:${hap}%` })), h('small', {}, `${hap}%`)),
     h('span', { class: 'pet-wallet', title: 'XP dùng được ở cửa hàng' }, `💰 ${wallet(store.xpTotal(), p)} XP`));
 }
+// Người dùng cũ (chưa chọn cách gọi): hỏi một lần ở Trang chủ.
+function callCard() {
+  const card = h('section', { class: 'card call-card' },
+    h('b', {}, `🐶 ${NAME} nên gọi bạn là gì?`),
+    h('p', { class: 'muted small' }, 'Nữ → cô chủ · Nam → cậu chủ · Không muốn nói → chủ nhân. Đổi lại được trong Cài đặt.'),
+    callPicker(v => { store.setSetting('call', v); toast(`Gâu gâu! ${NAME} sẽ gọi bạn là “${ADDRESS[v]}” 🐾`); setTimeout(() => route(), 600); }));
+  return card;
+}
+
 // Cho ăn: dùng chung cho Trang chủ và trang Mochi.
 function doFeed(el, bub, after) {
   const p = store.pet();
@@ -145,13 +178,59 @@ function doFeed(el, bub, after) {
   if (r.ok) {
     store.savePet(); sfx.win();
     setPose(el, 'eat'); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
-    bub.textContent = pick1([`Ngon quá! Cảm ơn ${store.settings().name} 🦴`, 'おいしい！ Ngon tuyệt!', `${NAME} no rồi, học tiếp thôi! 💪`]);
+    bub.textContent = pick1([`Ngon quá! Cảm ơn ${chu()} ạ 🦴`, `おいしい！ ワン！ Ngon tuyệt, ${chu()} ơi!`, `${NAME} có sức rồi, mình học tiếp nha ${chu()}! 🐾`]);
     setTimeout(() => { if (el.isConnected) setPose(el, moodPose()); after?.(); }, 1800);
   } else if (r.reason === 'money') {
-    setPose(el, 'sad'); bub.textContent = `Cần ${BONE_PRICE} XP để mua xương. Chơi một lượt để kiếm XP nhé!`;
-  } else { setPose(el, 'happy'); bub.textContent = `${NAME} ăn đủ ${FEED_PER_DAY} cục hôm nay rồi, no căng bụng! Mai cho ăn tiếp nha 😋`; }
+    setPose(el, 'sad'); bub.textContent = `Hết XP mua xương rồi ${chu()} ơi (cần ${BONE_PRICE} XP). Mình chơi một lượt kiếm XP nha, ${NAME} chờ được mà 🥺`;
+  } else { setPose(el, 'happy'); bub.textContent = `${NAME} ăn đủ ${FEED_PER_DAY} cục hôm nay rồi, no căng bụng ạ! Mai ${chu()} cho ${NAME} ăn tiếp nha 😋`; }
 }
 const pick1 = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Album & sinh nhật ----------
+function albumCtx() {
+  const p = store.pet();
+  const bought = Object.keys(p.owned || {}).filter(id => ITEM[id] && !ITEM[id].quest && !ITEM[id].gift).length;
+  return {
+    streak: store.currentStreak(),
+    best3: store.sessions().some(x => x.total && x.score / x.total >= 0.9) || LESSONS.some(l => store.lessonProgress(l.no).stars >= 3),
+    level: levelOf(p), bought, cmds: commandCount(p), cmdTotal: COMMANDS.length,
+    questDays: questDayCount(p), bday: activeEvents().some(e => e.id === 'bday'),
+    lessonsDone: LESSONS.filter(l => store.isLessonDone(l.no)).length, quizPerfect: (p.bonus || 0) > 0,
+  };
+}
+function albumCheck() {
+  try {
+    const p = store.pet();
+    if (activeEvents().some(e => e.id === 'bday') && birthdayGift(p, new Date().getFullYear())) {
+      store.savePet();
+      popup(mochiEl('wave', { size: 44, equip: { ...p.equip, head: 'hd-party' } }), 'Chúc mừng sinh nhật! 🎂', `${NAME} tặng ${chu()} ${store.settings().name} Nón sinh nhật — vào Tủ đồ đội thử nha ạ`);
+    }
+    const fresh = checkAlbum(p, albumCtx());
+    if (!fresh.length) return;
+    store.savePet();
+    const byId = Object.fromEntries(MILESTONES.map(m => [m.id, m]));
+    fresh.slice(0, 3).forEach(id => popup(mochiEl(byId[id].pose, { size: 44, noEvent: true }), '📸 Ảnh mới trong album', byId[id].title));
+  } catch (e) { console.warn(e); }
+}
+const roomEquip = eq => ({ bg: eq.bg, floor: eq.floor, left: eq.left, right: eq.right, top: eq.top });
+const eventDeco = () => activeEvents()[0]?.deco || [];
+
+function viewAlbum() {
+  setTitle('📸 Album của Mochi', true);
+  const p = store.pet(), al = p.album || {};
+  const got = MILESTONES.filter(m => al[m.id]).length;
+  mount(app,
+    h('section', { class: 'card' }, h('b', {}, `Đã có ${got}/${MILESTONES.length} tấm ảnh`),
+      h('p', { class: 'muted small' }, `Mỗi khi đạt một mốc, ${NAME} chụp lại một tấm kèm bộ đồ đang mặc lúc đó. Chạm vào ảnh để nghe câu tiếng Nhật.`)),
+    h('div', { class: 'album-grid' }, MILESTONES.map(m => {
+      const a = al[m.id];
+      if (!a) return h('div', { class: 'sticker locked', 'data-m': m.id }, h('div', { class: 'sticker-q' }, '?'), h('b', {}, m.title));
+      return h('button', { class: 'sticker', type: 'button', 'data-m': m.id, onclick: () => speak(m.jp) },
+        mochiEl(m.pose, { size: 92, equip: a.equip || {}, noEvent: true }),
+        h('b', {}, m.title), h('div', { class: 'small', lang: 'ja' }, m.jp), h('div', { class: 'small muted' }, xung(m.vi)),
+        h('div', { class: 'small muted' }, new Date(a.t).toLocaleDateString('vi-VN')));
+    })));
+}
 
 function mochiHome(ctx) {
   const p = store.pet();
@@ -162,7 +241,7 @@ function mochiHome(ctx) {
   const stats = h('div', {}, petBar(p));
   const refresh = () => stats.replaceChildren(petBar(store.pet()));
   let idle = 0;
-  const wake = () => { clearTimeout(idle); idle = setTimeout(() => { if (el.isConnected) { setPose(el, 'sleep'); bub.textContent = `zZz… ${NAME} ngủ quên rồi. Chạm để gọi dậy!`; } }, 30000); };
+  const wake = () => { clearTimeout(idle); idle = setTimeout(() => { if (el.isConnected) { setPose(el, 'sleep'); bub.textContent = `zZz… ${NAME} ngủ quên mất rồi. ${Chu()} chạm để gọi ${NAME} dậy nha!`; } }, 30000); };
   interact(el, bub, { onChange: refresh, after: wake });
   bub.addEventListener('click', () => { mi = (mi + 1) % msgs.length; bub.textContent = msgs[mi]; wake(); });
   const onAny = () => { if (el._pose === 'sleep') { setPose(el, moodPose()); bub.textContent = msgs[mi]; } wake(); };
@@ -172,7 +251,7 @@ function mochiHome(ctx) {
   const bone = h('button', { class: 'btn small-btn feed-btn', type: 'button', title: `${BONE_PRICE} XP một cục xương — kéo vào miệng ${NAME} hoặc chạm` }, '🦴 Cho ăn');
   dragBone(bone, el, () => doFeed(el, bub, refresh));
   return h('section', { class: 'card mochi-home' },
-    h('div', { class: 'mh-stage' }, el),
+    h('div', { class: 'mh-stage' }, roomEl(el, roomEquip(p.equip), eventDeco(), 'room-mini')),
     h('div', { class: 'mh-side' }, bub, stats,
       h('div', { class: 'row mh-actions' }, bone,
         h('a', { class: 'btn small-btn', href: '#/mochi' }, '🛍️ Tủ đồ'))));
@@ -191,7 +270,7 @@ function quizCard() {
   const done = () => {
     const n = q.ans.filter(Boolean).length;
     mount(card, head(`${n}/${q.ids.length} đúng`),
-      h('p', { class: 'muted small' }, n === q.ids.length ? `✓ Hôm nay xong rồi! ${NAME} được thưởng 🦴 miễn phí.` : `✓ Hôm nay xong. Mai ${NAME} đố tiếp nha!`));
+      h('p', { class: 'muted small' }, n === q.ids.length ? `✓ Hôm nay xong rồi! Cảm ơn ${chu()} cho ${NAME} 🦴 nha.` : `✓ Hôm nay xong rồi. Mai ${NAME} đố ${chu()} tiếp nha!`));
   };
   const ask = () => {
     const i = q.ans.length;
@@ -210,7 +289,7 @@ function quizCard() {
       store.srsAnswer(v.id, ok);
       const r = quizAnswer(p, ok); store.savePet();
       mount(reveal, photo(v.id, 'ph-thumb'), jpWord(v), h('div', { class: 'small' }, v.vi));
-      if (r.done && r.perfect) { sfx.win(); toast(`Đúng hết 3 câu! ${NAME} được thưởng 🦴 miễn phí`); }
+      if (r.done && r.perfect) { sfx.win(); toast(`${Chu()} đúng hết 3 câu! ${NAME} được thưởng 🦴 rồi, ワン！`); }
       setTimeout(() => { if (card.isConnected) ask(); }, ok ? 1300 : 2300);
     } }, o.vi)));
     mount(card, head(`Câu ${i + 1}/${q.ids.length} · đúng hết được 🦴`),
@@ -275,39 +354,52 @@ function viewMochi() {
   const stats = h('div', {});
   interact(el, bub, { onChange: () => stats.replaceChildren(petBar(p)) });
   const shop = h('div', {});
+  const evs = activeEvents(), open = evs.map(e => e.id);
+  let tab = 'wear';
   const curEquip = () => tryOn ? { ...p.equip, [tryOn.cat]: tryOn.id } : p.equip;
-  const redraw = () => { el._equip = curEquip(); setPose(el, el._pose === 'wave' || el._pose === 'eat' ? moodPose() : el._pose); stats.replaceChildren(petBar(p)); renderShop(); };
-  const thumb = it => it.cat === 'hp'
+  const room = roomEl(el, roomEquip(p.equip), eventDeco(), 'room-stage');
+  const redraw = () => { el._equip = curEquip(); setPose(el, el._pose === 'wave' || el._pose === 'eat' ? moodPose() : el._pose); room.setRoom(roomEquip(curEquip()), eventDeco()); stats.replaceChildren(petBar(p)); renderShop(); };
+  const visible = it => !it.season || open.includes(it.season) || p.owned[it.id];
+  const thumb = it => CATS.find(c => c.id === it.cat)?.room ? h('span', { class: 'shop-svg room-thumb', html: roomSVG(it.id) }) : it.cat === 'hp'
     ? h('span', { class: 'swatch', style: `background:${it.hue === 'black' ? '#2b2b33' : it.hue === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)' : `hsl(${it.hue} 75% 55%)`}` })
     : h('span', { class: 'shop-svg', html: itemSVG(it.id) });
   function renderShop() {
     const money = wallet(store.xpTotal(), p);
-    shop.replaceChildren(...CATS.map(c => h('section', { class: 'shop-cat' },
+    const tabs = h('div', { class: 'seg shop-tabs' }, [['wear', '👕 Đồ mặc'], ['room', '🏠 Phòng']].map(([v, l]) =>
+      h('button', { class: 'seg-btn' + (tab === v ? ' on' : ''), type: 'button', 'data-tab': v, onclick: () => { tab = v; renderShop(); } }, l)));
+    shop.replaceChildren(tabs, ...CATS.filter(c => !!c.room === (tab === 'room')).map(c => h('section', { class: 'shop-cat' },
       h('h3', { class: 'section-title' }, c.name),
-      h('div', { class: 'shop-grid' }, SHOP.filter(it => it.cat === c.id).map(it => {
+      h('div', { class: 'shop-grid' }, SHOP.filter(it => it.cat === c.id && visible(it)).map(it => {
         const own = !!p.owned[it.id], on = p.equip[c.id] === it.id, trying = tryOn?.id === it.id;
         const btn = own
-          ? h('button', { class: 'btn small-btn' + (on ? ' primary' : ''), onclick: e => { e.stopPropagation(); equip(p, it.id); store.savePet(); tryOn = null; bub.textContent = on ? `Đã cởi ${it.name}.` : `${NAME} mặc ${it.name} đẹp không? ✨`; redraw(); } }, on ? '✓ Đang mặc' : 'Mặc')
+          ? h('button', { class: 'btn small-btn' + (on ? ' primary' : ''), onclick: e => { e.stopPropagation(); equip(p, it.id); store.savePet(); tryOn = null; bub.textContent = on ? `${NAME} cởi ${it.name} ra rồi ạ.` : `${NAME} mặc ${it.name} có đẹp không ${chu()}? ✨`; redraw(); } }, CATS.find(x => x.id === it.cat)?.room ? (on ? '✓ Đang dùng' : 'Dùng') : (on ? '✓ Đang mặc' : 'Mặc'))
           : it.quest ? h('button', { class: 'btn small-btn', disabled: true, title: 'Đồ hiếm: chỉ nhận qua nhiệm vụ' }, `🔒 ${Math.min(questDayCount(p), it.quest)}/${it.quest} ngày`)
+          : it.gift ? h('button', { class: 'btn small-btn', disabled: true }, '🎁 Quà sinh nhật')
           : h('button', { class: 'btn small-btn buy-btn', disabled: money < it.price, onclick: e => {
               e.stopPropagation();
-              const r = buy(p, store.xpTotal(), it.id);
-              if (r.ok) { store.savePet(); sfx.win(); tryOn = null; setPose(el, 'happy'); bub.textContent = `Cảm ơn ${store.settings().name}! ${NAME} thích ${it.name} lắm 💖`; redraw(); }
+              const r = buy(p, store.xpTotal(), it.id, open);
+              if (r.ok) { store.savePet(); sfx.win(); tryOn = null; setPose(el, 'happy'); bub.textContent = `Cảm ơn ${chu()}! ${NAME} thích ${it.name} lắm lắm 💖`; redraw(); }
             } }, money < it.price ? `Thiếu ${it.price - money} XP` : `Mua ${it.price} XP`);
         return h('div', { class: 'shop-item' + (on ? ' on' : '') + (trying ? ' trying' : ''), 'data-id': it.id, role: 'button', tabindex: 0,
           onclick: () => { tryOn = trying ? null : { cat: c.id, id: it.id }; bub.textContent = tryOn ? `Thử ${it.name}…${own ? '' : it.quest ? ` (xong nhiệm vụ ${it.quest} ngày để nhận)` : ` (${it.price} XP)`}` : 'Bỏ thử đồ.'; redraw(); } },
+          it.season ? h('span', { class: 'season-tag' }, `${EVENT_BY_ID[it.season]?.deco[0] || '🎉'} theo mùa`) : null,
           thumb(it), h('div', { class: 'shop-name' }, it.name), btn);
       })))));
   }
   redraw();
   mount(app,
-    h('section', { class: 'card mochi-stage' }, el, bub, stats,
+    evs.length ? h('section', { class: 'card event-card' }, h('b', {}, evs.map(e => `${e.deco[0]} ${e.name}`).join(' · ')),
+      h('div', { class: 'small' }, h('span', { lang: 'ja' }, evs[0].jp), evs[0].vi ? ` — ${evs[0].vi}` : ''),
+      SHOP.some(it => it.season && open.includes(it.season) && !it.gift) ? h('div', { class: 'small muted' }, 'Có đồ theo mùa trong cửa hàng, chỉ bán trong dịp này!') : null) : null,
+    h('section', { class: 'card mochi-stage' }, room, bub, stats,
       h('div', { class: 'row center' },
         (() => { const b = h('button', { class: 'btn primary feed-btn', type: 'button' }, `🦴 Cho ăn (${BONE_PRICE} XP)`); dragBone(b, el, () => doFeed(el, bub, redraw)); return b; })(),
-        h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện')),
+        h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện'),
+        h('a', { class: 'btn album-btn', href: '#/mochi/album' }, '📸 Album')),
       h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
     commandSection(el, bub, () => stats.replaceChildren(petBar(p))),
     shop);
+  albumCheck();
 }
 
 // ---------- Dạy Mochi nghe lệnh tiếng Nhật ----------
@@ -322,23 +414,23 @@ function commandSection(el, bub, onChange) {
     if (r.fresh) sfx.win(); else sfx.ok();
     say(h('b', { lang: 'ja' }, `${cmd.jp}！`), ' — ', `${NAME} ${cmd.vi.toLowerCase()} `,
       byVoice ? `(nghe được: 「${heard}」) ` : '',
-      r.fresh ? `🎉 ${NAME} học được lệnh mới!` : 'わん！');
+      r.fresh ? `🎉 ${NAME} học được lệnh mới rồi, ${chu()} khen ${NAME} đi!` : `ワン！ ${NAME} ngoan chưa ạ?`);
     render();
   };
   const listen = btn => {
     if (rec) { rec.stop(); return; }
     btn.classList.add('listening'); btn.textContent = '⏹ Đang nghe… nói lệnh đi';
-    say(`${NAME} đang vểnh tai nghe… 👂`);
+    say(`${NAME} vểnh tai nghe ${chu()} nè… 👂`);
     rec = startRecognition({ timeout: 6000 });
     rec.result.then(heard => {
       const m = matchCommand(heard);
       if (m.cmd) perform(m.cmd, true, m.heard);
-      else { confused(el); sfx.bad(); say(`${NAME} chưa hiểu「${heard[0]}」… Chạm vào thẻ lệnh để nghe mẫu rồi nói lại nhé!`); }
+      else { confused(el); sfx.bad(); say(`Ẳng? ${NAME} chưa hiểu「${heard[0]}」… ${Chu()} chạm thẻ lệnh nghe mẫu rồi nói lại cho ${NAME} nha!`); }
     }, e => {
       confused(el);
       say(e.code === 'not-allowed' || e.code === 'service-not-allowed' ? `Chưa có quyền micro. ${micHelp()}`
         : e.code === 'network' ? 'Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi thử lại nhé.'
-          : `${NAME} chưa nghe thấy gì… Bấm 🎤 rồi nói to, rõ lệnh nhé.`);
+          : `${NAME} chưa nghe thấy gì hết… ${Chu()} bấm 🎤 rồi nói to, rõ lệnh nha.`);
     }).finally(() => { rec = null; btn.classList.remove('listening'); btn.textContent = '🎤 Nói lệnh'; });
   };
   function render() {
@@ -502,10 +594,15 @@ function viewSettings() {
   mount(app, 
     h('label', { class: 'card setting' }, h('b', {}, 'Tên người học'),
       h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => { const v = e.target.value.trim(); if (v) { store.setSetting('name', v); toast('Đã lưu tên'); } else e.target.value = store.settings().name; } })),
+    h('div', { class: 'card setting col' }, h('b', {}, `🐶 ${NAME} gọi bạn là`),
+      callPicker(v => { store.setSetting('call', v); toast(`${NAME} sẽ gọi bạn là “${ADDRESS[v]}”`); }),
+      h('p', { class: 'muted small' }, 'Nữ → cô chủ · Nam → cậu chủ · Không muốn nói → chủ nhân. Chỉ lưu trên máy này.')),
     toggle('romaji', 'Hiện romaji', 'Phiên âm La-tinh dưới chữ kana. Tắt đi khi đã thuộc kana.'),
     toggle('sfx', 'Âm thanh hiệu ứng'),
     toggleOn('mochiGame', `🐶 ${NAME} trong trò chơi`, `${NAME} nhỏ ở góc trên, vui khi bạn đúng, động viên khi sai.`),
     toggleOn('mochiVoice', `🐶 ${NAME} nói tiếng Nhật khi chạm`, 'Dùng giọng đọc của máy để đọc câu ngắn như がんばって！'),
+    toggleOn('mochiEvents', `🎉 ${NAME} theo mùa & dịp lễ`, 'Tết, お正月, hoa anh đào, 七夕, Trung thu, Halloween, Giáng sinh, sinh nhật: Mochi đội mũ, trang trí phòng và bán đồ theo mùa.'),
+    birthdaySetting(),
     h('div', { class: 'card setting col' },
       h('b', {}, 'Tốc độ phát âm'),
       h('div', { class: 'row' },
@@ -614,6 +711,7 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
   const { isBest } = store.recordSession({ game: g.id, lessons: store.settings().lessons, score, total, correct, wrong });
   const gained = score + 2;
   reward(gained);
+  albumCheck();
   const stars = starsFor(score, total);
   if (stars >= 2) sfx.win();
   const uniqWrong = [...new Set(wrong)];
@@ -639,6 +737,18 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
       h('a', { class: 'btn', href: '#/home' }, 'Trang chủ'))));
 }
 
+function birthdaySetting() {
+  const [m0, d0] = String(store.settings().birthday || '').split('-').map(Number);
+  const mSel = h('select', { class: 'input bday-m', 'aria-label': 'Tháng sinh' }, h('option', { value: '' }, 'Tháng'), ...Array.from({ length: 12 }, (_, i) => h('option', { value: i + 1, selected: m0 === i + 1 }, `Tháng ${i + 1}`)));
+  const dSel = h('select', { class: 'input bday-d', 'aria-label': 'Ngày sinh' }, h('option', { value: '' }, 'Ngày'), ...Array.from({ length: 31 }, (_, i) => h('option', { value: i + 1, selected: d0 === i + 1 }, i + 1)));
+  const save = () => { const m = +mSel.value, d = +dSel.value; store.setSetting('birthday', m && d ? `${m}-${d}` : ''); if (m && d) toast(`Đã lưu sinh nhật ${d}/${m} 🎂`); };
+  mSel.addEventListener('change', save); dSel.addEventListener('change', save);
+  return h('div', { class: 'card setting col' },
+    h('b', {}, `🎂 Sinh nhật (để ${NAME} chúc mừng)`),
+    h('div', { class: 'row' }, dSel, mSel),
+    h('div', { class: 'muted small' }, 'Chỉ lưu ngày và tháng trên máy này, không gửi đi đâu. Bỏ trống nếu không muốn.'));
+}
+
 // ---------- Router ----------
 function route() {
   if (activeCleanup) { try { activeCleanup(); } catch { /* */ } activeCleanup = null; }
@@ -655,7 +765,7 @@ function route() {
     case 'stats': return viewStats();
     case 'settings': return viewSettings();
     case 'credits': return viewCredits();
-    case 'mochi': return viewMochi();
+    case 'mochi': return parts[1] === 'album' ? viewAlbum() : viewMochi();
     case 'game': return viewGame(parts[1], parts[2]);
     default: return viewHome();
   }

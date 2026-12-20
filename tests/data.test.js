@@ -293,10 +293,46 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
       assert.equal(P.commandCount(p), 1);
     });
   }
+  {
+    const { eventsOn, EVENTS } = await import('../js/events.js');
+    const { checkAlbum, MILESTONES } = await import('../js/album.js');
+    const ids = d => eventsOn(d).map(e => e.id);
+    check('sự kiện: đúng dịp theo ngày (dương lịch và âm lịch)', () => {
+      assert.deepEqual(ids(new Date(2026, 11, 24)), ['xmas']);
+      assert.deepEqual(ids(new Date(2027, 6, 7)), ['tanabata']);
+      assert.deepEqual(ids(new Date(2027, 1, 6)), ['tet'], 'Tết 2027 = 6/2');
+      assert.deepEqual(ids(new Date(2030, 1, 2)), ['tet'], 'Tết 2030 = 2/2 (giờ VN)');
+      assert.deepEqual(ids(new Date(2028, 9, 3)), ['trungthu'], 'Trung thu 2028 = 3/10');
+      assert.deepEqual(ids(new Date(2027, 2, 30)), ['hanami']);
+      assert.deepEqual(ids(new Date(2027, 0, 3)), ['shogatsu']);
+      assert.deepEqual(ids(new Date(2027, 5, 15)), []);
+      assert.deepEqual(eventsOn(new Date(2027, 5, 15), '6-15').map(e => e.id), ['bday']);
+      assert.deepEqual(eventsOn(new Date(2027, 5, 16), '6-15').map(e => e.id), []);
+      for (const e of EVENTS) assert.ok(e.jp && e.deco.length === 2, e.id);
+    });
+    check('cửa hàng: đồ theo mùa chỉ bán trong dịp, quà sinh nhật không bán', () => {
+      const p = fresh();
+      assert.equal(P.buy(p, 999, 'hd-santa', []).reason, 'season');
+      assert.ok(P.buy(p, 999, 'hd-santa', ['xmas']).ok);
+      assert.equal(P.buy(p, 999, 'hd-party', ['bday']).reason, 'gift');
+      assert.ok(P.buy(p, 999, 'bg-fuji').ok); assert.equal(p.equip.bg, 'bg-fuji');
+      for (const it of P.SHOP) if (it.season) assert.ok(it.season === 'bday' || EVENTS.some(e => e.id === it.season), it.id);
+      assert.ok(P.birthdayGift(p, 2027)); assert.ok(!P.birthdayGift(p, 2027)); assert.ok(p.owned['hd-party']);
+    });
+    check('album: ghi mốc mới một lần, lưu bộ đồ lúc đạt', () => {
+      const p = fresh(); p.equip = { glasses: 'gl-sun' };
+      const ctx = { streak: 3, best3: true, level: 1, bought: 1, cmds: 0, cmdTotal: 8, questDays: 0, bday: false, lessonsDone: 0, quizPerfect: false };
+      const a = checkAlbum(p, ctx, now);
+      assert.deepEqual(a.sort(), ['buy1', 'hello', 'star3', 'streak3']);
+      assert.equal(p.album.star3.equip.glasses, 'gl-sun');
+      assert.deepEqual(checkAlbum(p, ctx, now), []);
+      assert.equal(new Set(MILESTONES.map(m => m.id)).size, MILESTONES.length);
+    });
+  }
   check('pet: món nào trong SHOP cũng có nhóm hợp lệ, giá > 0, id không trùng', () => {
     const cats = new Set(P.CATS.map(c => c.id));
     assert.equal(new Set(P.SHOP.map(i => i.id)).size, P.SHOP.length);
-    for (const it of P.SHOP) { assert.ok(cats.has(it.cat), it.id); assert.ok((it.quest ? it.price === 0 : it.price > 0) && it.name, it.id); }
+    for (const it of P.SHOP) { assert.ok(cats.has(it.cat), it.id); assert.ok((it.quest || it.gift ? it.price === 0 : it.price > 0) && it.name, it.id); }
   });
 }
 

@@ -61,9 +61,12 @@ async function playGame(page, id) {
 async function enterName(page, nm) {
   await page.waitForSelector('form.welcome');
   await page.locator('form.welcome button[type=submit]').click();
-  if (!(await page.locator('form.welcome .pill.bad').isVisible())) throw new Error('Không báo lỗi khi bỏ trống tên');
+  if (!(await page.locator('form.welcome .pill.bad').first().isVisible())) throw new Error('Không báo lỗi khi bỏ trống tên');
   await page.screenshot({ path: `${OUT}/welcome.png` });
   await page.locator('form.welcome input').fill(nm);
+  await page.locator('form.welcome button[type=submit]').click();
+  if (!(await page.locator('form.welcome').isVisible())) throw new Error('Chưa chọn giới tính mà vẫn vào được');
+  await page.locator('form.welcome .seg-btn[data-call="co"]').click();
   await page.locator('form.welcome button[type=submit]').click();
   await page.waitForSelector('.game-grid');
   const hero = await page.locator('.hero h2').textContent();

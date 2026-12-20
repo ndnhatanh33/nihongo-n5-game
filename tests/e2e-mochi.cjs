@@ -184,6 +184,97 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem('n5gam
     ok(errors.length === 0, 'không có lỗi JS' + (errors.length ? ': ' + errors.join(' | ') : ''));
     await ctx.close();
   }
+
+  // 6) Đợt 3: phòng, dịp lễ, album, sinh nhật (giả lập ngày bằng page.clock)
+  {
+    console.log('— đợt 3 (phòng, mùa, album)');
+    const ctx = await browser.newContext({ ...devices['iPhone SE'] });
+    await ctx.addInitScript(MOCK_TTS);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+    const setDay = async d => { await page.clock.setFixedTime(d); await page.reload(); };
+    await page.clock.setFixedTime(new Date(2026, 11, 20, 10));
+    await page.goto(URL);
+    await page.evaluate(() => localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 600, days: {} } })));
+    await page.goto(URL + '#/'); await page.reload();
+    await page.waitForSelector('.call-card');
+    ok(true, 'người dùng cũ chưa chọn cách gọi → Trang chủ hỏi một lần');
+    await page.locator('.call-card .seg-btn[data-call="cau"]').click();
+    await page.waitForSelector('.call-card', { state: 'detached' });
+    ok((await state(page)).settings.call === 'cau', 'chọn Nam → lưu cách gọi "cậu chủ"');
+    await page.locator('.mochi-home .home-bub').click();
+    const bubs = []; for (let k = 0; k < 8; k++) { bubs.push(await page.locator('.mochi-home .home-bub').textContent()); await page.locator('.mochi-home .home-bub').click(); }
+    ok(bubs.some(t => t.includes('cậu chủ') || t.includes('Cậu chủ')) && !bubs.some(t => t.includes('chủ nhân')), 'Mochi gọi "cậu chủ" trong lời nhắc');
+    await page.reload();
+    await page.waitForSelector('.mochi-home .mochi img');
+    ok((await page.locator('.mochi-home .home-bub').textContent()).includes('クリスマス'), '20/12: bong bóng chúc Giáng sinh');
+    ok(await page.locator('.mochi-home .mochi-acc[data-item="hd-santa"]').count() === 1, '20/12: Mochi tự đội nón Noel');
+    await page.goto(URL + '#/mochi');
+    await page.waitForSelector('.event-card');
+    ok((await page.locator('.event-card').textContent()).includes('Giáng sinh'), 'trang Mochi có thẻ sự kiện Giáng sinh');
+    const santa = page.locator('.shop-item[data-id="hd-santa"]');
+    ok(await santa.locator('.season-tag').count() === 1, 'nón Noel có nhãn "theo mùa"');
+    await santa.locator('.buy-btn').click();
+    ok((await state(page)).pet.owned['hd-santa'], 'mua được nón Noel trong dịp');
+    if ((await state(page)).pet.equip.head === 'hd-santa') await santa.locator('button').click(); // cởi ra để thử nón tự đội theo dịp
+    ok(!(await state(page)).pet.equip.head, 'cởi nón Noel');
+    ok(await page.locator('.shop-item[data-id="hd-pumpkin"]').count() === 0, 'đồ Halloween không bán dịp Giáng sinh');
+
+    // Phòng: mua nền tatami → nền đổi
+    await page.locator('.seg-btn[data-tab="room"]').click();
+    await page.locator('.shop-item[data-id="bg-tatami"] .buy-btn').click();
+    ok(await page.locator('.room-stage .room-bg[data-item="bg-tatami"]').count() === 1, 'mua nền tatami → phòng đổi nền');
+    await page.locator('.shop-item[data-id="rm-lantern"] .buy-btn').click();
+    ok(await page.locator('.room-stage .room-it[data-item="rm-lantern"]').count() === 1, 'mua đèn lồng → treo trong phòng');
+    await page.goto(URL + '#/');
+    ok(await page.locator('.room-mini .room-bg[data-item="bg-tatami"]').count() === 1, 'Trang chủ cũng hiện phòng tatami');
+
+    // Ngày thường: không có sự kiện, đồ mùa đã mua vẫn giữ
+    await setDay(new Date(2027, 5, 10, 10));
+    await page.goto(URL + '#/mochi'); await page.waitForSelector('.shop-item');
+    ok(await page.locator('.event-card').count() === 0, '10/6: không có thẻ sự kiện');
+    ok(await page.locator('.shop-item[data-id="hd-santa"]').count() === 1, 'nón Noel đã mua vẫn còn trong tủ');
+    ok(await page.locator('.shop-item[data-id="nk-xmas"]').count() === 0, 'đồ Noel chưa mua bị ẩn ngoài dịp');
+    ok(await page.locator('.stage-mochi .mochi-acc[data-item="hd-santa"]').count() === 0, 'ngoài dịp Mochi không tự đội nón');
+
+    // 7/7 七夕
+    await setDay(new Date(2027, 6, 7, 10));
+    await page.goto(URL + '#/mochi'); await page.waitForSelector('.event-card');
+    ok((await page.locator('.event-card').textContent()).includes('七夕'), '7/7: thẻ sự kiện 七夕');
+    await page.locator('.seg-btn[data-tab="room"]').click();
+    ok(await page.locator('.shop-item[data-id="rm-tanzaku"]').count() === 1, '7/7: bán giấy ước tanzaku');
+
+    // Album
+    await page.goto(URL + '#/mochi/album'); await page.waitForSelector('.album-grid');
+    const got = await page.locator('.sticker:not(.locked)').count();
+    ok(got >= 2, `album có ${got} ảnh đã mở (ngày đầu, món đồ đầu)`);
+    ok(await page.locator('.sticker.locked').count() > 0, 'album có ảnh chưa mở (dấu ?)');
+    await page.evaluate(() => { window.__said = []; });
+    await page.locator('.sticker:not(.locked)').first().click();
+    await wait(200);
+    ok((await page.evaluate(() => window.__said)).length > 0, 'chạm ảnh album → đọc câu tiếng Nhật');
+
+    // Sinh nhật
+    await page.goto(URL + '#/settings'); await page.waitForSelector('.bday-d');
+    await page.selectOption('.bday-d', '15'); await page.selectOption('.bday-m', '6');
+    ok((await state(page)).settings.birthday === '6-15', 'lưu sinh nhật 15/6 trong máy');
+    await setDay(new Date(2027, 5, 15, 10));
+    await page.goto(URL + '#/'); await page.waitForSelector('.mochi-home .home-bub');
+    ok((await page.locator('.mochi-home .home-bub').textContent()).includes('sinh nhật'), 'ngày sinh nhật: Mochi chúc mừng');
+    ok((await state(page)).pet.owned['hd-party'], 'ngày sinh nhật: được tặng nón sinh nhật');
+    ok(await page.locator('.mochi-home .mochi-acc[data-item="hd-party"]').count() === 1, 'Mochi đội nón sinh nhật');
+
+    // Tắt sự kiện
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('n5game.v1')); s.settings.mochiEvents = false; localStorage.setItem('n5game.v1', JSON.stringify(s)); });
+    await page.reload(); await page.goto(URL + '#/mochi'); await page.waitForSelector('.shop-item');
+    ok(await page.locator('.event-card').count() === 0, 'tắt "Mochi theo mùa" → không có sự kiện');
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'iPhone SE không tràn ngang');
+    await page.screenshot({ path: OUT + '/mochi-p3.png' });
+    ok(errors.length === 0, 'không có lỗi JS' + (errors.length ? ': ' + errors.join(' | ') : ''));
+    await ctx.close();
+  }
   await browser.close();
   if (fails) { console.error(`${fails} lỗi`); process.exit(1); }
   console.log('✓ Mochi E2E qua hết');

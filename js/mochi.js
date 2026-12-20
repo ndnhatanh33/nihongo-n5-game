@@ -3,8 +3,14 @@ import * as store from './storage.js';
 import { h, pick } from './ui.js';
 import { speak, ttsSupported } from './tts.js';
 import { ITEM, happyNow, moodOf, wallet, isHungry, onXP, pat } from './pet.js';
+import { eventsOn } from './events.js';
 
 export const NAME = 'Mochi';
+// Mochi gọi người học theo lựa chọn ở màn chào / Cài đặt: cô chủ, cậu chủ hoặc chủ nhân.
+export const ADDRESS = { co: 'cô chủ', cau: 'cậu chủ', '': 'chủ nhân' };
+export const chu = () => ADDRESS[store.settings().call] || ADDRESS[''];
+export const Chu = () => { const c = chu(); return c[0].toUpperCase() + c.slice(1); };
+export const xung = t => typeof t === 'string' ? t.replace(/\{chu\}/g, chu()).replace(/\{Chu\}/g, Chu()) : t;
 const IMG = p => `img/mochi/${p}.webp`;
 
 // Vị trí gắn phụ kiện theo % khung ảnh của từng tư thế: [x, y, rộng] (+ góc xoay).
@@ -41,6 +47,12 @@ const SVG = {
   'bd-cape-front': '<svg viewBox="0 0 100 30"><path d="M4 4 Q50 18 96 4 L96 11 Q50 25 4 11Z" fill="#d62839" stroke="#9e1b28" stroke-width="1.5"/><circle cx="50" cy="16" r="6" fill="#ffd166" stroke="#c99400" stroke-width="2"/><path d="M50 16 l-3 -3 h6z" fill="#c99400"/></svg>',
   'nk-gold': '<svg viewBox="0 0 100 46"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#f6c443"/><stop offset=".5" stop-color="#fff1a8"/><stop offset="1" stop-color="#e0a81e"/></linearGradient></defs><path d="M3 5 Q50 24 97 5 L97 17 Q50 35 3 17Z" fill="url(#gd)" stroke="#b07d0a" stroke-width="1.5"/><path d="M63 22 L57 44 L71 44 L76 20Z" fill="#f2b92e" stroke="#b07d0a" stroke-width="1.5"/><circle cx="36" cy="20" r="8" fill="#d62839"/><text x="36" y="24" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">金</text></svg>',
   'hd-ninja': '<svg viewBox="0 0 100 30"><path d="M1 8 Q50 1 99 8 L99 22 Q50 15 1 22Z" fill="#26345a" stroke="#111a33" stroke-width="1.5"/><rect x="36" y="5" width="28" height="15" rx="3" fill="#c9d1db" stroke="#6b7685" stroke-width="1.5"/><text x="50" y="17" font-size="11" font-weight="700" fill="#26345a" text-anchor="middle">忍</text><path d="M99 10 L100 26 L92 19Z" fill="#26345a"/></svg>',
+  'hd-kagami': '<svg viewBox="0 0 60 50"><ellipse cx="30" cy="42" rx="26" ry="8" fill="#f4f1ea" stroke="#cfc6b6" stroke-width="2"/><ellipse cx="30" cy="30" rx="20" ry="9" fill="#fff" stroke="#cfc6b6" stroke-width="2"/><circle cx="30" cy="16" r="9" fill="#ff9a3c" stroke="#d9741d" stroke-width="2"/><path d="M30 7 q4 -6 9 -3" stroke="#4caf50" stroke-width="3" fill="none"/></svg>',
+  'hd-pumpkin': '<svg viewBox="0 0 64 50"><path d="M32 10 q2 -9 9 -8" stroke="#4e7d2b" stroke-width="4" fill="none"/><ellipse cx="32" cy="30" rx="30" ry="19" fill="#ff8c1a" stroke="#c45f00" stroke-width="2"/><g stroke="#c45f00" stroke-width="2" fill="none"><path d="M20 13 Q14 30 20 48M44 13 Q50 30 44 48M32 11 V49"/></g><path d="M20 26 l5 5 l-8 0z M44 26 l-5 5 l8 0z" fill="#3b2310"/><path d="M22 38 q10 6 20 0 l-3 3 l-3 -2 l-4 3 l-4 -3 l-3 2z" fill="#3b2310"/></svg>',
+  'hd-santa': '<svg viewBox="0 0 70 52"><path d="M6 42 Q20 6 46 4 Q62 6 64 26 L54 22 Q46 14 36 18 Q26 26 22 42Z" fill="#e63946" stroke="#9e1b28" stroke-width="2"/><rect x="2" y="38" width="48" height="12" rx="6" fill="#fff" stroke="#ddd" stroke-width="1.5"/><circle cx="62" cy="30" r="7" fill="#fff" stroke="#ddd" stroke-width="1.5"/></svg>',
+  'hd-party': '<svg viewBox="0 0 44 56"><path d="M22 4 L40 52 H4Z" fill="#7ec8f2" stroke="#3f8fc0" stroke-width="2" stroke-linejoin="round"/><g fill="#ffd166"><path d="M22 4 L26 15 H18Z"/></g><path d="M14 30 L30 30 M10 42 L34 42" stroke="#ff8fb8" stroke-width="4"/><circle cx="22" cy="5" r="5" fill="#ff5d8f"/></svg>',
+  'nk-xmas': '<svg viewBox="0 0 100 46"><defs><pattern id="pl" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d62839"/><rect width="10" height="3" y="3.5" fill="#1f7a3a" opacity=".8"/><rect height="10" width="3" x="3.5" fill="#1f7a3a" opacity=".8"/></pattern></defs><path d="M3 5 Q50 24 97 5 L97 17 Q50 35 3 17Z" fill="url(#pl)" stroke="#7a1420" stroke-width="1.5"/><path d="M63 22 L57 44 L71 44 L76 20Z" fill="url(#pl)" stroke="#7a1420" stroke-width="1.5"/></svg>',
+  'bd-aodai': '<svg viewBox="0 0 100 84"><path d="M14 0 H86 V44 Q86 82 50 82 Q14 82 14 44Z" fill="#d62839" stroke="#9e1b28" stroke-width="2"/><path d="M38 0 Q50 10 62 0" fill="none" stroke="#ffd166" stroke-width="3"/><g fill="#ffd166"><circle cx="50" cy="34" r="9"/><circle cx="34" cy="52" r="5"/><circle cx="66" cy="52" r="5"/><circle cx="50" cy="64" r="5"/></g><g fill="#d62839"><circle cx="50" cy="34" r="4"/></g></svg>',
 };
 export const itemSVG = id => SVG[id] || '';
 
@@ -85,11 +97,23 @@ function hsv2rgb(hh, s, v) {
   return [f(5), f(3), f(1)];
 }
 
+// ---------- Dịp lễ đang diễn ra ----------
+let evCache = { day: '', list: [] };
+export function activeEvents() {
+  const s = store.settings();
+  if (s.mochiEvents === false) return [];
+  const d = new Date(), k = d.toDateString() + '|' + (s.birthday || '');
+  if (evCache.day !== k) evCache = { day: k, list: eventsOn(d, s.birthday) };
+  return evCache.list;
+}
+// Mũ theo dịp: chỉ đội khi Mochi chưa đội gì (không đè đồ Hân chọn).
+const eventHead = () => activeEvents().find(e => e.head)?.head || null;
+
 // ---------- Hình Mochi ----------
 // equip: { hp, glasses, neck, head, body } (mặc định là đồ đang mặc).
-export function mochiEl(pose = 'idle', { size = 120, equip, cls = '' } = {}) {
+export function mochiEl(pose = 'idle', { size = 120, equip, cls = '', noEvent = false } = {}) {
   const el = h('div', { class: 'mochi ' + cls, style: `width:${size}px` });
-  el._equip = equip;
+  el._equip = equip; el._noEvent = noEvent;
   setPose(el, pose);
   return el;
 }
@@ -106,8 +130,10 @@ export function setPose(el, pose) {
     const [x, y, w, rot = 0] = anchor;
     return h('span', { class: 'mochi-acc', 'data-item': id, html: SVG[id], style: `left:${x}%;top:${y}%;width:${w}%;transform:translate(-50%,${tf}%) rotate(${rot}deg);${extra}` });
   };
-  const head = eq.head;
+  const head = eq.head || (el._noEvent ? null : eventHead());
+  const HATS = ['hd-kagami', 'hd-pumpkin', 'hd-santa', 'hd-party'];
   const headLayer = head === 'hd-crown' ? layer(head, A.top, -60)
+    : HATS.includes(head) ? (A.top ? layer(head, [A.top[0], A.top[1] + 4, A.top[2] * (head === 'hd-party' ? 0.9 : 1.45), A.top[3] || 0], -62) : null)
     : head === 'hd-sakura' ? (A.head ? layer(head, [A.head[0] + A.head[2] * 0.42, A.head[1] - 6, 14], -50) : null)
       : layer(head, A.head, -50);
   const body = A.nocape && eq.body === 'bd-cape' ? null : eq.body;
@@ -128,14 +154,15 @@ export function bubble(text, cls = '') { return h('div', { class: 'mochi-bubble 
 
 // Câu tiếng Nhật ngắn khi chạm vào Mochi.
 export const PHRASES = [
-  ['がんばって！', 'Cố lên!'], ['すごい！', 'Giỏi quá!'], ['いっしょに べんきょう しよう！', 'Cùng học nào!'],
-  ['よく できました！', 'Làm tốt lắm!'], ['あと すこし！', 'Chút nữa thôi!'], ['だいじょうぶ！', 'Không sao đâu!'],
-  ['こんにちは！', 'Xin chào!'], ['わんわん！', 'Gâu gâu!'], ['まいにち すこしずつ！', 'Mỗi ngày một chút!'],
+  ['ごしゅじんさま、がんばって！', '{Chu} cố lên nha!'], ['すごい！ ワン！', '{Chu} giỏi quá, gâu!'], ['いっしょに べんきょう しよう！', 'Mình cùng học nha {chu}!'],
+  ['ごしゅじんさま、だいすき！', 'Mochi thương {chu} nhất!'], ['あと すこし！', 'Chút xíu nữa thôi ạ!'], ['だいじょうぶ！ ワン！', 'Không sao đâu, có Mochi đây!'],
+  ['こんにちは、ごしゅじんさま！', 'Chào {chu} ạ!'], ['わんわん！', 'Gâu gâu! (vẫy đuôi)'], ['まいにち すこしずつ！', 'Mỗi ngày một chút nha {chu}!'],
+  ['あそぼう！', 'Chơi với Mochi nha!'], ['なでて！', 'Xoa đầu Mochi đi ạ~'], ['いい こ に する！', 'Mochi sẽ ngoan mà!'],
 ];
 export function talk(el, bub) {
   const [jp, vi] = pick(PHRASES);
   setPose(el, 'wave'); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
-  if (bub) bub.replaceChildren(h('b', { lang: 'ja' }, jp), ' — ', vi);
+  if (bub) bub.replaceChildren(h('b', { lang: 'ja' }, jp), ' — ', xung(vi));
   if (store.settings().mochiVoice !== false && ttsSupported()) speak(jp);
   return jp;
 }
@@ -150,26 +177,26 @@ export const moodPose = () => {
 export function homeMessages(ctx) {
   const p = store.pet(), hap = happyNow(p), money = wallet(store.xpTotal(), p);
   const hour = new Date().getHours();
-  const hi = hour < 11 ? 'Chào buổi sáng' : hour < 14 ? 'Chào buổi trưa' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
-  const out = [];
-  if (!ctx.todayCount && ctx.streak > 0) out.push(`Học hôm nay để giữ chuỗi 🔥 ${ctx.streak} ngày nhé, ${ctx.name}!`);
-  if (hap < 35) out.push(`${NAME} buồn quá… lâu rồi mình chưa học cùng nhau. Chơi một lượt nhé? 🥺`);
-  if (isHungry(p) && money >= 10) out.push(`${NAME} đói bụng rồi… cho ${NAME} một cục xương 🦴 nhé!`);
-  if (ctx.due) out.push(`Có ${ctx.due} thẻ đến hạn ôn. Ôn 5 phút thôi là nhớ lâu hơn đó!`);
-  if (ctx.xp >= ctx.goal) out.push(`Hôm nay đạt mục tiêu rồi! ${NAME} tự hào về ${ctx.name} lắm 🎉`);
-  else if (ctx.xp > 0) out.push(`Còn ${ctx.goal - ctx.xp} XP nữa là đạt mục tiêu hôm nay. Cố lên!`);
-  if (!out.length || hour >= 22) out.push(hour >= 22 ? `Khuya rồi, học xíu rồi ngủ sớm nha ${ctx.name} 😴` : `${hi}, ${ctx.name}! Hôm nay mình học gì nhỉ?`);
-  out.push(`Chạm vào ${NAME} để nghe ${NAME} nói tiếng Nhật nha!`, `Vuốt qua lại trên đầu ${NAME} để xoa đầu nè 🥰`, `Kéo cục xương 🦴 thả vào miệng ${NAME} để cho ăn nha!`);
+  const hi = hour < 11 ? 'おはよう！ Chào buổi sáng' : hour < 14 ? 'Chào buổi trưa' : hour < 18 ? 'Chào buổi chiều' : 'こんばんは！ Chào buổi tối';
+  const out = activeEvents().map(e => e.id === 'bday' ? `🎂 ${e.jp} Chúc mừng sinh nhật ${chu()} ${ctx.name}! ${NAME} có quà là nón sinh nhật nè, ${chu()} đội thử nha 🎉` : `${e.deco[0]} ${e.jp} — ${Chu()} ơi, ${e.vi} 🐾`);
+  if (!ctx.todayCount && ctx.streak > 0) out.push(`${Chu()} ơi, hôm nay mình học chút xíu để giữ chuỗi 🔥 ${ctx.streak} ngày nha! ${NAME} ngồi chờ nè 🐾`);
+  if (hap < 35) out.push(`Ẳng ẳng… ${NAME} nhớ ${chu()} lắm. Lâu rồi mình chưa học cùng nhau, chơi với ${NAME} một lượt nha? 🥺`);
+  if (isHungry(p) && money >= 10) out.push(`Bụng ${NAME} kêu ọt ọt rồi… ${chu()} cho ${NAME} một cục xương 🦴 được không ạ?`);
+  if (ctx.due) out.push(`${Chu()} ơi, có ${ctx.due} thẻ tới giờ ôn rồi. Ôn 5 phút với ${NAME} thôi là nhớ lâu lắm đó!`);
+  if (ctx.xp >= ctx.goal) out.push(`${Chu()} đạt mục tiêu hôm nay rồi! ${NAME} vẫy đuôi tít mù luôn nè 🎉`);
+  else if (ctx.xp > 0) out.push(`Còn ${ctx.goal - ctx.xp} XP nữa là đạt mục tiêu rồi. ${Chu()} cố lên, ${NAME} cổ vũ nè! 📣`);
+  if (!out.length || hour >= 22) out.push(hour >= 22 ? `Khuya rồi ${chu()} ơi, học xíu rồi đi ngủ sớm với ${NAME} nha 😴` : `${hi}, ${chu()} ${ctx.name}! Gâu gâu~ Hôm nay mình học gì đây ạ?`);
+  out.push(`${Chu()} chạm vào ${NAME} đi, ${NAME} nói tiếng Nhật cho nghe nè!`, `${Chu()} xoa đầu ${NAME} đi ạ~ (vuốt qua lại trên đầu) 🥰`, `Kéo cục xương 🦴 thả vào miệng ${NAME} nha, ${NAME} há miệng chờ rồi nè!`);
   return out;
 }
 
 // Lời theo kết quả lượt chơi.
 export function resultLine(stars, name) {
   return [
-    ['sad', `Không sao đâu ${name}! Mình ôn mấy từ bên dưới rồi thử lại nhé 💪`],
-    ['wave', 'Khá rồi đó! Chơi lại để lên 2–3 sao nha!'],
-    ['happy', `Giỏi quá ${name}! ${NAME} thích lắm!`],
-    ['eat', `Xuất sắc! すごい！ ${NAME} thưởng cho mình cục xương nè 🦴`],
+    ['sad', `Không sao đâu ${chu()}! ${NAME} ở đây mà. Mình ôn mấy từ bên dưới rồi thử lại nha 🐾`],
+    ['wave', `${Chu()} làm khá lắm rồi! Chơi lại với ${NAME} để lên 2–3 sao nha!`],
+    ['happy', `${Chu()} giỏi quá! ${NAME} vui đến mức vẫy đuôi không ngừng luôn! ワン！`],
+    ['eat', `すごい！ ${Chu()} là số một! ${NAME} xin được thưởng cục xương nha 🦴`],
   ][stars];
 }
 
@@ -196,6 +223,7 @@ export function showMini(on) {
   else { mini.replaceChildren(); miniBub?.remove(); miniBub = null; }
 }
 function sayMini(text) {
+  text = xung(text);
   miniBub?.remove();
   miniBub = bubble(text, 'mini-say');
   document.body.append(miniBub);
@@ -211,28 +239,28 @@ function react(kind) {
     combo++; miss = 0;
     setPose(m, 'happy');
     m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop');
-    if (combo === 3) sayMini('Combo 3! すごい！ 🔥');
-    else if (combo === 5) sayMini('5 câu liền! てんさい！ 🌟');
-    else if (combo > 5 && combo % 5 === 0) sayMini(`${combo} câu liền! 🔥`);
+    if (combo === 3) sayMini('Combo 3! すごい！ ワン！ 🔥');
+    else if (combo === 5) sayMini('5 câu liền! {Chu} thiên tài! 🌟');
+    else if (combo > 5 && combo % 5 === 0) sayMini(`${combo} câu liền! Gâu gâu! 🔥`);
   } else if (kind === 'bad') {
     miss++; combo = 0;
     setPose(m, 'sad');
     m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
-    if (miss === 2) sayMini('Không sao, từ từ thôi! だいじょうぶ 💪');
-    else if (miss === 4) sayMini('Nghe lại 🔊 rồi đoán nhé!');
+    if (miss === 2) sayMini('だいじょうぶ！ Từ từ thôi {chu} 🐾');
+    else if (miss === 4) sayMini('{Chu} nghe lại 🔊 nha, Mochi tin {chu}!');
   }
   miniTimer = setTimeout(() => { if (m.isConnected) setPose(m, 'idle'); }, 1400);
 }
 
 // ---------- Vuốt ve & chạm ----------
-const PAT_LINES = [['きもちいい〜', 'Dễ chịu quá~'], ['もっと もっと！', 'Nữa đi, nữa đi!'], ['うれしい！', 'Vui quá!']];
+const PAT_LINES = [['きもちいい〜', 'Dễ chịu quá {chu} ơi~'], ['もっと もっと！', 'Nữa đi ạ, nữa đi ạ!'], ['うれしい！ ワン！', 'Mochi vui quá!'], ['ごしゅじんさま、だいすき！', 'Mochi thương {chu} nhất!']];
 function hearts(el, n = 3) {
   for (let k = 0; k < n; k++) {
     const s = h('span', { class: 'heart-fx', 'aria-hidden': 'true', style: `left:${30 + Math.random() * 40}%;animation-delay:${k * 0.12}s` }, '❤️');
     el.append(s); setTimeout(() => s.remove(), 1400);
   }
 }
-const say = (bub, [jp, vi]) => { if (bub) bub.replaceChildren(h('b', { lang: 'ja' }, jp), ' — ', vi); if (store.settings().mochiVoice !== false && ttsSupported()) speak(jp); };
+const say = (bub, [jp, vi]) => { if (bub) bub.replaceChildren(h('b', { lang: 'ja' }, jp), ' — ', xung(vi)); if (store.settings().mochiVoice !== false && ttsSupported()) speak(jp); };
 // Gắn tương tác: vuốt qua lại trên đầu = xoa đầu; chạm = nói; chạm nhanh 5 lần = nhột.
 // opts.onChange(): gọi sau khi độ vui đổi (để vẽ lại thanh ❤️).
 export function interact(el, bub, { onChange, after } = {}) {
@@ -269,7 +297,7 @@ export function interact(el, bub, { onChange, after } = {}) {
     if (taps.length >= 5) {
       taps = [];
       setPose(el, 'happy'); el.classList.remove('tickle'); void el.offsetWidth; el.classList.add('tickle');
-      hearts(el, 2); say(bub, ['くすぐったい！', 'Nhột quá!']);
+      hearts(el, 2); say(bub, ['くすぐったい！ ワン！', 'Nhột quá {chu} ơi, hihi!']);
     } else talk(el, bub);
     after?.();
     setTimeout(() => { if (el.isConnected && (el._pose === 'wave' || el._pose === 'happy')) setPose(el, moodPose()); }, 2200);

@@ -39,6 +39,7 @@ Mỗi bước xong +5 XP; chơi game được XP theo số câu đúng. Có mụ
 ## 🐶 Mochi — bạn đồng hành
 
 Chú corgi **Mochi** đeo tai nghe đi cùng người học:
+- **Giọng nói:** Mochi nói như một chú cún ngoan với chủ: tự xưng "Mochi", gọi người học là "cô chủ" (nữ), "cậu chủ" (nam) hoặc "chủ nhân" (không muốn nói) — chọn ở màn chào, người dùng cũ được hỏi một lần ở Trang chủ, đổi lại trong Cài đặt; hay "gâu gâu", vẫy đuôi; câu tiếng Nhật ngắn có ワン！ và ごしゅじんさま (chủ nhân).
 - **Trang chủ:** Mochi nhắc giữ chuỗi ngày học, báo thẻ cần ôn và số XP còn thiếu cho mục tiêu ngày, chào theo giờ. Chạm Mochi để Mochi nói một câu tiếng Nhật ngắn (giọng đọc của máy). Chạm bong bóng để xem lời nhắc khác. Để yên 30 giây thì Mochi ngủ, chạm vào là dậy.
 - **Trong trò chơi:** Mochi nhỏ ở góc trên vui khi trả lời đúng, khen khi đúng liên tiếp, động viên khi sai. Màn kết quả có Mochi khen hoặc an ủi theo số sao.
 - **Nuôi Mochi:** học được XP thì Mochi vui lên, bỏ học lâu thì buồn dần. Cho ăn xương 10 XP một cục, tối đa 5 cục mỗi ngày. Cho ăn đủ thì Mochi lên cấp (Cún con → Cún N5).
@@ -49,7 +50,10 @@ Chú corgi **Mochi** đeo tai nghe đi cùng người học:
 - **Trò chơi "Mochi bắt xương":** nghe một từ, chạm cục xương mang nghĩa đúng trước khi rơi xuống đất; 10 lượt, rơi nhanh dần.
 - **Tủ đồ (tab Mochi):** dùng XP mua tai nghe nhiều màu, kính, khăn quàng, nơ, chuông, băng đô, vương miện, áo… Chạm món để mặc thử miễn phí; đồ đã mua thì bấm để mặc/cởi.
 - **Ví XP = XP đã kiếm − XP đã tiêu.** Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày.
-- **Cài đặt:** tắt được Mochi trong trò chơi và giọng nói khi chạm. Không có thông báo đẩy; lời nhắc chỉ hiện khi mở app.
+- **Phòng của Mochi (tab Mochi → 🏠 Phòng):** mua nền (phòng tatami, công viên hoa anh đào, bãi biển, núi Phú Sĩ đêm) và đồ trang trí cho từng chỗ (sàn, góc trái, góc phải, treo trên cao). Phòng hiện cả ở Trang chủ. Vẽ bằng SVG trong `js/room.js`.
+- **Theo mùa & dịp lễ:** お正月 (1–7/1), Tết Nguyên đán (âm lịch, bảng ngày 2026–2030), ひなまつり (1–3/3), 花見 (25/3–10/4), こどもの日 (1–5/5), 七夕 (1–7/7), Trung thu (âm lịch), Halloween (25–31/10), Giáng sinh (18–26/12) và **sinh nhật người học**. Trong dịp: Mochi chúc bằng tiếng Nhật, phòng có trang trí, Mochi tự đội nón theo mùa (nếu chưa đội gì), cửa hàng bán đồ theo mùa (chỉ bán trong dịp, mua rồi giữ mãi). Ngày sinh nhật Mochi tặng Nón sinh nhật.
+- **Album của Mochi (tab Mochi → 📸 Album):** 18 mốc (ngày đầu, 3 sao đầu tiên, chuỗi 3/7/30 ngày, lên cấp, mua đồ, học lệnh, 7 ngày nhiệm vụ, xong bài 1/5/13/25, sinh nhật). Mỗi ảnh lưu bộ đồ Mochi đang mặc lúc đạt; chạm ảnh để nghe câu tiếng Nhật.
+- **Cài đặt:** tắt được Mochi trong trò chơi, giọng nói khi chạm, và phần theo mùa & dịp lễ. Nhập ngày/tháng sinh (không có năm) để Mochi chúc mừng — **chỉ lưu trong máy**, không gửi đi đâu. Không có thông báo đẩy; lời nhắc chỉ hiện khi mở app.
 - Ảnh Mochi: `img/mochi/*.webp` (12 dáng: idle, happy, sad, sleep, eat, wave, run, down, paw, back, jump, surprise); phụ kiện vẽ bằng SVG trong `js/mochi.js`. Logo app ở `icons/`.
 
 ## Lưu lịch sử
@@ -101,7 +105,7 @@ js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi 
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
 js/pet.js          # Mochi: ví XP, cho ăn, độ vui, cửa hàng phụ kiện (logic thuần)
 js/mochi.js        # Mochi: ảnh + phụ kiện SVG, lời nhắc, Mochi nhỏ trong trò chơi
-img/mochi/         # 6 dáng Mochi (WebP nền trong suốt)
+img/mochi/         # 12 dáng Mochi (WebP nền trong suốt)
 js/art.js          # tranh tình huống đầu bài (ghép hình)
 js/pic.js          # hiển thị hình minh hoạ
 js/reading.js      # đổi câu nghe được (chữ Hán, số) về kana để chấm nói
@@ -109,6 +113,9 @@ data/photos.js     # ảnh cho từng từ/câu/bài: file, tác giả, giấy p
 img/ph/            # ảnh chụp thật (WebP) + list.json để tải offline
 js/games/*.js      # 10 trò chơi
 js/commands.js     # lệnh tiếng Nhật cho Mochi + so khớp giọng nói
+js/events.js       # dịp lễ theo ngày (gồm Tết, Trung thu theo bảng âm lịch) + sinh nhật
+js/room.js         # phòng của Mochi: nền và đồ trang trí SVG
+js/album.js        # mốc album của Mochi
 data/lessons/lNN.js# dữ liệu từng bài
 tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-audit.cjs (dò lỗi toàn app)
 ```

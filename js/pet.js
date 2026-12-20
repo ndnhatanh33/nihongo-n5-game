@@ -13,6 +13,12 @@ export const CATS = [
   { id: 'neck', name: 'Khăn & nơ' },
   { id: 'head', name: 'Trên đầu' },
   { id: 'body', name: 'Áo' },
+  // Phòng của Mochi
+  { id: 'bg', name: 'Nền phòng', room: true },
+  { id: 'floor', name: 'Dưới chỗ ngồi', room: true },
+  { id: 'left', name: 'Góc trái', room: true },
+  { id: 'right', name: 'Góc phải', room: true },
+  { id: 'top', name: 'Treo trên cao', room: true },
 ];
 export const SHOP = [
   { id: 'hp-pink', cat: 'hp', name: 'Tai nghe hồng', price: 60, hue: 330 },
@@ -38,6 +44,31 @@ export const SHOP = [
   { id: 'nk-gold', cat: 'neck', name: 'Khăn vàng 金', price: 0, quest: 7 },
   { id: 'hp-rainbow', cat: 'hp', name: 'Tai nghe cầu vồng', price: 0, hue: 'rainbow', quest: 14 },
   { id: 'hd-ninja', cat: 'head', name: 'Băng đô ninja 忍', price: 0, quest: 21 },
+  // Đồ theo mùa: chỉ bán trong dịp (season = mã dịp trong js/events.js), mua rồi giữ mãi.
+  { id: 'bd-aodai', cat: 'body', name: 'Áo dài đỏ', price: 100, season: 'tet' },
+  { id: 'hd-kagami', cat: 'head', name: 'Bánh kagami mochi', price: 80, season: 'shogatsu' },
+  { id: 'hd-pumpkin', cat: 'head', name: 'Mũ bí ngô', price: 80, season: 'halloween' },
+  { id: 'hd-santa', cat: 'head', name: 'Mũ ông già Noel', price: 80, season: 'xmas' },
+  { id: 'nk-xmas', cat: 'neck', name: 'Khăn Noel', price: 60, season: 'xmas' },
+  { id: 'hd-party', cat: 'head', name: 'Nón sinh nhật', price: 0, season: 'bday', gift: true },
+  // Phòng
+  { id: 'bg-tatami', cat: 'bg', name: 'Phòng tatami', price: 120 },
+  { id: 'bg-sakura', cat: 'bg', name: 'Công viên hoa anh đào', price: 150 },
+  { id: 'bg-beach', cat: 'bg', name: 'Bãi biển', price: 150 },
+  { id: 'bg-fuji', cat: 'bg', name: 'Núi Phú Sĩ đêm trăng', price: 200 },
+  { id: 'rm-zabuton', cat: 'floor', name: 'Đệm zabuton', price: 60 },
+  { id: 'rm-rug', cat: 'floor', name: 'Thảm tròn', price: 50 },
+  { id: 'rm-plant', cat: 'left', name: 'Chậu cây', price: 50 },
+  { id: 'rm-kotatsu', cat: 'left', name: 'Bàn kotatsu', price: 120 },
+  { id: 'rm-hina', cat: 'left', name: 'Búp bê Hina', price: 90, season: 'hina' },
+  { id: 'rm-bowl', cat: 'right', name: 'Bát cơm của Mochi', price: 40 },
+  { id: 'rm-daruma', cat: 'right', name: 'Búp bê Daruma', price: 80 },
+  { id: 'rm-maneki', cat: 'right', name: 'Mèo vẫy tay Maneki', price: 90 },
+  { id: 'rm-lantern', cat: 'top', name: 'Đèn lồng giấy', price: 70 },
+  { id: 'rm-furin', cat: 'top', name: 'Chuông gió fūrin', price: 60 },
+  { id: 'rm-koinobori', cat: 'top', name: 'Cờ cá chép koinobori', price: 90, season: 'kodomo' },
+  { id: 'rm-tanzaku', cat: 'top', name: 'Cành tre ước nguyện', price: 60, season: 'tanabata' },
+  { id: 'rm-ongsao', cat: 'top', name: 'Đèn ông sao', price: 70, season: 'trungthu' },
 ];
 export const ITEM = Object.fromEntries(SHOP.map(i => [i.id, i]));
 
@@ -83,10 +114,13 @@ export function feed(p, xpTotal, now = Date.now()) {
   return { ok: true };
 }
 
-export function buy(p, xpTotal, id) {
+// open: mã các dịp đang diễn ra (đồ theo mùa chỉ bán trong dịp).
+export function buy(p, xpTotal, id, open = []) {
   const it = ITEM[id];
   if (!it) return { ok: false, reason: 'unknown' };
   if (it.quest) return { ok: false, reason: 'quest' };
+  if (it.gift) return { ok: false, reason: 'gift' };
+  if (it.season && !open.includes(it.season)) return { ok: false, reason: 'season' };
   if ((p.owned || {})[id]) return { ok: false, reason: 'owned' };
   if (wallet(xpTotal, p) < it.price) return { ok: false, reason: 'money' };
   p.spent = (p.spent || 0) + it.price;
@@ -226,3 +260,12 @@ export function learnCommand(p, id, now = Date.now()) {
   return { fresh };
 }
 export const commandCount = p => Object.keys(p.cmds || {}).length;
+
+// Quà sinh nhật: nón sinh nhật, mỗi năm nhận 1 lần. Trả về true nếu vừa tặng.
+export function birthdayGift(p, year) {
+  if (p.bdayYear === year) return false;
+  p.bdayYear = year;
+  p.owned = { ...(p.owned || {}), 'hd-party': (p.owned || {})['hd-party'] || Date.now() };
+  addHappy(p, 10);
+  return true;
+}

@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v18';
+const VERSION = 'n5-v19';
 const ASSETS = [
   "./",
   "index.html",
@@ -21,6 +21,10 @@ const ASSETS = [
   "img/mochi/surprise.webp",
   "js/pet.js",
   "js/mochi.js",
+  "js/commands.js",
+  "js/events.js",
+  "js/room.js",
+  "js/album.js",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
