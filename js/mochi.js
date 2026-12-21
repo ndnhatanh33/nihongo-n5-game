@@ -1,12 +1,12 @@
-// Mochi — chú corgi đồng hành: hình + phụ kiện, lời nhắc, phản ứng khi chơi, chạm để nói.
+// Hana — chú corgi đồng hành: hình + phụ kiện, lời nhắc, phản ứng khi chơi, chạm để nói.
 import * as store from './storage.js';
 import { h, pick } from './ui.js';
 import { speak, ttsSupported } from './tts.js';
 import { ITEM, happyNow, moodOf, wallet, isHungry, onXP, pat } from './pet.js';
 import { eventsOn } from './events.js';
 
-export const NAME = 'Mochi';
-// Mochi gọi người học theo lựa chọn ở màn chào / Cài đặt: cô chủ, cậu chủ hoặc chủ nhân.
+export const NAME = 'Hana';
+// Hana gọi người học theo lựa chọn ở màn chào / Cài đặt: cô chủ, cậu chủ hoặc chủ nhân.
 export const ADDRESS = { co: 'cô chủ', cau: 'cậu chủ', '': 'chủ nhân' };
 export const chu = () => ADDRESS[store.settings().call] || ADDRESS[''];
 export const Chu = () => { const c = chu(); return c[0].toUpperCase() + c.slice(1); };
@@ -106,10 +106,10 @@ export function activeEvents() {
   if (evCache.day !== k) evCache = { day: k, list: eventsOn(d, s.birthday) };
   return evCache.list;
 }
-// Mũ theo dịp: chỉ đội khi Mochi chưa đội gì (không đè đồ Hân chọn).
+// Mũ theo dịp: chỉ đội khi Hana chưa đội gì (không đè đồ Hân chọn).
 const eventHead = () => activeEvents().find(e => e.head)?.head || null;
 
-// ---------- Hình Mochi ----------
+// ---------- Hình Hana ----------
 // equip: { hp, glasses, neck, head, body } (mặc định là đồ đang mặc).
 export function mochiEl(pose = 'idle', { size = 120, equip, cls = '', noEvent = false } = {}) {
   const el = h('div', { class: 'mochi ' + cls, style: `width:${size}px` });
@@ -152,12 +152,12 @@ const poseLabel = { idle: 'đang cười', happy: 'vui', sad: 'buồn', sleep: '
 // ---------- Bong bóng lời nói ----------
 export function bubble(text, cls = '') { return h('div', { class: 'mochi-bubble ' + cls, role: 'status' }, text); }
 
-// Câu tiếng Nhật ngắn khi chạm vào Mochi.
+// Câu tiếng Nhật ngắn khi chạm vào Hana.
 export const PHRASES = [
   ['ごしゅじんさま、がんばって！', '{Chu} cố lên nha!'], ['すごい！ ワン！', '{Chu} giỏi quá, gâu!'], ['いっしょに べんきょう しよう！', 'Mình cùng học nha {chu}!'],
-  ['ごしゅじんさま、だいすき！', 'Mochi thương {chu} nhất!'], ['あと すこし！', 'Chút xíu nữa thôi ạ!'], ['だいじょうぶ！ ワン！', 'Không sao đâu, có Mochi đây!'],
+  ['ごしゅじんさま、だいすき！', 'Hana thương {chu} nhất!'], ['あと すこし！', 'Chút xíu nữa thôi ạ!'], ['だいじょうぶ！ ワン！', 'Không sao đâu, có Hana đây!'],
   ['こんにちは、ごしゅじんさま！', 'Chào {chu} ạ!'], ['わんわん！', 'Gâu gâu! (vẫy đuôi)'], ['まいにち すこしずつ！', 'Mỗi ngày một chút nha {chu}!'],
-  ['あそぼう！', 'Chơi với Mochi nha!'], ['なでて！', 'Xoa đầu Mochi đi ạ~'], ['いい こ に する！', 'Mochi sẽ ngoan mà!'],
+  ['あそぼう！', 'Chơi với Hana nha!'], ['なでて！', 'Xoa đầu Hana đi ạ~'], ['いい こ に する！', 'Hana sẽ ngoan mà!'],
 ];
 export function talk(el, bub) {
   const [jp, vi] = pick(PHRASES);
@@ -203,7 +203,7 @@ export function resultLine(stars, name) {
 // Cộng độ vui khi có XP (gọi từ rewards).
 export function petOnXP(xp) { try { onXP(store.pet(), xp); store.savePet(); } catch { /* */ } }
 
-// ---------- Mochi nhỏ trên thanh trên khi đang chơi / làm bài ----------
+// ---------- Hana nhỏ trên thanh trên khi đang chơi / làm bài ----------
 let mini = null, miniBub = null, combo = 0, miss = 0, miniTimer = 0, bubTimer = 0;
 export function setupMini() {
   mini = document.getElementById('mochi-mini');
@@ -247,13 +247,13 @@ function react(kind) {
     setPose(m, 'sad');
     m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
     if (miss === 2) sayMini('だいじょうぶ！ Từ từ thôi {chu} 🐾');
-    else if (miss === 4) sayMini('{Chu} nghe lại 🔊 nha, Mochi tin {chu}!');
+    else if (miss === 4) sayMini('{Chu} nghe lại 🔊 nha, Hana tin {chu}!');
   }
   miniTimer = setTimeout(() => { if (m.isConnected) setPose(m, 'idle'); }, 1400);
 }
 
 // ---------- Vuốt ve & chạm ----------
-const PAT_LINES = [['きもちいい〜', 'Dễ chịu quá {chu} ơi~'], ['もっと もっと！', 'Nữa đi ạ, nữa đi ạ!'], ['うれしい！ ワン！', 'Mochi vui quá!'], ['ごしゅじんさま、だいすき！', 'Mochi thương {chu} nhất!']];
+const PAT_LINES = [['きもちいい〜', 'Dễ chịu quá {chu} ơi~'], ['もっと もっと！', 'Nữa đi ạ, nữa đi ạ!'], ['うれしい！ ワン！', 'Hana vui quá!'], ['ごしゅじんさま、だいすき！', 'Hana thương {chu} nhất!']];
 function hearts(el, n = 3) {
   for (let k = 0; k < n; k++) {
     const s = h('span', { class: 'heart-fx', 'aria-hidden': 'true', style: `left:${30 + Math.random() * 40}%;animation-delay:${k * 0.12}s` }, '❤️');
@@ -305,7 +305,7 @@ export function interact(el, bub, { onChange, after } = {}) {
 }
 
 // ---------- Kéo xương vào miệng để cho ăn ----------
-// btn: nút cục xương; el: hình Mochi; feed(): hàm cho ăn. Chạm (không kéo) cũng cho ăn.
+// btn: nút cục xương; el: hình Hana; feed(): hàm cho ăn. Chạm (không kéo) cũng cho ăn.
 export function dragBone(btn, el, feed) {
   btn.classList.add('bone-btn');
   let ghost = null, sx = 0, sy = 0, down = false, dragging = false, near = false, prevPose = null;
@@ -353,7 +353,7 @@ export function dragBone(btn, el, feed) {
 }
 
 // ---------- Làm theo lệnh ----------
-// cmd: một lệnh trong js/commands.js. Trả về thời gian (ms) Mochi giữ dáng.
+// cmd: một lệnh trong js/commands.js. Trả về thời gian (ms) Hana giữ dáng.
 export function doCommand(el, cmd) {
   if (!el || !cmd) return 0;
   ['hop', 'spin', 'jumpup', 'runin', 'drop', 'tickle', 'shake'].forEach(c => el.classList.remove(c));

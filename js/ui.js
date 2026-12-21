@@ -59,7 +59,7 @@ export function jpWord(v, { big = false, showKanji = true } = {}) {
 
 export function lessonLabel(lessons) {
   const s = [...lessons].sort((a, b) => a - b);
-  if (s.length === LESSONS.length) return 'Tất cả 25 bài';
+  if (s.length === LESSONS.length) return `Tất cả ${LESSONS.length} bài`;
   const parts = []; let start = s[0], prev = s[0];
   for (let i = 1; i <= s.length; i++) {
     if (s[i] === prev + 1) { prev = s[i]; continue; }

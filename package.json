@@ -1,10 +1,17 @@
 {
-  "name": "nihongo-n5-game",
+  "name": "hoc-jlpt-cung-hana",
   "private": true,
   "type": "module",
-  "description": "Mini-game học tiếng Nhật N5 theo giáo trình Minna no Nihongo",
+  "description": "Học tiếng Nhật JLPT qua trò chơi cùng corgi Hana",
   "scripts": {
-    "test": "node tests/data.test.js",
-    "start": "python3 -m http.server 8080"
+    "test": "node tests/data.test.js && node tests/merge.test.mjs",
+    "start": "python3 -m http.server 8080",
+    "dev": "node tests/dev-server.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

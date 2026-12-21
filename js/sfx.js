@@ -15,7 +15,7 @@ function tone(freqs, dur = 0.12, type = 'sine') {
     });
   } catch { /* thiết bị không hỗ trợ */ }
 }
-// Báo cho Mochi (mochi.js) biết vừa trả lời đúng/sai, kể cả khi tắt âm thanh.
+// Báo cho Hana (mochi.js) biết vừa trả lời đúng/sai, kể cả khi tắt âm thanh.
 const tell = kind => { try { window.dispatchEvent(new CustomEvent('mochi', { detail: kind })); } catch { /* */ } };
 export const sfx = {
   ok: () => { tell('ok'); tone([660, 880]); },

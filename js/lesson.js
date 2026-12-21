@@ -105,7 +105,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
   const nav = h('div', { class: 'row step-nav' },
     prev ? h('button', { class: 'btn ghost', onclick: () => go(prev.k) }, `◀ ${prev.label}`) : h('a', { class: 'btn ghost', href: '#/learn' }, '◀ Danh sách bài'),
     next ? h('button', { class: 'btn primary step-next', onclick: () => go(next.k) }, `${next.label} ▶`)
-      : no < 25 ? h('a', { class: 'btn primary step-next', href: `#/lesson/${no + 1}` }, `Bài ${no + 1} ▶`) : h('a', { class: 'btn primary', href: '#/learn' }, 'Xong 🎓'));
+      : no < LESSONS[LESSONS.length - 1].no ? h('a', { class: 'btn primary step-next', href: `#/lesson/${no + 1}` }, `Bài ${no + 1} ▶`) : h('a', { class: 'btn primary', href: '#/learn' }, 'Xong 🎓'));
   mount(app, head, stepper, body, nav,
     h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt, câu ví dụ và hội thoại luyện tập được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
   ({ vocab: stepVocab, grammar: stepGrammar, sent: stepSentences, quiz: stepQuiz, dialog: stepDialog })[step](body, l);

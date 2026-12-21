@@ -1,5 +1,7 @@
 // Kiểm thử end-to-end bằng Playwright: node tests/e2e.cjs <url> <thư mục ảnh>
 const { chromium, devices } = require('playwright');
+const { loginContext } = require('./login-helper.cjs');
+
 const URL = process.argv[2] || 'http://localhost:8080/';
 const OUT = process.argv[3] || '.';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -58,17 +60,13 @@ async function playGame(page, id) {
   return (await page.locator('.result-score').textContent()).trim();
 }
 
+// Đã đăng nhập sẵn (login-helper): tên lấy từ tài khoản; lần đầu Trang chủ hỏi Hana gọi bạn là gì.
 async function enterName(page, nm) {
-  await page.waitForSelector('form.welcome');
-  await page.locator('form.welcome button[type=submit]').click();
-  if (!(await page.locator('form.welcome .pill.bad').first().isVisible())) throw new Error('Không báo lỗi khi bỏ trống tên');
-  await page.screenshot({ path: `${OUT}/welcome.png` });
-  await page.locator('form.welcome input').fill(nm);
-  await page.locator('form.welcome button[type=submit]').click();
-  if (!(await page.locator('form.welcome').isVisible())) throw new Error('Chưa chọn giới tính mà vẫn vào được');
-  await page.locator('form.welcome .seg-btn[data-call="co"]').click();
-  await page.locator('form.welcome button[type=submit]').click();
-  await page.waitForSelector('.game-grid');
+  await page.waitForSelector('.hero h2');
+  if (await page.locator('.call-card').count()) {
+    await page.locator('.call-card .seg-btn[data-call="co"]').click();
+    await page.waitForFunction(() => !document.querySelector('.call-card'), null, { timeout: 5000 });
+  }
   const hero = await page.locator('.hero h2').textContent();
   if (!hero.includes(nm)) throw new Error('Trang chủ không hiện tên: ' + hero);
 }
@@ -78,6 +76,7 @@ async function enterName(page, nm) {
   const errors = [];
   for (const [name, dev] of [['iphone13', devices['iPhone 13']], ['pixel7', devices['Pixel 7']]]) {
     const ctx = await browser.newContext({ ...dev });
+    await loginContext(ctx, URL, { display: name === 'iphone13' ? 'Lan' : 'Minh' });
     const page = await ctx.newPage();
     page.on('pageerror', e => errors.push(`${name}: ${e.message}`));
     page.on('console', m => { if (m.type() === 'error') errors.push(`${name} console: ${m.text()}`); });
@@ -92,23 +91,29 @@ async function enterName(page, nm) {
       }
       // Lưu lịch sử: reload vẫn còn
       await page.reload();
-      const n = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).sessions.length);
+      const n = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).sessions.length);
       console.log('Số lượt đã lưu sau reload:', n);
       if (n !== 10) errors.push('Lịch sử không đủ 10 lượt');
       // Xuất → xoá → nhập
       await page.goto(URL + '#/stats');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Xuất file' }).click()]);
       const file = `${OUT}/backup.json`; await dl.saveAs(file);
-      await page.evaluate(() => localStorage.clear());
+      // Xoá dữ liệu trên máy → mở lại: tự lấy lại tiến độ từ máy chủ (đồng bộ)
+      await page.waitForFunction(() => document.getElementById('sync-dot')?.dataset.st === 'ok', null, { timeout: 20000 });
+      await page.evaluate(() => localStorage.removeItem(window.__N5KEY));
       await page.reload();
-      await enterName(page, 'Tạm');
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY) || '{}').sessions?.length === 10, null, { timeout: 20000 }).catch(() => {});
+      const n1 = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY) || '{}').sessions?.length);
+      console.log('Sau khi xoá dữ liệu máy, đồng bộ lấy lại:', n1, 'lượt');
+      if (n1 !== 10) errors.push('Đồng bộ không khôi phục lịch sử từ máy chủ');
+      await page.goto(URL + '#/'); await enterName(page, 'Lan');
       await page.goto(URL + '#/stats');
       await page.locator('input[type=file]').setInputFiles(file);
       await wait(500);
-      const n2 = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).sessions.length);
+      const n2 = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).sessions.length);
       console.log('Số lượt sau khi nhập lại file:', n2);
       if (n2 !== 10) errors.push('Nhập file không khôi phục đúng');
-      const nm = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).settings.name);
+      const nm = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).settings.name);
       if (nm !== 'Lan') errors.push('Nhập file không khôi phục tên: ' + nm);
       await page.screenshot({ path: `${OUT}/${name}-stats.png`, fullPage: true });
       // Chụp màn hình giữa game
@@ -128,13 +133,14 @@ async function enterName(page, nm) {
       await page.goto(URL); await page.evaluate(() => navigator.serviceWorker.ready); await wait(1500);
       await ctx.setOffline(true);
       await page.reload();
-      const ok = await page.locator('.game-grid').count();
+      await page.waitForSelector('.hero h2', { timeout: 15000 }).catch(() => {});
+      const ok = await page.locator('.hero h2').count();
       console.log('Mở được khi offline:', !!ok);
       if (!ok) errors.push('Offline không chạy');
       await ctx.setOffline(false);
     } else {
       // Chọn cả 25 bài rồi chơi các game dùng câu
-      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('n5game.v1') || '{}'); s.version = 1; s.settings = { ...(s.settings || {}), lessons: Array.from({ length: 25 }, (_, i) => i + 1) }; localStorage.setItem('n5game.v1', JSON.stringify(s)); });
+      await page.evaluate(() => { const s = JSON.parse(localStorage.getItem(window.__N5KEY) || '{}'); s.version = 1; s.settings = { ...(s.settings || {}), lessons: Array.from({ length: 25 }, (_, i) => i + 1) }; localStorage.setItem(window.__N5KEY, JSON.stringify(s)); });
       await page.reload();
       for (const id of ['sentence', 'conjugate', 'kaiwa']) console.log(`${name} (25 bài) ${id}: ${await playGame(page, id)}`);
       await page.goto(URL + '#/game/flashcard'); await page.locator('.setup .btn.primary').click(); await page.locator('.flashcard').click();

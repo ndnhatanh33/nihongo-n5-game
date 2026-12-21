@@ -1,0 +1,167 @@
+// E2E đăng nhập bắt buộc + tự đồng bộ + quản trị lớp: node tests/e2e-auth.cjs <url> <thư mục ảnh>
+// Cần Supabase (GoTrue + PostgREST) và /api chạy (tests/dev-server.mjs), lớp N5-TEST đang mở.
+// Biến môi trường: HANA_TEST_ANON, HANA_TEST_SERVICE (để cấp quyền admin cho tài khoản thử).
+const { chromium, devices } = require('playwright');
+const { loginContext, configOnly, createUser, SB } = require('./login-helper.cjs');
+const URL = process.argv[2] || 'http://localhost:8090/';
+const OUT = process.argv[3] || '.';
+let fails = 0;
+const ok = (c, m) => { if (c) console.log('✓', m); else { fails++; console.error('✗', m); } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const state = p => p.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY) || 'null'));
+const synced = p => p.waitForFunction(() => document.getElementById('sync-dot')?.dataset.st === 'ok', null, { timeout: 20000 });
+const addXP = (p, n) => p.evaluate(async n => { const s = await import('./js/storage.js'); s.addXP(n); }, n);
+const noOverflow = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+
+async function serviceClient() {
+  const { createClient } = await import('@supabase/supabase-js');
+  return createClient(SB, process.env.HANA_TEST_SERVICE, { auth: { persistSession: false } });
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const errors = [];
+  const watch = (p, n) => { p.on('pageerror', e => errors.push(`${n}: ${e.message}`)); };
+  try {
+    // 1) Chưa đăng nhập: mọi trang chỉ hiện màn đăng nhập
+    const c0 = await browser.newContext({ ...devices['iPhone SE'] });
+    await configOnly(c0);
+    const p0 = await c0.newPage(); watch(p0, 'guest');
+    for (const r of ['home', 'learn', 'learn/games', 'lesson/1', 'game/flashcard', 'hana', 'stats', 'settings', 'admin']) {
+      await p0.goto(URL + '#/' + r); await p0.waitForSelector('.auth-card');
+      const leak = await p0.locator('.game-grid, .list-item, .mochi-home, .lesson, .account-card, .adm-table').count();
+      ok(!leak && !(await p0.locator('.tabbar').isVisible()), `Chưa đăng nhập: #/${r} chỉ thấy màn đăng nhập`);
+    }
+    await p0.screenshot({ path: `${OUT}/auth-login.png` });
+    // Sai mật khẩu
+    await p0.goto(URL + '#/home'); await p0.waitForSelector('.auth-card');
+    await p0.fill('input[name=username]', 'khongcoai'); await p0.fill('input[name=password]', 'saimatkhau');
+    await p0.click('.auth-card button[type=submit]');
+    await p0.waitForSelector('.auth-err:not([hidden])');
+    ok(/Sai tên đăng nhập/.test(await p0.textContent('.auth-err')), 'Sai mật khẩu → báo lỗi, không vào được');
+    // Đăng ký: sai mã lớp, mật khẩu không khớp, rồi đúng
+    await p0.click('.auth-card .btn.ghost'); await p0.waitForSelector('input[name=class_code]');
+    const uname = 'hv' + Date.now().toString(36);
+    const fill = async (code, pw2) => {
+      await p0.fill('input[name=username]', uname); await p0.fill('input[name=display_name]', 'Lan');
+      await p0.fill('input[name=password]', 'matkhau123'); await p0.fill('input[name=password2]', pw2); await p0.fill('input[name=class_code]', code);
+      await p0.click('.auth-card button[type=submit]');
+    };
+    await fill('N5-TEST', 'khac1234');
+    await p0.waitForSelector('.auth-err:not([hidden])');
+    ok(/chưa khớp/.test(await p0.textContent('.auth-err')), 'Nhập lại mật khẩu không khớp → báo lỗi');
+    await fill('SAI-MA', 'matkhau123');
+    await p0.waitForFunction(() => /Mã lớp/.test(document.querySelector('.auth-err')?.textContent || ''), null, { timeout: 10000 });
+    ok(true, 'Sai mã lớp → không tạo được tài khoản');
+    await p0.screenshot({ path: `${OUT}/auth-register.png` });
+    await fill('n5-test', 'matkhau123');
+    await p0.waitForSelector('.hero h2', { timeout: 20000 });
+    ok((await p0.textContent('.hero h2')).includes('Lan'), 'Đăng ký có mã lớp → vào app, Hana chào bằng tên hiển thị');
+    const uid = await p0.evaluate(() => JSON.parse(localStorage.getItem('hana.profile')).id);
+    await p0.evaluate(id => { window.__N5KEY = 'n5game.v1.' + id; }, uid);
+    ok(await p0.locator('.course-card').count() === 1 && await p0.locator('.game-grid').count() === 0, 'Trang chủ có thẻ Giáo trình, không còn lưới trò chơi');
+
+    // 2) Học → tự đồng bộ (không bấm gì)
+    await addXP(p0, 30);
+    await p0.waitForFunction(() => document.getElementById('sync-dot')?.dataset.st === 'pending', null, { timeout: 5000 }).catch(() => {});
+    await synced(p0);
+    const svc = await serviceClient();
+    let row = (await svc.from('progress').select('xp_total, data').eq('user_id', uid).single()).data;
+    ok(row?.xp_total >= 30, `Tự đồng bộ lên máy chủ sau khi học (xp_total=${row?.xp_total})`);
+    ok(!row.data.settings.birthday && !('call' in row.data.settings) && !('theme' in row.data.settings), 'Không gửi sinh nhật / cách gọi / giao diện lên máy chủ');
+
+    // 3) Máy thứ hai đăng nhập: thấy đúng XP; học ở máy 2 → máy 1 nhận được
+    const c2 = await browser.newContext({ ...devices['Pixel 7'] });
+    await configOnly(c2);
+    const p2 = await c2.newPage(); watch(p2, 'may2');
+    await p2.goto(URL); await p2.waitForSelector('.auth-card');
+    await p2.fill('input[name=username]', uname.toUpperCase()); await p2.fill('input[name=password]', 'matkhau123');
+    await p2.click('.auth-card button[type=submit]');
+    await p2.waitForSelector('.hero h2', { timeout: 20000 });
+    await p2.evaluate(id => { window.__N5KEY = 'n5game.v1.' + id; }, uid);
+    await p2.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY) || '{}').xp?.total >= 30, null, { timeout: 15000 }).catch(() => {});
+    ok((await state(p2))?.xp?.total >= 30, 'Máy thứ hai đăng nhập (tên viết hoa vẫn được) → có đúng XP từ máy 1');
+    await addXP(p2, 20); await synced(p2);
+    // máy 1 quay lại app → kéo về
+    await p0.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await p0.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY)).xp.total >= 50, null, { timeout: 15000 }).catch(() => {});
+    ok((await state(p0)).xp.total >= 50, 'Học ở máy 2 → máy 1 tự nhận tiến độ mới');
+
+    // 4) Mất mạng: học vẫn lưu, có mạng lại tự gửi
+    await c2.setOffline(true);
+    await p2.evaluate(() => window.dispatchEvent(new Event('offline')));
+    await addXP(p2, 7);
+    await p2.waitForFunction(() => ['offline', 'pending'].includes(document.getElementById('sync-dot')?.dataset.st), null, { timeout: 8000 }).catch(() => {});
+    ok(['offline', 'pending'].includes(await p2.evaluate(() => document.getElementById('sync-dot').dataset.st)), 'Mất mạng: báo chờ đồng bộ');
+    await p2.reload().catch(() => {});
+    await p2.waitForSelector('.hero h2', { timeout: 15000 }).catch(() => {});
+    ok(await p2.locator('.hero h2').count() === 1, 'Mất mạng vẫn mở app được (phiên lưu trên máy)');
+    await c2.setOffline(false);
+    await p2.evaluate(() => window.dispatchEvent(new Event('online')));
+    await synced(p2);
+    row = (await svc.from('progress').select('xp_total').eq('user_id', uid).single()).data;
+    ok(row.xp_total >= 57, `Có mạng lại → tự gửi phần học offline (xp_total=${row.xp_total})`);
+
+    // 5) Học viên không vào được trang quản trị
+    await p0.goto(URL + '#/admin'); await p0.waitForSelector('.card h2');
+    ok(/Không có quyền/.test(await p0.textContent('.card h2')), 'Học viên vào #/admin → bị chặn');
+    await p0.goto(URL + '#/settings'); await p0.waitForSelector('.account-card');
+    ok(await p0.locator('.admin-link').count() === 0, 'Học viên không thấy nút Quản trị');
+
+    // 6) Admin: xem lớp, chi tiết học viên, đặt lại mật khẩu
+    const c3 = await browser.newContext({ ...devices['iPad Mini'] });
+    const adm = await createUser(URL, { display: 'Cô Hân' });
+    await svc.from('profiles').update({ role: 'admin' }).eq('username', adm.username);
+    await loginContext(c3, URL, { account: adm });
+    const p3 = await c3.newPage(); watch(p3, 'admin');
+    await p3.goto(URL + '#/settings'); await p3.waitForSelector('.admin-link');
+    await p3.click('.admin-link'); await p3.waitForSelector('.adm-class');
+    await p3.click('.adm-class[data-code="N5-TEST"] .adm-class-link');
+    await p3.waitForSelector(`.adm-table a[href="#/admin/u/${uid}"]`);
+    ok(true, 'Admin: chọn lớp N5-TEST thấy học viên vừa đăng ký');
+    await p3.screenshot({ path: `${OUT}/admin-class.png`, fullPage: true });
+    ok(await noOverflow(p3), 'Trang quản trị không tràn ngang (iPad)');
+    await p3.click(`.adm-table a[href="#/admin/u/${uid}"]`);
+    await p3.waitForSelector('.xp-chart');
+    ok((await p3.textContent('main')).includes('XP 30 ngày'), 'Admin: chi tiết học viên có biểu đồ XP 30 ngày, tiến độ từng bài, lịch sử');
+    p3.once('dialog', d => d.accept());
+    await p3.click('text=🔑 Đặt lại mật khẩu');
+    await p3.waitForSelector('.temp-pw');
+    const tmp = (await p3.textContent('.temp-pw')).trim();
+    await p3.screenshot({ path: `${OUT}/admin-student.png`, fullPage: true });
+    ok(tmp.length >= 10, 'Admin đặt lại mật khẩu → hiện mật khẩu tạm');
+    // Admin tạo lớp mới
+    const newCode = 'N5-E' + Date.now().toString(36).slice(-4).toUpperCase();
+    await p3.goto(URL + '#/admin');
+    await p3.waitForSelector('.adm-new');
+    await p3.fill('.adm-new input[aria-label="Mã lớp mới"]', newCode); await p3.fill('.adm-new input[aria-label="Tên lớp"]', 'Lớp E2E');
+    await p3.click('.adm-new button[type=submit]');
+    await p3.waitForSelector(`.adm-class[data-code="${newCode}"]`);
+    ok(true, 'Admin tạo lớp mới bằng mã ' + newCode);
+
+    // 7) Học viên đăng nhập bằng mật khẩu tạm; mật khẩu cũ hết hiệu lực; đăng xuất xoá dữ liệu máy
+    const c4 = await browser.newContext({ ...devices['iPhone SE'], colorScheme: 'dark' });
+    await configOnly(c4);
+    const p4 = await c4.newPage(); watch(p4, 'hv-tmp');
+    await p4.goto(URL); await p4.waitForSelector('.auth-card');
+    await p4.fill('input[name=username]', uname); await p4.fill('input[name=password]', 'matkhau123');
+    await p4.click('.auth-card button[type=submit]'); await p4.waitForSelector('.auth-err:not([hidden])');
+    ok(true, 'Mật khẩu cũ không dùng được nữa');
+    await p4.fill('input[name=password]', tmp); await p4.click('.auth-card button[type=submit]');
+    await p4.waitForSelector('.hero h2', { timeout: 20000 });
+    ok(true, 'Đăng nhập bằng mật khẩu tạm thành công');
+    await p4.goto(URL + '#/settings'); await p4.waitForSelector('.account-card');
+    await p4.screenshot({ path: `${OUT}/auth-settings-dark.png` });
+    ok(await noOverflow(p4), 'Cài đặt (tài khoản) không tràn ngang');
+    p4.on('dialog', d => d.accept());
+    await p4.click('.logout-btn');
+    await p4.waitForSelector('.auth-card', { timeout: 15000 });
+    const left = await p4.evaluate(id => ({ data: !!localStorage.getItem('n5game.v1.' + id), auth: !!localStorage.getItem('hana.auth') }), uid);
+    ok(!left.data && !left.auth, 'Đăng xuất → quay về màn đăng nhập, xoá tiến độ và phiên trên máy');
+    await c4.close(); await c3.close(); await c2.close(); await c0.close();
+  } catch (e) { fails++; console.error('✗ Lỗi:', e.stack || e.message); for (const c of browser.contexts()) for (const pg of c.pages()) { console.error('  trang:', pg.url(), (await pg.textContent('main').catch(() => '')).slice(0, 200)); await pg.screenshot({ path: `${OUT}/auth-fail-${Math.random().toString(36).slice(2, 6)}.png` }).catch(() => {}); } }
+  await browser.close();
+  errors.forEach(e => console.error('✗', e));
+  console.log(fails + errors.length ? `THẤT BẠI: ${fails + errors.length}` : 'TẤT CẢ ĐẠT');
+  process.exit(fails + errors.length ? 1 : 0);
+})();

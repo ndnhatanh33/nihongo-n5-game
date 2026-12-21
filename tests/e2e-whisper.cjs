@@ -1,6 +1,8 @@
 // E2E nhận giọng trong máy (Whisper): node tests/e2e-whisper.cjs <url> <thư mục ảnh>
 // Giả lập Android: micro giả phát file mp3 trong tests/fixtures (giọng tổng hợp espeak-ng/mbrola).
 const { chromium, devices } = require('playwright');
+const { loginContext } = require('./login-helper.cjs');
+
 const fs = require('fs');
 const path = require('path');
 const URL = process.argv[2] || 'http://localhost:8080/';
@@ -27,7 +29,7 @@ const MOCK_TTS = () => {
   const synth = { speak(u) { setTimeout(() => u.onend && u.onend(), 20); }, cancel() {}, getVoices() { return []; }, addEventListener() {} };
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
 };
-const seed = extra => `if (!localStorage.getItem('n5game.v1')) localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: Object.assign({ name: 'Test', lessons: [1], call: 'co', sfx: false }, ${JSON.stringify(extra)}) }))`;
+const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: Object.assign({ name: 'Test', lessons: [1], call: 'co', sfx: false }, ${JSON.stringify(extra)}) }))`;
 
 (async () => {
   const browser = await chromium.launch();
@@ -37,6 +39,7 @@ const seed = extra => `if (!localStorage.getItem('n5game.v1')) localStorage.setI
     // 1) Android có SpeechRecognition nhưng KHÔNG có start(track), bật "ghi âm để nghe lại" → Whisper tiny
     {
       const ctx = await browser.newContext({ ...devices['Pixel 7'] });
+      await loginContext(ctx, URL);
       await ctx.addInitScript(new Function(seed({})));
       await ctx.addInitScript(MOCK_TTS);
       await ctx.addInitScript(() => {
@@ -90,9 +93,10 @@ const seed = extra => `if (!localStorage.getItem('n5game.v1')) localStorage.setI
       await ctx.close();
     }
 
-    // 2) Trình duyệt KHÔNG có SpeechRecognition, bật ghi âm → chọn base, ra lệnh Mochi 「おすわり」
+    // 2) Trình duyệt KHÔNG có SpeechRecognition, bật ghi âm → chọn base, ra lệnh Hana 「おすわり」
     {
       const ctx = await browser.newContext({ ...devices['Pixel 7'], colorScheme: 'dark' });
+      await loginContext(ctx, URL);
       await ctx.addInitScript(new Function(seed({ recWithSR: true })));
       await ctx.addInitScript(MOCK_TTS);
       await ctx.addInitScript(() => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; });
@@ -101,22 +105,22 @@ const seed = extra => `if (!localStorage.getItem('n5game.v1')) localStorage.setI
       await page.goto(URL + '#/settings');
       await page.waitForSelector('.wsp-dl');
       await page.locator('.wsp-model .seg-btn[data-m="base"]').click();
-      ok(await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')).settings.whisperModel) === 'base', 'Chọn mô hình base được lưu');
+      ok(await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).settings.whisperModel) === 'base', 'Chọn mô hình base được lưu');
       await page.locator('.wsp-dl').click();
       await page.waitForFunction(() => /Đã tải/.test(document.querySelector('.wsp-st')?.textContent || ''), null, { timeout: 240000 });
       await page.screenshot({ path: `${OUT}/whisper-settings-dark.png`, fullPage: true });
       ok(true, 'Tải trước Whisper base xong');
 
       await page.evaluate(() => { window.__mic = 'osuwari'; });
-      await page.goto(URL + '#/mochi');
+      await page.goto(URL + '#/hana');
       await page.waitForSelector('.mic-btn');
       const t0 = Date.now();
       await page.locator('.mic-btn').click();
-      await page.waitForFunction(() => JSON.parse(localStorage.getItem('n5game.v1')).pet?.cmds?.sit
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY)).pet?.cmds?.sit
         || document.querySelector('.stage-mochi')?._pose === 'surprise', null, { timeout: 90000 }).catch(() => {});
-      const st = await page.evaluate(() => JSON.parse(localStorage.getItem('n5game.v1')));
+      const st = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)));
       const pose = await page.locator('.stage-mochi').evaluate(e => e._pose);
-      console.log('  Mochi bubble:', (await page.locator('.stage-bub, .bubble-mochi, .home-bub').first().textContent().catch(() => '')).trim().slice(0, 80));
+      console.log('  Hana bubble:', (await page.locator('.stage-bub, .bubble-mochi, .home-bub').first().textContent().catch(() => '')).trim().slice(0, 80));
       ok(st.pet?.cmds?.sit || pose === 'surprise', `Ra lệnh bằng Whisper có phản hồi (sit=${!!st.pet?.cmds?.sit}, pose=${pose}) sau ${((Date.now() - t0) / 1000).toFixed(1)} s`);
       await page.screenshot({ path: `${OUT}/whisper-mochi.png`, fullPage: true });
       await ctx.close();

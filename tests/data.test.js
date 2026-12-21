@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { useCourse } from '../js/data.js';
 import { LESSONS, VOCAB, SENTENCES, KANA, PARTICLES, KAIWA, VOCAB_BY_ID, DIALOGS, DIALOG_LINE_BY_ID, itemById } from '../js/data.js';
+await useCourse('n5');
 import { normalizeJa, similarity, scoreSpeech, gradeOf, levenshtein, bestMatch, diffChars, startRecognition } from '../js/speech.js';
 import { readingsOf, numToKana } from '../js/reading.js';
 import { parseBookFile } from '../js/dialogs.js';
@@ -184,7 +186,7 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   delete globalThis.window;
 }
 
-// Mochi: ví XP, cho ăn, mua/mặc đồ, độ vui
+// Hana: ví XP, cho ăn, mua/mặc đồ, độ vui
 {
   const P = await import('../js/pet.js');
   const fresh = () => ({ spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0 });
@@ -274,7 +276,7 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
   });
   {
     const { matchCommand, COMMANDS } = await import('../js/commands.js');
-    check('lệnh Mochi: nhận đúng kana, katakana, chữ Hán, câu dài chứa lệnh', () => {
+    check('lệnh Hana: nhận đúng kana, katakana, chữ Hán, câu dài chứa lệnh', () => {
       assert.equal(matchCommand(['おすわり']).cmd.id, 'sit');
       assert.equal(matchCommand(['お座り']).cmd.id, 'sit');
       assert.equal(matchCommand(['オテ']).cmd.id, 'paw');
@@ -286,7 +288,7 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
       assert.equal(matchCommand([]).cmd, null);
       assert.equal(new Set(COMMANDS.map(c => c.id)).size, COMMANDS.length);
     });
-    check('lệnh Mochi: dạy lần đầu mới tính là lệnh mới', () => {
+    check('lệnh Hana: dạy lần đầu mới tính là lệnh mới', () => {
       const p = fresh();
       assert.ok(P.learnCommand(p, 'sit', now).fresh);
       assert.ok(!P.learnCommand(p, 'sit', now).fresh);
@@ -339,3 +341,17 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
 console.log(`Hội thoại: ${DIALOGS.length} bài, ${Object.keys(DIALOG_LINE_BY_ID).length} câu`);
 console.log(`Từ vựng: ${VOCAB.length}, 会話: ${KAIWA.length}, câu: ${SENTENCES.length}, kana: ${KANA.length}`);
 if (fails) { console.error(`${fails} lỗi`); process.exit(1); } else console.log('✓ Tất cả kiểm tra đều qua');
+
+// Đổi giáo trình ngay trong app: live binding của data.js cập nhật cho mọi module.
+{
+  const { setCourseData, COURSE: _c, onCourseChange } = await import('../js/data.js');
+  const data = await import('../js/data.js');
+  const fake = [{ no: 26, topic: 'Thử', vocab: 'みる|見る|xem|v2', kaiwa: '', grammar: [], sentences: 'わたし は みます|Tôi xem' }];
+  let fired = 0; const off = onCourseChange(() => fired++);
+  setCourseData({ id: 'test', level: 'N4', name: 'Thử', range: 'Bài 26' }, fake);
+  assert.equal(data.LESSONS.length, 1); assert.equal(data.VOCAB[0].id, 'L26-01'); assert.equal(data.COURSE.id, 'test');
+  const { readingsOf } = await import('../js/reading.js');
+  await useCourse('n5');
+  assert.equal(data.LESSONS.length, 25); assert.equal(data.COURSE.id, 'n5'); assert.equal(fired, 2); off();
+  console.log('✓ Đổi giáo trình: dữ liệu cập nhật tại chỗ');
+}

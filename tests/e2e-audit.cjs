@@ -1,19 +1,22 @@
 // Dò lỗi toàn app: node tests/e2e-audit.cjs <url> [thư mục ảnh]. Mọi trang, 25 bài × 5 bước, 9 game; 3 cỡ máy, sáng/tối.
 // Báo: lỗi JS/console, request lỗi, tràn ngang, chữ undefined/NaN, ảnh hỏng, nút không nhãn, chữ bị cắt.
 const { chromium, devices } = require('playwright');
+const { loginContext } = require('./login-helper.cjs');
+
 const URL = process.argv[2] || 'http://localhost:8080/';
 const OUT = process.argv[3] || '';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch(); const issues = new Set();
   for (const [dn, dev, theme] of [['se', devices['iPhone SE'], 'dark'], ['p7', devices['Pixel 7'], 'light'], ['ipad', devices['iPad Mini'], 'light']]) {
-    const c = await b.newContext({ ...dev }); const p = await c.newPage(); let cur = '';
+    const c = await b.newContext({ ...dev }); const p = await c.newPage();
+    await loginContext(c, URL, { sync: false }); let cur = '';
     p.on('pageerror', e => issues.add(`${dn} ${cur} PAGEERROR ${e.message}`));
     p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') issues.add(`${dn} ${cur} console.${m.type()}: ${m.text().slice(0, 200)}`); });
     p.on('requestfailed', r => issues.add(`${dn} ${cur} REQFAIL ${r.url()} ${r.failure()?.errorText}`));
     p.on('response', r => { if (r.status() >= 400) issues.add(`${dn} ${cur} HTTP ${r.status()} ${r.url()}`); });
     await p.goto(URL);
-    await p.evaluate(t => localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: { name: 'Hân', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
+    await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
     const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
     for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
     for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');

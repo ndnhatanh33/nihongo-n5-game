@@ -1,4 +1,4 @@
-// Mochi — phần tính toán thuần (không đụng DOM): ví XP, độ vui, cho ăn, cửa hàng phụ kiện.
+// Hana — phần tính toán thuần (không đụng DOM): ví XP, độ vui, cho ăn, cửa hàng phụ kiện.
 // Tiêu XP ở cửa hàng KHÔNG làm giảm XP tổng / huy hiệu: chỉ ghi số đã tiêu (pet.spent).
 
 export const BONE_PRICE = 10;
@@ -13,7 +13,7 @@ export const CATS = [
   { id: 'neck', name: 'Khăn & nơ' },
   { id: 'head', name: 'Trên đầu' },
   { id: 'body', name: 'Áo' },
-  // Phòng của Mochi
+  // Phòng của Hana
   { id: 'bg', name: 'Nền phòng', room: true },
   { id: 'floor', name: 'Dưới chỗ ngồi', room: true },
   { id: 'left', name: 'Góc trái', room: true },
@@ -61,7 +61,7 @@ export const SHOP = [
   { id: 'rm-plant', cat: 'left', name: 'Chậu cây', price: 50 },
   { id: 'rm-kotatsu', cat: 'left', name: 'Bàn kotatsu', price: 120 },
   { id: 'rm-hina', cat: 'left', name: 'Búp bê Hina', price: 90, season: 'hina' },
-  { id: 'rm-bowl', cat: 'right', name: 'Bát cơm của Mochi', price: 40 },
+  { id: 'rm-bowl', cat: 'right', name: 'Bát cơm của Hana', price: 40 },
   { id: 'rm-daruma', cat: 'right', name: 'Búp bê Daruma', price: 80 },
   { id: 'rm-maneki', cat: 'right', name: 'Mèo vẫy tay Maneki', price: 90 },
   { id: 'rm-lantern', cat: 'top', name: 'Đèn lồng giấy', price: 70 },
@@ -96,7 +96,7 @@ const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.g
 export const fedToday = (p, now = Date.now()) => (p.fed || {})[dayKey(new Date(now))] || 0;
 export const isHungry = (p, now = Date.now()) => !p.lastFed || now - p.lastFed > 20 * 3.6e6;
 
-// Học được XP → Mochi vui lên.
+// Học được XP → Hana vui lên.
 export function onXP(p, xp, now = Date.now()) { if (xp > 0) addHappy(p, xp * 0.6, now); }
 
 // Trả về { ok, reason }. reason: 'money' (thiếu XP) | 'full' (đủ bữa hôm nay).
@@ -166,7 +166,7 @@ export function seeded(str) {
 }
 const seededShuffle = (arr, rnd) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// ---------- Mochi đố từ mỗi ngày ----------
+// ---------- Hana đố từ mỗi ngày ----------
 export const QUIZ_N = 3;
 // ids: mã từ trong các bài đang học; due: Set mã đến hạn ôn. Ưu tiên từ đến hạn.
 export function quizPick(ids, due, day, n = QUIZ_N) {
@@ -201,7 +201,7 @@ export const QUESTS = [
   { id: 'star3', text: 'Đạt 3 sao trong một lượt', goal: 1, prog: c => c.sessions.filter(s => s.total && s.score / s.total >= 0.9).length },
   { id: 'xp20', text: 'Kiếm 20 XP', goal: 20, prog: c => c.xp },
   { id: 'step', text: 'Xong 1 bước trong bài học', goal: 1, prog: c => c.steps },
-  { id: 'quiz', text: 'Trả lời đố vui của Mochi', goal: 1, prog: c => c.quiz ? 1 : 0 },
+  { id: 'quiz', text: 'Trả lời đố vui của Hana', goal: 1, prog: c => c.quiz ? 1 : 0 },
   { id: 'listen', text: 'Chơi 1 lượt Nghe & chọn', goal: 1, prog: c => games(c, 'listen') },
   { id: 'flash', text: 'Ôn 1 lượt Thẻ ghi nhớ', goal: 1, prog: c => games(c, 'flashcard') },
   { id: 'talk', text: 'Luyện 1 lượt hội thoại', goal: 1, prog: c => games(c, 'roleplay') },
@@ -251,8 +251,8 @@ export function unlockQuestItems(p) {
   return out;
 }
 
-// ---------- Lệnh đã dạy Mochi ----------
-// Trả về { fresh: true } nếu đây là lần đầu Mochi làm được lệnh này.
+// ---------- Lệnh đã dạy Hana ----------
+// Trả về { fresh: true } nếu đây là lần đầu Hana làm được lệnh này.
 export function learnCommand(p, id, now = Date.now()) {
   const fresh = !(p.cmds || {})[id];
   p.cmds = { ...(p.cmds || {}), [id]: (p.cmds || {})[id] || now };

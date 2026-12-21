@@ -1,7 +1,7 @@
 {
-  "name": "Nihongo N5 — Game học tiếng Nhật",
-  "short_name": "Nihongo N5",
-  "description": "Mini-game học tiếng Nhật N5 theo Minna no Nihongo",
+  "name": "Học JLPT cùng Hana",
+  "short_name": "Hana JLPT",
+  "description": "Học tiếng Nhật JLPT qua trò chơi cùng corgi Hana",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

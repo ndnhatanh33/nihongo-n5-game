@@ -1,5 +1,8 @@
 // Lưu tiến độ trong localStorage (trên thiết bị). Có xuất/nhập JSON để chuyển máy.
-const KEY = 'n5game.v1';
+// Mỗi tài khoản một khoá riêng (máy dùng chung không lẫn tiến độ). LEGACY_KEY: dữ liệu trước khi có đăng nhập.
+export const LEGACY_KEY = 'n5game.v1';
+let KEY = LEGACY_KEY;
+import { SYNC_SETTINGS } from './merge.js';
 const DEFAULT = () => ({
   version: 1,
   settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1], speechMode: 'auto', dailyGoal: 20 },
@@ -12,7 +15,8 @@ const DEFAULT = () => ({
   xp: { total: 0, days: {} },   // điểm kinh nghiệm, theo ngày
   goalDays: {},   // ngày -> đã đạt mục tiêu
   badges: {},     // mã huy hiệu -> thời điểm nhận
-  pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0, bonus: 0, pats: null, quiz: null, quests: null, questDays: {}, cmds: {} },   // Mochi: XP đã tiêu, đồ đã mua/đang mặc, độ vui
+  meta: {},      // settingsT: lần đổi cài đặt đồng bộ gần nhất; activeT: lần học gần nhất
+  pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0, bonus: 0, pats: null, quiz: null, quests: null, questDays: {}, cmds: {} },   // Hana: XP đã tiêu, đồ đã mua/đang mặc, độ vui
 });
 
 let state = null;
@@ -33,12 +37,33 @@ export function load() {
   catch { state = DEFAULT(); }
   return state;
 }
+const persistHooks = new Set();
+export const onPersist = f => { persistHooks.add(f); return () => persistHooks.delete(f); };
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('Không lưu được', e); }
+  persistHooks.forEach(f => { try { f(); } catch (e) { console.error(e); } });
 }
 
+// ----- Tài khoản -----
+export function useUser(uid) { KEY = `${LEGACY_KEY}.${uid}`; state = null; }
+export const hasLocal = () => { try { return !!localStorage.getItem(KEY); } catch { return false; } };
+export function legacyData() { try { const t = localStorage.getItem(LEGACY_KEY); return t ? JSON.parse(t) : null; } catch { return null; } }
+export function dropLegacy() { try { localStorage.removeItem(LEGACY_KEY); } catch { /* */ } }
+// Thay toàn bộ dữ liệu (sau khi gộp với server). Không gọi hook đồng bộ để tránh gửi lặp.
+export function replaceState(data) {
+  state = merge(DEFAULT(), data || {});
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('Không lưu được', e); }
+}
+export const snapshot = () => structuredClone(load());
+export function clearUserData() { try { localStorage.removeItem(KEY); } catch { /* */ } state = null; }
+
 export const settings = () => load().settings;
-export function setSetting(k, v) { load().settings[k] = v; persist(); }
+export function setSetting(k, v) {
+  const st = load();
+  st.settings[k] = v;
+  if (SYNC_SETTINGS.includes(k)) (st.meta ||= {}).settingsT = Date.now();
+  persist();
+}
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
@@ -129,6 +154,7 @@ export function addXP(n) {
   const d = dayKey();
   st.xp.total += n;
   st.xp.days[d] = (st.xp.days[d] || 0) + n;
+  (st.meta ||= {}).activeT = Date.now();
   touchStreak();
   persist();
   return st.xp.days[d];
@@ -148,6 +174,6 @@ export function awardBadge(id) {
   st.badges[id] = Date.now(); persist(); return true;
 }
 
-// Mochi (thú cưng): lưu chung trong file sao lưu.
+// Hana (thú cưng): lưu chung trong file sao lưu.
 export const pet = () => load().pet;
 export const savePet = () => persist();

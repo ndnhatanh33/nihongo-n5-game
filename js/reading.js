@@ -1,6 +1,6 @@
 // Đổi câu máy nghe được (có chữ Hán, chữ số) về kana để so với câu mẫu chính xác hơn.
 // Không dùng từ điển ngoài: lấy cách đọc từ chính danh sách từ vựng của app + luật đọc số.
-import { VOCAB, DIALOGS } from './data.js';
+import { VOCAB, DIALOGS, onCourseChange } from './data.js';
 import { toHiragana } from './romaji.js';
 
 const KANJI = /[\u3400-\u9fff\u3005]/;
@@ -116,6 +116,7 @@ function index(list) {
   return idx;
 }
 let IDX = null;
+onCourseChange(() => { DICT = null; IDX = null; });
 function kanjiToKana(s, local) {
   if (!KANJI.test(s)) return s;
   if (!DICT) { buildDict(); IDX = index(DICT); }

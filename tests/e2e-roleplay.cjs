@@ -1,6 +1,8 @@
 // E2E cho game Luyện hội thoại: node tests/e2e-roleplay.cjs <url> <thư mục ảnh> [file hội thoại sách]
 // Giả lập giọng đọc (speechSynthesis) và nhận giọng nói (SpeechRecognition) để chạy được trên máy không có loa/micro.
 const { chromium, devices } = require('playwright');
+const { loginContext } = require('./login-helper.cjs');
+
 const fs = require('fs');
 const path = require('path');
 const URL = process.argv[2] || 'http://localhost:8080/';
@@ -39,9 +41,9 @@ const MOCK_SR = () => {
 const NO_SR = () => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; };
 
 const setLessons = (page, lessons) => page.evaluate(ls => {
-  const s = JSON.parse(localStorage.getItem('n5game.v1') || '{}');
+  const s = JSON.parse(localStorage.getItem(window.__N5KEY) || '{}');
   s.version = 1; s.settings = { ...(s.settings || {}), name: 'Test', lessons: ls };
-  localStorage.setItem('n5game.v1', JSON.stringify(s));
+  localStorage.setItem(window.__N5KEY, JSON.stringify(s));
 }, lessons);
 
 async function play(page, { mode, roleText, expectAll = true }) {
@@ -83,6 +85,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
   // 1) Có nhận giọng nói (giả lập) — iPhone SE, giao diện tối
   {
     const ctx = await browser.newContext({ ...devices['iPhone SE'], colorScheme: 'dark', permissions: ['microphone'] });
+    await loginContext(ctx, URL);
     await ctx.addInitScript(MOCK_TTS); await ctx.addInitScript(MOCK_SR);
     const page = await ctx.newPage(); watch(page, 'sr');
     await page.goto(URL); await setLessons(page, [5, 7]); await page.reload();
@@ -155,6 +158,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
   // 2) Không có nhận giọng nói → ghi âm (micro giả của Chromium) và tự chấm — Pixel 7
   {
     const ctx = await browser.newContext({ ...devices['Pixel 7'], permissions: ['microphone'] });
+    await loginContext(ctx, URL);
     await ctx.addInitScript(MOCK_TTS); await ctx.addInitScript(NO_SR);
     const page = await ctx.newPage(); watch(page, 'rec');
     await page.goto(URL); await setLessons(page, [3]); await page.reload();

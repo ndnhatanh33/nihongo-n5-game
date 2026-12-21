@@ -1,4 +1,4 @@
-// Dịp lễ theo mùa cho Mochi (phần thuần, test được bằng Node).
+// Dịp lễ theo mùa cho Hana (phần thuần, test được bằng Node).
 // Ngày âm lịch đổi ra dương lịch theo giờ Việt Nam (UTC+7): Tết 2030 là 2/2/2030 (Trung Quốc 3/2).
 const TET = { 2026: [2, 17], 2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 2] };
 const TRUNG_THU = { 2026: [9, 25], 2027: [9, 15], 2028: [10, 3], 2029: [9, 22], 2030: [9, 12] };
@@ -13,7 +13,7 @@ const nearLunar = (table, before, after) => d => {
   return diff >= -before && diff <= after;
 };
 
-// head: phụ kiện đầu tự đeo trong dịp (chỉ khi Mochi chưa đội gì). deco: hình trang trí trong phòng.
+// head: phụ kiện đầu tự đeo trong dịp (chỉ khi Hana chưa đội gì). deco: hình trang trí trong phòng.
 export const EVENTS = [
   { id: 'tet', name: 'Tết Nguyên đán', jp: 'あけまして おめでとう！', vi: 'Chúc mừng năm mới!', deco: ['🧧', '🌼'], head: null, test: nearLunar(TET, 3, 6) },
   { id: 'shogatsu', name: 'お正月 Năm mới', jp: 'あけまして おめでとう ございます！', vi: 'Chúc mừng năm mới!', deco: ['🎍', '🎌'], head: 'hd-kagami', test: d => between(d, 101, 107) },

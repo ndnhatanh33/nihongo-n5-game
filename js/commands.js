@@ -1,4 +1,4 @@
-// Lệnh tiếng Nhật để dạy Mochi (phần thuần, test được bằng Node).
+// Lệnh tiếng Nhật để dạy Hana (phần thuần, test được bằng Node).
 import { normalizeJa, similarity } from './speech.js';
 
 // forms: các cách máy nhận giọng nói có thể viết ra (kana, chữ Hán).
@@ -23,7 +23,7 @@ export function matchCommand(heard) {
     if (!hn) continue;
     for (const c of COMMANDS) for (const f of c.forms) {
       const fn = normalizeJa(f);
-      // Câu dài có chứa lệnh (vd. "モチおすわり") cũng tính là khớp.
+      // Câu dài có chứa lệnh (vd. "ハナおすわり") cũng tính là khớp.
       const sc = hn.includes(fn) && fn.length >= 2 ? 1 : similarity(hn, fn);
       if (sc > best.score) best = { cmd: c, score: sc, heard: raw };
     }

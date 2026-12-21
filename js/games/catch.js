@@ -1,4 +1,4 @@
-// Mochi bắt xương: nghe một từ, chạm cục xương mang nghĩa đúng trước khi rơi xuống đất.
+// Hana bắt xương: nghe một từ, chạm cục xương mang nghĩa đúng trước khi rơi xuống đất.
 import { h, sample, options, vocabPool, mount, jpWord } from '../ui.js';
 import { speak, ttsSupported, hasJapaneseVoice } from '../tts.js';
 import { sfx } from '../sfx.js';
@@ -10,8 +10,8 @@ const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-
 export const fallTime = i => Math.max(4.5, 9 - i * 0.5);
 
 export default {
-  id: 'catch', name: 'Mochi bắt xương', icon: '🦴', color: '#e9a23b',
-  desc: 'Nghe từ, chạm xương đúng nghĩa cho Mochi bắt',
+  id: 'catch', name: 'Hana bắt xương', icon: '🦴', color: '#e9a23b',
+  desc: 'Nghe từ, chạm xương đúng nghĩa cho Hana bắt',
   run(root, api) {
     if (!ttsSupported()) {
       mount(root, h('div', { class: 'card' }, h('p', {}, 'Trình duyệt này không hỗ trợ phát âm (Web Speech). Hãy thử Chrome hoặc Safari bản mới.')));
@@ -19,7 +19,7 @@ export default {
     }
     mount(root, h('div', { class: 'setup card' },
       mochiEl('run', { size: 110, cls: 'catch-intro' }),
-      h('p', {}, `Nghe từ tiếng Nhật, rồi chạm vào cục xương 🦴 có nghĩa đúng để Mochi chạy tới bắt. Xương rơi nhanh dần, ${N} lượt. Nhớ bật âm lượng nhé 🔈`),
+      h('p', {}, `Nghe từ tiếng Nhật, rồi chạm vào cục xương 🦴 có nghĩa đúng để Hana chạy tới bắt. Xương rơi nhanh dần, ${N} lượt. Nhớ bật âm lượng nhé 🔈`),
       hasJapaneseVoice() ? null : h('p', { class: 'pill bad' }, 'Chưa thấy giọng tiếng Nhật trên máy, phát âm có thể không đúng. Xem hướng dẫn trong Cài đặt.'),
       h('button', { class: 'btn primary big', onclick: play }, 'Bắt đầu ▶')));
 

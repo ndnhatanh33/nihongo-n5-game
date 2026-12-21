@@ -39,7 +39,7 @@ export function reward(xp = 0) {
   let goalHit = false;
   if (before < goal && today >= goal && store.markGoalDay()) goalHit = true;
   const fresh = BADGES.filter(b => !store.badges()[b.id] && safe(b.test) && store.awardBadge(b.id));
-  if (goalHit) { celebrate(); popup(mochiEl('happy', { size: 44 }), 'Đạt mục tiêu hôm nay!', `${today}/${goal} XP — Mochi vui lắm!`); }
+  if (goalHit) { celebrate(); popup(mochiEl('happy', { size: 44 }), 'Đạt mục tiêu hôm nay!', `${today}/${goal} XP — Hana vui lắm!`); }
   fresh.forEach(b => popup(b.icon, 'Huy hiệu mới: ' + b.name, b.desc));
   if (fresh.length && !goalHit) celebrate();
   return { xp, goal: goalHit, badges: fresh };

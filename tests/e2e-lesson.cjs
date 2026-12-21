@@ -1,5 +1,7 @@
 // E2E lộ trình bài học, huy hiệu và nút sáng/tối: node tests/e2e-lesson.cjs <url> <thư mục ảnh>
 const { chromium, devices } = require('playwright');
+const { loginContext } = require('./login-helper.cjs');
+
 const URL = process.argv[2] || 'http://localhost:8080/';
 const OUT = process.argv[3] || '.';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -27,7 +29,7 @@ async function doLesson(page, no) {
   const score = (await page.locator('.result-score').textContent()).trim();
   await page.goto(URL + `#/lesson/${no}/dialog`);
   await page.locator('.dlg-play').first().click();
-  await page.waitForFunction(n => JSON.parse(localStorage.getItem('n5game.v1')).progress[n]?.steps?.dialog, no, { timeout: 30000 });
+  await page.waitForFunction(n => JSON.parse(localStorage.getItem(window.__N5KEY)).progress[n]?.steps?.dialog, no, { timeout: 30000 });
   return score;
 }
 
@@ -36,16 +38,17 @@ async function doLesson(page, no) {
   const errors = [];
   for (const [name, dev, scheme] of [['se-dark', devices['iPhone SE'], 'dark'], ['pixel7', devices['Pixel 7'], 'light']]) {
     const ctx = await browser.newContext({ ...dev, colorScheme: scheme });
+    await loginContext(ctx, URL, { sync: false });
     await ctx.addInitScript(MOCK_TTS);
     const page = await ctx.newPage();
     page.on('pageerror', e => errors.push(`${name}: ${e.message}`));
     page.on('console', m => { if (m.type() === 'error') errors.push(`${name} console: ${m.text()}`); });
     await page.goto(URL);
-    await page.evaluate(() => localStorage.setItem('n5game.v1', JSON.stringify({ version: 1, settings: { name: 'Test', lessons: [1] } })));
+    await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Test', lessons: [1] } })));
     await page.reload();
     const no = name === 'se-dark' ? 1 : 12;
     console.log(`${name}: Bài ${no} kiểm tra`, await doLesson(page, no));
-    const st = await page.evaluate(n => { const s = JSON.parse(localStorage.getItem('n5game.v1')); return { steps: Object.keys(s.progress[n].steps), stars: s.progress[n].stars, xp: s.xp.total, badges: Object.keys(s.badges) }; }, no);
+    const st = await page.evaluate(n => { const s = JSON.parse(localStorage.getItem(window.__N5KEY)); return { steps: Object.keys(s.progress[n].steps), stars: s.progress[n].stars, xp: s.xp.total, badges: Object.keys(s.badges) }; }, no);
     console.log(`${name}:`, JSON.stringify(st));
     if (st.steps.length !== 5) errors.push(`${name}: chưa đủ 5 bước`);
     if (st.stars !== 3) errors.push(`${name}: trả lời đúng hết mà không được 3 sao`);
@@ -61,7 +64,7 @@ async function doLesson(page, no) {
     const before = await page.evaluate(() => document.documentElement.dataset.theme);
     await page.locator('#theme-btn').click();
     const after = await page.evaluate(() => document.documentElement.dataset.theme);
-    await page.reload();
+    await page.reload(); await page.waitForFunction(() => document.documentElement.dataset.theme !== undefined);
     const kept = await page.evaluate(() => document.documentElement.dataset.theme);
     console.log(`${name}: theme ${before || 'auto'} → ${after} (sau reload: ${kept})`);
     if (after !== (scheme === 'dark' ? 'light' : 'dark') || kept !== after) errors.push(`${name}: nút sáng/tối không đúng`);

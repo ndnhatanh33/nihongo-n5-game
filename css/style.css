@@ -407,7 +407,7 @@ body.no-tabbar .tabbar { display: none; }
 .credit-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border-radius: 12px; padding: 8px; word-break: break-word; }
 .credit-img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; }
 
-/* ---------- Mochi (corgi đồng hành) ---------- */
+/* ---------- Hana (corgi đồng hành) ---------- */
 .mochi { position: relative; flex: none; height: fit-content; align-self: center; user-select: none; -webkit-user-select: none; }
 .mochi-img { display: block; width: 100%; height: auto; position: relative; z-index: 1; -webkit-user-drag: none; filter: drop-shadow(0 4px 6px rgba(120, 40, 70, .18)); }
 .mochi-acc { position: absolute; z-index: 2; pointer-events: none; line-height: 0; }
@@ -466,7 +466,7 @@ body.no-tabbar .tabbar { display: none; }
 @media (max-width: 360px) { .mochi-home { flex-direction: column; } .home-bub::before { display: none; } .mini-bar.heart { width: 44px; } }
 @media (prefers-reduced-motion: reduce) { .mochi.hop, .mochi.shake { animation: none; } }
 
-/* Mochi: vuốt ve, kéo xương, đố vui, nhiệm vụ */
+/* Hana: vuốt ve, kéo xương, đố vui, nhiệm vụ */
 .mochi.pettable { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .heart-fx { position: absolute; top: 20%; font-size: 18px; pointer-events: none; z-index: 5; animation: heartUp 1.3s ease-out forwards; }
 @keyframes heartUp { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60px) scale(1.2); } }
@@ -490,7 +490,7 @@ body.no-tabbar .tabbar { display: none; }
 .claim-btn { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .heart-fx, .mochi.tickle { animation: none; } .heart-fx { opacity: 0; } }
 
-/* Mochi bắt xương */
+/* Hana bắt xương */
 .catch-intro { margin: 0 auto 6px; }
 .catch-field { position: relative; height: min(48vh, 380px); min-height: 280px; border-radius: 18px; overflow: hidden; margin: 8px 0;
   background: linear-gradient(to bottom, #cfe9ff 0%, #eaf6ff 62%, #bfe3a8 62%, #9fd08a 100%); box-shadow: var(--shadow); }
@@ -510,7 +510,7 @@ body.no-tabbar .tabbar { display: none; }
 .catch-reveal { min-height: 64px; }
 @media (prefers-reduced-motion: reduce) { .catch-bone { animation: none; top: 18%; } .catch-dog { transition: none; } }
 
-/* Dạy Mochi nghe lệnh */
+/* Dạy Hana nghe lệnh */
 .cmd-card .mic-btn { width: 100%; margin: 4px 0 10px; }
 .mic-btn.listening { animation: micPulse 1s ease-in-out infinite; }
 @keyframes micPulse { 50% { box-shadow: 0 0 0 8px rgba(232, 93, 138, .25); } }
@@ -532,7 +532,7 @@ body.no-tabbar .tabbar { display: none; }
 @keyframes mDrop { from { transform: translateY(-10px) scaleY(1.05); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mochi.spin, .mochi.jumpup, .mochi.runin, .mochi.drop, .mic-btn.listening { animation: none; } }
 
-/* Phòng của Mochi */
+/* Phòng của Hana */
 .room { position: relative; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; border-radius: 18px; isolation: isolate; }
 .room-layers { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .room > .mochi { position: relative; z-index: 2; }
@@ -578,3 +578,53 @@ body.no-tabbar .tabbar { display: none; }
 .wsp-box { display: flex; flex-direction: column; gap: 8px; }
 .wsp-bar { width: 100%; height: 10px; accent-color: var(--primary); }
 .wsp-model .seg-btn { font-size: .85rem; }
+
+/* Chọn giáo trình */
+.course-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line)}
+.course-lv{display:grid;place-items:center;min-width:46px;height:46px;border-radius:14px;background:var(--primary);color:#fff;font-weight:800}
+.course-list{gap:8px;margin:10px 0}
+.course-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.course-opt.on{outline:2px solid var(--primary)}
+.course-opt:disabled{opacity:.55;cursor:not-allowed}
+.course-opt:disabled .course-lv{background:var(--muted)}
+a.tab { text-align: center; color: inherit; text-decoration: none; }
+.home-games { display: block; text-align: center; text-decoration: none; margin: 4px 0 12px; }
+.course-card .grow, .course-opt .grow { min-width: 0; }
+.course-opt .pill { display: inline-block; margin-top: 4px; }
+
+/* Đăng nhập / đăng ký */
+.auth-card { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 12px auto; }
+.auth-hana { align-self: center; width: 110px; height: 110px; object-fit: contain; }
+.auth-card h2 { margin: 0; text-align: center; }
+.auth-card > p.muted { text-align: center; margin: 0; }
+.auth-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.auth-field small { font-weight: 400; }
+.auth-err { white-space: normal; }
+.sync-dot { font-size: 1.1rem; margin-left: auto; cursor: default; line-height: 1; }
+.sync-dot[data-st="syncing"] { animation: spin 1.2s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.account-card .row { flex-wrap: wrap; gap: 8px; }
+
+/* Quản trị */
+.adm-classes { gap: 6px; }
+.adm-class { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.adm-class.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.adm-class-link { color: inherit; text-decoration: none; min-width: 0; }
+a.adm-class-link.small { color: var(--primary-d); }
+.adm-new { gap: 6px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.adm-stats { display: flex; justify-content: space-around; gap: 8px; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.adm-table th, .adm-table td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.adm-table td.num, .adm-table th.num { text-align: right; white-space: nowrap; }
+.adm-table tr.idle td { background: color-mix(in srgb, var(--bad) 5%, transparent); }
+.adm-table a { color: inherit; }
+.adm-lessons td, .adm-lessons th { text-align: center; padding: 4px; }
+.th-sort { background: none; border: 0; font: inherit; font-weight: 700; color: inherit; padding: 0; cursor: pointer; white-space: nowrap; }
+.pill.small { font-size: .72rem; padding: 1px 8px; }
+.temp-pw { font-size: 1.2rem; padding: 6px 10px; background: var(--line); border-radius: 8px; user-select: all; }
+.xp-chart { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--line); }
+.xp-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.xp-col:hover .xp-bar { filter: brightness(1.15); }
+.xp-bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
+.auth-field .input { width: 100%; box-sizing: border-box; }

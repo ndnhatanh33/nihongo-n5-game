@@ -1,5 +1,10 @@
 import * as store from './storage.js';
-import { LESSONS, KANA, TYPE_LABEL, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
+import { switchCourse, startCourse } from './course.js';
+import { viewAdmin } from './admin.js';
+import { session, isAdmin, logout } from './session.js';
+import { syncNow, onStatus as onSyncStatus } from './sync.js';
+import { changePassword } from './auth.js';
+import { LESSONS, COURSE, COURSES, KANA, TYPE_LABEL, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
 import { PHOTOS } from '../data/photos.js';
 import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount, vocabPool, options } from './ui.js';
 import { speak, ttsSupported, hasJapaneseVoice, slowRate } from './tts.js';
@@ -64,7 +69,7 @@ function setTitle(text, showBack) {
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', location.hash.startsWith(a.getAttribute('href')) || (a.getAttribute('href') === '#/home' && (location.hash === '' || location.hash === '#/'))));
 }
 
-// Chọn cách Mochi gọi người học (lưu settings.call: 'co' | 'cau' | '').
+// Chọn cách Hana gọi người học (lưu settings.call: 'co' | 'cau' | '').
 const CALL_OPTS = [['co', '👩 Nữ'], ['cau', '👨 Nam'], ['', '🙂 Không muốn nói']];
 function callPicker(onPick) {
   const cur = store.settings().call;
@@ -83,9 +88,9 @@ function viewWelcome() {
   const input = h('input', { type: 'text', class: 'input big', maxlength: 20, placeholder: 'Ví dụ: Lan', autocomplete: 'given-name', 'aria-label': 'Tên của bạn' });
   const err = h('p', { class: 'pill bad', hidden: true }, 'Hãy nhập tên của bạn nhé');
   let call = null;
-  const err2 = h('p', { class: 'pill bad', hidden: true }, 'Chọn một ô để Mochi biết gọi bạn là gì nhé');
-  const hint = h('p', { class: 'muted small' }, 'Mochi sẽ gọi bạn là “cô chủ”, “cậu chủ” hoặc “chủ nhân”.');
-  const picker = callPicker(v => { call = v; err2.hidden = true; hint.textContent = `Mochi sẽ gọi bạn là “${ADDRESS[v]}” 🐾`; });
+  const err2 = h('p', { class: 'pill bad', hidden: true }, 'Chọn một ô để Hana biết gọi bạn là gì nhé');
+  const hint = h('p', { class: 'muted small' }, 'Hana sẽ gọi bạn là “cô chủ”, “cậu chủ” hoặc “chủ nhân”.');
+  const picker = callPicker(v => { call = v; err2.hidden = true; hint.textContent = `Hana sẽ gọi bạn là “${ADDRESS[v]}” 🐾`; });
   const submit = e => {
     e.preventDefault();
     const name = input.value.trim();
@@ -109,7 +114,7 @@ function viewWelcome() {
 
 // ---------- Trang chủ ----------
 function viewHome() {
-  setTitle('Nihongo N5', false);
+  setTitle('Học JLPT cùng Hana', false);
   const s = store.settings();
   const streak = store.currentStreak();
   const sessions = store.sessions();
@@ -128,6 +133,7 @@ function viewHome() {
         h('h2', {}, `こんにちは, ${s.name}! 👋`),
         h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
+    courseCard(),
     mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
     store.settings().call === undefined ? callCard() : null,
     questCard(),
@@ -142,26 +148,46 @@ function viewHome() {
         h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
       h('span', { class: 'go' }, '▶')),
     due ? h('a', { class: 'banner', href: '#/game/flashcard' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
-    h('section', { class: 'card lesson-pick' },
-      h('div', {}, h('div', { class: 'muted small' }, 'Đang ôn'), h('b', {}, lessonLabel(s.lessons))),
-      h('button', { class: 'btn', onclick: openLessonPicker }, 'Đổi bài')),
-    h('h3', { class: 'section-title' }, 'Trò chơi'),
-    h('div', { class: 'game-grid' }, GAMES.map(g =>
-      h('a', { class: 'game-card', href: `#/game/${g.id}`, style: `--c:${g.color}` },
-        h('div', { class: 'game-icon' }, g.icon),
-        h('div', { class: 'game-name' }, g.name),
-        h('div', { class: 'game-desc' }, g.desc),
-        store.best()[g.id] != null ? h('div', { class: 'game-best' }, `🏆 ${store.best()[g.id]}`) : null))),
+    h('a', { class: 'btn primary big home-games', href: '#/learn/games' }, '🎮 Chơi trò chơi ôn bài'),
   );
   albumCheck();
 }
 
-// ---------- Mochi ở Trang chủ ----------
+// ---------- Chọn giáo trình ----------
+function courseCard() {
+  const c = COURSE;
+  return h('button', { type: 'button', class: 'card course-card', onclick: openCoursePicker, 'aria-label': 'Đổi giáo trình' },
+    h('span', { class: 'course-lv' }, c.level),
+    h('div', { class: 'grow' }, h('div', { class: 'muted small' }, '📚 Giáo trình'), h('b', {}, c.name), h('div', { class: 'muted small' }, c.range)),
+    h('span', { class: 'go' }, '▾'));
+}
+function openCoursePicker() {
+  const dlg = h('dialog', { class: 'modal course-modal' },
+    h('h3', {}, 'Chọn giáo trình'),
+    h('p', { class: 'muted small' }, 'Nội dung bài học và trò chơi trong mục Học sẽ đổi theo giáo trình bạn chọn. Tiến độ, XP và Hana vẫn giữ nguyên.'),
+    h('div', { class: 'col course-list' }, COURSES.map(c => h('button', {
+      type: 'button', class: 'card course-opt' + (c.id === COURSE.id ? ' on' : ''), 'data-c': c.id, disabled: !c.ready,
+      onclick: async () => {
+        if (c.id === COURSE.id) { dlg.close(); dlg.remove(); return; }
+        try { await switchCourse(c.id); } catch (e) { return toast('Chưa tải được giáo trình. Thử lại khi có mạng nhé.'); }
+        dlg.close(); dlg.remove(); route();
+        toast(`Đã chuyển sang ${c.name} · ${c.level}`);
+      } },
+      h('span', { class: 'course-lv' }, c.level),
+      h('div', { class: 'grow' }, h('b', {}, c.name), h('div', { class: 'muted small' }, c.ready ? c.range : 'Sắp có'),
+        c.id === COURSE.id ? h('span', { class: 'pill ok small' }, '✓ Đang học') : null)))),
+    h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: () => { dlg.close(); dlg.remove(); } }, 'Đóng')));
+  document.body.append(dlg);
+  dlg.showModal();
+  dlg.addEventListener('cancel', () => dlg.remove());
+}
+
+// ---------- Hana ở Trang chủ ----------
 function petBar(p) {
   const hap = happyNow(p);
   return h('div', { class: 'pet-stats' },
     h('span', { class: 'pet-lv' }, `Lv.${levelOf(p)} · ${titleOf(p)}`),
-    h('span', { class: 'pet-happy', title: 'Độ vui của Mochi' }, '❤️', h('span', { class: 'mini-bar heart' }, h('span', { style: `width:${hap}%` })), h('small', {}, `${hap}%`)),
+    h('span', { class: 'pet-happy', title: 'Độ vui của Hana' }, '❤️', h('span', { class: 'mini-bar heart' }, h('span', { style: `width:${hap}%` })), h('small', {}, `${hap}%`)),
     h('span', { class: 'pet-wallet', title: 'XP dùng được ở cửa hàng' }, `💰 ${wallet(store.xpTotal(), p)} XP`));
 }
 // Người dùng cũ (chưa chọn cách gọi): hỏi một lần ở Trang chủ.
@@ -173,7 +199,7 @@ function callCard() {
   return card;
 }
 
-// Cho ăn: dùng chung cho Trang chủ và trang Mochi.
+// Cho ăn: dùng chung cho Trang chủ và trang Hana.
 function doFeed(el, bub, after) {
   const p = store.pet();
   const r = feed(p, store.xpTotal());
@@ -218,7 +244,7 @@ const roomEquip = eq => ({ bg: eq.bg, floor: eq.floor, left: eq.left, right: eq.
 const eventDeco = () => activeEvents()[0]?.deco || [];
 
 function viewAlbum() {
-  setTitle('📸 Album của Mochi', true);
+  setTitle('📸 Album của Hana', true);
   const p = store.pet(), al = p.album || {};
   const got = MILESTONES.filter(m => al[m.id]).length;
   mount(app,
@@ -256,10 +282,10 @@ function mochiHome(ctx) {
     h('div', { class: 'mh-stage' }, roomEl(el, roomEquip(p.equip), eventDeco(), 'room-mini')),
     h('div', { class: 'mh-side' }, bub, stats,
       h('div', { class: 'row mh-actions' }, bone,
-        h('a', { class: 'btn small-btn', href: '#/mochi' }, '🛍️ Tủ đồ'))));
+        h('a', { class: 'btn small-btn', href: '#/hana' }, '🛍️ Tủ đồ'))));
 }
 
-// ---------- Mochi đố từ mỗi ngày ----------
+// ---------- Hana đố từ mỗi ngày ----------
 function quizCard() {
   const p = store.pet();
   const pool = vocabPool(store.settings().lessons, 8);
@@ -346,7 +372,7 @@ function questCard() {
   return card;
 }
 
-// ---------- Trang Mochi: tủ đồ & cửa hàng ----------
+// ---------- Trang Hana: tủ đồ & cửa hàng ----------
 function viewMochi() {
   setTitle(`${NAME} 🐶`, false);
   const p = store.pet();
@@ -397,14 +423,14 @@ function viewMochi() {
       h('div', { class: 'row center' },
         (() => { const b = h('button', { class: 'btn primary feed-btn', type: 'button' }, `🦴 Cho ăn (${BONE_PRICE} XP)`); dragBone(b, el, () => doFeed(el, bub, redraw)); return b; })(),
         h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện'),
-        h('a', { class: 'btn album-btn', href: '#/mochi/album' }, '📸 Album')),
+        h('a', { class: 'btn album-btn', href: '#/hana/album' }, '📸 Album')),
       h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
     commandSection(el, bub, () => stats.replaceChildren(petBar(p))),
     shop);
   albumCheck();
 }
 
-// ---------- Dạy Mochi nghe lệnh tiếng Nhật ----------
+// ---------- Dạy Hana nghe lệnh tiếng Nhật ----------
 function commandSection(el, bub, onChange) {
   const sec = h('section', { class: 'card cmd-card' });
   const wsp = !recognitionSupported() && useWhisper(); // trình duyệt không nhận giọng: dùng Whisper trong máy (nếu đã bật)
@@ -509,11 +535,35 @@ function openLessonPicker() {
 }
 
 // ---------- Học: danh sách bài ----------
-function viewLearn() {
+function lessonPickCard() {
+  const s = store.settings();
+  return h('section', { class: 'card lesson-pick' },
+    h('div', {}, h('div', { class: 'muted small' }, 'Đang ôn'), h('b', {}, lessonLabel(s.lessons))),
+    h('button', { class: 'btn', onclick: openLessonPicker }, 'Đổi bài'));
+}
+function gameGrid() {
+  return h('div', { class: 'game-grid' }, GAMES.map(g =>
+    h('a', { class: 'game-card', href: `#/game/${g.id}`, style: `--c:${g.color}` },
+      h('div', { class: 'game-icon' }, g.icon),
+      h('div', { class: 'game-name' }, g.name),
+      h('div', { class: 'game-desc' }, g.desc),
+      store.best()[g.id] != null ? h('div', { class: 'game-best' }, `🏆 ${store.best()[g.id]}`) : null)));
+}
+
+function viewLearn(tab) {
   setTitle('Học', false);
-  mount(app, 
+  const games = tab === 'games';
+  const tabs = h('div', { class: 'tabs learn-tabs', role: 'tablist' },
+    h('a', { class: 'tab' + (games ? '' : ' on'), role: 'tab', 'aria-selected': !games, href: '#/learn', 'data-t': 'learn' }, '📖 Học'),
+    h('a', { class: 'tab' + (games ? ' on' : ''), role: 'tab', 'aria-selected': games, href: '#/learn/games', 'data-t': 'games' }, '🎮 Trò chơi'));
+  if (games) {
+    return mount(app, tabs,
+      h('p', { class: 'muted small' }, `${COURSE.name} · ${COURSE.level}. Trò chơi lấy từ vựng và câu từ các bài đang ôn.`),
+      lessonPickCard(), gameGrid());
+  }
+  mount(app, tabs,
     h('a', { class: 'card list-item', href: '#/kana' }, h('span', { class: 'badge' }, 'あ'), h('div', {}, h('b', {}, 'Bảng chữ cái'), h('div', { class: 'muted small' }, 'Hiragana · Katakana — chạm để nghe'))),
-    h('h3', { class: 'section-title' }, 'Minna no Nihongo I — Bài 1–25'),
+    h('h3', { class: 'section-title' }, `${COURSE.name} — ${COURSE.range}`),
     LESSONS.map(l => {
       const st = lessonStatus(l.no);
       return h('a', { class: 'card list-item' + (st.complete ? ' complete' : ''), href: `#/lesson/${l.no}` },
@@ -569,7 +619,7 @@ function viewStats() {
       stat('✅', totalQ ? Math.round(totalOk / totalQ * 100) + '%' : '–', 'tỉ lệ đúng'),
       stat('🧠', learned, 'từ đã thuộc (hộp 4–5)'),
       stat('⭐', store.xpTotal(), 'XP tổng'),
-      stat('📘', LESSONS.filter(l => lessonStatus(l.no).complete).length + '/25', 'bài hoàn thành')),
+      stat('📘', LESSONS.filter(l => lessonStatus(l.no).complete).length + '/' + LESSONS.length, 'bài hoàn thành')),
     h('section', { class: 'card' },
       h('h3', {}, `Huy hiệu (${BADGES.filter(b => store.badges()[b.id]).length}/${BADGES.length})`),
       h('div', { class: 'badge-grid' }, BADGES.map(b => {
@@ -660,6 +710,40 @@ function speechSetting() {
   return card;
 }
 
+// ---------- Tài khoản & đồng bộ ----------
+function accountCard() {
+  const p = session.profile || {};
+  const st = h('span', { class: 'muted small sync-st' }, '');
+  const TXT = { ok: '☁️ Đã đồng bộ', syncing: '🔄 Đang đồng bộ…', pending: '⏳ Có thay đổi, sẽ tự gửi', offline: '📴 Đang mất mạng — sẽ tự đồng bộ khi có mạng', error: '⚠️ Đồng bộ lỗi, sẽ thử lại', idle: '☁️ Đồng bộ' };
+  const off = onSyncStatus((s, at) => {
+    if (!st.isConnected && st.dataset.init) return off();
+    st.dataset.init = 1;
+    st.textContent = `${TXT[s] || ''}${at ? ' · lần cuối ' + new Date(at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : ''}`;
+  });
+  const pwBox = h('form', { class: 'col', hidden: true, onsubmit: async e => {
+    e.preventDefault();
+    const [a, b] = pwBox.querySelectorAll('input');
+    if (a.value.length < 8) return toast('Mật khẩu cần ít nhất 8 ký tự');
+    if (a.value !== b.value) return toast('Hai lần nhập chưa khớp');
+    try { await changePassword(a.value); toast('Đã đổi mật khẩu'); pwBox.hidden = true; a.value = b.value = ''; } catch (ex) { toast(ex.message, 3000); }
+  } },
+    h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Mật khẩu mới (≥ 8 ký tự)', 'aria-label': 'Mật khẩu mới' }),
+    h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Nhập lại mật khẩu mới', 'aria-label': 'Nhập lại mật khẩu mới' }),
+    h('button', { class: 'btn primary', type: 'submit' }, 'Lưu mật khẩu'));
+  return h('section', { class: 'card setting col account-card' },
+    h('b', {}, '👤 Tài khoản'),
+    h('div', {}, h('b', { class: 'acc-name' }, p.display_name || p.username || ''), h('span', { class: 'muted small' }, ` @${p.username || ''}`)),
+    h('div', { class: 'muted small' }, `Lớp: ${p.class_code || '—'}${p.class_name ? ' · ' + p.class_name : ''}${p.role === 'admin' ? ' · Quản trị viên' : ''}`),
+    st,
+    h('div', { class: 'row' },
+      h('button', { class: 'btn small', type: 'button', onclick: () => syncNow(true) }, '🔄 Đồng bộ ngay'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { pwBox.hidden = !pwBox.hidden; } }, '🔑 Đổi mật khẩu'),
+      isAdmin() ? h('a', { class: 'btn small primary admin-link', href: '#/admin' }, '🏫 Quản trị lớp') : null,
+      h('button', { class: 'btn small ghost logout-btn', type: 'button', onclick: () => { if (confirm('Đăng xuất khỏi máy này?')) logout(); } }, 'Đăng xuất')),
+    pwBox,
+    h('p', { class: 'muted small' }, 'Tiến độ tự đồng bộ khi có mạng. Sinh nhật, cách gọi, giao diện và giọng đọc chỉ lưu trên máy này.'));
+}
+
 function viewSettings() {
   setTitle('Cài đặt', false);
   const s = store.settings();
@@ -674,6 +758,7 @@ function viewSettings() {
     : hasJapaneseVoice() ? 'Đã tìm thấy giọng tiếng Nhật trên máy ✔'
     : 'Chưa thấy giọng tiếng Nhật. Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói → tải gói tiếng Nhật. iPhone: thường có sẵn.';
   mount(app, 
+    accountCard(),
     h('label', { class: 'card setting' }, h('b', {}, 'Tên người học'),
       h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => { const v = e.target.value.trim(); if (v) { store.setSetting('name', v); toast('Đã lưu tên'); } else e.target.value = store.settings().name; } })),
     h('div', { class: 'card setting col' }, h('b', {}, `🐶 ${NAME} gọi bạn là`),
@@ -683,7 +768,7 @@ function viewSettings() {
     toggle('sfx', 'Âm thanh hiệu ứng'),
     toggleOn('mochiGame', `🐶 ${NAME} trong trò chơi`, `${NAME} nhỏ ở góc trên, vui khi bạn đúng, động viên khi sai.`),
     toggleOn('mochiVoice', `🐶 ${NAME} nói tiếng Nhật khi chạm`, 'Dùng giọng đọc của máy để đọc câu ngắn như がんばって！'),
-    toggleOn('mochiEvents', `🎉 ${NAME} theo mùa & dịp lễ`, 'Tết, お正月, hoa anh đào, 七夕, Trung thu, Halloween, Giáng sinh, sinh nhật: Mochi đội mũ, trang trí phòng và bán đồ theo mùa.'),
+    toggleOn('mochiEvents', `🎉 ${NAME} theo mùa & dịp lễ`, 'Tết, お正月, hoa anh đào, 七夕, Trung thu, Halloween, Giáng sinh, sinh nhật: Hana đội mũ, trang trí phòng và bán đồ theo mùa.'),
     birthdaySetting(),
     speechSetting(),
     h('div', { class: 'card setting col' },
@@ -713,7 +798,7 @@ function viewSettings() {
       h('b', {}, 'Xoá toàn bộ tiến độ'),
       h('div', { class: 'muted small' }, 'Không hoàn tác được. Nên xuất file sao lưu ở trang Tiến độ trước.'),
       h('button', { class: 'btn bad', onclick: () => { if (confirm('Xoá toàn bộ lịch sử và tiến độ? Không thể hoàn tác.')) { store.resetAll(); applyTheme(); toast('Đã xoá'); route(); } } }, 'Xoá dữ liệu')),
-    h('p', { class: 'muted small center' }, 'Nội dung bám theo phạm vi Minna no Nihongo I (bài 1–25), trình độ JLPT N5.'),
+    h('p', { class: 'muted small center' }, `Giáo trình đang học: ${COURSE.name} (${COURSE.range}), trình độ JLPT ${COURSE.level}. Nội dung tự biên soạn theo phạm vi bài.`),
   );
 }
 
@@ -817,7 +902,7 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
       }))) : null,
     h('div', { class: 'row center' },
       h('button', { class: 'btn primary', onclick: () => viewGame(g.id, location.hash.split('/')[3]) }, '↻ Chơi lại'),
-      h('a', { class: 'btn', href: '#/home' }, 'Trang chủ'))));
+      h('a', { class: 'btn', href: '#/learn/games' }, '🎮 Trò chơi khác'))));
 }
 
 function birthdaySetting() {
@@ -842,14 +927,15 @@ function route() {
   document.body.classList.remove('no-tabbar');
   showMini(parts[0] === 'game' || parts[0] === 'lesson');
   switch (parts[0]) {
-    case 'learn': return viewLearn();
+    case 'learn': return viewLearn(parts[1]);
     case 'lesson': return viewLesson(app, +parts[1], parts[2], setTitle) === false ? viewLearn() : undefined;
     case 'kana': return viewKana();
     case 'stats': return viewStats();
     case 'settings': return viewSettings();
     case 'credits': return viewCredits();
-    case 'mochi': return parts[1] === 'album' ? viewAlbum() : viewMochi();
+    case 'mochi': case 'hana': return parts[1] === 'album' ? viewAlbum() : viewMochi();
     case 'game': return viewGame(parts[1], parts[2]);
+    case 'admin': return viewAdmin(app, parts, setTitle);
     default: return viewHome();
   }
 }
@@ -857,12 +943,16 @@ function route() {
 backBtn.addEventListener('click', () => {
   if (history.length > 1) history.back(); else location.hash = '#/home';
 });
-window.addEventListener('hashchange', route);
 applyTheme();
+await startCourse();
+window.addEventListener('hashchange', route); // sau khi đã nạp giáo trình
+// Đồng bộ kéo về dữ liệu mới (học ở máy khác) → vẽ lại nếu đang ở trang tổng quan.
+window.addEventListener('hana-sync', async () => {
+  await startCourse(); // máy khác có thể đã đổi giáo trình
+  const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
+  if (['home', 'learn', 'stats', 'hana', 'mochi', 'settings'].includes(p) && !document.querySelector('dialog[open]')) route();
+});
 bookDialogs();
 setupMini();
 route();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}

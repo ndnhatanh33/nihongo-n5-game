@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v20';
+const VERSION = 'n5-v22';
 const ASSETS = [
   "./",
   "index.html",
@@ -26,6 +26,15 @@ const ASSETS = [
   "js/room.js",
   "js/album.js",
   "js/whisper.js",
+  "js/course.js",
+  "js/boot.js",
+  "js/auth.js",
+  "js/sync.js",
+  "js/merge.js",
+  "js/session.js",
+  "js/config.js",
+  "js/admin.js",
+  "vendor/supabase/supabase.js",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -55,31 +64,33 @@ const ASSETS = [
   "js/games/memory.js",
   "js/games/particle.js",
   "js/games/sentence.js",
-  "data/lessons/l01.js",
-  "data/lessons/l02.js",
-  "data/lessons/l03.js",
-  "data/lessons/l04.js",
-  "data/lessons/l05.js",
-  "data/lessons/l06.js",
-  "data/lessons/l07.js",
-  "data/lessons/l08.js",
-  "data/lessons/l09.js",
-  "data/lessons/l10.js",
-  "data/lessons/l11.js",
-  "data/lessons/l12.js",
-  "data/lessons/l13.js",
-  "data/lessons/l14.js",
-  "data/lessons/l15.js",
-  "data/lessons/l16.js",
-  "data/lessons/l17.js",
-  "data/lessons/l18.js",
-  "data/lessons/l19.js",
-  "data/lessons/l20.js",
-  "data/lessons/l21.js",
-  "data/lessons/l22.js",
-  "data/lessons/l23.js",
-  "data/lessons/l24.js",
-  "data/lessons/l25.js"
+  "data/courses.js",
+  "data/courses/n5/index.js",
+  "data/courses/n5/l01.js",
+  "data/courses/n5/l02.js",
+  "data/courses/n5/l03.js",
+  "data/courses/n5/l04.js",
+  "data/courses/n5/l05.js",
+  "data/courses/n5/l06.js",
+  "data/courses/n5/l07.js",
+  "data/courses/n5/l08.js",
+  "data/courses/n5/l09.js",
+  "data/courses/n5/l10.js",
+  "data/courses/n5/l11.js",
+  "data/courses/n5/l12.js",
+  "data/courses/n5/l13.js",
+  "data/courses/n5/l14.js",
+  "data/courses/n5/l15.js",
+  "data/courses/n5/l16.js",
+  "data/courses/n5/l17.js",
+  "data/courses/n5/l18.js",
+  "data/courses/n5/l19.js",
+  "data/courses/n5/l20.js",
+  "data/courses/n5/l21.js",
+  "data/courses/n5/l22.js",
+  "data/courses/n5/l23.js",
+  "data/courses/n5/l24.js",
+  "data/courses/n5/l25.js"
 ];
 
 // Ảnh minh hoạ ít đổi: cache riêng, không xoá khi tăng VERSION. Đổi IMG khi thay bộ ảnh.
@@ -114,9 +125,9 @@ async function precacheImages(client) {
 // Ưu tiên mạng (để nhận bản mới), mất mạng thì dùng cache.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/api/')) return;
   if (url.pathname.includes('/vendor/')) {
-    e.respondWith(caches.open(VENDOR).then(c => c.match(url.pathname).then(hit => hit || fetch(e.request).then(res => { if (res.ok && res.status === 200) c.put(url.pathname, res.clone()); return res; }))));
+    e.respondWith(caches.open(VENDOR).then(c => c.match(url.pathname).then(hit => hit || caches.match(e.request, { ignoreSearch: true })).then(hit => hit || fetch(e.request).then(res => { if (res.ok && res.status === 200) c.put(url.pathname, res.clone()); return res; }))));
     return;
   }
   if (url.pathname.includes('/img/ph/') && !url.pathname.endsWith('.json')) {

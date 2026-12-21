@@ -1,0 +1,10 @@
+# Không đưa lên Vercel: test, tài liệu, ảnh chụp màn hình, dữ liệu riêng
+tests/
+docs/
+shots/
+private/
+supabase/
+/*.png
+backup.json
+hoi-thoai-minna*.json
+README.md
