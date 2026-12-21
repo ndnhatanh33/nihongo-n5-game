@@ -87,6 +87,13 @@ python3 -m http.server 8080   # rồi mở http://localhost:8080
 - Mỗi bài có một **hội thoại luyện tập tự soạn** (trường `dialog` trong `data/lessons/lNN.js`), cùng tình huống với 会話 của bài nhưng câu chữ viết riêng. Xem trong tab **会話** của trang bài hoặc trong game 🗣️.
 - **Chấm chính xác hơn:** trước khi so, câu máy nghe được được đổi về kana: số kèm đơn vị (4時 → よじ, 8,000円 → はっせんえん, 3階 → さんがい…), chữ Hán theo chính câu mẫu và từ vựng của app (`js/reading.js`). Sau khi chấm, câu mẫu được tô màu: chữ đỏ là chỗ chưa nghe khớp. Độ chính xác của việc nhận giọng phụ thuộc trình duyệt/hệ điều hành, app không cải thiện được phần đó; nói rõ, vừa đủ nhanh, ở nơi yên tĩnh sẽ tốt hơn.
 - **Chấm phần nói:** nếu trình duyệt có Web Speech API nhận giọng nói (chắc chắn có trên Chrome Android; iPhone không ổn định, nhất là khi mở từ màn hình chính) thì app so câu máy nghe được với câu mẫu (cả dạng kana lẫn chữ Hán): ≥80% "Tốt lắm", ≥50% "Gần đúng" (tính là đạt). Điểm chỉ tương đối. Nhận dạng cần mạng: trình duyệt gửi giọng nói lên máy chủ của hãng (vd. Google) để xử lý. Không có nhận giọng thì app **ghi âm** (MediaRecorder) để bạn nghe lại và tự chấm; có thể chọn cách này trong game.
+- **Nhận giọng trong máy (Whisper):** một số máy Android (Chrome) không cho vừa ghi âm vừa nhận giọng cùng lúc, và vài trình duyệt không có nhận giọng nói. Làm theo cách của app tfl-basic:
+  - Nếu trình duyệt cho nhận giọng và ghi âm dùng chung micro (`SpeechRecognition.start(track)`), app làm cả hai cùng lúc.
+  - Nếu không, công tắc **Cài đặt → 🎙️ Ghi âm để nghe lại giọng mình** mặc định **tắt** trên Android, và app dùng nhận giọng của trình duyệt như cũ.
+  - Khi **bật** công tắc này (hoặc trình duyệt không có nhận giọng), app ghi âm, tự dừng khi bạn ngừng nói, rồi nhận giọng **ngay trong máy** bằng Whisper (transformers.js + onnxruntime-web). Kết quả: nghe lại được, chạy offline, nhưng mỗi lần chấm mất vài giây.
+  - Có 2 mô hình để chọn trong Cài đặt: **tiny** (khoảng 68 MB, nhanh) và **base** (khoảng 102 MB, chính xác hơn). Có nút tải trước. Mô hình được lưu trong Cache Storage (`n5-vendor-v1`); nếu chưa tải trước thì app tự tải ở lần chấm giọng đầu tiên.
+  - Dùng cho cả Luyện hội thoại và nút 🎤 ra lệnh cho Mochi.
+  - File nằm trong `vendor/` (onnx-community/whisper-tiny, whisper-base bản lượng tử hoá q8). Whisper của OpenAI theo giấy phép MIT; transformers.js theo Apache-2.0 (`vendor/transformers/LICENSE`).
 - **Hội thoại sách (tuỳ chọn):** vào **Cài đặt → Hội thoại sách → Nhập file** để nạp một file JSON hội thoại riêng. Nội dung chỉ lưu trong trình duyệt của máy đó (`localStorage`, khoá `n5game.bookDialogs`), hiện thành **mục riêng** bên cạnh hội thoại luyện tập (không thay thế), và **không** nằm trong file sao lưu tiến độ. Repo không chứa file nội dung sách.
 - Định dạng file: xem `docs/dialog-template.json` (`"format": "n5game-dialogs"`; mỗi hội thoại có `lesson`, `title`, `titleVi`, `roles` {mã vai: tên hiện}, `lines` [{`role`, `text` chữ Hán, `kana` cách đọc có dấu cách, `vi` nghĩa, `break` chuyển cảnh}]).
 
@@ -100,6 +107,8 @@ js/data.js         # đọc dữ liệu bài học, sinh bảng kana
 js/romaji.js       # kana → romaji (Hepburn)
 js/conjugate.js    # luật chia động từ nhóm I/II/III
 js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu mẫu
+js/whisper.js      # nhận giọng trong máy (Whisper): tải/lưu mô hình, chuyển âm thanh → chữ
+vendor/            # transformers.js, onnxruntime-web (wasm), mô hình Whisper tiny/base
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
@@ -117,7 +126,7 @@ js/events.js       # dịp lễ theo ngày (gồm Tết, Trung thu theo bảng �
 js/room.js         # phòng của Mochi: nền và đồ trang trí SVG
 js/album.js        # mốc album của Mochi
 data/lessons/lNN.js# dữ liệu từng bài
-tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-audit.cjs (dò lỗi toàn app)
+tests/             # kiểm thử dữ liệu (node) và E2E (Playwright): e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng

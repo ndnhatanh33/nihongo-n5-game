@@ -24,7 +24,9 @@ import { roomEl, roomSVG } from './room.js';
 import { MILESTONES, checkAlbum } from './album.js';
 import { EVENT_BY_ID } from './events.js';
 import { COMMANDS, matchCommand } from './commands.js';
-import { startRecognition, recognitionSupported, micHelp } from './speech.js';
+import { startRecognition, recognitionSupported, recorderSupported, startRecording, watchSilence, micHelp, isAndroid, srTrackSupported, recWithSRDefault } from './speech.js';
+import { whisperSupported, whisperReady, transcribe, whisperMB, MODELS, currentModel, dl as wspDl, onDownload, downloadWhisper, whisperDownloaded } from './whisper.js';
+import { whisperCase, useWhisper } from './games/roleplay.js';
 import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday,
   quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP, learnCommand, commandCount, birthdayGift } from './pet.js';
 import { photo } from './photo.js';
@@ -405,7 +407,8 @@ function viewMochi() {
 // ---------- Dạy Mochi nghe lệnh tiếng Nhật ----------
 function commandSection(el, bub, onChange) {
   const sec = h('section', { class: 'card cmd-card' });
-  const canMic = recognitionSupported();
+  const wsp = !recognitionSupported() && useWhisper(); // trình duyệt không nhận giọng: dùng Whisper trong máy (nếu đã bật)
+  const canMic = recognitionSupported() || wsp;
   let rec = null;
   const say = (...kids) => { bub.replaceChildren(...kids); el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); };
   const perform = (cmd, byVoice, heard) => {
@@ -417,28 +420,60 @@ function commandSection(el, bub, onChange) {
       r.fresh ? `🎉 ${NAME} học được lệnh mới rồi, ${chu()} khen ${NAME} đi!` : `ワン！ ${NAME} ngoan chưa ạ?`);
     render();
   };
+  const done = btn => { rec = null; btn.classList.remove('listening'); btn.textContent = '🎤 Nói lệnh'; };
+  const heardThen = heard => {
+    const m = matchCommand(heard);
+    if (m.cmd) perform(m.cmd, true, m.heard);
+    else { confused(el); sfx.bad(); say(`Ẳng? ${NAME} chưa hiểu「${heard[0] || '…'}」… ${Chu()} chạm thẻ lệnh nghe mẫu rồi nói lại cho ${NAME} nha!`); }
+  };
+  // Whisper: ghi âm đến khi im lặng → nhận dạng trong máy.
+  const listenWsp = async btn => {
+    if (rec) { rec.stop(); return; }
+    let r;
+    try { r = await startRecording(); } catch { confused(el); say(`Chưa có quyền micro. ${micHelp()}`); return; }
+    let finished = false, unwatch = () => {};
+    const finish = async () => {
+      if (finished) return; finished = true; unwatch();
+      btn.textContent = '⏳ Đang nghe lại…';
+      await r.stop();
+      if (!el.isConnected) return;
+      say(whisperReady() ? `${NAME} đang nghĩ… 🤔` : `${NAME} đang tải bộ nhận giọng (~${whisperMB()} MB, chỉ lần đầu)…`);
+      try {
+        const text = await transcribe(r.blob, pct => { if (pct < 100) say(`${NAME} đang tải bộ nhận giọng… ${pct}%`); });
+        if (!el.isConnected) return;
+        if (text) heardThen([text]); else { confused(el); say(`${NAME} chưa nghe thấy gì hết… ${Chu()} bấm 🎤 rồi nói to, rõ lệnh nha.`); }
+      } catch (e) { confused(el); say(`Bộ nhận giọng trong máy lỗi (${e?.message || e}). ${Chu()} chạm thẻ lệnh nha.`); }
+      finally { done(btn); }
+    };
+    rec = { stop: finish };
+    unwatch = watchSilence(r.stream, () => finish(), { quiet: 900, idle: 6000 });
+    setTimeout(() => finish(), 7000);
+    btn.classList.add('listening'); btn.textContent = '⏹ Đang nghe… nói lệnh đi';
+    say(`${NAME} vểnh tai nghe ${chu()} nè… 👂`);
+  };
   const listen = btn => {
+    if (wsp) return listenWsp(btn);
     if (rec) { rec.stop(); return; }
     btn.classList.add('listening'); btn.textContent = '⏹ Đang nghe… nói lệnh đi';
     say(`${NAME} vểnh tai nghe ${chu()} nè… 👂`);
     rec = startRecognition({ timeout: 6000 });
-    rec.result.then(heard => {
-      const m = matchCommand(heard);
-      if (m.cmd) perform(m.cmd, true, m.heard);
-      else { confused(el); sfx.bad(); say(`Ẳng? ${NAME} chưa hiểu「${heard[0]}」… ${Chu()} chạm thẻ lệnh nghe mẫu rồi nói lại cho ${NAME} nha!`); }
-    }, e => {
+    rec.result.then(heardThen, e => {
       confused(el);
       say(e.code === 'not-allowed' || e.code === 'service-not-allowed' ? `Chưa có quyền micro. ${micHelp()}`
         : e.code === 'network' ? 'Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi thử lại nhé.'
           : `${NAME} chưa nghe thấy gì hết… ${Chu()} bấm 🎤 rồi nói to, rõ lệnh nha.`);
-    }).finally(() => { rec = null; btn.classList.remove('listening'); btn.textContent = '🎤 Nói lệnh'; });
+    }).finally(() => done(btn));
   };
   function render() {
     const learned = store.pet().cmds || {};
     mount(sec,
       h('div', { class: 'qc-head' }, h('b', {}, `🗣️ Dạy ${NAME} nghe lệnh`), h('span', { class: 'muted small' }, `${commandCount(store.pet())}/${COMMANDS.length} lệnh`)),
-      h('p', { class: 'muted small' }, canMic
+      h('p', { class: 'muted small' }, wsp
+        ? `Bấm 🎤 rồi nói một lệnh tiếng Nhật, ${NAME} sẽ làm theo. Máy này dùng bộ nhận giọng trong máy (Whisper): lần đầu tải ~${whisperMB()} MB, mỗi lần nghe mất vài giây.`
+        : canMic
         ? `Bấm 🎤 rồi nói một lệnh tiếng Nhật, ${NAME} sẽ làm theo. Chạm vào thẻ để nghe mẫu và xem ${NAME} làm. Nhận giọng nói cần có mạng.`
+        : whisperCase()
+        ? `Trình duyệt này không có nhận giọng nói. Bật "Nhận giọng trong máy (Whisper)" ở Cài đặt để nói lệnh; giờ thì chạm vào thẻ để ${NAME} làm theo.`
         : `Máy này chưa nhận được giọng nói, nên chạm vào thẻ để ${NAME} làm theo. Nhớ đọc to lệnh theo mẫu nhé!`),
       canMic ? h('button', { class: 'btn primary mic-btn', type: 'button', onclick: e => listen(e.currentTarget) }, '🎤 Nói lệnh') : null,
       h('div', { class: 'cmd-grid' }, COMMANDS.map(c => h('button', { class: 'cmd' + (learned[c.id] ? ' learned' : ''), type: 'button', 'data-cmd': c.id,
@@ -578,6 +613,53 @@ function exportData() {
 }
 
 // ---------- Cài đặt ----------
+// Cài đặt nhận giọng nói: ghi âm để nghe lại + bộ nhận giọng trong máy (Whisper), theo cách của app tfl-basic.
+function speechSetting() {
+  if (!recorderSupported()) return null;
+  const s = store.settings(), wc = whisperCase();
+  const card = h('div', { class: 'card setting col speech-setting' });
+  const paintAll = () => {
+    const on = s.recWithSR ?? recWithSRDefault();
+    const items = [
+      h('label', { class: 'row', style: 'justify-content:space-between;gap:8px' },
+        h('div', {}, h('b', {}, '🎙️ Ghi âm để nghe lại giọng mình'), h('div', { class: 'muted small' },
+          srTrackSupported() ? 'Trình duyệt này cho nhận giọng và ghi âm dùng chung micro.'
+            : wc ? `Trình duyệt này ${recognitionSupported() ? 'không cho vừa ghi âm vừa nhận giọng' : 'không có nhận giọng nói'}, nên khi BẬT app sẽ ghi âm rồi nhận giọng ngay trong máy (Whisper): nghe lại được, chạy cả khi không có mạng, nhưng mỗi lần chấm mất vài giây và lần đầu phải tải bộ nhận giọng.${recognitionSupported() ? ' TẮT: dùng nhận giọng của Google (nhanh hơn, không nghe lại được).' : ''}`
+            : 'Ghi âm giọng bạn trong lúc máy nhận giọng để nghe lại.')),
+        h('input', { type: 'checkbox', class: 'switch rec-with', checked: on, onchange: e => { store.setSetting('recWithSR', e.target.checked); s.recWithSR = e.target.checked; paintAll(); } })),
+    ];
+    if (wc && on) {
+      const m = currentModel();
+      const seg = h('div', { class: 'seg wsp-model' }, Object.entries(MODELS).map(([k, v]) =>
+        h('button', { type: 'button', class: 'seg-btn' + (k === m ? ' on' : ''), 'data-m': k, onclick: () => { store.setSetting('whisperModel', k); s.whisperModel = k; paintAll(); } }, `${v.name} ~${whisperMB(k)} MB`)));
+      const st = h('span', { class: 'muted small wsp-st' }, '');
+      const bar = h('progress', { class: 'wsp-bar', max: 100, value: 0, hidden: true });
+      const b = h('button', { class: 'btn small wsp-dl', type: 'button', onclick: () => downloadWhisper(m).catch(() => {}) }, '');
+      const paint = d => {
+        const mine = d.model === m;
+        const status = mine ? d.status : 'idle';
+        bar.hidden = status !== 'loading'; bar.value = mine ? d.pct : 0;
+        b.hidden = status === 'done'; b.disabled = d.status === 'loading';
+        b.textContent = status === 'error' ? '↻ Tải tiếp' : `⬇ Tải trước bộ nhận giọng (~${whisperMB(m)} MB)`;
+        st.textContent = status === 'loading' ? `Đang tải ${d.pct}% · ${(d.done / 1048576).toFixed(0)}/${(d.total / 1048576).toFixed(0)} MB — có thể chuyển sang mục khác, app vẫn tải tiếp`
+          : status === 'done' ? '✔ Đã tải về máy — dùng được cả khi không có mạng'
+          : status === 'error' ? `Tải lỗi: ${d.error}. Bấm để tải tiếp phần còn thiếu.`
+          : d.status === 'loading' ? `Đang tải bộ ${MODELS[d.model]?.name}…` : 'Chưa tải. Nếu không tải trước, app sẽ tự tải ở lần chấm giọng đầu tiên.';
+      };
+      paint(wspDl);
+      whisperDownloaded(m).then(() => paint(wspDl));
+      const off = onDownload(d => { if (!b.isConnected) return off(); paint(d); });
+      items.push(h('div', { class: 'col wsp-box' },
+        h('div', { class: 'muted small' }, 'Bộ nhận giọng trong máy (Whisper):'), seg,
+        h('div', { class: 'muted small' }, MODELS[m].note),
+        h('div', { class: 'row wrap' }, b, st), bar));
+    }
+    mount(card, ...items);
+  };
+  paintAll();
+  return card;
+}
+
 function viewSettings() {
   setTitle('Cài đặt', false);
   const s = store.settings();
@@ -603,6 +685,7 @@ function viewSettings() {
     toggleOn('mochiVoice', `🐶 ${NAME} nói tiếng Nhật khi chạm`, 'Dùng giọng đọc của máy để đọc câu ngắn như がんばって！'),
     toggleOn('mochiEvents', `🎉 ${NAME} theo mùa & dịp lễ`, 'Tết, お正月, hoa anh đào, 七夕, Trung thu, Halloween, Giáng sinh, sinh nhật: Mochi đội mũ, trang trí phòng và bán đồ theo mùa.'),
     birthdaySetting(),
+    speechSetting(),
     h('div', { class: 'card setting col' },
       h('b', {}, 'Tốc độ phát âm'),
       h('div', { class: 'row' },

@@ -74,6 +74,25 @@ export const gradeOf = s => s >= GOOD ? 'good' : s >= NEAR ? 'near' : 'retry';
 const getSR = () => typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 export const recognitionSupported = () => !!getSR();
 
+export const isIOS = () => typeof navigator !== 'undefined' && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+export const isAndroid = () => typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+
+// Chrome mới cho máy nhận giọng nghe từ một MediaStreamTrack (start(track)): mở micro MỘT lần, vừa ghi âm
+// vừa nhận giọng trên cùng luồng → hết tranh micro trên Android. Dò bằng cách gọi start('x'):
+// trình duyệt có hỗ trợ sẽ báo TypeError (sai kiểu tham số) mà không bật micro. (Theo app tfl-basic.)
+let trackOK = null;
+export function srTrackSupported() {
+  if (trackOK !== null) return trackOK;
+  const SR = getSR();
+  if (!SR) return (trackOK = false);
+  const r = new SR();
+  try { r.start('x'); trackOK = false; try { r.abort(); } catch { /* */ } } // không báo lỗi → bản cũ, đã bật micro: tắt ngay
+  catch (e) { trackOK = e instanceof TypeError || e?.name === 'TypeError'; }
+  return trackOK;
+}
+// Mặc định có ghi âm để nghe lại không: Android chỉ bật khi dùng chung được micro.
+export const recWithSRDefault = () => !isAndroid() || srTrackSupported();
+
 const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 
 // Trả về { result: Promise<string[]>, stop() }. Lỗi có .code: no-speech, not-allowed, network, ...
@@ -86,7 +105,7 @@ const err = (code, msg) => Object.assign(new Error(msg || code), { code });
 //   giữ khoảng nghỉ tối thiểu giữa hai lượt, và nếu lượt nghe tắt ngay không nhận được âm thanh
 //   thì tự bật lại một lần.
 let lastEndAt = 0;
-export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0, minGap = 700, retries = 1 } = {}) {
+export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0, minGap = 700, retries = 1, track = null } = {}) {
   let rec = null, timer, grace, startTimer, done = false, userStopped = false, active = false;
   let finish, softStop;
   const stage = { audio: false, sound: false };
@@ -150,7 +169,7 @@ export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0, m
           }
           finish(finals.length || interim.length ? null : lastErr && lastErr.code !== 'no-speech' ? lastErr : null);
         };
-        rec.start();
+        if (track && track.readyState === 'live') rec.start(track); else rec.start();
         active = true;
         clearTimeout(timer); timer = setTimeout(() => { userStopped = true; softStop(); }, timeout); // tính từ lúc thật sự bật micro
       } catch (e) {
@@ -170,7 +189,8 @@ export function startRecognition({ lang = 'ja-JP', timeout = 12000, delay = 0, m
 export const recorderSupported = () =>
   typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined';
 
-// Trả về { stop(): Promise<url>, cancel() }. Ném lỗi NotAllowedError nếu không được dùng micro.
+// Trả về { blob, stream, track, stop(): Promise<url>, cancel() }; blob có sau khi stop().
+// Ném lỗi NotAllowedError nếu không được dùng micro.
 export async function startRecording() {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const mime = ['audio/webm', 'audio/mp4', 'audio/ogg'].find(t => window.MediaRecorder.isTypeSupported?.(t));
@@ -178,14 +198,39 @@ export async function startRecording() {
   const chunks = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   const release = () => stream.getTracks().forEach(t => t.stop());
+  const out = { blob: null };
   const done = new Promise(resolve => {
-    rec.onstop = () => { release(); resolve(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' }))); };
+    rec.onstop = () => { release(); out.blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' }); resolve(URL.createObjectURL(out.blob)); };
   });
   rec.start();
-  return {
+  return Object.assign(out, {
+    stream,
+    track: stream.getAudioTracks()[0],
     stop: () => { if (rec.state !== 'inactive') rec.stop(); return done; },
     cancel: () => { try { if (rec.state !== 'inactive') rec.stop(); } catch { /* */ } release(); },
-  };
+  });
+}
+
+// Tự dừng khi người nói im lặng: gọi onSilence() sau `quiet` ms yên lặng tiếp sau lúc đã có tiếng nói,
+// hoặc sau `idle` ms nếu chưa nói gì. Trả về hàm huỷ.
+export function watchSilence(stream, onSilence, { quiet = 1300, idle = 7000, level = 0.02 } = {}) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return () => {};
+  const ac = new AC();
+  const an = ac.createAnalyser(); an.fftSize = 1024;
+  ac.createMediaStreamSource(stream).connect(an);
+  const data = new Float32Array(an.fftSize);
+  let spoke = false, lastLoud = performance.now(); const t0 = lastLoud;
+  const iv = setInterval(() => {
+    an.getFloatTimeDomainData(data);
+    let sum = 0; for (const v of data) sum += v * v;
+    const rms = Math.sqrt(sum / data.length), now = performance.now();
+    if (rms > level) { spoke = true; lastLoud = now; }
+    if ((spoke && now - lastLoud > quiet) || (!spoke && now - t0 > idle)) { stop(); onSilence(spoke); }
+  }, 100);
+  let closed = false;
+  const stop = () => { clearInterval(iv); if (!closed) { closed = true; ac.close?.().catch?.(() => {}); } };
+  return stop;
 }
 
 export function micHelp() {

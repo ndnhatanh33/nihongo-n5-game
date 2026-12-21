@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v19';
+const VERSION = 'n5-v20';
 const ASSETS = [
   "./",
   "index.html",
@@ -25,6 +25,7 @@ const ASSETS = [
   "js/events.js",
   "js/room.js",
   "js/album.js",
+  "js/whisper.js",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -83,11 +84,13 @@ const ASSETS = [
 
 // Ảnh minh hoạ ít đổi: cache riêng, không xoá khi tăng VERSION. Đổi IMG khi thay bộ ảnh.
 const IMG = 'n5-photo-v2';
+// Thư viện + mô hình nhận giọng Whisper (lớn, ít đổi): cache riêng, khoá theo pathname, không xoá khi tăng VERSION.
+const VENDOR = 'n5-vendor-v1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG && k !== VENDOR).map(k => caches.delete(k)))).then(() => self.clients.claim()));
   
 });
 // Gọi từ trang (Cài đặt → Tải ảnh để học offline): postMessage('precache-photos').
@@ -112,6 +115,10 @@ async function precacheImages(client) {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/vendor/')) {
+    e.respondWith(caches.open(VENDOR).then(c => c.match(url.pathname).then(hit => hit || fetch(e.request).then(res => { if (res.ok && res.status === 200) c.put(url.pathname, res.clone()); return res; }))));
+    return;
+  }
   if (url.pathname.includes('/img/ph/') && !url.pathname.endsWith('.json')) {
     e.respondWith(caches.open(IMG).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
     return;

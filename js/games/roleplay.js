@@ -7,7 +7,9 @@ import { dialogsFor, dialogById, bookInfo } from '../dialogs.js';
 import {
   recognitionSupported, recorderSupported, startRecognition, startRecording,
   scoreSpeech, bestMatch, diffChars, normalizeJa, gradeOf, NEAR, micHelp,
+  isIOS, isAndroid, srTrackSupported, recWithSRDefault, watchSilence,
 } from '../speech.js';
+import { whisperSupported, whisperReady, transcribe, whisperMB } from '../whisper.js';
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -28,8 +30,14 @@ export function bubble(line, d, { jp = true, vi = true, onclick, mine = false } 
 export const sceneBreak = () => h('div', { class: 'scene-break', 'aria-hidden': 'true' }, '・ ・ ・');
 export const dialogLabel = d => `Bài ${d.lesson} · ${d.source === 'book' ? '📖 Sách' : '📝 Luyện tập'} — ${d.title}`;
 
+// Nhận giọng TRONG MÁY (Whisper) khi người dùng bật "ghi âm để nghe lại" mà trình duyệt không cho vừa ghi âm
+// vừa nhận giọng (Chrome Android), hoặc trình duyệt không có nhận giọng nói. (Cách làm của app tfl-basic.)
+export const whisperCase = () => recorderSupported() && whisperSupported() && (!recognitionSupported() || (isAndroid() && !srTrackSupported()));
+export const useWhisper = () => settings().recWithSR === true && whisperCase();
+
 // Cách chấm phần nói trên máy này.
 function engineFor(pref) {
+  if (pref !== 'record' && useWhisper()) return 'wsp';
   if (pref !== 'record' && recognitionSupported()) return 'sr';
   if (recorderSupported()) return 'rec';
   return 'self';
@@ -71,16 +79,18 @@ export default {
         const eng = engineFor(settings().speechMode);
         mount(info,
           h('p', { class: 'muted small' }, d.scene || `${d.lines.length} câu · ${d.roleKeys.length} vai`),
-          mode !== 'listen' ? h('p', { class: 'muted small speech-note' }, eng === 'sr'
+          mode !== 'listen' ? h('p', { class: 'muted small speech-note' }, eng === 'wsp'
+            ? `🎙️ Ghi âm rồi nhận giọng ngay trong máy (Whisper): nghe lại được giọng mình, không cần mạng sau khi tải. Lần đầu tải bộ nhận giọng ~${whisperMB()} MB (tải trước ở Cài đặt); mỗi lần chấm mất vài giây.`
+            : eng === 'sr'
             ? '🎤 Máy này nhận được giọng nói: nói xong app chấm độ giống câu mẫu (chỉ tương đối). Cần có mạng; trình duyệt gửi giọng nói lên máy chủ (vd. Google) để nhận dạng.'
             : eng === 'rec' ? '🎙️ Ghi âm giọng bạn, nghe lại rồi tự chấm.'
             : '🗣️ Máy này không ghi âm được: nói to theo câu mẫu rồi tự chấm.') : null,
           mode !== 'listen' && recognitionSupported() ? h('div', { class: 'field' }, h('div', { class: 'muted small' }, 'Cách chấm'),
             seg([['auto', '🤖 Máy nhận giọng'], ['record', '🎙️ Ghi âm, tự chấm']], settings().speechMode === 'record' ? 'record' : 'auto',
               v => { setSetting('speechMode', v); renderInfo(); })) : null,
-          mode !== 'listen' && recognitionSupported() && recorderSupported() && eng === 'sr' ? h('label', { class: 'check-row small' },
-            h('input', { type: 'checkbox', class: 'rp-recwith', checked: settings().recWithSR !== false, onchange: e => setSetting('recWithSR', e.target.checked) }),
-            ' Ghi âm lại để nghe giọng mình sau khi chấm') : null);
+          mode !== 'listen' && recorderSupported() && settings().speechMode !== 'record' && (eng === 'sr' || eng === 'wsp' || whisperCase()) ? h('label', { class: 'check-row small' },
+            h('input', { type: 'checkbox', class: 'rp-recwith', checked: settings().recWithSR ?? recWithSRDefault(), onchange: e => { setSetting('recWithSR', e.target.checked); renderInfo(); } }),
+            whisperCase() ? ' Ghi âm để nghe lại giọng mình (máy này sẽ nhận giọng bằng Whisper trong máy)' : ' Ghi âm lại để nghe giọng mình sau khi chấm') : null);
       };
       const select = h('select', { class: 'input', 'aria-label': 'Chọn hội thoại', onchange: e => {
         d = list.find(x => x.id === e.target.value) || d;
@@ -165,7 +175,8 @@ export default {
       let engine = engineFor(settings().speechMode);
       let noHear = 0;
       let recConflict = false;
-      const withRec = () => recorderSupported() && settings().recWithSR !== false && !recConflict;
+      const shared = srTrackSupported(); // nhận giọng nghe chung luồng micro với ghi âm (Chrome mới)
+      const withRec = () => recorderSupported() && (settings().recWithSR ?? recWithSRDefault()) && (shared || !isAndroid()) && !recConflict;
       let i = 0, score = 0, done = 0;
       const correct = [], wrong = [];
       const chat = h('div', { class: 'chat' });
@@ -221,7 +232,7 @@ export default {
         const micBtn = h('button', { class: 'btn primary big mic', type: 'button', onclick: () => attempt() });
         const nextBtn = h('button', { class: 'btn primary rp-next', hidden: true, onclick: () => finishLine() }, 'Tiếp ▶');
         const skipBtn = h('button', { class: 'btn ghost small rp-skip', onclick: () => finishLine() }, 'Bỏ qua');
-        const micLabel = () => { micBtn.textContent = engine === 'sr' ? '🎤 Nói' : engine === 'rec' ? '🎙️ Ghi âm' : '🗣️ Đã nói xong'; };
+        const micLabel = () => { micBtn.textContent = engine === 'sr' || engine === 'wsp' ? '🎤 Nói' : engine === 'rec' ? '🎙️ Ghi âm' : '🗣️ Đã nói xong'; };
         micLabel();
         mount(panel,
           h('p', { class: 'center rp-prompt' }, roleMode ? h('span', {}, 'Đến lượt bạn: nói câu ', h('b', {}, `“${line.vi}”`), ' bằng tiếng Nhật') : 'Nghe mẫu rồi nói theo'),
@@ -283,7 +294,8 @@ export default {
             micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang bật micro…';
             if (withRec()) { try { side = await startRecording(); } catch { side = null; } }
             if (!alive()) { side?.cancel(); return; }
-            const r = startRecognition({ delay: isIOS() ? 400 : 0 }); // iPhone: chờ loa nhả audio sau giọng đọc
+            const srTrack = shared && side ? side.track.clone() : null;
+            const r = startRecognition({ delay: isIOS() ? 400 : 0, track: srTrack }); // iPhone: chờ loa nhả audio sau giọng đọc
             stopper = () => { stopper = () => {}; micBtn.textContent = '⏳ Đang chấm…'; r.stop(); };
             micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang nghe… (chạm để dừng)';
             mount(result, h('p', { class: 'muted small' }, 'Nói câu tiếng Nhật ngay bây giờ…'));
@@ -321,9 +333,61 @@ export default {
                   h('p', { class: 'muted small' }, micHelp()));
               }
             } finally {
+              srTrack?.stop();
               stopper = null; micBtn.classList.remove('listening'); micLabel();
               if (side) { const sd = side; side = null; addPlayback(sd); }
             }
+            return;
+          }
+          if (engine === 'wsp') {
+            // Ghi âm → nhận dạng bản ghi trong máy (Whisper), nghe lại được.
+            let rec, unwatch = () => {};
+            try { rec = await startRecording(); } catch (e) {
+              if (!alive()) return;
+              engine = recognitionSupported() ? 'sr' : 'self'; micLabel();
+              mount(result, h('p', { class: 'pill warn' }, e?.name === 'NotAllowedError' ? 'Chưa được phép dùng micro.' : 'Không ghi âm được trên máy này.'), h('p', { class: 'muted small' }, micHelp()));
+              return;
+            }
+            if (!alive()) { rec.cancel(); return; }
+            let finished = false;
+            const finish = async () => {
+              if (finished) return; finished = true;
+              unwatch(); stopper = () => {};
+              micBtn.textContent = '⏳ Đang chấm…';
+              const url = await rec.stop();
+              if (!alive()) return;
+              mount(result, h('p', { class: 'muted small wsp-status' }, whisperReady() ? 'Đang nhận dạng trong máy…' : `Đang tải bộ nhận giọng (~${whisperMB()} MB, chỉ lần đầu)…`));
+              const audio = new Audio(url);
+              const extra = () => h('div', { class: 'row center wrap rp-playback-row' },
+                h('button', { class: 'btn ghost small rp-playback', onclick: () => { stopSpeaking(); audio.currentTime = 0; audio.play().catch(() => toast('Không phát được bản ghi')); } }, '▶ Nghe lại mình nói'),
+                h('button', { class: 'btn ghost small', onclick: () => { audio.pause(); playModel(); } }, '🔊 Nghe mẫu'));
+              try {
+                const text = await transcribe(rec.blob, pct => { const st = result.querySelector('.wsp-status'); if (st) st.textContent = pct < 100 ? `Đang tải bộ nhận giọng… ${pct}% (chỉ lần đầu)` : 'Đang nhận dạng trong máy…'; });
+                if (!alive()) return;
+                if (!normalizeJa(text)) {
+                  noHear++;
+                  mount(result, h('p', { class: 'pill warn' }, 'Máy chưa nghe ra chữ nào. Nghe lại bản ghi xem micro có thu tiếng không, rồi nói to, rõ hơn.'), extra());
+                } else {
+                  const m = bestMatch([text], line);
+                  showScore(m, best); best = Math.max(best, m.score);
+                  result.append(extra());
+                  reveal();
+                  if (best >= NEAR) { nextBtn.hidden = false; skipBtn.hidden = true; }
+                }
+              } catch (e) {
+                if (!alive()) return;
+                console.warn('whisper', e);
+                engine = recognitionSupported() ? 'sr' : 'rec';
+                mount(result, h('p', { class: 'pill warn' }, `Bộ nhận giọng trong máy lỗi (${e?.message || e}). Tạm chuyển sang ${engine === 'sr' ? 'nhận giọng của trình duyệt (không nghe lại được)' : 'ghi âm, tự chấm'}.`), extra());
+              } finally {
+                stopper = null; micBtn.classList.remove('listening'); micLabel();
+              }
+            };
+            stopper = () => finish();
+            unwatch = watchSilence(rec.stream, () => finish(), { idle: 9000 });
+            setTimeout(() => finish(), 12000); // giới hạn thời gian ghi (finish() chỉ chạy một lần)
+            micBtn.classList.add('listening'); micBtn.textContent = '👂 Đang nghe… (chạm khi nói xong)';
+            mount(result, h('p', { class: 'muted small' }, 'Nói câu tiếng Nhật ngay bây giờ… (im lặng một chút là tự dừng)'));
             return;
           }
           if (engine === 'rec') {
@@ -384,9 +448,6 @@ export default {
   },
 };
 
-function isIOS() {
-  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-}
 function iosSrHelp() {
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   return (standalone ? 'Bạn đang mở app từ màn hình chính: nhận giọng nói trên iPhone ở chế độ này hay lỗi, hãy thử mở trang trong Safari. ' : '')
