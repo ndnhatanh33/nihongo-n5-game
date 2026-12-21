@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v22';
+const VERSION = 'n5-v23';
 const ASSETS = [
   "./",
   "index.html",
