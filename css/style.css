@@ -678,3 +678,8 @@ a.adm-class-link.small { color: var(--primary-d); }
   }
 }
 .welcome { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* Nút "Chơi trò chơi Bài N" trên trang bài học */
+.lesson-games { display: block; width: 100%; text-align: center; margin: 4px 0 8px; }
+.lesson-pick .btn.primary { white-space: nowrap; }
+

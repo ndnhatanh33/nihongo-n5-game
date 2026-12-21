@@ -78,6 +78,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
   const l = LESSONS.find(x => x.no === no);
   if (!l) return false;
   setTitle(`Bài ${no}`, true);
+  followLesson(no);
   const step = STEPS.some(s => s.k === stepKey) ? stepKey : firstOpenStep(no);
   const idx = STEPS.findIndex(s => s.k === step);
   const go = k => location.replace(`#/lesson/${no}/${k}`);
@@ -106,9 +107,18 @@ export function viewLesson(app, no, stepKey, setTitle) {
     prev ? h('button', { class: 'btn ghost', onclick: () => go(prev.k) }, `◀ ${prev.label}`) : h('a', { class: 'btn ghost', href: '#/learn' }, '◀ Danh sách bài'),
     next ? h('button', { class: 'btn primary step-next', onclick: () => go(next.k) }, `${next.label} ▶`)
       : no < LESSONS[LESSONS.length - 1].no ? h('a', { class: 'btn primary step-next', href: `#/lesson/${no + 1}` }, `Bài ${no + 1} ▶`) : h('a', { class: 'btn primary', href: '#/learn' }, 'Xong 🎓'));
-  mount(app, head, stepper, body, nav,
+  const playGames = h('a', { class: 'btn lesson-games', href: '#/learn/games', onclick: () => followLesson(no, true) }, `🎮 Chơi trò chơi Bài ${no}`);
+  mount(app, head, stepper, body, nav, playGames,
     h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt, câu ví dụ và hội thoại luyện tập được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
   ({ vocab: stepVocab, grammar: stepGrammar, sent: stepSentences, quiz: stepQuiz, dialog: stepDialog })[step](body, l);
+}
+
+// Trò chơi ôn theo bài đang học: mở Bài N mà N chưa nằm trong "bài đang ôn" thì chuyển trò chơi sang Bài N
+// (đã chọn nhiều bài và có N thì giữ nguyên). only=true: nút "Chơi trò chơi Bài N" → chỉ ôn đúng Bài N.
+export function followLesson(no, only = false) {
+  const cur = store.settings().lessons || [];
+  if (only ? (cur.length === 1 && cur[0] === no) : cur.includes(no)) return;
+  store.setSetting('lessons', [no]);
 }
 
 // ---------- 1. Từ vựng: thẻ lật ----------

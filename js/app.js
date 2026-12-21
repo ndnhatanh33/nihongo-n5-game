@@ -147,7 +147,7 @@ function viewHome() {
       h('div', { class: 'grow' }, h('div', { class: 'muted small' }, ns.done ? 'Học tiếp' : 'Bắt đầu học'), h('b', {}, nextLesson.topic),
         h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
       h('span', { class: 'go' }, '▶')),
-    due ? h('a', { class: 'banner', href: '#/game/flashcard' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
+    due ? h('a', { class: 'banner', href: '#/game/flashcard/due' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
     h('a', { class: 'btn primary big home-games', href: '#/learn/games' }, '🎮 Chơi trò chơi ôn bài'),
   );
   albumCheck();
@@ -510,7 +510,7 @@ function openLessonPicker() {
   });
   const dlg = h('dialog', { class: 'modal' },
     h('h3', {}, 'Chọn bài để ôn'),
-    h('p', { class: 'muted small' }, 'Chạm để chọn nhiều bài. Trò chơi sẽ lấy từ vựng và câu từ các bài đã chọn.'),
+    h('p', { class: 'muted small' }, 'Chạm để chọn một hoặc nhiều bài. Trò chơi sẽ lấy từ vựng và câu từ các bài đã chọn. Mở một bài ở tab Học cũng tự chuyển trò chơi sang bài đó.'),
     h('div', { class: 'chips' }, chips),
     h('div', { class: 'row' },
       h('button', { class: 'btn ghost', onclick: () => { LESSONS.forEach(l => sel.add(l.no)); chips.forEach(c => c.classList.add('on')); } }, 'Chọn hết'),
@@ -528,9 +528,11 @@ function openLessonPicker() {
 // ---------- Học: danh sách bài ----------
 function lessonPickCard() {
   const s = store.settings();
+  const one = s.lessons.length === 1 ? LESSONS.find(l => l.no === s.lessons[0]) : null;
   return h('section', { class: 'card lesson-pick' },
-    h('div', {}, h('div', { class: 'muted small' }, 'Đang ôn'), h('b', {}, lessonLabel(s.lessons))),
-    h('button', { class: 'btn', onclick: openLessonPicker }, 'Đổi bài'));
+    h('div', {}, h('div', { class: 'muted small' }, 'Trò chơi đang ôn'), h('b', {}, lessonLabel(s.lessons)),
+      one ? h('div', { class: 'muted small' }, one.topic) : null),
+    h('button', { class: 'btn primary', onclick: openLessonPicker }, '📚 Đổi bài'));
 }
 function gameGrid() {
   return h('div', { class: 'game-grid' }, GAMES.map(g =>

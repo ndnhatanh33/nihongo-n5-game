@@ -15,8 +15,16 @@ export default {
     const inLessons = VOCAB.filter(v => api.lessons.includes(v.lesson));
     const dueAll = VOCAB.filter(v => store.srsOf(v.id) && store.srsOf(v.id).due <= now).sort((a, b) => store.srsOf(a.id).due - store.srsOf(b.id).due);
     const fresh = shuffle(inLessons.filter(v => !store.srsOf(v.id)));
+    // Ưu tiên bài đang chọn: thẻ đến hạn của bài đó → thẻ mới của bài đó → thẻ đến hạn của bài khác.
+    // Mở từ thông báo "có thẻ đến hạn" (#/game/flashcard/due) thì ôn mọi thẻ đến hạn trước.
+    const allDue = api.param === 'due';
+    const dueMine = dueAll.filter(v => api.lessons.includes(v.lesson));
+    const dueOther = dueAll.filter(v => !api.lessons.includes(v.lesson));
+    const order = allDue ? [...dueAll, ...fresh] : [...dueMine, ...fresh, ...dueOther];
     let front = 'jp';
-    const counts = h('p', {}, `Đến hạn ôn: ${dueAll.length} thẻ · Thẻ mới trong bài đã chọn: ${fresh.length}`);
+    const counts = h('p', {}, allDue
+      ? `Đến hạn ôn: ${dueAll.length} thẻ · Thẻ mới trong bài đã chọn: ${fresh.length}`
+      : `Bài đã chọn: ${dueMine.length} thẻ đến hạn, ${fresh.length} thẻ mới${dueOther.length ? ` · Bài khác: ${dueOther.length} thẻ đến hạn` : ''}`);
     const seg = h('div', { class: 'seg' }, [['jp', 'Mặt trước: tiếng Nhật'], ['vi', 'Mặt trước: tiếng Việt']].map(([v, l]) =>
       h('button', { class: 'seg-btn' + (v === front ? ' on' : ''), onclick: e => { front = v; seg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b === e.currentTarget)); } }, l)));
     mount(root, h('div', { class: 'setup card' },
@@ -25,7 +33,7 @@ export default {
       h('button', { class: 'btn primary big', onclick: play, disabled: !(dueAll.length + fresh.length) }, 'Bắt đầu ▶')));
 
     function play() {
-      let queue = [...dueAll, ...fresh].slice(0, SESSION);
+      let queue = order.slice(0, SESSION);
       const total = queue.length;
       const retried = new Set();
       const correct = [], wrong = [];
