@@ -737,7 +737,7 @@ function accountCard() {
       isAdmin() ? h('a', { class: 'btn small primary admin-link', href: '#/admin' }, '🏫 Quản trị lớp') : null,
       h('button', { class: 'btn small ghost logout-btn', type: 'button', onclick: () => { if (confirm('Đăng xuất khỏi máy này?')) logout(); } }, 'Đăng xuất')),
     pwBox,
-    h('p', { class: 'muted small' }, 'Tiến độ tự đồng bộ khi có mạng. Sinh nhật, cách gọi, giao diện và giọng đọc chỉ lưu trên máy này.'));
+    h('p', { class: 'muted small' }, 'Tiến độ, tên và cách Hana gọi bạn tự đồng bộ khi có mạng. Sinh nhật, giao diện và giọng đọc chỉ lưu trên máy này.'));
 }
 
 function viewSettings() {
@@ -920,7 +920,7 @@ function route() {
   window.speechSynthesis?.cancel();
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   window.scrollTo(0, 0);
-  // Lần đầu vào app trên máy này: hỏi tên + giới tính (cách gọi chỉ lưu trên máy, không gửi lên server).
+  // Tài khoản chưa có tên / giới tính (đồng bộ qua server): hỏi một lần ở màn chào.
   { const st = store.settings(); if (!String(st.name || '').trim() || st.call === undefined) return viewWelcome(); }
   document.body.classList.remove('no-tabbar');
   document.body.dataset.page = parts[0]; // CSS chỉnh bề rộng nội dung trên PC theo trang

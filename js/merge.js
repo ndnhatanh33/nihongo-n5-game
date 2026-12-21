@@ -1,8 +1,9 @@
 // Gộp tiến độ giữa máy này và server (hàm thuần, không đụng DOM/localStorage → test được bằng node).
 // Nguyên tắc: không bao giờ làm mất tiến độ — cộng dồn/lấy max/hợp, chỉ "chọn bản mới hơn" ở chỗ không gộp được.
 
-// Cài đặt được đồng bộ giữa các máy. Còn lại (giao diện, giọng đọc, Whisper, sinh nhật, cách gọi…) chỉ ở máy này.
-export const SYNC_SETTINGS = ['name', 'lessons', 'lessonsBy', 'course', 'dailyGoal', 'romaji'];
+// Cài đặt được đồng bộ giữa các máy (gồm tên và cách Hana gọi — giới tính). Còn lại (giao diện, giọng đọc,
+// Whisper, sinh nhật…) chỉ ở máy này.
+export const SYNC_SETTINGS = ['name', 'call', 'lessons', 'lessonsBy', 'course', 'dailyGoal', 'romaji'];
 export const SESSIONS_MAX = 300;
 
 const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};

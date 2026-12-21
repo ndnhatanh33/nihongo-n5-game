@@ -93,12 +93,19 @@ t('Máy mới (chưa có gì) nhận toàn bộ từ server', () => {
   assert.equal(m.xp.total, 40);
   assert.deepEqual(m.settings.lessons, [3]);
 });
-t('Không gửi lên server: sinh nhật, cách gọi, giao diện, hội thoại sách', () => {
+t('Không gửi lên server: sinh nhật, giao diện, hội thoại sách; CÓ gửi tên + cách gọi', () => {
   const s = toServer(A);
   assert.equal(s.bookDialogs, undefined);
-  for (const k of ['birthday', 'call', 'theme', 'ttsRate']) assert.equal(s.settings[k], undefined, k);
+  for (const k of ['birthday', 'theme', 'ttsRate']) assert.equal(s.settings[k], undefined, k);
+  assert.equal(s.settings.call, 'co');
+  assert.equal(s.settings.name, 'Lan');
   assert.deepEqual(s.settings.lessons, [1, 2]);
   assert.equal(A.settings.birthday, '2000-01-02'); // không sửa bản gốc
+});
+t('Đăng nhập lại / máy mới nhận cách gọi từ server (không hỏi lại giới tính)', () => {
+  const m = merge({ settings: { theme: 'auto' } }, toServer({ ...A, settings: { ...A.settings, call: 'cau' } }));
+  assert.equal(m.settings.call, 'cau');
+  assert.equal(m.settings.name, 'Lan');
 });
 t('Tóm tắt cho trang quản trị', () => {
   const m = merge(A, B);

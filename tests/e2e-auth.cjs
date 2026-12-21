@@ -81,7 +81,8 @@ async function serviceClient() {
     const svc = await serviceClient();
     let row = (await svc.from('progress').select('xp_total, data').eq('user_id', uid).single()).data;
     ok(row?.xp_total >= 30, `Tự đồng bộ lên máy chủ sau khi học (xp_total=${row?.xp_total})`);
-    ok(!row.data.settings.birthday && !('call' in row.data.settings) && !('theme' in row.data.settings), 'Không gửi sinh nhật / cách gọi / giao diện lên máy chủ');
+    ok(!row.data.settings.birthday && !('theme' in row.data.settings), 'Không gửi sinh nhật / giao diện lên máy chủ');
+    ok(row.data.settings.call === 'co' && row.data.settings.name === 'Lan', 'Tên + giới tính được đồng bộ lên máy chủ');
 
     // 3) Máy thứ hai đăng nhập: thấy đúng XP; học ở máy 2 → máy 1 nhận được
     const c2 = await browser.newContext({ ...devices['Pixel 7'] });
@@ -90,7 +91,8 @@ async function serviceClient() {
     await p2.goto(URL); await p2.waitForSelector('.auth-card');
     await p2.fill('input[name=username]', uname.toUpperCase()); await p2.fill('input[name=password]', 'matkhau123');
     await p2.click('.auth-card button[type=submit]');
-    await passWelcome(p2, 'cau');
+    await p2.waitForSelector('.hero h2, .welcome', { timeout: 20000 });
+    ok(await p2.locator('.welcome').count() === 0, 'Máy thứ hai đăng nhập → vào thẳng Trang chủ, không hỏi lại tên / giới tính');
     await p2.evaluate(id => { window.__N5KEY = 'n5game.v1.' + id; }, uid);
     await p2.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY) || '{}').xp?.total >= 30, null, { timeout: 15000 }).catch(() => {});
     ok((await state(p2))?.xp?.total >= 30, 'Máy thứ hai đăng nhập (tên viết hoa vẫn được) → có đúng XP từ máy 1');
@@ -185,6 +187,11 @@ async function serviceClient() {
     ok(!(await p4.evaluate(() => sessionStorage.getItem('sawWelcome'))), 'Đăng xuất không hiện lại màn chào (tên/giới tính)');
     const left = await p4.evaluate(id => ({ data: !!localStorage.getItem('n5game.v1.' + id), auth: !!localStorage.getItem('hana.auth') }), uid);
     ok(!left.data && !left.auth, 'Đăng xuất → quay về màn đăng nhập, xoá tiến độ và phiên trên máy');
+    // Đăng nhập lại cùng máy (mật khẩu vừa đổi): không hỏi lại tên / giới tính
+    await p4.fill('input[name=username]', uname); await p4.fill('input[name=password]', 'matkhaumoi1');
+    await p4.click('.auth-card button[type=submit]');
+    await p4.waitForSelector('.hero h2, .welcome', { timeout: 20000 });
+    ok(await p4.locator('.welcome').count() === 0 && (await p4.textContent('.hero h2')).includes('Lan'), 'Đăng xuất rồi đăng nhập lại → vào thẳng Trang chủ, giữ tên + giới tính');
     await c4.close(); await c3.close(); await c2.close(); await c0.close();
   } catch (e) { fails++; console.error('✗ Lỗi:', e.stack || e.message); for (const c of browser.contexts()) for (const pg of c.pages()) { console.error('  trang:', pg.url(), (await pg.textContent('main').catch(() => '')).slice(0, 200)); await pg.screenshot({ path: `${OUT}/auth-fail-${Math.random().toString(36).slice(2, 6)}.png` }).catch(() => {}); } }
   await browser.close();

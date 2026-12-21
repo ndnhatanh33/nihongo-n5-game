@@ -60,11 +60,11 @@ Chú corgi **Hana** đeo tai nghe đi cùng người học:
 
 ## Tài khoản & đồng bộ
 
-- Lần đầu vào app trên mỗi máy: màn chào hỏi **tên** (điền sẵn tên hiển thị) và **giới tính** (Hana gọi cô chủ / cậu chủ / chủ nhân; chỉ lưu trên máy).
+- Lần đầu dùng tài khoản: màn chào hỏi **tên** (điền sẵn tên hiển thị) và **giới tính** (Hana gọi cô chủ / cậu chủ / chủ nhân). Cả hai được đồng bộ, đăng nhập lại hay sang máy khác không bị hỏi lại; giáo viên (admin) xem được trong dữ liệu tiến độ.
 - Mọi màn hình đều cần đăng nhập. Đăng ký: tên đăng nhập (3–20 ký tự a-z 0-9 _ .), tên hiển thị, mật khẩu (≥ 8 ký tự) nhập 2 lần, **mã lớp** do giáo viên cấp.
 - Tiến độ lưu trên máy (`localStorage`, tách theo tài khoản) và **tự đồng bộ** lên Supabase: khi mở app, khi có mạng lại, khi quay lại app, vài giây sau mỗi thay đổi. Biểu tượng trên thanh tiêu đề: ☁️ đã đồng bộ · ⏳ chờ gửi · 🔄 đang gửi · 📴 mất mạng.
 - Học trên 2 máy không mất tiến độ: hai bản được **gộp** (XP theo ngày lấy max, lịch sử hợp lại, SRS lấy bản mới… — xem `js/merge.js`).
-- **Không gửi lên máy chủ:** sinh nhật, cách Hana gọi bạn, giao diện/giọng đọc/Whisper (riêng từng máy), hội thoại sách nhập từ file.
+- **Không gửi lên máy chủ:** sinh nhật, giao diện/giọng đọc/Whisper (riêng từng máy), hội thoại sách nhập từ file.
 - Quên mật khẩu: giáo viên đặt lại trong **Quản trị lớp** (mật khẩu tạm), học viên tự đổi ở **Cài đặt → Đổi mật khẩu** (phải nhập đúng mật khẩu hiện tại).
 - Vẫn có **Tiến độ → Xuất file / Nhập file** để sao lưu thủ công.
 
