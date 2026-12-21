@@ -9,13 +9,25 @@ export const emailOf = u => `${u}@${CONFIG.USER_DOMAIN}`;
 
 let admin = null;
 export function adminClient() {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Chấp nhận cả URL dán kèm /rest/v1/ hoặc dấu / cuối.
+  const url = String(process.env.SUPABASE_URL || '').trim().replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/+$/, '');
+  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (key.startsWith('sb_publishable_')) throw Object.assign(new Error('SUPABASE_SERVICE_ROLE_KEY trên Vercel đang là publishable key — cần Secret key (sb_secret_…) hoặc service_role.'), { status: 500 });
   if (!url || !key) throw Object.assign(new Error('Máy chủ chưa cấu hình SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY'), { status: 500 });
   if (!admin) admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   return admin;
 }
 
 export const fail = (status, error) => Object.assign(new Error(error), { status });
+// Đọc DB qua service key: lỗi (sai URL/khoá, thiếu quyền) phải báo rõ, không được coi như "không tìm thấy".
+export async function q(query) {
+  const { data, error } = await query;
+  if (error) {
+    console.error('Supabase lỗi:', error);
+    throw fail(500, `Máy chủ không đọc được dữ liệu (${error.code || ''} ${error.message || error}). Kiểm tra SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY trên Vercel rồi Redeploy.`);
+  }
+  return data;
+}
 
 export function handler(fn) {
   return async (req, res) => {
@@ -38,7 +50,7 @@ export async function requireAdmin(req) {
   const sb = adminClient();
   const { data, error } = await sb.auth.getUser(token);
   if (error || !data?.user) throw fail(401, 'Phiên đăng nhập không hợp lệ');
-  const { data: p } = await sb.from('profiles').select('role').eq('id', data.user.id).maybeSingle();
+  const p = await q(sb.from('profiles').select('role').eq('id', data.user.id).maybeSingle());
   if (p?.role !== 'admin') throw fail(403, 'Chỉ quản trị viên được làm việc này');
   return data.user;
 }
