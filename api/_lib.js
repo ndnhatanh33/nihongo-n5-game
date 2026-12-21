@@ -61,3 +61,19 @@ export function tempPassword(n = 10) {
   const buf = new Uint32Array(n); crypto.getRandomValues(buf);
   return Array.from(buf, x => a[x % a.length]).join('');
 }
+
+// Tạo tài khoản (Auth + hồ sơ). Hồ sơ lỗi thì xoá user vừa tạo để không còn tài khoản "mồ côi".
+export async function createAccount(sb, { username, display_name, password, class_code, role = 'student' }) {
+  const taken = await q(sb.from('profiles').select('id').eq('username', username).maybeSingle());
+  if (taken) throw fail(409, 'Tên đăng nhập đã có người dùng, hãy chọn tên khác.');
+  const { data, error } = await sb.auth.admin.createUser({ email: emailOf(username), password, email_confirm: true, user_metadata: { username, display_name } });
+  if (error) {
+    if (/already|registered|exists/i.test(error.message)) throw fail(409, 'Tên đăng nhập đã có người dùng, hãy chọn tên khác.');
+    if (/password/i.test(error.message)) throw fail(400, 'Mật khẩu chưa đạt yêu cầu: ' + error.message);
+    console.error('createUser lỗi:', error);
+    throw fail(500, 'Không tạo được tài khoản: ' + error.message + ' (kiểm tra SUPABASE_SERVICE_ROLE_KEY trên Vercel).');
+  }
+  const { error: pe } = await sb.from('profiles').insert({ id: data.user.id, username, display_name, class_code, role });
+  if (pe) { await sb.auth.admin.deleteUser(data.user.id); throw fail(500, 'Không tạo được hồ sơ: ' + pe.message); }
+  return data.user.id;
+}

@@ -45,7 +45,7 @@ export function cachedProfile(uid) {
 function cacheProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch { /* */ } }
 
 export async function loadProfile(uid) {
-  const { data, error } = await client().from('profiles').select('id, username, display_name, class_code, role, classes(name, course)').eq('id', uid).maybeSingle();
+  const { data, error } = await client().from('profiles').select('*, classes(name, course)').eq('id', uid).maybeSingle();
   if (error) throw error;
   if (!data) return null;
   const p = { ...data, class_name: data.classes?.name || '', class_course: data.classes?.course || '' };
@@ -55,6 +55,10 @@ export async function loadProfile(uid) {
 }
 
 // Khôi phục phiên khi mở app. Trả { user, profile, offline } hoặc null (phải đăng nhập).
+// Tài khoản bị giáo viên khoá (profiles.locked hoặc Supabase Auth đang cấm đăng nhập).
+export const LOCKED_MSG = 'Tài khoản đã bị khoá. Liên hệ giáo viên để mở lại.';
+const isLocked = (user, profile) => !!profile?.locked || (user?.banned_until && new Date(user.banned_until) > new Date());
+
 export async function restore() {
   if (!configured()) return null;
   const local = storedUser();
@@ -66,12 +70,14 @@ export async function restore() {
     if (error || !data?.user) {
       // Lỗi mạng: vẫn cho vào bằng phiên đã lưu. Lỗi xác thực (tài khoản bị xoá/khoá, phiên hết hạn): bắt đăng nhập lại.
       if (error && /fetch|network|Failed/i.test(error.message || '') ) return { user: local, profile: cachedProfile(local.id), offline: true };
+      if (error && (/banned/i.test(error.message || '') || error.code === 'user_banned')) sessionStorage.setItem('hana.notice', LOCKED_MSG);
       await signOutLocal();
       return null;
     }
     let profile = null;
     try { profile = await loadProfile(data.user.id); } catch { profile = cachedProfile(data.user.id); }
     if (!profile) { await signOutLocal(); return null; }
+    if (isLocked(data.user, profile)) { await signOutLocal(); sessionStorage.setItem('hana.notice', LOCKED_MSG); return null; }
     return { user: data.user, profile, offline: false };
   } catch {
     return { user: local, profile: cachedProfile(local.id), offline: true };
@@ -81,9 +87,13 @@ export async function restore() {
 export async function signIn(username, password) {
   await loadLib();
   const { data, error } = await client().auth.signInWithPassword({ email: emailOf(username), password });
-  if (error) throw new Error(/invalid/i.test(error.message) ? 'Sai tên đăng nhập hoặc mật khẩu.' : 'Không đăng nhập được: ' + error.message);
+  if (error) {
+    if (/banned/i.test(error.message) || error.code === 'user_banned') throw new Error(LOCKED_MSG);
+    throw new Error(/invalid/i.test(error.message) ? 'Sai tên đăng nhập hoặc mật khẩu.' : 'Không đăng nhập được: ' + error.message);
+  }
   const profile = await loadProfile(data.user.id);
   if (!profile) { await signOutLocal(); throw new Error('Tài khoản chưa có hồ sơ. Liên hệ giáo viên.'); }
+  if (isLocked(data.user, profile)) { await signOutLocal(); throw new Error(LOCKED_MSG); }
   return { user: data.user, profile };
 }
 
@@ -146,6 +156,7 @@ function el(tag, attrs = {}, ...kids) {
 const field = (label, input, hint) => el('label', { class: 'auth-field' }, el('span', {}, label), input, hint ? el('small', { class: 'muted' }, hint) : null);
 
 export function renderAuth(root, onDone, { mode = 'login', notice = '' } = {}) {
+  if (!notice) { notice = sessionStorage.getItem('hana.notice') || ''; sessionStorage.removeItem('hana.notice'); }
   document.body.classList.add('no-tabbar');
   const title = document.getElementById('page-title');
   if (title) title.textContent = 'Học JLPT cùng Hana';
@@ -200,6 +211,6 @@ export function renderAuth(root, onDone, { mode = 'login', notice = '' } = {}) {
     el('p', { class: 'muted' }, mode === 'login' ? 'Đăng nhập để học tiếp cùng Hana. Tiến độ tự đồng bộ giữa các máy.' : 'Cần mã lớp do giáo viên cung cấp.'),
     notice ? el('p', { class: 'pill' }, notice) : null,
     ...fields, err, btn, swap,
-    mode === 'login' ? el('p', { class: 'muted small' }, 'Quên mật khẩu? Nhờ giáo viên đặt lại giúp bạn.') : el('p', { class: 'muted small' }, 'App lưu tên đăng nhập, tên hiển thị, lớp và tiến độ học trên máy chủ Supabase để đồng bộ. Sinh nhật và cách Hana gọi bạn chỉ lưu trên máy này.')));
+    mode === 'login' ? el('p', { class: 'muted small' }, 'Quên mật khẩu? Nhờ giáo viên đặt lại giúp bạn.') : el('p', { class: 'muted small' }, 'App lưu tên đăng nhập, tên hiển thị, lớp và tiến độ học trên máy chủ Supabase để đồng bộ. Tên và cách Hana gọi bạn được đồng bộ; sinh nhật chỉ lưu trên máy này.')));
   setTimeout(() => user.focus(), 50);
 }

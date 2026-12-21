@@ -683,3 +683,15 @@ a.adm-class-link.small { color: var(--primary-d); }
 .lesson-games { display: block; width: 100%; text-align: center; margin: 4px 0 8px; }
 .lesson-pick .btn.primary { white-space: nowrap; }
 
+/* Quản trị: thêm / sửa / khoá / xoá học viên */
+.adm-add-row { display: grid; gap: 8px; }
+.adm-add-row .input { max-width: none; width: 100%; min-width: 0; box-sizing: border-box; }
+@media (min-width: 700px) { .adm-add-row { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; } }
+.adm-locked { margin-left: 6px; vertical-align: middle; }
+.adm-danger { border: 1.5px solid color-mix(in srgb, var(--bad, #e63946) 45%, transparent); border-radius: 12px; padding: 12px; }
+.btn.danger { background: var(--bad, #e63946); color: #fff; border-color: transparent; }
+.adm-info { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.adm-info dt { color: var(--muted, #777); }
+.adm-info dd { margin: 0; font-weight: 600; }
+.adm-edit .input { max-width: none; }
+.adm-admins li { padding: 4px 0; }

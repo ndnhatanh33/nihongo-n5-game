@@ -72,7 +72,9 @@ Chú corgi **Hana** đeo tai nghe đi cùng người học:
 
 - Danh sách lớp (mã, tên, giáo trình, số học viên), tạo lớp, đổi tên, đóng/mở đăng ký.
 - Bảng học viên theo lớp: XP, XP 7 ngày, số bài xong, chuỗi ngày, lần học cuối, cảnh báo ⚠ 7 ngày chưa học; sắp xếp, tìm kiếm; xuất JSON.
-- Chi tiết học viên: biểu đồ XP 30 ngày, 5 bước từng bài, lịch sử chơi, mục hay sai, thẻ SRS, Hana; đặt lại mật khẩu, chuyển lớp.
+- Thêm học viên ngay trong lớp (app sinh mật khẩu tạm). Tài khoản quản trị hiện ở thẻ riêng "Quản trị viên", không tính vào số liệu lớp.
+- Chi tiết học viên: thông tin (vai trò, giới tính, giáo trình, bài đang ôn, huy hiệu…), biểu đồ XP 30 ngày, 5 bước từng bài, lịch sử chơi, mục hay sai, thẻ SRS, Hana; đặt lại mật khẩu, chuyển lớp; sửa tên hiển thị / tên đăng nhập / vai trò; khoá – mở khoá; xoá hẳn (tải file sao lưu + gõ lại tên để xác nhận).
+- API: `api/signup.js`, `api/admin/reset-password.js`, `api/admin/move-student.js`, `api/admin/student.js` (create / update / lock / unlock / delete). Khoá cần cột `profiles.locked`: chạy lại `supabase/schema.sql`.
 
 ## Phát âm
 
@@ -154,7 +156,7 @@ js/room.js         # phòng của Hana: nền và đồ trang trí SVG
 js/album.js        # mốc album của Hana
 data/courses.js    # danh mục giáo trình (N5 sẵn sàng; N4, N3 sắp có)
 data/courses/n5/   # dữ liệu từng bài lNN.js + index.js
-tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-auth.cjs (đăng nhập, đồng bộ, quản trị), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
+tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-auth.cjs (đăng nhập, đồng bộ, quản trị, thêm/sửa/khoá/xoá học viên), e2e-games-lessons.cjs (trò chơi theo bài đang ôn), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng

@@ -1,7 +1,7 @@
 // Trang quản trị theo mã lớp (#/admin). Chỉ role admin; dữ liệu đọc qua RLS (is_admin), thao tác đặc quyền qua /api.
 import { h, mount, toast, itemLabel } from './ui.js';
 import { client, api } from './auth.js';
-import { isAdmin } from './session.js';
+import { isAdmin, session } from './session.js';
 import { LESSONS, COURSES } from './data.js';
 import { dayKey } from './storage.js';
 
@@ -16,6 +16,16 @@ const ago = t => {
 const lastDays = n => Array.from({ length: n }, (_, i) => dayKey(new Date(Date.now() - (n - 1 - i) * DAY)));
 const sumDays = (days, n) => lastDays(n).reduce((a, k) => a + (days?.[k] || 0), 0);
 const courseName = id => COURSES.find(c => c.id === id)?.level || id;
+
+const CALL_LABEL = { co: '👩 Nữ (Hana gọi "cô")', cau: '👨 Nam (Hana gọi "chú")', '': '🙂 Không muốn nói' };
+const USER_RE = /^[a-z0-9_.]{3,20}$/;
+const isMe = id => session.user?.id === id;
+
+// Khối hiện mật khẩu tạm + nút chép (dùng cho Thêm học viên và Đặt lại mật khẩu).
+function tempPwBox(text, password) {
+  return [h('p', {}, text),
+    h('div', { class: 'row' }, h('code', { class: 'temp-pw' }, password), h('button', { class: 'btn small', type: 'button', onclick: () => navigator.clipboard?.writeText(password).then(() => toast('Đã chép')) }, '📋 Chép'))];
+}
 
 async function q(p) { const { data, error } = await p; if (error) throw new Error(error.message); return data; }
 
@@ -39,11 +49,13 @@ export async function viewAdmin(app, parts, setTitle) {
 async function viewClasses(app, code, setTitle) {
   const [classes, profiles, prog] = await Promise.all([
     q(client().from('classes').select('*').order('created_at')),
-    q(client().from('profiles').select('id, username, display_name, class_code, role, created_at')),
+    q(client().from('profiles').select('*')),
     q(client().from('progress').select('user_id, xp_total, lessons_done, streak, last_active, updated_at, xp_days:data->xp->days')),
   ]);
   const P = Object.fromEntries(prog.map(p => [p.user_id, p]));
+  // Số liệu lớp chỉ tính học viên; tài khoản quản trị hiện riêng ở thẻ "Quản trị viên".
   const students = profiles.filter(p => p.role !== 'admin');
+  const admins = profiles.filter(p => p.role === 'admin');
   const count = c => students.filter(s => s.class_code === c).length;
   const cur = code === 'ALL' ? 'ALL' : (classes.find(c => c.code === code)?.code || classes[0]?.code || 'ALL');
   setTitle('Quản trị lớp', false);
@@ -86,7 +98,7 @@ async function viewClasses(app, code, setTitle) {
     mount(tbody, rows.length ? rows.map(s => {
       const idle = !s.last || Date.now() - new Date(s.last).getTime() > 7 * DAY;
       return h('tr', { class: idle ? 'idle' : '' },
-        h('td', {}, h('a', { href: `#/admin/u/${s.id}` }, h('b', {}, s.display_name || s.username)), h('div', { class: 'muted small' }, '@' + s.username)),
+        h('td', {}, h('a', { href: `#/admin/u/${s.id}` }, h('b', {}, s.display_name || s.username)), h('div', { class: 'muted small' }, '@' + s.username, s.locked ? h('span', { class: 'pill bad small adm-locked' }, '🔒 Đã khoá') : null)),
         h('td', { class: 'num' }, s.xp), h('td', { class: 'num' }, s.xp7), h('td', { class: 'num' }, `${s.lessons}/${LESSONS.length}`), h('td', { class: 'num' }, s.streak ? `🔥${s.streak}` : '—'),
         h('td', {}, idle ? h('span', { class: 'pill bad small', title: 'Hơn 7 ngày chưa học' }, '⚠ ' + ago(s.last)) : ago(s.last)));
     }) : h('tr', {}, h('td', { colspan: 6, class: 'muted center' }, cur === 'ALL' ? 'Chưa có học viên.' : 'Lớp này chưa có học viên. Gửi mã lớp để học viên tự đăng ký.')));
@@ -105,6 +117,39 @@ async function viewClasses(app, code, setTitle) {
     } catch (e) { toast(e.message); }
   } }, '⬇ Xuất JSON (sao lưu)');
 
+  // --- Thêm học viên (admin tạo sẵn tài khoản, app sinh mật khẩu tạm) ---
+  const addUser = h('input', { class: 'input', placeholder: 'Tên đăng nhập, vd. lan.nguyen', maxlength: 20, autocapitalize: 'none', spellcheck: 'false', 'aria-label': 'Tên đăng nhập' });
+  const addName = h('input', { class: 'input', placeholder: 'Tên hiển thị, vd. Lan', maxlength: 40, 'aria-label': 'Tên hiển thị' });
+  const addClass = h('select', { class: 'input', 'aria-label': 'Lớp' }, classes.map(c => h('option', { value: c.code, selected: c.code === cur }, `${c.code}${c.name ? ' · ' + c.name : ''}`)));
+  const addOut = h('div', { class: 'col adm-add-out', hidden: true });
+  const addBtn = h('button', { class: 'btn primary', type: 'submit' }, 'Thêm');
+  const addForm = h('form', { class: 'col adm-add', onsubmit: async e => {
+    e.preventDefault();
+    const username = addUser.value.trim().toLowerCase(), display_name = addName.value.trim();
+    if (!USER_RE.test(username)) return toast('Tên đăng nhập 3–20 ký tự: chữ thường không dấu, số, _ hoặc .');
+    if (!display_name) return toast('Hãy nhập tên hiển thị');
+    if (!addClass.value) return toast('Hãy tạo lớp trước');
+    addBtn.disabled = true;
+    try {
+      const r = await api('admin/student', { action: 'create', username, display_name, class_code: addClass.value }, { auth: true });
+      const keep = addClass.value;
+      await viewClasses(app, cur, setTitle);
+      const box = app.querySelector('.adm-add-out');
+      if (box) { mount(box, tempPwBox(`Đã tạo @${r.username} (lớp ${keep}). Mật khẩu tạm — gửi riêng cho học viên, học viên nên đổi lại trong Cài đặt:`, r.password)); box.hidden = false; }
+      toast('Đã thêm học viên');
+    } catch (ex) { toast(ex.message); addBtn.disabled = false; }
+  } }, h('b', {}, '➕ Thêm học viên'),
+    h('div', { class: 'adm-add-row' }, addUser, addName, addClass, addBtn));
+
+  const adminCard = h('section', { class: 'card col adm-admins' },
+    h('b', {}, `🛡 Quản trị viên (${admins.length})`),
+    h('p', { class: 'muted small' }, 'Không tính vào danh sách và số liệu học viên ở trên.'),
+    h('ul', { class: 'plain' }, admins.map(a => {
+      const p = P[a.id] || {};
+      return h('li', {}, h('a', { href: `#/admin/u/${a.id}` }, h('b', {}, a.display_name || a.username)),
+        h('span', { class: 'muted small' }, ` @${a.username} · lớp ${a.class_code || '—'} · học ${ago(p.last_active || p.updated_at)}`), isMe(a.id) ? h('span', { class: 'pill small' }, 'Bạn') : null);
+    })));
+
   mount(app,
     h('section', { class: 'card col' }, h('b', {}, '🏫 Lớp học'),
       classes.length ? h('div', { class: 'col adm-classes' }, classRows) : h('p', { class: 'muted' }, 'Chưa có lớp nào. Tạo lớp rồi gửi mã cho học viên đăng ký.'),
@@ -121,7 +166,9 @@ async function viewClasses(app, code, setTitle) {
       h('div', { class: 'table-wrap' }, h('table', { class: 'adm-table' },
         h('thead', {}, h('tr', {}, th('display_name', 'Học viên'), th('xp', 'XP'), th('xp7', '7 ngày'), th('lessons', 'Bài'), th('streak', 'Chuỗi'), th('last', 'Học gần nhất'))),
         tbody)),
-      h('p', { class: 'muted small' }, 'Chạm tiêu đề cột để sắp xếp. ⚠ = hơn 7 ngày chưa học. Số liệu cập nhật mỗi khi máy học viên đồng bộ.')),
+      h('p', { class: 'muted small' }, 'Danh sách và số liệu chỉ tính tài khoản học viên. Chạm tiêu đề cột để sắp xếp. ⚠ = hơn 7 ngày chưa học. Số liệu cập nhật mỗi khi máy học viên đồng bộ.'),
+      classes.length ? addForm : null, addOut),
+    adminCard,
   );
 }
 
@@ -152,8 +199,7 @@ async function viewStudent(app, id, setTitle) {
     resetBtn.disabled = true;
     try {
       const { password } = await api('admin/reset-password', { user_id: id }, { auth: true });
-      mount(pwOut, h('p', {}, 'Mật khẩu tạm mới (gửi riêng cho học viên, học viên nên đổi lại trong Cài đặt):'),
-        h('div', { class: 'row' }, h('code', { class: 'temp-pw' }, password), h('button', { class: 'btn small', type: 'button', onclick: () => navigator.clipboard?.writeText(password).then(() => toast('Đã chép')) }, '📋 Chép')));
+      mount(pwOut, tempPwBox('Mật khẩu tạm mới (gửi riêng cho học viên, học viên nên đổi lại trong Cài đặt):', password));
       pwOut.hidden = false;
     } catch (e) { toast(e.message); }
     resetBtn.disabled = false;
@@ -164,11 +210,77 @@ async function viewStudent(app, id, setTitle) {
     try { await api('admin/move-student', { user_id: id, class_code: moveSel.value }, { auth: true }); toast('Đã chuyển lớp'); prof.class_code = moveSel.value; } catch (e) { toast(e.message); }
   } }, 'Chuyển lớp');
 
+  const me = isMe(id), locked = !!prof.locked;
+  const reload = () => viewStudent(app, id, setTitle);
+  const act = async (body, msg) => { await api('admin/student', { ...body, user_id: id }, { auth: true }); toast(msg); };
+
+  // --- Sửa thông tin ---
+  const eName = h('input', { class: 'input', value: prof.display_name || '', maxlength: 40, 'aria-label': 'Tên hiển thị' });
+  const eUser = h('input', { class: 'input', value: prof.username, maxlength: 20, autocapitalize: 'none', spellcheck: 'false', 'aria-label': 'Tên đăng nhập' });
+  const eRole = h('select', { class: 'input', 'aria-label': 'Vai trò', disabled: me }, [['student', 'Học viên'], ['admin', 'Quản trị viên']].map(([v, l]) => h('option', { value: v, selected: prof.role === v }, l)));
+  const editForm = h('form', { class: 'col adm-edit', onsubmit: async e => {
+    e.preventDefault();
+    const body = { action: 'update' };
+    const u = eUser.value.trim().toLowerCase();
+    if (!eName.value.trim()) return toast('Tên hiển thị không được trống');
+    if (!USER_RE.test(u)) return toast('Tên đăng nhập 3–20 ký tự: chữ thường không dấu, số, _ hoặc .');
+    if (eName.value.trim() !== prof.display_name) body.display_name = eName.value.trim();
+    if (u !== prof.username) {
+      if (!confirm(`Đổi tên đăng nhập @${prof.username} → @${u}? Học viên phải đăng nhập bằng tên mới.`)) return;
+      body.username = u;
+    }
+    if (!me && eRole.value !== prof.role) {
+      if (!confirm(eRole.value === 'admin' ? `Cấp quyền quản trị cho @${prof.username}? Người này sẽ xem và sửa được mọi lớp.` : `Bỏ quyền quản trị của @${prof.username}?`)) return;
+      body.role = eRole.value;
+    }
+    if (Object.keys(body).length === 1) return toast('Chưa có gì thay đổi');
+    try { await act(body, 'Đã lưu'); reload(); } catch (ex) { toast(ex.message); }
+  } },
+    h('b', {}, '✏️ Sửa thông tin'),
+    h('label', { class: 'auth-field' }, h('span', {}, 'Tên hiển thị'), eName),
+    h('label', { class: 'auth-field' }, h('span', {}, 'Tên đăng nhập'), eUser),
+    h('label', { class: 'auth-field' }, h('span', {}, 'Vai trò'), eRole, me ? h('small', { class: 'muted' }, 'Không tự đổi vai trò của chính mình.') : null),
+    h('button', { class: 'btn primary', type: 'submit' }, 'Lưu thay đổi'));
+
+  // --- Khoá / xoá ---
+  const lockBtn = h('button', { class: 'btn', type: 'button', onclick: async () => {
+    if (!confirm(locked ? `Mở khoá @${prof.username}? Học viên đăng nhập lại được.` : `Khoá @${prof.username}? Học viên sẽ không vào được app (tiến độ vẫn giữ). Mở khoá lại bất cứ lúc nào.`)) return;
+    try { await act({ action: locked ? 'unlock' : 'lock' }, locked ? 'Đã mở khoá' : 'Đã khoá tài khoản'); reload(); } catch (ex) { toast(ex.message); }
+  } }, locked ? '🔓 Mở khoá' : '🔒 Khoá tài khoản');
+  const delBtn = h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+    if (!confirm(`Xoá hẳn @${prof.username}? Tài khoản, hồ sơ và toàn bộ tiến độ sẽ bị xoá, không khôi phục được.\n\nApp sẽ tải về một file sao lưu JSON trước.`)) return;
+    download(`hana-backup-${prof.username}-${new Date().toISOString().slice(0, 10)}.json`, { exported: new Date().toISOString(), profile: prof, progress: row || null });
+    const typed = prompt(`Gõ lại tên đăng nhập "${prof.username}" để xác nhận xoá:`);
+    if (typed == null) return;
+    if (typed.trim().toLowerCase() !== prof.username) return toast('Tên không khớp, chưa xoá');
+    try { await act({ action: 'delete' }, `Đã xoá @${prof.username}`); location.hash = `#/admin/c/${encodeURIComponent(prof.class_code || 'ALL')}`; } catch (ex) { toast(ex.message); }
+  } }, '🗑 Xoá học viên');
+  const manage = h('section', { class: 'card col' }, editForm,
+    me ? h('p', { class: 'muted small' }, 'Đây là tài khoản của bạn: không tự khoá hoặc xoá được.')
+      : h('div', { class: 'col adm-danger' }, h('b', {}, '⚠️ Khoá hoặc xoá'),
+        h('p', { class: 'muted small' }, 'Khoá: học viên không đăng nhập được, tiến độ vẫn giữ. Xoá: mất hẳn tài khoản và tiến độ (app tải file sao lưu trước).'),
+        h('div', { class: 'row wrap' }, lockBtn, delBtn)));
+
+  // --- Thông tin thêm ---
+  const st = d.settings || {};
+  const info = [
+    ['Vai trò', prof.role === 'admin' ? '🛡 Quản trị viên' : 'Học viên'],
+    ['Trạng thái', locked ? '🔒 Đã khoá' : '✅ Đang hoạt động'],
+    ['Giới tính', 'call' in st ? CALL_LABEL[st.call] ?? '—' : 'Chưa chọn'],
+    ['Giáo trình đang học', (c => `${courseName(c)} — ${COURSES.find(x => x.id === c)?.name || ''}`)(st.course || 'n5')],
+    ['Bài trò chơi đang ôn', Array.isArray(st.lessons) && st.lessons.length ? st.lessons.join(', ') : '—'],
+    ['Huy hiệu', Object.keys(d.badges || {}).length],
+    ['Số ngày đạt mục tiêu', Object.keys(d.goalDays || {}).length],
+    ['Tổng lượt chơi (gần nhất)', sessions.length],
+  ];
+  const infoCard = h('section', { class: 'card col' }, h('b', {}, 'ℹ️ Thông tin'),
+    h('dl', { class: 'adm-info' }, info.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, String(v))])));
+
   const progress = d.progress || {};
   mount(app,
     h('section', { class: 'card col' },
       h('div', { class: 'row', style: 'justify-content:space-between;flex-wrap:wrap;gap:8px' },
-        h('div', {}, h('h2', {}, prof.display_name || prof.username), h('div', { class: 'muted small' }, `@${prof.username} · lớp ${prof.class_code || '—'} · tạo ${fmtTime(prof.created_at)}`)),
+        h('div', {}, h('h2', {}, prof.display_name || prof.username, locked ? h('span', { class: 'pill bad small adm-locked' }, '🔒 Đã khoá') : null), h('div', { class: 'muted small' }, `@${prof.username} · lớp ${prof.class_code || '—'} · tạo ${fmtTime(prof.created_at)}`)),
         h('a', { class: 'btn small ghost', href: `#/admin/c/${encodeURIComponent(prof.class_code || 'ALL')}` }, '◀ Về lớp')),
       h('div', { class: 'stat-row adm-stats' },
         h('div', { class: 'stat' }, h('b', {}, row?.xp_total ?? 0), h('small', {}, 'XP')),
@@ -177,6 +289,7 @@ async function viewStudent(app, id, setTitle) {
         h('div', { class: 'stat' }, h('b', {}, `${row?.lessons_done ?? 0}/${LESSONS.length}`), h('small', {}, 'bài xong'))),
       h('div', { class: 'muted small' }, `Học gần nhất: ${ago(row?.last_active)} · đồng bộ lần cuối ${fmtTime(row?.updated_at)}`),
       h('div', { class: 'row wrap' }, resetBtn, moveSel, moveBtn), pwOut),
+    infoCard, manage,
     h('section', { class: 'card col' }, h('b', {}, '📈 XP 30 ngày'), chart,
       h('div', { class: 'muted small' }, `Tổng 30 ngày: ${sumDays(xpd, 30)} XP · số ngày có học: ${days.filter(k => xpd[k]).length}/30 · cao nhất ${max === 1 && !days.some(k => xpd[k]) ? 0 : max} XP/ngày`)),
     h('section', { class: 'card col' }, h('b', {}, '📘 Tiến độ từng bài'),

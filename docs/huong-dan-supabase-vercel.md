@@ -117,7 +117,21 @@ Commit và push lên nhánh mà Vercel đang deploy. Vercel tự deploy lại sa
   2. Chép mật khẩu tạm gửi cho học viên.
   3. Học viên đăng nhập rồi tự đổi trong **Cài đặt → Đổi mật khẩu**.
 - **Đóng đăng ký:** trong Quản trị, bấm **Đóng** ở lớp. Mã cũ không dùng để đăng ký được nữa, người đã có tài khoản vẫn học bình thường.
+- **Thêm học viên (không cần mã lớp):** Quản trị → chọn lớp → **➕ Thêm học viên** → nhập tên đăng nhập + tên hiển thị → **Thêm**. App hiện mật khẩu tạm, bấm **📋 Chép** rồi gửi riêng cho học viên.
+- **Sửa / khoá / xoá học viên:** Quản trị → bấm tên học viên:
+  - **✏️ Sửa thông tin:** tên hiển thị, tên đăng nhập (học viên phải đăng nhập bằng tên mới), vai trò Học viên ↔ Quản trị viên. Không tự đổi vai trò của chính mình; luôn phải còn ít nhất 1 quản trị viên.
+  - **🔒 Khoá tài khoản:** học viên không vào được app, tiến độ vẫn giữ. Bấm **🔓 Mở khoá** để cho vào lại.
+  - **🗑 Xoá học viên:** xoá hẳn tài khoản và toàn bộ tiến độ, **không khôi phục được**. App tải file sao lưu JSON về máy trước, rồi bắt gõ lại tên đăng nhập để xác nhận.
+- **Tài khoản quản trị** hiện ở thẻ riêng **🛡 Quản trị viên**, không tính vào danh sách và số liệu học viên.
 - **Sao lưu:** Quản trị → **Xuất JSON**. Gói Free **không có sao lưu tự động**, nên xuất định kỳ, ví dụ cuối mỗi tuần.
+
+### Cập nhật 12/2026: chạy lại `schema.sql` một lần
+
+Chức năng **Khoá tài khoản** cần thêm cột `locked` vào bảng `profiles`:
+1. Supabase Dashboard → **SQL Editor** → **New query**.
+2. Dán **toàn bộ** file `supabase/schema.sql` mới nhất → **Run**.
+   - File chạy lại an toàn: chỉ thêm cột còn thiếu (`alter table … add column if not exists`), không xoá dữ liệu.
+3. Chưa chạy thì bấm Khoá sẽ báo "Chưa có cột locked: chạy lại file supabase/schema.sql…"; các chức năng khác vẫn dùng bình thường.
 
 ## 6. Giới hạn gói miễn phí cần nhớ
 

@@ -20,6 +20,8 @@ create table if not exists public.profiles (
   created_at    timestamptz not null default now()
 );
 create index if not exists profiles_class_idx on public.profiles(class_code);
+-- Khoá tài khoản (trang quản trị → Khoá): app không cho vào, tiến độ vẫn giữ. Thêm sau → dùng ALTER để chạy lại an toàn.
+alter table public.profiles add column if not exists locked boolean not null default false;
 
 create table if not exists public.progress (
   user_id      uuid primary key references public.profiles(id) on delete cascade,

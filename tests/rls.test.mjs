@@ -36,4 +36,45 @@ await login(B, rp.body.password);
 await assert.rejects(login(B, 'matkhau123'), 'mật khẩu cũ không còn dùng được');
 assert.equal((await post('admin/move-student', { user_id: b.user.id, class_code: code }, ad.token)).status, 200);
 assert.equal((await svc.from('profiles').select('class_code').eq('id', b.user.id).single()).data.class_code, code);
-console.log('✓ RLS + API: tất cả kiểm tra đều qua');
+
+// ----- /api/admin/student: thêm / sửa / khoá / xoá -----
+const st = (body, token = ad.token) => post('admin/student', body, token);
+assert.equal((await st({ action: 'create', username: 'x' + sfx, display_name: 'X', class_code: code }, a.token)).status, 403, 'học viên gọi student API → 403');
+assert.equal((await post('admin/student', { action: 'create' })).status, 401);
+assert.equal((await st({ action: 'bogus' })).status, 400);
+const NU = 'rn' + sfx;
+const cr = await st({ action: 'create', username: NU, display_name: 'Mới', class_code: code });
+assert.equal(cr.status, 200, JSON.stringify(cr.body)); assert.ok(cr.body.password.length >= 10);
+const nu = await login(NU, cr.body.password);
+assert.equal((await st({ action: 'create', username: NU, display_name: 'Trùng', class_code: code })).status, 409, 'tên trùng → 409');
+assert.equal((await st({ action: 'create', username: 'Sai Ten', display_name: 'x', class_code: code })).status, 400);
+// Sửa tên hiển thị + tên đăng nhập
+const NU2 = 'rm' + sfx;
+assert.equal((await st({ action: 'update', user_id: nu.user.id, display_name: 'Tên Mới', username: NU2 })).status, 200);
+const p2 = (await svc.from('profiles').select('username, display_name').eq('id', nu.user.id).single()).data;
+assert.equal(p2.username, NU2); assert.equal(p2.display_name, 'Tên Mới');
+await login(NU2, cr.body.password);
+await assert.rejects(login(NU, cr.body.password), 'tên đăng nhập cũ không còn dùng được');
+assert.equal((await st({ action: 'update', user_id: nu.user.id, username: B })).status, 409, 'đổi sang tên đã có → 409');
+// Vai trò
+assert.equal((await st({ action: 'update', user_id: nu.user.id, role: 'admin' })).status, 200);
+assert.equal((await svc.from('profiles').select('role').eq('id', nu.user.id).single()).data.role, 'admin');
+assert.equal((await st({ action: 'update', user_id: nu.user.id, role: 'student' })).status, 200);
+assert.equal((await st({ action: 'update', user_id: ad.user.id, role: 'student' })).status, 400, 'không tự hạ quyền');
+assert.equal((await st({ action: 'lock', user_id: ad.user.id })).status, 400, 'không tự khoá');
+assert.equal((await st({ action: 'delete', user_id: ad.user.id })).status, 400, 'không tự xoá');
+// Khoá / mở khoá
+assert.equal((await st({ action: 'lock', user_id: nu.user.id })).status, 200);
+assert.equal((await svc.from('profiles').select('locked').eq('id', nu.user.id).single()).data.locked, true);
+await assert.rejects(login(NU2, cr.body.password), 'tài khoản bị khoá không đăng nhập được');
+assert.equal((await st({ action: 'unlock', user_id: nu.user.id })).status, 200);
+await login(NU2, cr.body.password);
+// Xoá hẳn: hồ sơ + tiến độ biến mất
+const nu2 = await login(NU2, cr.body.password);
+assert.ok(!(await nu2.c.from('progress').upsert({ user_id: nu.user.id, data: { x: 1 }, xp_total: 5 })).error);
+assert.equal((await st({ action: 'delete', user_id: nu.user.id })).status, 200);
+assert.equal((await svc.from('profiles').select('id').eq('id', nu.user.id)).data.length, 0, 'hồ sơ đã xoá');
+assert.equal((await svc.from('progress').select('user_id').eq('user_id', nu.user.id)).data.length, 0, 'tiến độ đã xoá');
+await assert.rejects(login(NU2, cr.body.password), 'tài khoản đã xoá không đăng nhập được');
+assert.equal((await st({ action: 'delete', user_id: nu.user.id })).status, 404);
+console.log('✓ RLS + API (kể cả thêm/sửa/khoá/xoá học viên): tất cả kiểm tra đều qua');
