@@ -1,10 +1,11 @@
-# Không đưa lên Vercel: test, tài liệu, ảnh chụp màn hình, dữ liệu riêng
-tests/
-docs/
-shots/
-private/
-supabase/
+# Không đưa lên Vercel: test, tài liệu, ảnh chụp màn hình, dữ liệu riêng.
+# Dấu / đầu dòng = chỉ thư mục ở gốc repo (không có "/" sẽ loại cả vendor/supabase/ → app hỏng).
+/tests/
+/docs/
+/shots/
+/private/
+/supabase/
 /*.png
-backup.json
-hoi-thoai-minna*.json
-README.md
+/backup.json
+/hoi-thoai-minna*.json
+/README.md
