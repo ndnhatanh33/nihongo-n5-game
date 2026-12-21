@@ -16,7 +16,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     p.on('requestfailed', r => issues.add(`${dn} ${cur} REQFAIL ${r.url()} ${r.failure()?.errorText}`));
     p.on('response', r => { if (r.status() >= 400) issues.add(`${dn} ${cur} HTTP ${r.status()} ${r.url()}`); });
     await p.goto(URL);
-    await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
+    await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
     const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
     for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
     for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');

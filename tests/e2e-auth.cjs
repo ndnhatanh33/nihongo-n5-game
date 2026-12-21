@@ -11,6 +11,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const state = p => p.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY) || 'null'));
 const synced = p => p.waitForFunction(() => document.getElementById('sync-dot')?.dataset.st === 'ok', null, { timeout: 20000 });
 const addXP = (p, n) => p.evaluate(async n => { const s = await import('./js/storage.js'); s.addXP(n); }, n);
+// Lần đầu vào app trên một máy: màn chào hỏi tên (điền sẵn) + giới tính.
+const passWelcome = async (p, call = 'co') => {
+  await p.waitForSelector('.hero h2, .welcome', { timeout: 20000 });
+  if (await p.locator('.welcome').count()) {
+    await p.locator(`.welcome .seg-btn[data-call="${call}"]`).click();
+    await p.locator('.welcome button[type=submit]').click();
+    await p.waitForSelector('.hero h2', { timeout: 10000 });
+  }
+};
 const noOverflow = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
 
 async function serviceClient() {
@@ -55,7 +64,11 @@ async function serviceClient() {
     ok(true, 'Sai mã lớp → không tạo được tài khoản');
     await p0.screenshot({ path: `${OUT}/auth-register.png` });
     await fill('n5-test', 'matkhau123');
-    await p0.waitForSelector('.hero h2', { timeout: 20000 });
+    await p0.waitForSelector('.welcome', { timeout: 20000 });
+    ok(await p0.inputValue('.welcome input') === 'Lan', 'Đăng ký xong → màn chào hỏi tên (điền sẵn tên hiển thị) + giới tính');
+    await p0.locator('.welcome button[type=submit]').click();
+    ok(await p0.locator('.welcome .pill.bad:not([hidden])').count() === 1, 'Chưa chọn giới tính → nhắc chọn, chưa cho vào');
+    await passWelcome(p0, 'co');
     ok((await p0.textContent('.hero h2')).includes('Lan'), 'Đăng ký có mã lớp → vào app, Hana chào bằng tên hiển thị');
     const uid = await p0.evaluate(() => JSON.parse(localStorage.getItem('hana.profile')).id);
     await p0.evaluate(id => { window.__N5KEY = 'n5game.v1.' + id; }, uid);
@@ -77,7 +90,7 @@ async function serviceClient() {
     await p2.goto(URL); await p2.waitForSelector('.auth-card');
     await p2.fill('input[name=username]', uname.toUpperCase()); await p2.fill('input[name=password]', 'matkhau123');
     await p2.click('.auth-card button[type=submit]');
-    await p2.waitForSelector('.hero h2', { timeout: 20000 });
+    await passWelcome(p2, 'cau');
     await p2.evaluate(id => { window.__N5KEY = 'n5game.v1.' + id; }, uid);
     await p2.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY) || '{}').xp?.total >= 30, null, { timeout: 15000 }).catch(() => {});
     ok((await state(p2))?.xp?.total >= 30, 'Máy thứ hai đăng nhập (tên viết hoa vẫn được) → có đúng XP từ máy 1');
@@ -148,14 +161,28 @@ async function serviceClient() {
     await p4.click('.auth-card button[type=submit]'); await p4.waitForSelector('.auth-err:not([hidden])');
     ok(true, 'Mật khẩu cũ không dùng được nữa');
     await p4.fill('input[name=password]', tmp); await p4.click('.auth-card button[type=submit]');
-    await p4.waitForSelector('.hero h2', { timeout: 20000 });
+    await passWelcome(p4);
     ok(true, 'Đăng nhập bằng mật khẩu tạm thành công');
     await p4.goto(URL + '#/settings'); await p4.waitForSelector('.account-card');
+    // Đổi mật khẩu: phải nhập đúng mật khẩu hiện tại
+    const pwForm = p4.locator('.account-card form');
+    await p4.locator('.account-card button', { hasText: 'Đổi mật khẩu' }).click();
+    const pwIn = pwForm.locator('input');
+    await pwIn.nth(0).fill('saihoantoan1'); await pwIn.nth(1).fill('matkhaumoi1'); await pwIn.nth(2).fill('matkhaumoi1');
+    await pwForm.locator('button[type=submit]').click();
+    await p4.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => /hiện tại không đúng/.test(t.textContent)), null, { timeout: 10000 });
+    ok(true, 'Đổi mật khẩu: sai mật khẩu hiện tại → từ chối');
+    await pwIn.nth(0).fill(tmp); await pwForm.locator('button[type=submit]').click();
+    await p4.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => /Đã đổi mật khẩu/.test(t.textContent)), null, { timeout: 10000 }).catch(async e => { console.error('toast:', await p4.evaluate(() => [...document.querySelectorAll('.toast')].map(t => t.textContent))); throw e; });
+    ok(true, 'Đổi mật khẩu: đúng mật khẩu hiện tại → đổi được');
+    await p4.waitForTimeout(3200);
     await p4.screenshot({ path: `${OUT}/auth-settings-dark.png` });
     ok(await noOverflow(p4), 'Cài đặt (tài khoản) không tràn ngang');
     p4.on('dialog', d => d.accept());
+    await p4.evaluate(() => { sessionStorage.removeItem('sawWelcome'); new MutationObserver(() => { if (document.querySelector('.welcome')) sessionStorage.setItem('sawWelcome', '1'); }).observe(document.body, { childList: true, subtree: true }); });
     await p4.click('.logout-btn');
     await p4.waitForSelector('.auth-card', { timeout: 15000 });
+    ok(!(await p4.evaluate(() => sessionStorage.getItem('sawWelcome'))), 'Đăng xuất không hiện lại màn chào (tên/giới tính)');
     const left = await p4.evaluate(id => ({ data: !!localStorage.getItem('n5game.v1.' + id), auth: !!localStorage.getItem('hana.auth') }), uid);
     ok(!left.data && !left.auth, 'Đăng xuất → quay về màn đăng nhập, xoá tiến độ và phiên trên máy');
     await c4.close(); await c3.close(); await c2.close(); await c0.close();

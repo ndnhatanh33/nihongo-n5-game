@@ -44,7 +44,7 @@ async function doLesson(page, no) {
     page.on('pageerror', e => errors.push(`${name}: ${e.message}`));
     page.on('console', m => { if (m.type() === 'error') errors.push(`${name} console: ${m.text()}`); });
     await page.goto(URL);
-    await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Test', lessons: [1] } })));
+    await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Test', call: 'co', lessons: [1] } })));
     await page.reload();
     const no = name === 'se-dark' ? 1 : 12;
     console.log(`${name}: Bài ${no} kiểm tra`, await doLesson(page, no));

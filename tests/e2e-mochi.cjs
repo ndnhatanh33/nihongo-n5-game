@@ -32,7 +32,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
 
     // 2) Trang chủ với 120 XP
     await page.goto(URL + '#/'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
-    await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 120, days: {} } })));
+    await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', lessons: [1] }, xp: { total: 120, days: {} } })));
     await page.reload();
     await page.waitForSelector('.mochi-home .mochi img');
     ok(await page.locator('.mochi-home .home-bub').isVisible(), 'Trang chủ có thẻ Hana và bong bóng thoại');
@@ -53,7 +53,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     await page.evaluate(() => {
       const d = new Date(), k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, t = Date.now();
       const games = ['listen', 'flashcard', 'roleplay', 'sentence', 'particle', 'kana'];
-      localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 120, days: { [k]: 40 } },
+      localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', lessons: [1] }, xp: { total: 120, days: { [k]: 40 } },
         sessions: games.map(g => ({ t, game: g, lessons: [1], score: 10, total: 10, wrong: [] })),
         progress: { 1: { steps: { vocab: t }, stars: 0 } }, pet: { happy: 50, t } }));
     });
@@ -206,10 +206,11 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     await page.goto(URL + '#/'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
     await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 600, days: {} } })));
     await page.reload();
-    await page.waitForSelector('.call-card');
-    ok(true, 'người dùng cũ chưa chọn cách gọi → Trang chủ hỏi một lần');
-    await page.locator('.call-card .seg-btn[data-call="cau"]').click();
-    await page.waitForSelector('.call-card', { state: 'detached' });
+    await page.waitForSelector('.welcome');
+    ok(await page.inputValue('.welcome input') === 'Hân', 'chưa chọn cách gọi → màn chào hỏi tên (điền sẵn) + giới tính');
+    await page.locator('.welcome .seg-btn[data-call="cau"]').click();
+    await page.locator('.welcome button[type=submit]').click();
+    await page.waitForSelector('.mochi-home .home-bub');
     ok((await state(page)).settings.call === 'cau', 'chọn Nam → lưu cách gọi "cậu chủ"');
     await page.locator('.mochi-home .home-bub').click();
     const bubs = []; for (let k = 0; k < 8; k++) { bubs.push(await page.locator('.mochi-home .home-bub').textContent()); await page.locator('.mochi-home .home-bub').click(); }

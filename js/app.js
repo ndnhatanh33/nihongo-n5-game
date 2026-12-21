@@ -85,9 +85,10 @@ function callPicker(onPick) {
 function viewWelcome() {
   setTitle('Chào mừng', false);
   document.body.classList.add('no-tabbar');
-  const input = h('input', { type: 'text', class: 'input big', maxlength: 20, placeholder: 'Ví dụ: Lan', autocomplete: 'given-name', 'aria-label': 'Tên của bạn' });
+  const st0 = store.settings();
+  const input = h('input', { type: 'text', class: 'input big', maxlength: 20, placeholder: 'Ví dụ: Lan', autocomplete: 'given-name', 'aria-label': 'Tên của bạn', value: String(st0.name || '').trim() || session.profile?.display_name || '' });
   const err = h('p', { class: 'pill bad', hidden: true }, 'Hãy nhập tên của bạn nhé');
-  let call = null;
+  let call = st0.call === undefined ? null : st0.call;
   const err2 = h('p', { class: 'pill bad', hidden: true }, 'Chọn một ô để Hana biết gọi bạn là gì nhé');
   const hint = h('p', { class: 'muted small' }, 'Hana sẽ gọi bạn là “cô chủ”, “cậu chủ” hoặc “chủ nhân”.');
   const picker = callPicker(v => { call = v; err2.hidden = true; hint.textContent = `Hana sẽ gọi bạn là “${ADDRESS[v]}” 🐾`; });
@@ -108,7 +109,7 @@ function viewWelcome() {
     input, err,
     h('b', {}, 'Bạn là…'), picker, hint, err2,
     h('button', { class: 'btn primary big', type: 'submit' }, 'Bắt đầu học ▶'),
-    h('p', { class: 'muted small' }, 'Đã có file sao lưu? Sau khi vào app, mở trang Tiến độ → Nhập file.')));
+    h('p', { class: 'muted small' }, 'Tên và cách gọi đổi lại được trong Cài đặt.')));
   setTimeout(() => input.focus(), 50);
 }
 
@@ -135,7 +136,6 @@ function viewHome() {
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
     courseCard(),
     mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
-    store.settings().call === undefined ? callCard() : null,
     questCard(),
     quizCard(),
     h('section', { class: 'card goal' },
@@ -190,15 +190,6 @@ function petBar(p) {
     h('span', { class: 'pet-happy', title: 'Độ vui của Hana' }, '❤️', h('span', { class: 'mini-bar heart' }, h('span', { style: `width:${hap}%` })), h('small', {}, `${hap}%`)),
     h('span', { class: 'pet-wallet', title: 'XP dùng được ở cửa hàng' }, `💰 ${wallet(store.xpTotal(), p)} XP`));
 }
-// Người dùng cũ (chưa chọn cách gọi): hỏi một lần ở Trang chủ.
-function callCard() {
-  const card = h('section', { class: 'card call-card' },
-    h('b', {}, `🐶 ${NAME} nên gọi bạn là gì?`),
-    h('p', { class: 'muted small' }, 'Nữ → cô chủ · Nam → cậu chủ · Không muốn nói → chủ nhân. Đổi lại được trong Cài đặt.'),
-    callPicker(v => { store.setSetting('call', v); toast(`Gâu gâu! ${NAME} sẽ gọi bạn là “${ADDRESS[v]}” 🐾`); setTimeout(() => route(), 600); }));
-  return card;
-}
-
 // Cho ăn: dùng chung cho Trang chủ và trang Hana.
 function doFeed(el, bub, after) {
   const p = store.pet();
@@ -722,11 +713,16 @@ function accountCard() {
   });
   const pwBox = h('form', { class: 'col', hidden: true, onsubmit: async e => {
     e.preventDefault();
-    const [a, b] = pwBox.querySelectorAll('input');
-    if (a.value.length < 8) return toast('Mật khẩu cần ít nhất 8 ký tự');
-    if (a.value !== b.value) return toast('Hai lần nhập chưa khớp');
-    try { await changePassword(a.value); toast('Đã đổi mật khẩu'); pwBox.hidden = true; a.value = b.value = ''; } catch (ex) { toast(ex.message, 3000); }
+    const [cur, a, b] = pwBox.querySelectorAll('input');
+    if (!cur.value) { cur.focus(); return toast('Nhập mật khẩu hiện tại'); }
+    if (a.value.length < 8) return toast('Mật khẩu mới cần ít nhất 8 ký tự');
+    if (a.value !== b.value) return toast('Hai lần nhập mật khẩu mới chưa khớp');
+    const btn = pwBox.querySelector('button[type=submit]'); btn.disabled = true;
+    try { await changePassword(cur.value, a.value); toast('Đã đổi mật khẩu'); pwBox.hidden = true; cur.value = a.value = b.value = ''; }
+    catch (ex) { toast(ex.message, 3000); if (/hiện tại/.test(ex.message)) { cur.value = ''; cur.focus(); } }
+    finally { btn.disabled = false; }
   } },
+    h('input', { class: 'input', type: 'password', autocomplete: 'current-password', placeholder: 'Mật khẩu hiện tại', 'aria-label': 'Mật khẩu hiện tại' }),
     h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Mật khẩu mới (≥ 8 ký tự)', 'aria-label': 'Mật khẩu mới' }),
     h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Nhập lại mật khẩu mới', 'aria-label': 'Nhập lại mật khẩu mới' }),
     h('button', { class: 'btn primary', type: 'submit' }, 'Lưu mật khẩu'));
@@ -919,12 +915,15 @@ function birthdaySetting() {
 
 // ---------- Router ----------
 function route() {
+  if (session.leaving) return; // đang đăng xuất
   if (activeCleanup) { try { activeCleanup(); } catch { /* */ } activeCleanup = null; }
   window.speechSynthesis?.cancel();
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   window.scrollTo(0, 0);
-  if (!String(store.settings().name || '').trim()) return viewWelcome();
+  // Lần đầu vào app trên máy này: hỏi tên + giới tính (cách gọi chỉ lưu trên máy, không gửi lên server).
+  { const st = store.settings(); if (!String(st.name || '').trim() || st.call === undefined) return viewWelcome(); }
   document.body.classList.remove('no-tabbar');
+  document.body.dataset.page = parts[0]; // CSS chỉnh bề rộng nội dung trên PC theo trang
   showMini(parts[0] === 'game' || parts[0] === 'lesson');
   switch (parts[0]) {
     case 'learn': return viewLearn(parts[1]);
@@ -946,6 +945,26 @@ backBtn.addEventListener('click', () => {
 applyTheme();
 await startCourse();
 window.addEventListener('hashchange', route); // sau khi đã nạp giáo trình
+// Phím tắt trên máy tính: 1–9 chọn đáp án; Space lật thẻ; ← chưa nhớ / → nhớ rồi (thẻ ghi nhớ).
+const visible = el => el && el.offsetParent !== null && !el.disabled;
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable="true"]') || document.querySelector('dialog[open]')) return;
+  const page = document.body.dataset.page;
+  if (!['game', 'lesson', 'home'].includes(page)) return;
+  if (/^[1-9]$/.test(e.key)) {
+    const grid = [...document.querySelectorAll('.opt-grid')].find(g => g.offsetParent !== null);
+    const btn = grid && [...grid.querySelectorAll('.opt')].filter(b => b.offsetParent !== null)[+e.key - 1];
+    if (visible(btn)) { e.preventDefault(); btn.click(); }
+    return;
+  }
+  const card = document.querySelector('.flashcard, .flip-card');
+  if (e.key === ' ' && visible(card) && !e.target.closest?.('button, a, .flip-card')) { e.preventDefault(); card.click(); return; }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && visible(card)) {
+    const b = document.querySelector(e.key === 'ArrowLeft' ? '.flashcard ~ * .btn.bad, .deck-no' : '.flashcard ~ * .btn.ok, .deck-yes');
+    if (visible(b)) { e.preventDefault(); b.click(); }
+  }
+});
 // Đồng bộ kéo về dữ liệu mới (học ở máy khác) → vẽ lại nếu đang ở trang tổng quan.
 window.addEventListener('hana-sync', async () => {
   await startCourse(); // máy khác có thể đã đổi giáo trình

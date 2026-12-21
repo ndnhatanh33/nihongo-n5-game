@@ -1,7 +1,7 @@
 # 🌸 Học JLPT cùng Hana — Game học tiếng Nhật (hiện có giáo trình Minna no Nihongo I · N5)
 
 Bộ mini-game học tiếng Nhật trình độ **JLPT N5**, bám theo phạm vi **Minna no Nihongo I (bài 1–25)** và bảng chữ Hiragana/Katakana.
-Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)** và **Android (Chrome)**, cài được như app (PWA), chơi offline.
+Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)**, **Android (Chrome)** và **máy tính** (màn rộng: thanh chức năng bên trái; phím tắt **1–9** chọn đáp án, **Space** lật thẻ, **← / →** chưa nhớ / nhớ rồi), cài được như app (PWA), chơi offline.
 **Bắt buộc đăng nhập** (tên đăng nhập + mật khẩu, đăng ký cần **mã lớp**); tiến độ **tự đồng bộ** giữa các máy qua Supabase; giáo viên có **trang quản trị theo lớp**.
 Chọn **giáo trình** ở Trang chủ (hiện có N5 – Minna no Nihongo I; N4, N3 sẽ bổ sung) — đổi ngay trong app, không tải lại.
 
@@ -60,11 +60,12 @@ Chú corgi **Hana** đeo tai nghe đi cùng người học:
 
 ## Tài khoản & đồng bộ
 
+- Lần đầu vào app trên mỗi máy: màn chào hỏi **tên** (điền sẵn tên hiển thị) và **giới tính** (Hana gọi cô chủ / cậu chủ / chủ nhân; chỉ lưu trên máy).
 - Mọi màn hình đều cần đăng nhập. Đăng ký: tên đăng nhập (3–20 ký tự a-z 0-9 _ .), tên hiển thị, mật khẩu (≥ 8 ký tự) nhập 2 lần, **mã lớp** do giáo viên cấp.
 - Tiến độ lưu trên máy (`localStorage`, tách theo tài khoản) và **tự đồng bộ** lên Supabase: khi mở app, khi có mạng lại, khi quay lại app, vài giây sau mỗi thay đổi. Biểu tượng trên thanh tiêu đề: ☁️ đã đồng bộ · ⏳ chờ gửi · 🔄 đang gửi · 📴 mất mạng.
 - Học trên 2 máy không mất tiến độ: hai bản được **gộp** (XP theo ngày lấy max, lịch sử hợp lại, SRS lấy bản mới… — xem `js/merge.js`).
 - **Không gửi lên máy chủ:** sinh nhật, cách Hana gọi bạn, giao diện/giọng đọc/Whisper (riêng từng máy), hội thoại sách nhập từ file.
-- Quên mật khẩu: giáo viên đặt lại trong **Quản trị lớp** (mật khẩu tạm), học viên tự đổi ở **Cài đặt → Đổi mật khẩu**.
+- Quên mật khẩu: giáo viên đặt lại trong **Quản trị lớp** (mật khẩu tạm), học viên tự đổi ở **Cài đặt → Đổi mật khẩu** (phải nhập đúng mật khẩu hiện tại).
 - Vẫn có **Tiến độ → Xuất file / Nhập file** để sao lưu thủ công.
 
 ## Quản trị lớp (`#/admin`, tài khoản role admin)
@@ -153,7 +154,7 @@ js/room.js         # phòng của Hana: nền và đồ trang trí SVG
 js/album.js        # mốc album của Hana
 data/courses.js    # danh mục giáo trình (N5 sẵn sàng; N4, N3 sắp có)
 data/courses/n5/   # dữ liệu từng bài lNN.js + index.js
-tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-auth.cjs (đăng nhập, đồng bộ, quản trị), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
+tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-auth.cjs (đăng nhập, đồng bộ, quản trị), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng

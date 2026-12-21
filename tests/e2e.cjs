@@ -62,10 +62,11 @@ async function playGame(page, id) {
 
 // Đã đăng nhập sẵn (login-helper): tên lấy từ tài khoản; lần đầu Trang chủ hỏi Hana gọi bạn là gì.
 async function enterName(page, nm) {
-  await page.waitForSelector('.hero h2');
-  if (await page.locator('.call-card').count()) {
-    await page.locator('.call-card .seg-btn[data-call="co"]').click();
-    await page.waitForFunction(() => !document.querySelector('.call-card'), null, { timeout: 5000 });
+  await page.waitForSelector('.hero h2, .welcome');
+  if (await page.locator('.welcome').count()) {
+    await page.locator('.welcome .seg-btn[data-call="co"]').click();
+    await page.locator('.welcome button[type=submit]').click();
+    await page.waitForSelector('.hero h2');
   }
   const hero = await page.locator('.hero h2').textContent();
   if (!hero.includes(nm)) throw new Error('Trang chủ không hiện tên: ' + hero);

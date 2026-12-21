@@ -108,8 +108,20 @@ export async function signUp({ username, display_name, password, class_code }) {
   return signIn(username, password);
 }
 
-export async function changePassword(password) {
+// Đổi mật khẩu: phải nhập đúng mật khẩu hiện tại. Kiểm tra bằng một client tạm (không lưu phiên,
+// không đụng phiên đang dùng), đúng mới cho đổi.
+export async function changePassword(current, password) {
   await loadLib();
+  const { data: sd } = await client().auth.getSession();
+  const email = sd?.session?.user?.email;
+  if (!email) throw new Error('Phiên đăng nhập đã hết, hãy đăng nhập lại.');
+  const probe = globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'hana.verify' },
+  });
+  const { error: ve } = await probe.auth.signInWithPassword({ email, password: current });
+  if (ve) throw new Error(/invalid/i.test(ve.message) ? 'Mật khẩu hiện tại không đúng.' : 'Không kiểm tra được mật khẩu: ' + ve.message);
+  try { await probe.auth.signOut({ scope: 'local' }); } catch { /* */ }
+  if (current === password) throw new Error('Mật khẩu mới phải khác mật khẩu hiện tại.');
   const { error } = await client().auth.updateUser({ password });
   if (error) throw new Error('Không đổi được mật khẩu: ' + error.message);
 }

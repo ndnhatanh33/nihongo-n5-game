@@ -39,7 +39,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
     // 1) Android có SpeechRecognition nhưng KHÔNG có start(track), bật "ghi âm để nghe lại" → Whisper tiny
     {
       const ctx = await browser.newContext({ ...devices['Pixel 7'] });
-      await loginContext(ctx, URL);
+      await loginContext(ctx, URL, { welcome: true }); // tự ghi dữ liệu mẫu (đã có tên + cách gọi) ở seed()
       await ctx.addInitScript(new Function(seed({})));
       await ctx.addInitScript(MOCK_TTS);
       await ctx.addInitScript(() => {
@@ -96,7 +96,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
     // 2) Trình duyệt KHÔNG có SpeechRecognition, bật ghi âm → chọn base, ra lệnh Hana 「おすわり」
     {
       const ctx = await browser.newContext({ ...devices['Pixel 7'], colorScheme: 'dark' });
-      await loginContext(ctx, URL);
+      await loginContext(ctx, URL, { welcome: true }); // tự ghi dữ liệu mẫu (đã có tên + cách gọi) ở seed()
       await ctx.addInitScript(new Function(seed({ recWithSR: true })));
       await ctx.addInitScript(MOCK_TTS);
       await ctx.addInitScript(() => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; });

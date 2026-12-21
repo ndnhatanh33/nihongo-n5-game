@@ -55,7 +55,7 @@ async function enter(s) {
     await startSync(s.user.id);
   } else startSync(s.user.id);
   if (migrated) store.setSetting('migratedAt', Date.now()); // kích hoạt gửi lên
-  if (!String(store.settings().name || '').trim()) store.setSetting('name', s.profile?.display_name || s.profile?.username || 'bạn');
+  // Tên + giới tính: app.js hỏi ở màn chào lần đầu (viewWelcome), điền sẵn tên hiển thị của tài khoản.
   const dot = document.getElementById('sync-dot');
   if (dot) {
     dot.hidden = false;

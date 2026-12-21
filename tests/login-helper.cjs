@@ -33,14 +33,16 @@ async function loginContext(ctx, base, opts = {}) {
   const { session, profile } = await sessionFor(acc.username, acc.password);
   // opts.sync === false: tắt tự đồng bộ (cho các bộ test giao diện tự ghi đè tiến độ trong localStorage).
   if (opts.sync === false) await ctx.addInitScript(() => { window.HANA_TEST_NOSYNC = true; });
-  await ctx.addInitScript(({ session, profile }) => {
+  await ctx.addInitScript(({ session, profile, seedCall }) => {
     window.__N5KEY = 'n5game.v1.' + profile.id;
     if (!localStorage.getItem('hana.auth')) {
       localStorage.setItem('hana.auth', JSON.stringify(session));
       localStorage.setItem('hana.profile', JSON.stringify(profile));
       localStorage.setItem('hana.legacyAsked.' + profile.id, '1');
     }
-  }, { session, profile });
+    // Đã qua màn chào (tên + giới tính) trên máy này, trừ khi test muốn kiểm tra màn chào.
+    if (seedCall && !localStorage.getItem(window.__N5KEY)) localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: profile.display_name, call: 'co' } }));
+  }, { session, profile, seedCall: !opts.welcome });
   return { ...acc, profile };
 }
 module.exports = { loginContext, configOnly, createUser, sessionFor, SB, ANON };
