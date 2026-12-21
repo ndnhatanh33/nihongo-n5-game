@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v24';
+const VERSION = 'n5-v25';
 const ASSETS = [
   "./",
   "index.html",
@@ -98,7 +98,7 @@ const IMG = 'n5-photo-v2';
 // Thư viện + mô hình nhận giọng Whisper (lớn, ít đổi): cache riêng, khoá theo pathname, không xoá khi tăng VERSION.
 const VENDOR = 'n5-vendor-v1';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG && k !== VENDOR).map(k => caches.delete(k)))).then(() => self.clients.claim()));

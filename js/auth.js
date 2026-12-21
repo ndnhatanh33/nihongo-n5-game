@@ -8,6 +8,22 @@ export const emailOf = u => `${normUser(u)}@${CONFIG.USER_DOMAIN}`;
 const STORAGE_KEY = 'hana.auth';
 const PROFILE_KEY = 'hana.profile';
 
+// Nạp thư viện supabase-js (UMD). index.html đã nạp sẵn; nếu trình duyệt còn giữ bản lỗi trong cache
+// (vd. từng nhận 404) thì nạp lại bằng URL khác (?v=…) để bỏ qua cache.
+const LIB_URL = 'vendor/supabase/supabase.js';
+const LIB_VER = '2.120.1';
+let libLoading = null;
+export function loadLib() {
+  if (globalThis.supabase?.createClient) return Promise.resolve();
+  return libLoading ||= new Promise((resolve, reject) => {
+    const el = document.createElement('script');
+    el.src = `${LIB_URL}?v=${LIB_VER}-${Date.now()}`;
+    el.onload = () => globalThis.supabase?.createClient ? resolve() : reject(new Error('Chưa nạp được thư viện Supabase'));
+    el.onerror = () => reject(new Error('Chưa nạp được thư viện Supabase — kiểm tra mạng rồi tải lại trang.'));
+    document.head.append(el);
+  }).finally(() => { libLoading = null; });
+}
+
 let sb = null;
 export function client() {
   if (!sb) {
@@ -44,6 +60,7 @@ export async function restore() {
   const local = storedUser();
   if (!local) return null;
   if (!navigator.onLine) return { user: local, profile: cachedProfile(local.id), offline: true };
+  try { await loadLib(); } catch { return { user: local, profile: cachedProfile(local.id), offline: true }; }
   try {
     const { data, error } = await client().auth.getUser();
     if (error || !data?.user) {
@@ -62,6 +79,7 @@ export async function restore() {
 }
 
 export async function signIn(username, password) {
+  await loadLib();
   const { data, error } = await client().auth.signInWithPassword({ email: emailOf(username), password });
   if (error) throw new Error(/invalid/i.test(error.message) ? 'Sai tên đăng nhập hoặc mật khẩu.' : 'Không đăng nhập được: ' + error.message);
   const profile = await loadProfile(data.user.id);
@@ -91,6 +109,7 @@ export async function signUp({ username, display_name, password, class_code }) {
 }
 
 export async function changePassword(password) {
+  await loadLib();
   const { error } = await client().auth.updateUser({ password });
   if (error) throw new Error('Không đổi được mật khẩu: ' + error.message);
 }
