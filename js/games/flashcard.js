@@ -43,7 +43,7 @@ export default {
       show();
 
       function show() {
-        if (!queue.length) return api.finish({ score, total, correct, wrong, extra: 'Các thẻ đã được hẹn lịch ôn tiếp theo.' });
+        if (!queue.length) return api.finish({ score, total, correct, wrong, note: front === 'jp' ? 'nhìn tiếng Nhật, nhớ nghĩa' : 'nhìn nghĩa, nhớ tiếng Nhật', extra: 'Các thẻ đã được hẹn lịch ôn tiếp theo.' });
         const v = queue[0];
         const box = store.srsOf(v.id)?.box;
         let flipped = false;
@@ -72,8 +72,8 @@ export default {
           queue.shift();
           if (ok) { if (!retried.has(v.id)) { score++; correct.push(v.id); } done++; sfx.ok(); }
           else {
-            wrong.push(v.id); sfx.bad();
-            if (!retried.has(v.id)) { retried.add(v.id); queue.splice(Math.min(3, queue.length), 0, v); }
+            sfx.bad();
+            if (!retried.has(v.id)) { wrong.push(v.id); retried.add(v.id); queue.splice(Math.min(3, queue.length), 0, v); }
             else done++;
           }
           show();

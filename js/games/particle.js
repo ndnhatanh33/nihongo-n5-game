@@ -34,10 +34,10 @@ export default {
         return { s, idx: pick(idxs) };
       });
       let i = 0, score = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       next();
       function next() {
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss });
         const { s, idx } = qs[i];
         const ans = s.tokens[idx];
         const accept = new Set([ans, ...s.alts[idx]]);
@@ -55,7 +55,7 @@ export default {
           e.currentTarget.classList.add(ok ? 'ok' : 'bad');
           [...grid.children].forEach(b => { if (b.textContent === ans) b.classList.add('ok'); });
           blank.textContent = ans; blank.classList.add(ok ? 'ok' : 'bad');
-          if (ok) { score++; correct.push(s.id); sfx.ok(); } else { wrong.push(s.id); sfx.bad(); }
+          if (ok) { score++; correct.push(s.id); sfx.ok(); } else { wrong.push(s.id); miss[s.id] = { q: 'Điền trợ từ: ' + s.tokens.map((t, k) => k === idx ? '＿' : t).join(' '), y: p, a: ans }; sfx.bad(); }
           mount(explain, 
             s.alts[idx].length ? h('div', { class: 'muted small' }, `Cũng đúng: ${s.alts[idx].join(', ')}`) : null,
             romaji ? h('div', { class: 'romaji' }, s.romaji) : null);

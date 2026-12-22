@@ -76,3 +76,5 @@ label.set-row { cursor: pointer; }
   .set-ctl .input[type="text"] { width: 240px; }
   .set-row.full .seg { min-width: 360px; }
 }
+/* Tên đăng nhập dài (tối đa 20 ký tự) trên máy nhỏ: tên tự xuống dòng, không ép chữ bên trái */
+.set-row:has(.set-user) .set-text { flex: 1 0 auto; } .set-row:has(.set-user) .set-ctl { flex: 0 1 auto; min-width: 0; } .set-user { overflow-wrap: anywhere; text-align: right; }

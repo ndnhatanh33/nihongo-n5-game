@@ -365,17 +365,17 @@ function stepQuiz(body, l) {
 
   function run(qs) {
     let i = 0, score = 0;
-    const correct = [], wrong = [];
+    const correct = [], wrong = [], miss = {};
     next();
     function next() {
       if (i >= qs.length) return finish();
       const q = qs[i];
       let done = false;
       const nextBtn = h('button', { class: 'btn primary quiz-next', hidden: true, onclick: () => { i++; next(); } }, i + 1 < qs.length ? 'Tiếp ▶' : 'Xem kết quả');
-      const choose = (ok, el, id) => {
+      const choose = (ok, el, id, m) => {
         if (done) return; done = true;
         el.classList.add(ok ? 'ok' : 'bad');
-        if (ok) { score++; sfx.ok(); correct.push(id); } else { sfx.bad(); wrong.push(id); }
+        if (ok) { score++; sfx.ok(); correct.push(id); } else { sfx.bad(); wrong.push(id); miss[id] = m; }
         [...grid.children].forEach((b, k) => { if (b.dataset.ok === '1') b.classList.add('ok'); void k; });
         nextBtn.hidden = false;
       };
@@ -385,7 +385,7 @@ function stepQuiz(body, l) {
           h('div', { class: 'sent-jp', lang: 'ja' }, q.s.tokens.map((t, k) => k === q.at ? h('span', { class: 'blank' }, '＿') : t + ' ')),
           h('div', { class: 'muted' }, q.s.vi));
         grid = h('div', { class: 'opt-grid' }, q.opts.map(o => h('button', { class: 'opt', lang: 'ja', 'data-ok': q.okSet.includes(o) ? '1' : '0', onclick: e => {
-          choose(q.okSet.includes(o), e.currentTarget, q.s.id);
+          choose(q.okSet.includes(o), e.currentTarget, q.s.id, { q: 'Điền trợ từ: ' + q.s.tokens.map((t, k) => k === q.at ? '＿' : t).join(' '), y: o, a: q.ans });
           if (done) { prompt.querySelector('.blank').textContent = q.ans; speak(q.s.tokens.join('')); }
         } }, o)));
       } else {
@@ -398,7 +398,7 @@ function stepQuiz(body, l) {
             : h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Chọn từ tiếng Nhật'), photo(v.id, 'ph-card'), h('div', { class: 'fc-vi' }, v.vi));
         grid = h('div', { class: 'opt-grid tall' }, q.opts.map(o => h('button', {
           class: 'opt', lang: q.kind === 'meaning' ? null : 'ja', 'data-ok': key(o) === key(v) ? '1' : '0',
-          onclick: e => { choose(key(o) === key(v), e.currentTarget, v.id); if (q.kind !== 'listen') speak(v.kana); },
+          onclick: e => { choose(key(o) === key(v), e.currentTarget, v.id, { q: { meaning: 'Chọn nghĩa của từ', listen: 'Nghe và chọn từ' }[q.kind] || 'Chọn từ tiếng Nhật', y: key(o), a: key(v) }); if (q.kind !== 'listen') speak(v.kana); },
         }, q.kind === 'meaning' ? o.vi : o.kana)));
         if (q.kind === 'listen') setTimeout(() => speak(v.kana), 250);
       }
@@ -407,7 +407,7 @@ function stepQuiz(body, l) {
     }
     function finish() {
       const stars = starsFor(score, qs.length);
-      store.recordSession({ game: 'lesson', lessons: [l.no], score, total: qs.length, correct, wrong });
+      store.recordSession({ game: 'lesson', lessons: [l.no], score, total: qs.length, correct, wrong, miss });
       const newBest = store.setLessonStars(l.no, stars);
       if (stars >= 1) completeStep(l.no, 'quiz');
       reward(score);

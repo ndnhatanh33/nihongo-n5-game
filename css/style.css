@@ -166,13 +166,26 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .stat-grid .stat { padding: 10px 4px; }
 .stat small { font-size: .78rem; line-height: 1.25; }
 .history-day .qc-head h3 { margin: 0; }
-.history-day .h-stars { min-width: 3.6em; }
+.history-day .h-stars { text-align: right; }
 .stat { display: flex; flex-direction: column; align-items: center; margin: 0; text-align: center; }
 .stat-icon { font-size: 1.5rem; } .stat b { font-size: 1.35rem; } .stat small { color: var(--muted); }
 .boxes { display: flex; justify-content: space-around; align-items: flex-end; height: 130px; margin-top: 10px; }
 .box { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .box-bar { width: 34px; background: linear-gradient(var(--primary), var(--primary-d)); border-radius: 8px 8px 2px 2px; }
-.history li b { min-width: 48px; text-align: right; }
+/* Từ / câu sai chi tiết (Tổng quan, Lịch sử) */
+.ok-t { color: var(--ok); } .bad-t { color: var(--bad); }
+.plain.miss-list > li { display: flex; align-items: flex-start; gap: 10px; flex-wrap: nowrap; }
+.miss-list .grow { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 2px; }
+.miss-t { display: flex; align-items: center; gap: 4px; } .miss-t .speak { font-size: 1rem; }
+.miss-list a { color: var(--primary-t); text-decoration: underline; text-underline-offset: 2px; }
+.miss-n { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex: none; }
+.worst-more { margin-top: 10px; }
+.hist-tip { margin: 10px 4px 0; }
+.plain.history > li { display: block; }
+.h-row { display: flex; align-items: flex-start; gap: 10px; } summary.h-row { cursor: pointer; list-style: none; } summary.h-row::-webkit-details-marker { display: none; }
+.h-row .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.h-side { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.plain.h-miss { margin: 8px 0 4px; padding: 4px 12px; border-left: 3px solid var(--bad); background: var(--bg); border-radius: 0 10px 10px 0; }
 
 /* Cài đặt */
 .switch { appearance: none; width: 50px; height: 30px; border-radius: 99px; background: var(--line); position: relative; flex: none; transition: .2s; cursor: pointer; }

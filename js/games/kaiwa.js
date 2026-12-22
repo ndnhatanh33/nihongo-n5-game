@@ -39,10 +39,10 @@ export default {
     function play() {
       const qs = sample(own >= MIN ? pool.filter(v => api.lessons.includes(v.lesson)) : pool, N);
       let i = 0, score = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       next();
       function next() {
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss, note: mode === 'vi' ? 'câu Nhật → nghĩa' : 'tình huống → câu Nhật' });
         const v = qs[i];
         const key = x => mode === 'vi' ? x.vi : x.kana;
         const opts = options(v, pool.length >= MIN ? pool : KAIWA, 4, key);
@@ -54,7 +54,7 @@ export default {
             if (done) return; done = true;
             const ok = o.id === v.id || key(o) === key(v);
             e.currentTarget.classList.add(ok ? 'ok' : 'bad');
-            if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); sfx.bad(); }
+            if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); miss[v.id] = { y: key(o), a: key(v) }; sfx.bad(); }
             [...grid.children].forEach((b, k) => { if (opts[k].id === v.id) b.classList.add('ok'); });
             mount(reveal, jpWord(v), h('div', {}, v.vi, ' ', speakBtn(say(v))), h('div', { class: 'muted small' }, `Bài ${v.lesson}`));
             if (mode === 'jp') speak(say(v));

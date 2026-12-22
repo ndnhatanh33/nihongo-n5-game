@@ -34,10 +34,10 @@ export default {
       const uniq = arr => arr.filter(v => !seen.has(v.kana) && seen.add(v.kana));
       const qs = uniq([...shuffle(mine), ...shuffle(verbs)]).slice(0, N).map(v => ({ v, form: pick([...forms]) }));
       let i = 0, score = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       next();
       function next() {
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss });
         const { v, form } = qs[i];
         const ans = conjugate(v.kana, v.type, form);
         const opts = shuffle([ans, ...sample(distractors(v.kana, v.type, form), 3)]);
@@ -49,7 +49,7 @@ export default {
           const ok = o === ans;
           e.currentTarget.classList.add(ok ? 'ok' : 'bad');
           [...grid.children].forEach(b => { if (b.dataset.v === ans) b.classList.add('ok'); });
-          if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); sfx.bad(); }
+          if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); miss[v.id] = { q: `Chia sang: ${FORMS[form].label}`, y: o, a: ans }; sfx.bad(); }
           speak(ans);
           mount(explain, h('div', {}, h('b', {}, GROUP_LABEL[v.type]), ' · ', ruleHint(v.kana, v.type, form)));
           explain.append(h('button', { class: 'btn primary', onclick: () => { i++; next(); } }, 'Tiếp ▶'));

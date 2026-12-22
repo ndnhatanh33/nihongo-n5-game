@@ -93,7 +93,7 @@ function accountGroup() {
     box(null,
       row('Tên người học', 'Tên Hana và giáo viên thấy.',
         h('input', { type: 'text', value: store.settings().name, maxlength: 20, class: 'input set-name', 'aria-label': 'Tên người học', onchange: e => { const v = e.target.value.trim(); if (v) { store.setSetting('name', v); toast('Đã lưu tên'); } else e.target.value = store.settings().name; } }), { wide: true }),
-      row('Tên đăng nhập', null, h('span', { class: 'muted' }, '@' + (p.username || ''))),
+      row('Tên đăng nhập', null, h('span', { class: 'muted set-user' }, '@' + (p.username || ''))),
       row('Lớp', null, h('span', { class: 'muted' }, `${p.class_code || '—'}${p.class_name ? ' · ' + p.class_name : ''}`)),
       isAdmin() ? row('Quản trị viên', 'Xem tiến độ và quản lý tài khoản học viên.', h('a', { class: 'btn small primary admin-link', href: '#/admin' }, '🏫 Quản trị lớp')) : null),
     box('Đồng bộ',

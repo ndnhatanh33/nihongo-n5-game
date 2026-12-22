@@ -1,6 +1,7 @@
 // Trang quản trị theo mã lớp (#/admin). Chỉ role admin; dữ liệu đọc qua RLS (is_admin), thao tác đặc quyền qua /api.
 import { formDialog, field, ask } from './form-dialog.js';
-import { h, mount, toast, itemLabel } from './ui.js';
+import { h, mount, toast } from './ui.js';
+import { worstList, missDetails } from './stats.js';
 import { client, api } from './auth.js';
 import { isAdmin, session } from './session.js';
 import { LESSONS, COURSES } from './data.js';
@@ -225,7 +226,6 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
   const srs = Object.values(d.srs || {});
   const due = srs.filter(x => x.due <= Date.now()).length;
   const learned = srs.filter(x => x.box >= 4).length;
-  const worst = Object.entries(d.stats || {}).filter(([, s]) => s.w > 0).sort((a, b) => (b[1].w - b[1].c * 0.5) - (a[1].w - a[1].c * 0.5)).slice(0, 8);
   const me = isMe(id), locked = !!prof.locked, isAdm = prof.role === 'admin';
   const reload = () => viewStudent(app, id, setTitle, gameName, tab).catch(e => toast(e.message));
   const act = async (body, msg) => { await api('admin/student', { ...body, user_id: id }, { auth: true }); toast(msg); };
@@ -292,7 +292,7 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
       panel('adm-xp', 'XP 30 ngày', null, xps.some(Boolean) ? dayChart(days, xps, { unit: 'XP', label: 'XP mỗi ngày trong 30 ngày' }) : empty('Chưa có XP trong 30 ngày qua.')),
       panel('', 'Thông tin', null, dl(info, 'main'))),
     h('div', { class: 'adm-grid wide-left' },
-      panel('', 'Chỗ hay sai', null, worst.length ? h('ul', { class: 'adm-list' }, worst.map(([iid, s]) => h('li', {}, h('span', { class: 'grow', lang: 'ja' }, itemLabel(iid)), h('span', { class: 'pill small bad' }, `sai ${s.w}`), h('span', { class: 'pill small ok' }, `đúng ${s.c}`)))) : empty('Chưa có mục nào hay sai.')),
+      panel('', 'Chỗ hay sai', null, Object.values(d.stats || {}).some(x => x.w > 0) ? worstList(d.stats, sessions, g => actName({ game: g })) : empty('Chưa có mục nào hay sai.')),
       panel('', 'Hana của học viên', null, dl(pet, 'pet')))];
 
   // --- Tiến độ bài ---
@@ -310,7 +310,7 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
   const history = () => panel('', 'Lịch sử học', sessions.length ? h('span', { class: 'muted small' }, `${Math.min(60, sessions.length)}/${sessions.length} lượt gần nhất`) : null,
     sessions.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'adm-table' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Thời gian'), h('th', {}, 'Hoạt động'), h('th', {}, 'Bài'), h('th', { class: 'num' }, 'Điểm'))),
-      h('tbody', {}, sessions.slice(0, 60).map(s => h('tr', {}, h('td', { class: 'adm-time' }, fmtTime(s.t)), h('td', {}, actName(s)), h('td', {}, (s.lessons || []).join(', ') || '—'), h('td', { class: 'num' }, `${s.score}/${s.total}`)))))) : empty('Chưa có lượt học nào.'));
+      h('tbody', {}, sessions.slice(0, 60).map(s => h('tr', {}, h('td', { class: 'adm-time' }, fmtTime(s.t)), h('td', {}, s.wrong?.length ? missDetails(s, h('span', { class: 'grow' }, actName(s), h('span', { class: 'small bad-t' }, `Sai ${s.wrong.length} từ / câu ▾`))) : actName(s), s.note ? h('div', { class: 'muted small' }, s.note) : null), h('td', {}, (s.lessons || []).join(', ') || '—'), h('td', { class: 'num' }, `${s.score}/${s.total}`)))))) : empty('Chưa có lượt học nào.'));
 
   // --- Tài khoản ---
   const account = () => {

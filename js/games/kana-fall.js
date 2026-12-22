@@ -29,7 +29,7 @@ export default {
     function play() {
       const pool = KANA.filter(k => (cfg.script === 'both' || k.script === cfg.script) && cfg.sets.has(k.set));
       let score = 0, lives = 3, speed = 6000, raf = 0, cur = null, t0 = 0, locked = false;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       const hud = h('div', { class: 'hud' });
       const tile = h('div', { class: 'fall-tile', lang: 'ja' });
       const field = h('div', { class: 'fall-field' }, tile, h('div', { class: 'ground' }));
@@ -52,7 +52,7 @@ export default {
         const p = (now - t0) / speed;
         const max = field.clientHeight - tile.offsetHeight - 8;
         tile.style.transform = `translateY(${Math.min(1, p) * max}px)`;
-        if (p >= 1) return miss(null);
+        if (p >= 1) return fail(null);
         raf = requestAnimationFrame(tick);
       }
       function answer(o, btn) {
@@ -63,16 +63,16 @@ export default {
           btn.classList.add('ok'); tile.classList.add('pop');
           speed = Math.max(2200, speed * 0.96);
           drawHud(); setTimeout(next, 450);
-        } else miss(btn);
+        } else fail(btn);
       }
-      function miss(btn) {
+      function fail(btn) {
         locked = true; cancelAnimationFrame(raf);
-        lives--; wrong.push(cur.id); sfx.bad();
+        lives--; wrong.push(cur.id); miss[cur.id] = { y: btn?.textContent || 'không kịp chọn', a: cur.romaji }; sfx.bad();
         btn?.classList.add('bad');
         [...opts.children].find(b => b.textContent === cur.romaji)?.classList.add('ok');
         tile.classList.add('shake');
         drawHud();
-        setTimeout(() => lives > 0 ? next() : api.finish({ score, total: score + wrong.length, correct, wrong, extra: `Bạn đã trả lời đúng ${score} chữ.` }), 1100);
+        setTimeout(() => lives > 0 ? next() : api.finish({ score, total: score + wrong.length, correct, wrong, miss, note: { h: 'Hiragana', k: 'Katakana', both: 'Hiragana và Katakana' }[cfg.script], extra: `Bạn đã trả lời đúng ${score} chữ.` }), 1100);
       }
       api.onCleanup(() => cancelAnimationFrame(raf));
       drawHud(); next();

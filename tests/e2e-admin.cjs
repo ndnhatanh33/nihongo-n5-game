@@ -46,7 +46,7 @@ const layout = p => p.evaluate(() => {
       for (let k = 1; k <= 20; k++) srs['L01-' + String(k).padStart(2, '0')] = { box: 1 + k % 5, due: Date.now() + (k - 8) * DAY };
       const xp = Object.values(days).reduce((a, b) => a + b, 0);
       const data = last == null ? {} : { version: 1, settings: { name: nm, call: 'co', lessons: [1, 2] }, xp: { total: xp, days }, progress, srs, badges: { step1: 1 }, goalDays: {}, pet: { happy: 80, fedTotal: 4 },
-        stats: { 'L01-01': { c: 3, w: 5 }, 'L01-02': { c: 1, w: 3 } }, sessions: Array.from({ length: 12 }, (_, k) => ({ t: Date.now() - (last + k) * DAY, game: ['memory', 'drill', 'lesson', 'listen'][k % 4], lessons: [1 + k % 5], score: 6 + k % 4, total: 10, correct: [], wrong: [] })) };
+        stats: { 'L01-01': { c: 3, w: 5 }, 'L01-02': { c: 1, w: 3 } }, sessions: Array.from({ length: 12 }, (_, k) => ({ t: Date.now() - (last + k) * DAY, game: ['memory', 'drill', 'lesson', 'listen'][k % 4], lessons: [1 + k % 5], score: 6 + k % 4, total: 10, wrong: k % 4 === 3 ? ['L01-01', 'L01-02'] : [], v: 2, ...(k % 4 === 3 ? { miss: { 'L01-01': { y: 'bác sĩ', a: 'tôi' } } } : {}) })) };
       await must(svc.from('progress').upsert({ user_id: id, data, xp_total: xp, lessons_done: Math.max(0, 14 - i * 2), streak: last === 0 ? 6 : 0, last_active: last == null ? null : new Date(Date.now() - last * DAY).toISOString() }));
       await must(svc.from('profiles').update({ class_code: FULL, ...(i === 7 ? { locked: true } : {}) }).eq('id', id));
       return id;
@@ -83,7 +83,7 @@ const layout = p => p.evaluate(() => {
       await p.goto(`${URL}#/admin/u/${users[0]}`); await p.waitForSelector('.adm-profile');
       for (const t of ['overview', 'lessons', 'history', 'account']) {
         await p.click(`[data-tab="${t}"]`); await look(t);
-        if (name === 'pc' && t === 'history') ok(!/memory|listen/.test(await p.textContent('[role=tabpanel]')), 'Lịch sử hiện tên trò chơi tiếng Việt');
+        if (name === 'pc' && t === 'history') { ok(!/memory|listen/.test(await p.textContent('[role=tabpanel]')), 'Lịch sử hiện tên trò chơi tiếng Việt'); await p.locator('summary.h-row').first().click(); await p.waitForSelector('.h-miss li'); ok(/Đã trả lời: bác sĩ → đáp án: tôi/.test(await p.textContent('.h-miss')) && await p.locator('.h-miss li').count() === 2, 'Lịch sử: mở lượt ra thấy từng từ sai'); await look('lich-su-mo'); }
       }
       await p.goto(`${URL}#/admin/u/${users[5]}`); await p.waitForFunction(() => /Vũ Hà/.test(document.querySelector('.adm-profile')?.textContent)); await look('chua-hoc');
       ok(!bad.length, `${name}: không tràn, các ô và nút cách nhau ≥ 8px${bad.length ? '\n   ' + bad.join('\n   ') : ''}`);

@@ -33,6 +33,7 @@ async function look(browser, [name, opt]) {
     if (!wide) await p.goto(URL + '#/settings');
     await p.locator(g === 'account' ? '.set-me' : `.set-item[data-g="${g}"]`).click();
     await p.waitForSelector(`.set-panel[data-group="${g}"]`);
+    if (g === 'account') await p.locator('.set-user').evaluate(e => { e.textContent = '@' + 'm'.repeat(20); }); // tên đăng nhập dài nhất được phép
     bad.push(...(await layout(p)).map(x => g + ' ' + x));
     if (await p.locator('.set-nav').isVisible() !== wide) bad.push(g + ' danh sách nhóm hiện sai');
     await p.screenshot({ path: `${OUT}/set-${name}-${g}.png`, fullPage: true });

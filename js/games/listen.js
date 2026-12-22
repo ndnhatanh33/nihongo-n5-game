@@ -23,10 +23,10 @@ export default {
       const pool = vocabPool(api.lessons, 8);
       const qs = sample(pool, Math.min(N, pool.length));
       let i = 0, score = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       next();
       function next() {
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss, note: mode === 'vi' ? 'nghe → chọn nghĩa' : 'nghe → chọn chữ Nhật' });
         const v = qs[i];
         const reveal = h('div', { class: 'reveal' });
         const opts = options(v, pool, 4, x => mode === 'vi' ? x.vi : x.kana);
@@ -36,7 +36,7 @@ export default {
             if (done) return; done = true;
             const ok = o.id === v.id || (mode === 'vi' ? o.vi === v.vi : o.kana === v.kana);
             e.currentTarget.classList.add(ok ? 'ok' : 'bad');
-            if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); sfx.bad(); }
+            if (ok) { score++; correct.push(v.id); sfx.ok(); } else { wrong.push(v.id); miss[v.id] = mode === 'vi' ? { y: o.vi, a: v.vi } : { y: o.kana, a: v.kana }; sfx.bad(); }
             [...grid.children].forEach((b, k) => { if (opts[k].id === v.id) b.classList.add('ok'); });
             mount(reveal, jpWord(v), h('div', {}, v.vi));
             i++; setTimeout(next, ok ? 1100 : 2000);

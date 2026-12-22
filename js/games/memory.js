@@ -23,7 +23,6 @@ export default {
         { id: it.id, side: 'ans', it },
       ]));
       let open = [], matched = 0, moves = 0, lock = false;
-      const wrong = [];
       const hud = h('div', { class: 'hud' });
       const drawHud = () => mount(hud, h('span', {}, `Lượt lật: ${moves}`), h('b', {}, `${matched}/${PAIRS} cặp`));
       const face = c => c.side === 'jp'
@@ -52,7 +51,7 @@ export default {
           if (matched === PAIRS) setTimeout(() => {
             // Điểm: tối đa 6, trừ dần theo số lượt thừa.
             const score = Math.max(1, PAIRS - Math.floor(Math.max(0, moves - PAIRS - 2) / 2));
-            api.finish({ score, total: PAIRS, correct: items.map(i => i.id), wrong, extra: `Hoàn thành với ${moves} lượt lật.` });
+            api.finish({ score, total: PAIRS, passive: true, lessons: [...new Set(items.map(i => i.lesson).filter(Boolean))].sort((a, b) => a - b), note: `${mode === 'vocab' ? '' : 'chữ cái · '}${moves} lượt lật`, extra: `Hoàn thành với ${moves} lượt lật.` });
           }, 700);
         } else {
           lock = true; sfx.bad();

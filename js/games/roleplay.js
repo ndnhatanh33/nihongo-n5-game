@@ -28,6 +28,8 @@ export function bubble(line, d, { jp = true, vi = true, onclick, mine = false } 
     !jp ? h('div', { class: 'b-hidden', lang: 'ja' }, '・・・') : null);
 }
 export const sceneBreak = () => h('div', { class: 'scene-break', 'aria-hidden': 'true' }, '・ ・ ・');
+// Ghi trong lịch sử (được gửi lên server): không kèm tên hội thoại của sách.
+const noteTitle = d => d.source === 'book' ? 'hội thoại sách' : d.title;
 export const dialogLabel = d => `Bài ${d.lesson} · ${d.source === 'book' ? '📖 Sách' : '📝 Luyện tập'} — ${d.title}`;
 
 // Nhận giọng TRONG MÁY (Whisper) khi người dùng bật "ghi âm để nghe lại" mà trình duyệt không cho vừa ghi âm
@@ -163,7 +165,7 @@ export default {
         chat, doneNote,
         h('div', { class: 'row center' },
           h('button', { class: 'btn', onclick: setup }, '↩ Đổi chế độ'),
-          h('button', { class: 'btn primary rp-finish', onclick: () => { stop(); api.finish({ score: heard.size, total: d.lines.length, extra: `Đã nghe ${heard.size}/${d.lines.length} câu — ${d.title}` }); } }, '✓ Xong')));
+          h('button', { class: 'btn primary rp-finish', onclick: () => { stop(); api.finish({ lessons: [d.lesson], note: `chỉ nghe · ${noteTitle(d)}`, passive: true, score: heard.size, total: d.lines.length, extra: `Đã nghe ${heard.size}/${d.lines.length} câu — ${d.title}` }); } }, '✓ Xong')));
     }
 
     // ---------- 2. Nói theo & 3. Nhập vai ----------
@@ -178,7 +180,7 @@ export default {
       const shared = srTrackSupported(); // nhận giọng nghe chung luồng micro với ghi âm (Chrome mới)
       const withRec = () => recorderSupported() && (settings().recWithSR ?? recWithSRDefault()) && (shared || !isAndroid()) && !recConflict;
       let i = 0, score = 0, done = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       const chat = h('div', { class: 'chat' });
       const panel = h('div', { class: 'card rp-panel' });
       const bar = h('div');
@@ -198,7 +200,7 @@ export default {
         if (!alive()) return;
         updateHud();
         if (i >= steps.length) {
-          return api.finish({ score, total, correct, wrong,
+          return api.finish({ score, total, correct, wrong, miss, lessons: [d.lesson], note: `${roleMode ? 'nhập vai' : 'nói theo'} · ${noteTitle(d)}`,
             extra: `${roleMode ? 'Nhập vai ' + d.roles[role] : 'Nói theo'} — ${d.title}${engine === 'sr' ? ' (máy chấm, chỉ tương đối)' : ''}` });
         }
         const { line, mine } = steps[i];
@@ -220,7 +222,7 @@ export default {
 
       function myTurn(line) {
         let revealed = !roleMode;
-        let best = 0, selfOk = null, tries = 0;
+        let best = 0, selfOk = null, tries = 0, heardText = '';
         let b = bubble(line, d, { jp: revealed, mine: true });
         b.classList.add('now'); chat.append(b); scroll(b);
         const reveal = () => {
@@ -247,6 +249,7 @@ export default {
         if (!roleMode) playModel();
 
         function showScore(m, prevBest) {
+          heardText = m.heard;
           const s = m.score, g = gradeOf(s);
           const pct = Math.round(s * 100);
           const diff = diffChars(m.kana || m.heard, line.kana);
@@ -430,7 +433,11 @@ export default {
         function finishLine() {
           stopSpeaking(); stopper?.(); stopper = null;
           const ok = selfOk ?? (best >= NEAR);
-          if (ok) { score++; correct.push(line.id); } else wrong.push(line.id);
+          if (ok) { score++; correct.push(line.id); } else {
+            wrong.push(line.id);
+            // Hội thoại sách: không lưu câu nói (lịch sử được gửi lên server, nội dung sách chỉ ở trên máy).
+            miss[line.id] = { y: selfOk === false ? 'tự chấm: chưa nói được' : !tries ? 'bỏ qua, chưa nói' : d.source !== 'book' && heardText ? `máy nghe được 「${heardText}」` : 'máy nghe chưa khớp' };
+          }
           reveal();
           b.classList.remove('now');
           b.classList.add(ok ? 'passed' : 'missed');

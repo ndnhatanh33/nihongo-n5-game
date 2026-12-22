@@ -8,7 +8,7 @@ const DEFAULT = () => ({
   settings: { name: '', romaji: true, sfx: true, ttsRate: 0.85, theme: 'auto', lessons: [1], speechMode: 'auto', dailyGoal: 20 },
   srs: {},        // itemId -> { box: 1..5, due: timestamp }
   stats: {},      // itemId -> { c: đúng, w: sai }
-  sessions: [],   // { t, game, lessons, score, total, wrong: [ids] }
+  sessions: [],   // { t, game, lessons, score, total, wrong: [ids], miss: { id: { q: hỏi gì, y: bạn trả lời, a: đáp án } }, note, passive: chỉ nghe / lật thẻ, v: 2 }
   best: {},       // game -> điểm cao nhất
   streak: { count: 0, last: null },
   progress: {},   // số bài -> { steps: { vocab, grammar, sent, quiz, dialog: thời điểm xong }, stars }
@@ -82,11 +82,14 @@ export function currentStreak() {
 }
 
 // Ghi kết quả một lượt chơi.
-export function recordSession({ game, lessons = [], score, total, correct = [], wrong = [] }) {
+export function recordSession({ game, lessons = [], score, total, correct = [], wrong = [], miss = {}, note, passive }) {
   const st = load();
   correct.forEach(id => { (st.stats[id] ||= { c: 0, w: 0 }).c++; });
   wrong.forEach(id => { (st.stats[id] ||= { c: 0, w: 0 }).w++; });
-  st.sessions.unshift({ t: Date.now(), game, lessons, score, total, wrong: [...new Set(wrong)] });
+  const ids = [...new Set(wrong)], short = {};
+  for (const id of ids.slice(0, 20)) if (miss[id]) short[id] = Object.fromEntries(Object.entries(miss[id]).filter(([, x]) => x).map(([k, x]) => [k, String(x).slice(0, 90)]));
+  st.sessions.unshift({ t: Date.now(), game, lessons, score, total, wrong: ids, v: 2,
+    ...(Object.keys(short).length ? { miss: short } : {}), ...(note ? { note } : {}), ...(passive ? { passive: true } : {}) });
   st.sessions = st.sessions.slice(0, 300);
   const isBest = score > (st.best[game] ?? -1);
   if (isBest) st.best[game] = score;

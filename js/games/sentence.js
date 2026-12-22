@@ -30,10 +30,10 @@ export default {
       const pool = sentencePool(api.lessons, s => chunksOf(s.tokens).length >= 3);
       const qs = sample(pool, Math.min(N, pool.length));
       let i = 0, score = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       next();
       function next() {
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss });
         const s = qs[i];
         const chunks = chunksOf(s.tokens);
         const target = chunks.map(c => c.text).join('|');
@@ -62,7 +62,7 @@ export default {
             checkBtn.replaceWith(h('button', { class: 'btn primary big', onclick: () => { i++; next(); } }, 'Câu tiếp ▶'));
           } else {
             sfx.bad(); answer.classList.add('shake'); setTimeout(() => answer.classList.remove('shake'), 500);
-            if (firstTry) { firstTry = false; wrong.push(s.id); }
+            if (firstTry) { firstTry = false; wrong.push(s.id); miss[s.id] = { y: placed.map(c => c.text).join(' ') }; }
             mount(feedback, h('span', {}, 'Chưa đúng, thử lại nhé! '),
               h('button', { class: 'btn ghost', onclick: () => { mount(feedback, h('div', { lang: 'ja', class: 'sent-jp' }, 'Đáp án: ' + s.tokens.join(' ')), romaji ? h('div', { class: 'romaji' }, s.romaji) : null); } }, 'Xem đáp án'));
           }

@@ -87,7 +87,7 @@ function play(el, l, mode, cloze, ctx) {
   const queue = buildRound(l, mode, cloze, ctx.only);
   if (!queue.length) return ctx.back();
   const words = [...new Map(queue.flatMap(q => q.words || [q.v]).map(v => [v.id, v])).values()];
-  const missed = new Set(), retries = new Map();
+  const missed = new Set(), info = {}, retries = new Map();
   let i = 0;
   next();
 
@@ -100,10 +100,10 @@ function play(el, l, mode, cloze, ctx) {
       h('div', { class: 'hud' }, h('span', {}, `${kind.icon} ${kind.name}`, q.retry ? h('span', { class: 'pill warn' }, 'Ôn lại') : null), h('button', { class: 'btn ghost small drill-quit', type: 'button', onclick: ctx.back }, '✕ Dừng')),
       stage, foot);
     const go = () => { i++; next(); };
-    const miss = v => missed.add(v.id);
+    const miss = (v, m) => { if (!missed.has(v.id)) info[v.id] = { q: kind.name, ...m }; missed.add(v.id); };
     // Hiện đáp án + nút Tiếp. ok=false: từ quay lại cuối lượt (tối đa RETRY lần).
-    const done = (ok, v, { say = bare(v.kana), detail = null, hinted = false } = {}) => {
-      if (!ok || hinted) miss(v);
+    const done = (ok, v, { say = bare(v.kana), detail = null, hinted = false, said, ans, ask } = {}) => {
+      if (!ok || hinted) miss(v, { y: ok ? 'làm được nhưng phải xem gợi ý' : said, a: ok ? null : ans, ...(ask ? { q: `${kind.name}: ${ask}` } : {}) });
       if (!ok && (retries.get(v.id) || 0) < RETRY) {
         retries.set(v.id, (retries.get(v.id) || 0) + 1);
         queue.push({ ...q, retry: true });
@@ -127,7 +127,7 @@ function play(el, l, mode, cloze, ctx) {
     right.forEach(v => { const s = store.srsOf(v.id); if (!s || s.due <= Date.now()) store.srsAnswer(v.id, true); });
     wrong.forEach(v => store.srsAnswer(v.id, false));
     const stars = starsFor(right.length, words.length), [pose, line] = resultLine(stars);
-    store.recordSession({ game: 'drill', lessons: [l.no], score: right.length, total: words.length, correct: right.map(v => v.id), wrong: wrong.map(v => v.id) });
+    store.recordSession({ game: 'drill', lessons: [l.no], score: right.length, total: words.length, correct: right.map(v => v.id), wrong: wrong.map(v => v.id), miss: info, note: mode === 'mix' ? 'luyện trộn' : KINDS.find(k => k.k === mode)?.name });
     reward(right.length + 2);
     if (stars === 3) celebrate();
     mount(el, h('div', { class: 'result drill-end' },
@@ -164,7 +164,8 @@ function match(stage, foot, q, { go, miss }) {
       sfx.ok(); [a.b, b].forEach(x => { x.classList.add('gone'); x.disabled = true; });
       if (--left === 0) { const btn = h('button', { class: 'btn primary drill-next', type: 'button', onclick: go }, 'Tiếp ▶'); mount(foot, h('div', { class: 'drill-fb ok', role: 'status' }, h('b', {}, '🎉 Nối đúng hết rồi!')), btn); btn.focus({ preventScroll: true }); btn.scrollIntoView?.({ block: 'nearest' }); }
     } else {
-      sfx.bad(); miss(a.v); miss(v);
+      const [jp, vi] = side === 'vi' ? [a.v, v] : [v, a.v];
+      sfx.bad(); miss(jp, { y: vi.vi, a: jp.vi }); miss(vi, { y: jp.kana, a: vi.kana });
       [a.b, b].forEach(x => { x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 450); });
     }
   }
@@ -187,7 +188,7 @@ function tiles(stage, foot, q, { done }) {
     if (over || !placed.length) return; over = true;
     const said = placed.map(x => x.t).join(''), ok = said === word;
     slots.classList.add(ok ? 'ok' : 'bad'); render();
-    done(ok, v, { hinted, detail: ok ? null : diffLine(said, word) });
+    done(ok, v, { hinted, said, ans: word, detail: ok ? null : diffLine(said, word) });
   } }, 'Kiểm tra');
   const hint = hintBtn(() => {
     hinted = true;
@@ -219,7 +220,7 @@ function clozeQ(stage, foot, q, { done }) {
     if (!ok) [...grid.children].find(b => b.dataset.ok === '1').classList.add('ok');
     blank.textContent = c.answer; blank.classList.add('filled');
     const form = c.answer !== bare(v.kana) ? h('div', { class: 'small', lang: 'ja' }, `${bare(v.kana)} → ${c.answer}`) : null;
-    done(ok, v, { say: (c.before + c.answer + c.after).replace(/\s+/g, ''), detail: form });
+    done(ok, v, { say: (c.before + c.answer + c.after).replace(/\s+/g, ''), detail: form, said: o, ans: c.answer, ask: `${c.before}＿${c.after}` });
   } }, o)));
   mount(stage, h('div', { class: 'card center drill-prompt' }, h('div', { class: 'muted small' }, 'Chọn từ hợp với câu'),
     h('div', { class: 'sent-jp', lang: 'ja' }, c.before, blank, c.after), h('div', { class: 'muted' }, c.vi)), grid);
@@ -241,7 +242,7 @@ function type(stage, foot, q, { done }) {
     const ok = same.some(x => typedOK(input.value, { ...x, kana: bare(x.kana), kanji: bare(x.kanji || '') }));
     input.disabled = true; input.classList.add(ok ? 'ok' : 'bad');
     const said = /[a-z]/i.test(input.value) ? romajiToKana(input.value) : input.value;
-    done(ok, v, { hinted, detail: ok ? null : diffLine(said, word) });
+    done(ok, v, { hinted, said, ans: word, detail: ok ? null : diffLine(said, word) });
   };
   const check = h('button', { class: 'btn primary drill-check', type: 'submit' }, 'Kiểm tra');
   const hint = hintBtn(() => { hinted = true; tip.textContent = `Bắt đầu bằng 「${kanaTiles(word)[0]}」, ${count} chữ kana.${listen ? ' Nghĩa: ' + v.vi : ''}`; input.focus(); });

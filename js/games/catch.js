@@ -31,7 +31,7 @@ export default {
       const pool = vocabPool(api.lessons, 8);
       const qs = sample(pool, Math.min(N, pool.length));
       let i = 0, score = 0, combo = 0;
-      const correct = [], wrong = [];
+      const correct = [], wrong = [], miss = {};
       const field = h('div', { class: 'catch-field' });
       const dog = mochiEl('idle', { size: 84, cls: 'catch-dog' });
       dog.style.left = '50%';
@@ -46,7 +46,7 @@ export default {
 
       function next() {
         timers.forEach(clearTimeout); timers = [];
-        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong });
+        if (i >= qs.length) return api.finish({ score, total: qs.length, correct, wrong, miss });
         const v = cur = qs[i];
         mount(hud, h('span', {}, `Lượt ${i + 1}/${qs.length}`), h('b', {}, combo >= 2 ? `🔥 ${combo} · Bắt được: ${score}` : `Bắt được: ${score}`));
         mount(reveal);
@@ -80,7 +80,7 @@ export default {
             showAnswer();
             i++; later(next, 1300);
           } else {
-            combo = 0; wrong.push(v.id); sfx.bad();
+            combo = 0; wrong.push(v.id); miss[v.id] = { y: b.querySelector('.bone-tx').textContent, a: v.vi }; sfx.bad();
             b.classList.add('bad');
             bones.find(x => x.dataset.ok)?.classList.add('ok');
             setPose(dog, 'surprise');
@@ -90,7 +90,7 @@ export default {
         }
         function missed(b) {
           done = true; stopAll();
-          combo = 0; wrong.push(v.id); sfx.bad();
+          combo = 0; wrong.push(v.id); miss[v.id] = { y: 'không kịp chọn', a: v.vi }; sfx.bad();
           b.classList.add('ok');
           setPose(dog, 'sad');
           mount(reveal, h('div', { class: 'small muted' }, 'Xương rơi mất rồi! Đáp án:'), jpWord(v), h('div', {}, v.vi));

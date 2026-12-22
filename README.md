@@ -146,6 +146,7 @@ js/drill.js        # luyện từ vựng: nối cặp, xếp chữ, điền câu
 js/cloze.js        # câu điền từ: lấy từ câu mẫu + câu soạn riêng, chọn đáp án nhiễu
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
+js/stats.js        # trang Tiến độ: từ / câu hay sai, huy hiệu, lịch sử (trang quản trị dùng chung danh sách câu sai)
 js/pet.js          # Hana: ví XP, cho ăn, độ vui, cửa hàng phụ kiện (logic thuần)
 js/mochi.js        # Hana: ảnh + phụ kiện SVG, lời nhắc, Hana nhỏ trong trò chơi
 img/mochi/         # 12 dáng Hana (WebP nền trong suốt)
