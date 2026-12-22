@@ -57,6 +57,10 @@ hr { border: 0; border-top: 1px dashed var(--line); width: 100%; margin: 12px 0;
 
 /* Thành phần chung */
 .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin: 10px 0; display: block; }
+/* Xếp dọc có khoảng cách. .card.col thắng display:block của .card. */
+.col, .card.col { display: flex; flex-direction: column; gap: 10px; }
+.col > .btn { align-self: flex-start; }
+.col > .row, .col > .seg, .col > p { margin: 0; }
 .btn {
   border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 16px;
   font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -606,28 +610,8 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .account-card .row { flex-wrap: wrap; gap: 8px; }
 
-/* Quản trị */
-.adm-classes { gap: 6px; }
-.adm-class { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
-.adm-class.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
-.adm-class-link { color: inherit; text-decoration: none; min-width: 0; }
-a.adm-class-link.small { color: var(--primary-d); }
-.adm-new { gap: 6px; border-top: 1px dashed var(--line); padding-top: 10px; }
-.adm-stats { display: flex; justify-content: space-around; gap: 8px; flex-wrap: wrap; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.adm-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-.adm-table th, .adm-table td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.adm-table td.num, .adm-table th.num { text-align: right; white-space: nowrap; }
-.adm-table tr.idle td { background: color-mix(in srgb, var(--bad) 5%, transparent); }
-.adm-table a { color: inherit; }
-.adm-lessons td, .adm-lessons th { text-align: center; padding: 4px; }
-.th-sort { background: none; border: 0; font: inherit; font-weight: 700; color: inherit; padding: 0; cursor: pointer; white-space: nowrap; }
 .pill.small { font-size: .72rem; padding: 1px 8px; }
-.temp-pw { font-size: 1.2rem; padding: 6px 10px; background: var(--line); border-radius: 8px; user-select: all; }
-.xp-chart { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--line); }
-.xp-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-.xp-col:hover .xp-bar { filter: brightness(1.15); }
-.xp-bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
 .auth-field .input { width: 100%; box-sizing: border-box; }
 .auth-field .input, .welcome .input { max-width: none; }
 
@@ -684,18 +668,7 @@ a.adm-class-link.small { color: var(--primary-d); }
 .lesson-games { display: block; width: 100%; text-align: center; margin: 4px 0 8px; }
 .lesson-pick .btn.primary { white-space: nowrap; }
 
-/* Quản trị: thêm / sửa / khoá / xoá học viên */
-.adm-add-row { display: grid; gap: 8px; }
-.adm-add-row .input { max-width: none; width: 100%; min-width: 0; box-sizing: border-box; }
-@media (min-width: 700px) { .adm-add-row { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; } }
-.adm-locked { margin-left: 6px; vertical-align: middle; }
-.adm-danger { border: 1.5px solid color-mix(in srgb, var(--bad, #e63946) 45%, transparent); border-radius: 12px; padding: 12px; }
-.btn.danger { background: var(--bad, #e63946); color: #fff; border-color: transparent; }
-.adm-info { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
-.adm-info dt { color: var(--muted, #777); }
-.adm-info dd { margin: 0; font-weight: 600; }
-.adm-edit .input { max-width: none; }
-.adm-admins li { padding: 4px 0; }
+.btn.danger { background: var(--bad); color: #fff; border-color: transparent; }
 
 /* ---------- Luyện từ vựng (js/drill.js) ---------- */
 .vocab-area { scroll-margin-top: 140px; }

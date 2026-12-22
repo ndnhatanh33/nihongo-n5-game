@@ -936,7 +936,7 @@ function route() {
     case 'credits': return viewCredits();
     case 'mochi': case 'hana': return parts[1] === 'album' ? viewAlbum() : viewMochi();
     case 'game': return viewGame(parts[1], parts[2]);
-    case 'admin': return viewAdmin(app, parts, setTitle);
+    case 'admin': return viewAdmin(app, parts, setTitle, id => GAME_BY_ID[id]?.name || id);
     default: return viewHome();
   }
 }

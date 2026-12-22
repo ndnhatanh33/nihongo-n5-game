@@ -38,7 +38,7 @@ async function serviceClient() {
     const p0 = await c0.newPage(); watch(p0, 'guest');
     for (const r of ['home', 'learn', 'learn/games', 'lesson/1', 'game/flashcard', 'hana', 'stats', 'settings', 'admin']) {
       await p0.goto(URL + '#/' + r); await p0.waitForSelector('.auth-card');
-      const leak = await p0.locator('.game-grid, .list-item, .mochi-home, .lesson, .account-card, .adm-table').count();
+      const leak = await p0.locator('.game-grid, .list-item, .mochi-home, .lesson, .account-card, .adm').count();
       ok(!leak && !(await p0.locator('.tabbar').isVisible()), `Chưa đăng nhập: #/${r} chỉ thấy màn đăng nhập`);
     }
     await p0.screenshot({ path: `${OUT}/auth-login.png` });
@@ -58,7 +58,7 @@ async function serviceClient() {
     };
     await fill('N5-TEST', 'khac1234');
     await p0.waitForSelector('.auth-err:not([hidden])');
-    ok(/chưa khớp/.test(await p0.textContent('.auth-err')), 'Nhập lại mật khẩu không khớp → báo lỗi');
+    { const t = await p0.textContent('.auth-err'); if (!/chưa khớp/.test(t)) console.error('  auth-err:', t); } ok(/chưa khớp/.test(await p0.textContent('.auth-err')), 'Nhập lại mật khẩu không khớp → báo lỗi');
     await fill('SAI-MA', 'matkhau123');
     await p0.waitForFunction(() => /Mã lớp/.test(document.querySelector('.auth-err')?.textContent || ''), null, { timeout: 10000 });
     ok(true, 'Sai mã lớp → không tạo được tài khoản');
@@ -130,17 +130,19 @@ async function serviceClient() {
     await loginContext(c3, URL, { account: adm });
     const p3 = await c3.newPage(); watch(p3, 'admin');
     await p3.goto(URL + '#/settings'); await p3.waitForSelector('.admin-link');
-    await p3.click('.admin-link'); await p3.waitForSelector('.adm-class');
-    await p3.click('.adm-class[data-code="N5-TEST"] .adm-class-link');
-    await p3.waitForSelector(`.adm-table a[href="#/admin/u/${uid}"]`);
+    await p3.click('.admin-link'); await p3.waitForSelector('.adm-class-pick');
+    await p3.selectOption('.adm-class-pick', 'N5-TEST');
+    await p3.waitForSelector(`.adm-cards a[href="#/admin/u/${uid}"]`);
     ok(true, 'Admin: chọn lớp N5-TEST thấy học viên vừa đăng ký');
     await p3.screenshot({ path: `${OUT}/admin-class.png`, fullPage: true });
     ok(await noOverflow(p3), 'Trang quản trị không tràn ngang (iPad)');
-    await p3.click(`.adm-table a[href="#/admin/u/${uid}"]`);
-    await p3.waitForSelector('.xp-chart');
-    ok((await p3.textContent('main')).includes('XP 30 ngày'), 'Admin: chi tiết học viên có biểu đồ XP 30 ngày, tiến độ từng bài, lịch sử');
+    await p3.click(`.adm-cards a[href="#/admin/u/${uid}"]`);
+    await p3.waitForSelector('.adm-xp .day-chart');
+    await p3.click('[data-tab="lessons"]'); const nL = await p3.locator('.adm-lesson').count();
+    await p3.click('[data-tab="history"]'); const his = await p3.textContent('[role=tabpanel]');
+    ok(nL === 25 && his.includes('Lịch sử học'), 'Admin: chi tiết học viên có biểu đồ XP 30 ngày, tiến độ 25 bài, lịch sử');
     p3.once('dialog', d => d.accept());
-    await p3.click('text=🔑 Đặt lại mật khẩu');
+    await p3.click('.adm-reset');
     await p3.waitForSelector('.temp-pw');
     const tmp = (await p3.textContent('.temp-pw')).trim();
     await p3.screenshot({ path: `${OUT}/admin-student.png`, fullPage: true });
@@ -148,7 +150,7 @@ async function serviceClient() {
     // Admin tạo lớp mới
     const newCode = 'N5-E' + Date.now().toString(36).slice(-4).toUpperCase();
     await p3.goto(URL + '#/admin');
-    await p3.waitForSelector('.adm-new');
+    await p3.click('.adm-new-open'); await p3.waitForSelector('.adm-new[open]');
     await p3.fill('.adm-new input[aria-label="Mã lớp mới"]', newCode); await p3.fill('.adm-new input[aria-label="Tên lớp"]', 'Lớp E2E');
     await p3.click('.adm-new button[type=submit]');
     await p3.waitForSelector(`.adm-class[data-code="${newCode}"]`);
@@ -195,15 +197,18 @@ async function serviceClient() {
 
     // 8) Admin quản lý học viên: thẻ Quản trị viên, thêm, sửa, khoá, xoá
     await p3.goto(URL + '#/admin/c/N5-TEST'); await p3.waitForSelector('.adm-admins');
-    ok((await p3.textContent('.adm-admins')).includes('Cô Hân') && !(await p3.textContent('.adm-table')).includes('Cô Hân'),
+    ok((await p3.textContent('.adm-admins')).includes('Cô Hân') && !(await p3.textContent('.adm-cards')).includes('Cô Hân'),
       'Thẻ "Quản trị viên" hiện admin; bảng học viên không tính admin');
     const nu = 'e' + Date.now().toString(36).slice(-8);
+    await p3.click('.adm-add-open'); await p3.waitForSelector('.adm-add[open]');
     await p3.fill('.adm-add input[aria-label="Tên đăng nhập"]', nu); await p3.fill('.adm-add input[aria-label="Tên hiển thị"]', 'Bé Mai');
     await p3.click('.adm-add button[type=submit]');
     await p3.waitForSelector('.adm-add-out .temp-pw');
     const npw = (await p3.textContent('.adm-add-out .temp-pw')).trim();
-    ok(npw.length >= 10 && (await p3.textContent('.adm-table')).includes('Bé Mai'), 'Admin thêm học viên → hiện mật khẩu tạm, học viên có trong bảng');
-    await p3.screenshot({ path: `${OUT}/admin-add.png`, fullPage: true });
+    await p3.waitForSelector('.adm-cards :text("Bé Mai")');
+    ok(npw.length >= 10 && (await p3.textContent('.adm-cards')).includes('Bé Mai'), 'Admin thêm học viên → hiện mật khẩu tạm, học viên có trong bảng');
+    await p3.screenshot({ path: `${OUT}/admin-add.png` });
+    await p3.click('.adm-dlg button:has-text("Xong")');
     const c5 = await browser.newContext({ ...devices['iPhone SE'] });
     await configOnly(c5);
     const p5 = await c5.newPage(); watch(p5, 'hv-moi');
@@ -212,37 +217,38 @@ async function serviceClient() {
     ok((await p5.textContent('.hero h2')).includes('Bé Mai'), 'Học viên do admin tạo đăng nhập được bằng mật khẩu tạm');
     await synced(p5);
     // Sửa tên hiển thị
-    await p3.click(`.adm-table a:has-text("Bé Mai")`); await p3.waitForSelector('.adm-edit');
+    await p3.click(`.adm-cards a:has-text("Bé Mai")`); await p3.click('.adm-edit-open'); await p3.waitForSelector('.adm-edit');
     const nuId = p3.url().split('/').pop();
     await p3.fill('.adm-edit input[aria-label="Tên hiển thị"]', 'Mai Anh');
     await p3.click('.adm-edit button[type=submit]');
     await p3.waitForFunction(() => document.querySelector('main h2')?.textContent.includes('Mai Anh'));
+    await p3.click('[data-tab="overview"]');
     ok((await p3.textContent('.adm-info')).includes('Nữ'), 'Sửa tên hiển thị → lưu; chi tiết hiện giới tính đã đồng bộ');
     await p3.screenshot({ path: `${OUT}/admin-manage.png`, fullPage: true });
     // Khoá → học viên bị đẩy ra màn đăng nhập kèm thông báo; mở khoá → vào lại được
     p3.once('dialog', d => d.accept());
-    await p3.click('text=🔒 Khoá tài khoản'); await p3.waitForSelector('main h2 .adm-locked');
+    await p3.click('[data-tab="account"]'); await p3.click('.adm-lock'); await p3.waitForSelector('.adm-profile .adm-locked');
     await p5.reload(); await p5.waitForSelector('.auth-card');
     ok(/bị khoá/.test(await p5.textContent('.auth-card')), 'Bị khoá → đang mở app cũng bị đưa về màn đăng nhập, báo "bị khoá"');
     await p5.fill('input[name=username]', nu); await p5.fill('input[name=password]', npw); await p5.click('.auth-card button[type=submit]');
     await p5.waitForSelector('.auth-err:not([hidden])');
     ok(/bị khoá/.test(await p5.textContent('.auth-err')), 'Bị khoá → đăng nhập báo "Tài khoản đã bị khoá"');
-    await p3.goto(URL + '#/admin/c/N5-TEST'); await p3.waitForSelector('.adm-table');
-    ok(await p3.locator(`.adm-table tr:has(a[href="#/admin/u/${nuId}"]) .adm-locked`).count() === 1, 'Bảng học viên có nhãn 🔒 Đã khoá');
-    await p3.goto(URL + '#/admin/u/' + nuId); await p3.waitForSelector('.adm-edit');
+    await p3.goto(URL + '#/admin/c/N5-TEST'); await p3.waitForSelector('.adm-cards');
+    ok(await p3.locator(`.adm-cards tr:has(a[href="#/admin/u/${nuId}"]) .adm-locked`).count() === 1, 'Bảng học viên có nhãn 🔒 Đã khoá');
+    await p3.goto(URL + '#/admin/u/' + nuId); await p3.click('[data-tab="account"]'); await p3.waitForSelector('.adm-edit');
     p3.once('dialog', d => d.accept());
-    await p3.click('text=🔓 Mở khoá'); await p3.waitForSelector('text=🔒 Khoá tài khoản');
+    await p3.click('.adm-lock'); await p3.waitForSelector('.adm-lock:has-text("Khoá tài khoản")');
     await loginUi(nu, npw); await p5.waitForSelector('.hero h2');
     ok(true, 'Mở khoá → đăng nhập lại được');
     // Xoá: xác nhận → tải file sao lưu → gõ lại tên đăng nhập
     const dialogs = [];
     p3.on('dialog', d => { dialogs.push(d.type()); d.type() === 'prompt' ? d.accept(nu) : d.accept(); });
     const dl = p3.waitForEvent('download');
-    await p3.click('text=🗑 Xoá học viên');
+    await p3.click('.adm-delete');
     const file = await dl;
-    await p3.waitForURL(/#\/admin\/c\//); await p3.waitForSelector('.adm-table');
+    await p3.waitForURL(/#\/admin\/c\//); await p3.waitForSelector('.adm-cards');
     ok(/hana-backup-/.test(file.suggestedFilename()) && dialogs.join() === 'confirm,prompt', 'Xoá: hỏi xác nhận, tải file sao lưu, gõ lại tên');
-    ok(!(await p3.textContent('.adm-table')).includes('Mai Anh'), 'Xoá xong → học viên biến khỏi bảng');
+    ok(await p3.locator('.adm-row').count() > 0 && await p3.locator(`.adm-cards a[href="#/admin/u/${nuId}"]`).count() === 0, 'Xoá xong → học viên biến khỏi bảng');
     await p5.reload(); await p5.waitForSelector('.auth-card');
     ok(true, 'Tài khoản đã xoá → máy học viên về màn đăng nhập');
     ok(await noOverflow(p3), 'Trang quản trị (có form thêm học viên) không tràn ngang (iPad)');

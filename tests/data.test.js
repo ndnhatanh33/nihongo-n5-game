@@ -176,6 +176,13 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
 }
 
 
+// CSS có gắn phiên bản: tăng VERSION trong sw.js thì phải đổi ?v= trong index.html, tránh máy dùng JS mới với CSS cũ.
+check('phiên bản CSS trong index.html khớp VERSION của sw.js', () => {
+  const v = readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/VERSION = 'n5-v(\d+)'/)[1];
+  const links = [...readFileSync(new URL('../index.html', import.meta.url), 'utf8').matchAll(/href="css\/[a-z]+\.css(?:\?v=(\d+))?"/g)];
+  assert.ok(links.length >= 2); for (const l of links) assert.equal(l[1], v, l[0]);
+});
+
 // Luyện từ vựng: gõ romaji/kana và câu điền từ
 {
   const { typedOK, romajiToKana } = await import('../js/romaji.js');
