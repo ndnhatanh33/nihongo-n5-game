@@ -563,7 +563,7 @@ function lessonPickCard() {
   const one = s.lessons.length === 1 ? LESSONS.find(l => l.no === s.lessons[0]) : null;
   return h('section', { class: 'card lesson-pick' },
     h('div', {}, h('div', { class: 'muted small' }, 'Trò chơi đang ôn'), h('b', {}, lessonLabel(s.lessons)),
-      one ? h('div', { class: 'muted small' }, one.topic) : null),
+      one ? h('div', { class: 'muted small keep' }, glue(one.topic)) : null),
     h('button', { class: 'btn primary', onclick: openLessonPicker }, '📚 Đổi bài'));
 }
 function gameGrid() {

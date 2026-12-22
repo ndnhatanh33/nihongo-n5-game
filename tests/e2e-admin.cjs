@@ -52,10 +52,32 @@ const layout = p => p.evaluate(() => {
       return id;
     }));
 
+    // Từ tiếng Nhật ngắn (tối đa 12 chữ, liền nhau) bị xuống dòng giữa chừng
+    const cut = p => p.evaluate(() => {
+      const out = [], w = document.createTreeWalker(document.querySelector('#app'), NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const n = w.currentNode; if (!n.parentElement.checkVisibility()) continue;
+        for (const m of n.data.matchAll(/[^\s・、。（）]+/g)) {
+          if (m[0].length > 12 || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(m[0])) continue;
+          const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length);
+          const r = [...g.getClientRects()].filter(r => r.width > 1);
+          if (r.some(x => x.top - r[0].top > r[0].height / 2)) out.push(m[0]);
+        }
+      }
+      return out;
+    });
     const run = async (name, opts) => {
       const c = await browser.newContext(opts); await loginContext(c, URL, { account: adm, sync: false });
       const p = await c.newPage(); p.on('pageerror', e => errors.push(`${name}: ${e.message}`));
-      const bad = []; const look = async what => { for (const x of await layout(p)) bad.push(`${what}: ${x}`); await p.screenshot({ path: `${OUT}/adm-${name}-${what}.png`, fullPage: what !== 'them' }); };
+      const bad = []; const look = async what => {
+        for (const x of await layout(p)) bad.push(`${what}: ${x}`);
+        for (const x of await cut(p)) bad.push(`${what}: ngắt giữa từ ${x}`);
+        if (name === 'pc') { // thanh bên thu gọn: ô rộng khác đi
+          await p.evaluate(() => document.body.classList.add('side-mini'));
+          for (const x of [...await layout(p), ...(await cut(p)).map(x => `ngắt giữa từ ${x}`)]) bad.push(`${what} (thu gọn thanh bên): ${x}`);
+          await p.evaluate(() => document.body.classList.remove('side-mini'));
+        }
+        await p.screenshot({ path: `${OUT}/adm-${name}-${what}.png`, fullPage: what !== 'them' }); };
       await p.goto(`${URL}#/admin/c/${FULL}`); await p.waitForSelector('.adm-row');
       await look('lop');
       if (name === 'pc') {

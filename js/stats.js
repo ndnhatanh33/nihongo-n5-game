@@ -1,6 +1,6 @@
 // Trang Tiến độ: #/stats (Tổng quan) · #/stats/badges (Huy hiệu) · #/stats/history (Lịch sử).
 import * as store from './storage.js';
-import { h, mount, starsFor, lessonLabel, speakBtn } from './ui.js';
+import { h, glue, mount, starsFor, lessonLabel, speakBtn } from './ui.js';
 import { LESSONS, itemById, speakTextOf } from './data.js';
 import { bookDialogs } from './dialogs.js';
 import { BADGES } from './rewards.js';
@@ -41,7 +41,7 @@ export function describe(id) {
 
 // Một câu sai: câu gì, hỏi gì, đáp án, bạn trả lời gì. m = { q, y, a } lưu cùng lượt học (từ n5-v37).
 const missBody = (d, m) => [
-  h('div', { class: 'miss-t' }, h('b', { lang: 'ja' }, d.text), speakBtn(speakTextOf(d.it))),
+  h('div', { class: 'miss-t' }, h('b', { lang: 'ja', class: 'keep' }, glue(d.text)), speakBtn(speakTextOf(d.it))),
   h('div', { class: 'small muted' }, d.sub),
   m?.q ? h('div', { class: 'small miss-q' }, m.q) : null,
   m?.y ? h('div', { class: 'small miss-y' }, 'Đã trả lời: ', h('span', { class: 'bad-t' }, m.y), m.a ? [' → đáp án: ', h('b', { class: 'ok-t' }, m.a)] : null) : null,

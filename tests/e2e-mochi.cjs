@@ -31,7 +31,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     ok(await page.locator('.mochi-home .mochi img').evaluate(i => i.complete && i.naturalWidth > 0), 'đăng nhập xong: Trang chủ có ảnh Hana');
 
     // 2) Trang chủ với 120 XP
-    await page.goto(URL + '#/'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
+    await page.goto(URL + '#/'); await page.waitForSelector('#app .hero'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
     await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', lessons: [1] }, xp: { total: 120, days: {} } })));
     await page.reload();
     await page.waitForSelector('.mochi-home .mochi img');
@@ -92,9 +92,9 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     // Đố vui: chọn đúng cả 3 → được xương miễn phí, ví không đổi
     await page.locator('.quiz-start').click();
     for (let k = 0; k < 3; k++) {
-      await page.waitForSelector('.quiz-card .opt:not(.ok):not(.bad)');
+      await page.waitForFunction(k => document.querySelector('.quiz-card .qc-head')?.textContent.includes(`Câu ${k + 1}/`), k);
       const vi = await page.evaluate(async () => { const s = JSON.parse(localStorage.getItem(window.__N5KEY)); const { VOCAB_BY_ID } = await import('./js/data.js'); return VOCAB_BY_ID[s.pet.quiz.ids[s.pet.quiz.ans.length]].vi; });
-      await page.locator('.quiz-card .opt', { hasText: vi }).first().click();
+      await page.locator('.quiz-card .opt').evaluateAll((os, vi) => os.find(o => o.textContent.trim() === vi).click(), vi);
       await wait(1500);
     }
     st = await state(page);
@@ -204,7 +204,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     const setDay = async d => { await page.clock.setFixedTime(d); await page.reload(); };
     await page.clock.setFixedTime(new Date(2026, 11, 20, 10));
     await page.goto(URL);
-    await page.goto(URL + '#/'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
+    await page.goto(URL + '#/'); await page.waitForSelector('#app .hero'); await wait(300); // vào trang chủ trước, rồi mới ghi đè dữ liệu (app đang chạy lưu bản trong bộ nhớ khi chuyển trang)
     await page.evaluate(() => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', lessons: [1] }, xp: { total: 600, days: {} } })));
     await page.reload();
     await page.waitForSelector('.welcome');

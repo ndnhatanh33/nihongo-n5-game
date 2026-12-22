@@ -1,6 +1,6 @@
 // Trang quản trị theo mã lớp (#/admin). Chỉ role admin; dữ liệu đọc qua RLS (is_admin), thao tác đặc quyền qua /api.
 import { formDialog, field, ask } from './form-dialog.js';
-import { h, mount, toast } from './ui.js';
+import { h, glue, mount, toast } from './ui.js';
 import { worstList, missDetails } from './stats.js';
 import { client, api } from './auth.js';
 import { isAdmin, session } from './session.js';
@@ -301,7 +301,7 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
     const p = progress[l.no] || {}, done = STEPS.filter(([k]) => p.steps?.[k]).length;
     return h('div', { class: 'adm-lesson' + (done === STEPS.length ? ' done' : done ? ' part' : '') },
       h('div', { class: 'adm-lesson-top' }, h('b', {}, `Bài ${l.no}`), h('span', { class: 'small' }, p.stars ? '⭐'.repeat(p.stars) : ''), h('span', { class: 'muted small' }, `${done}/${STEPS.length}`)),
-      h('div', { class: 'muted small adm-lesson-topic' }, l.topic),
+      h('div', { class: 'muted small adm-lesson-topic keep' }, glue(l.topic)),
       h('div', { class: 'adm-steps' }, STEPS.map(([k, label]) => h('span', { class: p.steps?.[k] ? 'on' : '' }, (p.steps?.[k] ? '✓ ' : '') + label))));
   })));
 
