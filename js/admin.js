@@ -299,7 +299,7 @@ async function viewStudent(app, id, setTitle) {
     h('section', { class: 'card col' }, h('b', {}, `🕹️ Lịch sử học (${sessions.length} lượt gần nhất)`),
       sessions.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'adm-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Thời gian'), h('th', {}, 'Hoạt động'), h('th', {}, 'Bài'), h('th', { class: 'num' }, 'Điểm'))),
-        h('tbody', {}, sessions.slice(0, 60).map(s => h('tr', {}, h('td', {}, fmtTime(s.t)), h('td', {}, s.game === 'lesson' ? 'Kiểm tra bài' : s.game), h('td', {}, (s.lessons || []).join(', ')), h('td', { class: 'num' }, `${s.score}/${s.total}`)))))) : h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.')),
+        h('tbody', {}, sessions.slice(0, 60).map(s => h('tr', {}, h('td', {}, fmtTime(s.t)), h('td', {}, s.game === 'lesson' ? 'Kiểm tra bài' : s.game === 'drill' ? 'Luyện từ vựng' : s.game), h('td', {}, (s.lessons || []).join(', ')), h('td', { class: 'num' }, `${s.score}/${s.total}`)))))) : h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.')),
     h('section', { class: 'card col' }, h('b', {}, '🧠 Ôn tập & chỗ hay sai'),
       h('div', { class: 'muted small' }, `Thẻ ôn đến hạn: ${due} · đã thuộc (hộp 4–5): ${learned} / ${srs.length}`),
       worst.length ? h('ul', { class: 'plain' }, worst.map(([iid, s]) => h('li', {}, h('span', { lang: 'ja' }, itemLabel(iid)), h('span', { class: 'muted small' }, ` — sai ${s.w}, đúng ${s.c}`)))) : h('p', { class: 'muted' }, 'Chưa có mục nào hay sai.')),

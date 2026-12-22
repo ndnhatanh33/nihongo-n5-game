@@ -8,6 +8,7 @@ import { sentenceToRomaji } from './romaji.js';
 import { photo } from './photo.js';
 import { reward, celebrate, popup } from './rewards.js';
 import { bookDialogs } from './dialogs.js';
+import { drillHome } from './drill.js';
 import { bubble, sceneBreak } from './games/roleplay.js';
 
 export const STEPS = [
@@ -121,16 +122,35 @@ export function followLesson(no, only = false) {
   store.setSetting('lessons', [no]);
 }
 
-// ---------- 1. Từ vựng: thẻ lật ----------
+// ---------- 1. Từ vựng: thẻ lật + luyện tập ----------
 function stepVocab(body, l) {
   let view = 'cards';
-  const area = h('div');
-  const seg = h('div', { class: 'seg' }, [['cards', '🃏 Thẻ lật'], ['list', '📋 Danh sách']].map(([v, t]) =>
-    h('button', { class: 'seg-btn' + (v === view ? ' on' : ''), 'data-v': v, onclick: e => {
-      view = v; seg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b === e.currentTarget)); render();
-    } }, t)));
-  const render = () => view === 'cards' ? deck(area, l.vocab) : mount(area, h('div', { class: 'vocab-list' }, l.vocab.map(vocabRow)));
-  mount(body, seg, area);
+  const area = h('div'), todo = h('p', { class: 'small center vocab-todo' });
+  const seg = h('div', { class: 'seg' }, [['cards', '🃏 Thẻ lật'], ['drill', '🎯 Luyện tập'], ['list', '📋 Danh sách']].map(([v, t]) =>
+    h('button', { class: 'seg-btn', type: 'button', 'data-v': v, onclick: () => open(v) }, t)));
+  const open = v => { view = v; render(); };
+  // Mỗi lần đổi tab dùng khung mới, để phần luyện đang chạy ở tab cũ không vẽ đè lên tab mới.
+  const render = () => {
+    seg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    const el = h('div', { class: 'vocab-area' });
+    mount(area, el);
+    if (view === 'cards') deck(el, l.vocab);
+    else if (view === 'drill') drillHome(el, l, () => finishPart('drill'));
+    else mount(el, h('div', { class: 'vocab-list' }, l.vocab.map(vocabRow)));
+    showTodo();
+  };
+  // Bước Từ vựng xong khi đã xem hết thẻ và luyện ít nhất 1 lượt (bước đã xong từ trước thì giữ nguyên).
+  function showTodo() {
+    const p = store.lessonProgress(l.no);
+    todo.hidden = !!p.steps.vocab;
+    todo.textContent = `Để xong bước này: ${p.cards ? '✅' : '⬜'} xem hết thẻ · ${p.drill ? '✅' : '⬜'} luyện tập 1 lượt`;
+  }
+  function finishPart(part) {
+    const first = store.markVocabPart(l.no, part) && completeStep(l.no, 'vocab');
+    showTodo();
+    return first;
+  }
+  mount(body, seg, todo, area);
   render();
 
   function deck(el, words) {
@@ -179,12 +199,13 @@ function stepVocab(body, l) {
       }
     }
     function end() {
-      const first = completeStep(l.no, 'vocab');
+      const first = finishPart('cards');
       if (!first && known) reward(Math.ceil(known / 5));
       mount(el, h('div', { class: 'card center deck-end' },
         h('div', { class: 'big-emoji' }, unknown.length ? '💪' : '🎉'),
         h('h3', {}, `Đã xem hết ${words.length} thẻ`),
         h('p', {}, `Thuộc ${known} · cần ôn ${unknown.length}`),
+        h('div', { class: 'row center' }, h('button', { class: 'btn primary big deck-drill', type: 'button', onclick: () => open('drill') }, '🎯 Luyện tập ngay')),
         h('div', { class: 'row center' },
           unknown.length ? h('button', { class: 'btn', onclick: () => deck(el, shuffle(unknown)) }, `🔁 Ôn lại ${unknown.length} từ chưa thuộc`) : null,
           h('button', { class: 'btn ghost', onclick: () => deck(el, shuffle(l.vocab)) }, '🔀 Xáo và học lại'))));

@@ -1,6 +1,7 @@
 // E2E lộ trình bài học, huy hiệu và nút sáng/tối: node tests/e2e-lesson.cjs <url> <thư mục ảnh>
 const { chromium, devices } = require('playwright');
 const { loginContext } = require('./login-helper.cjs');
+const { solveDrill } = require('./drill-helper.cjs');
 
 const URL = process.argv[2] || 'http://localhost:8080/';
 const OUT = process.argv[3] || '.';
@@ -15,6 +16,8 @@ async function doLesson(page, no) {
   await page.waitForSelector('.flip-card');
   while (await page.locator('.deck-yes').count()) { await page.locator('.deck-yes').click(); await wait(300); }
   await page.waitForSelector('.deck-end');
+  await page.locator('.deck-drill').click(); await page.locator('.drill-mix').click(); // bước Từ vựng: phải luyện 1 lượt mới xong
+  await solveDrill(page);
   await page.goto(URL + `#/lesson/${no}/grammar`);
   for (const q of await page.locator('.quick').all()) {
     const ans = await q.getAttribute('data-answer');

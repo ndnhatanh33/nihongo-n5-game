@@ -8,7 +8,15 @@ const OUT = process.argv[3] || '';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch(); const issues = new Set();
-  for (const [dn, dev, theme] of [['se', devices['iPhone SE'], 'dark'], ['p7', devices['Pixel 7'], 'light'], ['ipad', devices['iPad Mini'], 'light']]) {
+  const devs = [['se', devices['iPhone SE'], 'dark'], ['p7', devices['Pixel 7'], 'light'], ['ipad', devices['iPad Mini'], 'light']];
+  const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
+  for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'vocab#drill', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
+  for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');
+  // Mỗi việc = 1 cỡ máy × 1 nhóm trang; WORKERS việc chạy song song (đi tuần tự mất hơn 10 phút).
+  const WORKERS = 6, CHUNK = 22, jobs = [];
+  for (const d of devs) for (let i = 0; i < routes.length; i += CHUNK) jobs.push([...d, routes.slice(i, i + CHUNK)]);
+  let visited = 0;
+  const run = async ([dn, dev, theme, part]) => {
     const c = await b.newContext({ ...dev }); const p = await c.newPage();
     await loginContext(c, URL, { sync: false }); let cur = '';
     p.on('pageerror', e => issues.add(`${dn} ${cur} PAGEERROR ${e.message}`));
@@ -17,15 +25,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     p.on('response', r => { if (r.status() >= 400) issues.add(`${dn} ${cur} HTTP ${r.status()} ${r.url()}`); });
     await p.goto(URL);
     await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
-    const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
-    for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
-    for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');
-    for (const r of routes) {
-      cur = r; const start = r.endsWith('#start'); const rr = r.replace('#start', '');
+    for (const r of part) {
+      visited++; cur = r; const start = r.endsWith('#start'), drill = r.endsWith('#drill'); const rr = r.replace(/#.*/, '');
       await p.goto(URL + '#/' + rr); await wait(350);
       if (start) { await p.locator('.setup .btn.primary').click({ timeout: 2000 }).catch(() => issues.add(`${dn} ${r} không có nút bắt đầu`)); await wait(900); }
       // bấm "Danh sách" ở bước từ vựng để render đủ ảnh
-      if (rr.endsWith('/vocab')) await p.locator('text=Danh sách').click({ timeout: 1500 }).catch(() => {});
+      if (rr.endsWith('/vocab')) await p.locator(`.seg-btn[data-v="${drill ? 'drill' : 'list'}"]`).click({ timeout: 1500 }).catch(() => issues.add(`${dn} ${r} không bấm được tab`));
+      if (drill) { await p.locator('.drill-mix').click({ timeout: 2000 }).catch(() => issues.add(`${dn} ${r} không bắt đầu luyện được`)); await wait(300); }
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } });
       await wait(300);
       const res = await p.evaluate(() => {
@@ -46,7 +52,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (OUT && (/^(home|learn|kana|stats|settings|credits|lesson\/(1|13|25)\/)/.test(rr) || start)) await p.screenshot({ path: OUT + '/' + `${dn}-${r.replace(/[\/#]/g, '_')}.png` });
     }
     await c.close();
-  }
+  };
+  await Promise.all(Array.from({ length: WORKERS }, async () => { while (jobs.length) await run(jobs.shift()); }));
   await b.close();
-  if (issues.size) { console.log([...issues].join('\n')); process.exit(1); } console.log('✓ Dò lỗi: không thấy lỗi');
+  if (visited !== routes.length * devs.length) issues.add(`Chỉ mở ${visited}/${routes.length * devs.length} lượt trang`);
+  if (issues.size) { console.log([...issues].join('\n')); process.exit(1); } console.log(`✓ Dò lỗi: ${visited} lượt trang, không thấy lỗi`);
 })();

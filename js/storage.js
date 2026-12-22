@@ -130,7 +130,7 @@ export function clearBookRaw() { try { localStorage.removeItem(BOOK_KEY); } catc
 export const STEP_KEYS = ['vocab', 'grammar', 'sent', 'quiz', 'dialog'];
 export function lessonProgress(no) {
   const p = load().progress[no] || {};
-  return { steps: { ...(p.steps || {}) }, stars: p.stars || 0 };
+  return { steps: { ...(p.steps || {}) }, stars: p.stars || 0, cards: p.cards || 0, drill: p.drill || 0 };
 }
 export const isLessonDone = no => STEP_KEYS.every(k => lessonProgress(no).steps[k]);
 // Trả về true nếu bước này vừa được đánh dấu lần đầu.
@@ -142,6 +142,14 @@ export function markStep(no, key) {
   p.steps[key] = Date.now();
   persist();
   return true;
+}
+// Hai phần của bước Từ vựng: 'cards' (xem hết thẻ), 'drill' (luyện xong 1 lượt). Đủ cả hai mới xong bước.
+// Để ngoài `steps` vì `steps` được đếm cho huy hiệu và nhiệm vụ ngày.
+export function markVocabPart(no, part) {
+  const st = load();
+  const p = (st.progress[no] ||= { steps: {}, stars: 0 });
+  if (!p[part]) { p[part] = Date.now(); persist(); }
+  return !!(p.cards && p.drill);
 }
 export function setLessonStars(no, stars) {
   const st = load();

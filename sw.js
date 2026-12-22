@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v29';
+const VERSION = 'n5-v30';
 const ASSETS = [
   "./",
   "index.html",
@@ -57,6 +57,9 @@ const ASSETS = [
   "js/dialogs.js",
   "js/photo.js",
   "js/lesson.js",
+  "js/drill.js",
+  "js/cloze.js",
+  "data/courses/n5/cloze/index.js",
   "js/rewards.js",
   "data/photos.js",
   "js/games/kana-fall.js",

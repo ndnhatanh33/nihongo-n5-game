@@ -109,3 +109,60 @@ export function dialogRomaji(kana) {
     .replace(/" ([^"]*?) "/g, '"$1"')
     .replace(/\s+/g, ' ').trim();
 }
+
+// ---------- Romaji → hiragana (gõ từ bằng bàn phím thường) ----------
+// Nhận cả kiểu Hepburn (shi, tsu, ji) lẫn kiểu gõ máy Nhật (si, tu, zi). Phần chưa gõ xong giữ nguyên chữ Latin.
+const R2K = (() => {
+  const t = {};
+  const add = (r, k) => { t[r] ??= k; };
+  for (const [k, r] of Object.entries(SINGLE)) if (/^[a-z]+$/.test(r) && !'ぁぃぅぇぉゃゅょゎん'.includes(k)) add(r, k);
+  for (const [k, r] of Object.entries(YOON_BASE)) for (const [y, v] of Object.entries(SMALL_Y)) add(r + v, k + y);
+  for (const [k, r] of Object.entries(EXTENDED)) if (!['tu', 'du'].includes(r)) add(r, k);
+  Object.assign(t, { si: 'し', ti: 'ち', tu: 'つ', hu: 'ふ', zi: 'じ', di: 'ぢ', du: 'づ', thi: 'てぃ', dhi: 'でぃ', twu: 'とぅ' });
+  for (const [a, b] of [['sy', 'し'], ['ty', 'ち'], ['cy', 'ち'], ['zy', 'じ'], ['jy', 'じ'], ['dy', 'ぢ']])
+    for (const [y, v] of Object.entries(SMALL_Y)) t[a + v] = b + y;
+  return t;
+})();
+export function romajiToKana(input) {
+  const s = String(input).normalize('NFKC').toLowerCase().replace(/[āâ]/g, 'aa').replace(/[īî]/g, 'ii').replace(/[ūû]/g, 'uu').replace(/[ēê]/g, 'ee').replace(/[ōô]/g, 'ou').replace(/[’`]/g, "'");
+  let out = '', i = 0;
+  while (i < s.length) {
+    const c = s[i], n = s[i + 1];
+    if (c === '-') { out += 'ー'; i++; continue; }
+    if (c === ' ') { i++; continue; }
+    if (c === 'n' && (n === undefined || n === "'" || n === ' ' || !/[aiueoy]/.test(n))) {
+      if (!out.endsWith('ん')) out += 'ん';
+      i += n === "'" ? 2 : 1; continue;
+    }
+    if (/[bcdfghjklmpqrstvwxyz]/.test(c) && (c === n || (c === 't' && s.startsWith('tch', i)))) { out += 'っ'; i++; continue; }
+    const len = [4, 3, 2, 1].find(k => R2K[s.slice(i, i + k)] && i + k <= s.length);
+    if (len) { out += R2K[s.slice(i, i + len)]; i += len; } else { out += c; i++; }
+  }
+  return out;
+}
+
+// Dạng chuẩn để so hai cách viết: katakana → hiragana, "ー" → nguyên âm kéo dài (コーヒー = こおひい). Số ký tự giữ nguyên.
+export function kanaKey(str) {
+  let out = '';
+  for (const ch of toHiragana(String(str).normalize('NFKC'))) {
+    if (ch !== 'ー') { out += ch; continue; }
+    const v = kanaToRomaji(out.slice(-1)).slice(-1);
+    out += { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' }[v] || ch;
+  }
+  return out;
+}
+
+const CLEAN = /[\s、。,.?!？！「」…・~～〜"（）()]/g;
+// Người học gõ đúng từ chưa? input: romaji, kana hoặc chữ Hán. target: { kana, kanji, romaji }.
+export function typedOK(input, { kana, kanji = '', romaji = '' }) {
+  const raw = String(input).normalize('NFKC').replace(CLEAN, '');
+  if (!raw) return false;
+  const k = kana.normalize('NFKC').replace(CLEAN, '');
+  if (kanji && raw === kanji.normalize('NFKC').replace(CLEAN, '')) return true;
+  if (!/[a-z]/i.test(raw)) return kanaKey(raw) === kanaKey(k);
+  // Gõ romaji: ぢ/じ, づ/ず đọc giống nhau; trợ từ は đọc "wa"; "ん" trước nguyên âm có thể viết không dấu '.
+  const loose = x => kanaKey(x).replace(/ぢ/g, 'じ').replace(/づ/g, 'ず');
+  const letters = x => x.toLowerCase().replace(/[^a-z]/g, '');
+  const got = loose(romajiToKana(raw));
+  return got === loose(k) || got === loose(k).replace(/は$/, 'わ') || (!!romaji && letters(raw) === letters(romaji)) || letters(raw) === letters(kanaToRomaji(k));
+}

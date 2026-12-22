@@ -176,6 +176,58 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
 }
 
 
+// Luyện từ vựng: gõ romaji/kana và câu điền từ
+{
+  const { typedOK, romajiToKana } = await import('../js/romaji.js');
+  const C = await import('../js/cloze.js');
+  const { APPROVED } = await import('../data/courses/n5/cloze/index.js');
+  const { buildRound, kanaTiles } = await import('../js/drill.js');
+  check('romaji → kana: kiểu Hepburn và kiểu gõ máy Nhật', () => {
+    for (const [a, b] of Object.entries({ gakkou: 'がっこう', si: 'し', shi: 'し', tuti: 'つち', zassi: 'ざっし', tyotto: 'ちょっと', matchi: 'まっち', honn: 'ほん', onna: 'おんな', "kin'en": 'きんえん', 'ko-hi-': 'こーひー', hudou: 'ふどう' }))
+      assert.equal(romajiToKana(a), b, a);
+  });
+  check('gõ từ: romaji, hiragana, katakana, chữ Hán; sai thì không nhận', () => {
+    const cf = { kana: 'コーヒー', romaji: 'koohii' }, sch = { kana: 'がっこう', kanji: '学校', romaji: 'gakkou' };
+    for (const x of ['koohii', 'ko-hi-', 'コーヒー', 'こーひー', 'ＫＯＯＨＩＩ']) assert.ok(typedOK(x, cf), x);
+    for (const x of ['学校', 'がっこう', 'gakkou', ' Gakkou ']) assert.ok(typedOK(x, sch), x);
+    for (const x of ['', 'gakou', 'がこう', 'gakko', '学生']) assert.ok(!typedOK(x, sch), x);
+  });
+  for (const v of VOCAB.filter(v => !C.isTemplate(v))) check('gõ được ' + v.id, () => {
+    const k = C.bare(v.kana);
+    assert.ok(typedOK(k, { ...v, kana: k }), 'kana'); assert.ok(typedOK(kanaToRomaji(k), { ...v, kana: k }), 'romaji');
+    assert.equal(kanaTiles(v.kana).join(''), k.replace(/[\s、]/g, '')); assert.ok(kanaTiles(v.kana).length <= 8, 'quá nhiều ô');
+  });
+  let total = 0; const missing = [];
+  for (const l of LESSONS) {
+    const file = new URL(`../data/courses/n5/cloze/l${String(l.no).padStart(2, '0')}.js`, import.meta.url);
+    const rows = existsSync(file) ? C.parseCloze(l.no, (await import(file)).default) : [];
+    total += rows.length;
+    if (APPROVED.includes(l.no)) check(`câu bài ${l.no} đã duyệt phải có file và nằm trong ASSETS của sw.js`, () => {
+      assert.ok(rows.length); assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes(`cloze/l${String(l.no).padStart(2, '0')}.js`));
+    });
+    if (rows.length) missing.push(...l.vocab.filter(v => !rows.some(r => r.v === v)).map(v => v.id + ' ' + v.kana));
+    for (const r of [...rows, ...[...C.clozeOf(l).values()].flat()]) check(`điền câu bài ${l.no}: ${r.line || r.before + r.answer + r.after}`, () => {
+      assert.ok(r.ok, 'sai định dạng hoặc không có từ này trong bài');
+      assert.ok(C.formOf(r.v, r.answer) != null, 'đáp án không phải dạng của từ');
+      const w = C.clozeWrong(r, x => x);
+      assert.equal(new Set([...w, r.answer]).size, 4, 'cần đúng 3 đáp án nhiễu khác nhau: ' + w);
+      if (r.line) assert.match(r.before + r.after, /^[\u3040-\u30ff\s。、？「」]*$/, 'câu chỉ viết bằng kana');
+    });
+  }
+  check('dựng lượt luyện: mọi bài, mọi dạng; luyện trộn gặp mỗi từ ít nhất 1 lần ngoài nối cặp', () => {
+    globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
+    for (const l of LESSONS) { const cz = C.clozeOf(l);
+      for (const m of ['mix', 'match', 'tiles', 'type']) assert.ok(buildRound(l, m, cz).length >= 2, `bài ${l.no} ${m}`);
+      const mix = buildRound(l, 'mix', cz), solo = mix.filter(q => q.v);
+      assert.ok(solo.filter(q => q.kind === 'cloze').length >= Math.min(2, cz.size), 'thiếu câu điền'); assert.ok(solo.some(q => q.kind === 'tiles') && solo.some(q => q.kind === 'type'), 'thiếu dạng');
+      assert.equal(solo.length, 8); assert.equal(new Set(solo.map(q => q.v.id)).size, 8);
+      for (const q of mix.filter(q => q.words)) assert.equal(new Set(q.words.map(v => v.vi)).size, q.words.length);
+    }
+  });
+  console.log(`Câu điền từ soạn riêng: ${total}; từ chưa có câu (trong các bài đã soạn): ${missing.join(', ') || 'không'}`);
+}
+
+
 // iPhone: lượt nghe tắt ngay không thu tiếng → tự bật lại 1 lần
 {
   let n = 0;

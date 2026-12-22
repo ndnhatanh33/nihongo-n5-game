@@ -28,7 +28,7 @@ Ngoài ra: mục **Học** (lộ trình từng bài, bảng chữ cái có phát
 
 Mỗi bài (mục **Học → Bài N**) có tranh minh hoạ tình huống và 5 bước, đi lần lượt hoặc nhảy bước tuỳ ý:
 
-1. 🃏 **Từ vựng**: thẻ lật (chạm để lật, vuốt phải "Đã nhớ" / trái "Chưa nhớ", đồng bộ với Flashcard SRS) hoặc xem danh sách. Từ cụ thể có ảnh chụp thật minh hoạ.
+1. 🃏 **Từ vựng**: thẻ lật (chạm để lật, vuốt phải "Đã nhớ" / trái "Chưa nhớ", đồng bộ với Flashcard SRS) hoặc xem danh sách. Từ cụ thể có ảnh chụp thật minh hoạ. Tab **🎯 Luyện tập** có 4 dạng: 🔗 Nối cặp, 🧩 Xếp chữ, ✏️ Điền vào câu, ⌨️ Gõ lại từ (gõ romaji, kana hay chữ Hán đều được); **Luyện trộn** ra 8 từ mỗi lượt, ưu tiên từ chưa thuộc, từ sai quay lại cuối lượt. Bước này xong khi đã xem hết thẻ **và** luyện ít nhất 1 lượt.
 2. 📐 **Ngữ pháp**: mỗi mẫu câu có một câu hỏi nhanh (chọn trợ từ, xếp lại câu ví dụ).
 3. 💬 **Câu mẫu**: chạm thẻ để nghe và xem nghĩa.
 4. ✅ **Kiểm tra**: 8 câu. Đúng ≥4 câu là qua bước, chấm ⭐ (≥4), ⭐⭐ (≥6), ⭐⭐⭐ (8/8).
@@ -139,6 +139,8 @@ js/speech.js       # nhận giọng nói, ghi âm, chấm độ giống câu m�
 js/whisper.js      # nhận giọng trong máy (Whisper): tải/lưu mô hình, chuyển âm thanh → chữ
 vendor/            # transformers.js, onnxruntime-web (wasm), mô hình Whisper tiny/base
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
+js/drill.js        # luyện từ vựng: nối cặp, xếp chữ, điền câu, gõ lại, luyện trộn
+js/cloze.js        # câu điền từ: lấy từ câu mẫu + câu soạn riêng đã duyệt, chọn đáp án nhiễu
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
 js/pet.js          # Hana: ví XP, cho ăn, độ vui, cửa hàng phụ kiện (logic thuần)
@@ -162,6 +164,11 @@ tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên
 ### Sửa / thêm từ vựng
 
 Mỗi bài là một file `data/courses/n5/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại|romaji` (romaji không bắt buộc; chỉ ghi khi tự sinh sai, ví dụ cụm có trợ từ は).
+
+**Câu điền từ soạn riêng:** `data/courses/n5/cloze/lNN.js`, mỗi dòng `từ | câu với {đáp án} | nghĩa | 3 từ gây nhiễu`. App chỉ dùng câu của bài có số trong `APPROVED` (`cloze/index.js`), tức là bài đã được giáo viên duyệt. Quy trình:
+1. Xuất file duyệt: `node tests/export-cloze.mjs 1 5` → `docs/cau-dien-tu-bai-1-5.md`.
+2. Sửa câu theo góp ý, thêm số bài vào `APPROVED`.
+3. Thêm file `lNN.js` của bài vào `ASSETS` và tăng `VERSION` trong `sw.js`, rồi chạy `npm test`.
 - **Chỉ thêm từ mới vào CUỐI danh sách** của bài, không chèn giữa hay xoá dòng: mã của từ đi theo thứ tự dòng, đổi thứ tự sẽ làm lệch tiến độ flashcard đã lưu.
 - `loại`: `n` danh từ (mặc định), `v1` `v2` `v3` động từ nhóm I/II/III (viết ở **thể ます**), `i` tính từ い, `na` tính từ な, `x` từ khác/cụm từ.
 - Hội thoại (`dialog`): mỗi dòng `vai|kana có dấu cách|dạng chữ Hán|nghĩa`, vai là `A` hoặc `B`; dòng `---` là chuyển cảnh.

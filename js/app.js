@@ -633,7 +633,7 @@ function viewStats() {
     h('section', { class: 'card' },
       h('h3', {}, 'Lịch sử gần đây'),
       sessions.length ? h('ul', { class: 'plain history' }, sessions.slice(0, 20).map(s => {
-        const g = s.game === 'lesson' ? { icon: '📘', name: `Kiểm tra Bài ${s.lessons?.[0] ?? ''}` } : GAME_BY_ID[s.game];
+        const g = s.game === 'drill' ? { icon: '🎯', name: `Luyện từ vựng Bài ${s.lessons?.[0] ?? ''}` } : s.game === 'lesson' ? { icon: '📘', name: `Kiểm tra Bài ${s.lessons?.[0] ?? ''}` } : GAME_BY_ID[s.game];
         return h('li', {}, h('span', {}, `${g?.icon ?? ''} ${g?.name ?? s.game}`),
           h('span', { class: 'muted small' }, new Date(s.t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
           h('b', {}, `${s.score}/${s.total}`), h('span', {}, '⭐'.repeat(starsFor(s.score, s.total))));
@@ -958,6 +958,17 @@ document.addEventListener('keydown', e => {
     const grid = [...document.querySelectorAll('.opt-grid')].find(g => g.offsetParent !== null);
     const btn = grid && [...grid.querySelectorAll('.opt')].filter(b => b.offsetParent !== null)[+e.key - 1];
     if (visible(btn)) { e.preventDefault(); btn.click(); }
+    return;
+  }
+  // Luyện từ vựng: Enter = Kiểm tra / Tiếp, Backspace = gỡ ô chữ cuối (Xếp chữ).
+  if (e.key === 'Enter' && !e.repeat && !e.target.closest?.('button, a')) {
+    const b = document.querySelector('.drill-foot .drill-next, .drill-foot .drill-check');
+    if (visible(b)) { e.preventDefault(); b.click(); }
+    return;
+  }
+  if (e.key === 'Backspace') {
+    const b = [...document.querySelectorAll('.tile-slots .tile')].pop();
+    if (visible(b)) { e.preventDefault(); b.click(); }
     return;
   }
   const card = document.querySelector('.flashcard, .flip-card');

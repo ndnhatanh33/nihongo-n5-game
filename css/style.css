@@ -133,6 +133,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .vocab-list { display: flex; flex-direction: column; gap: 6px; }
 .vocab-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--surface); padding: 10px 14px; border-radius: 12px; box-shadow: var(--shadow); cursor: pointer; }
 .vocab-vi { text-align: right; }
+.vocab-row > .jp-word, .vocab-row > .vocab-vi { min-width: 0; overflow-wrap: anywhere; }
 .jp-word .jp-main { font-size: 1.25rem; font-weight: 600; }
 .jp-word .jp-reading { font-size: .9rem; color: var(--muted); }
 .jp-word.big { text-align: center; }
@@ -695,3 +696,40 @@ a.adm-class-link.small { color: var(--primary-d); }
 .adm-info dd { margin: 0; font-weight: 600; }
 .adm-edit .input { max-width: none; }
 .adm-admins li { padding: 4px 0; }
+
+/* ---------- Luyện từ vựng (js/drill.js) ---------- */
+.vocab-area { scroll-margin-top: 140px; }
+.drill-end .mochi { margin-inline: auto; }
+.vocab-todo { color: var(--muted); margin: 4px 0; }
+.drill-or { margin: 14px 0 6px; }
+.drill-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.drill-kind { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); min-height: 96px; }
+.drill-kind:disabled { opacity: .5; }
+.drill-icon { font-size: 1.6rem; line-height: 1.2; }
+.drill-prompt { padding: 10px 14px; }
+.ph-drill { width: 150px; aspect-ratio: 4 / 3; border-radius: 12px; margin: 4px auto; }
+.drill-foot { text-align: center; margin-top: 12px; scroll-margin-bottom: 90px; }
+.drill-next { min-width: 160px; margin-top: 10px; scroll-margin-bottom: 90px; }
+.drill-fb { border-radius: 14px; padding: 10px 14px; border: 1.5px solid var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.drill-fb.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair-col { display: grid; gap: 8px; grid-auto-rows: 1fr; min-width: 0; }
+.pair { min-height: 60px; padding: 6px 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.pair.jp { flex-direction: column; gap: 0; font-size: 1.1rem; }
+.pair.jp small { font-size: .75rem; color: var(--muted); font-weight: 400; }
+.pair.vi { font-size: .88rem; line-height: 1.3; }
+.pair.sel { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.pair.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.pair.gone { border-color: var(--ok); opacity: .4; }
+.ph-pair { width: 40px; height: 40px; border-radius: 8px; flex: none; margin: 0; }
+.tile-slots { min-height: 60px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 6px; border-bottom: 2px dashed var(--line); }
+.tile-slots.ok { border-color: var(--ok); } .tile-slots.bad { border-color: var(--bad); }
+.tile-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.tile { min-width: 48px; min-height: 48px; padding: 4px 10px; font-size: 1.35rem; font-weight: 600; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); }
+.tile.on { border-color: var(--primary); }
+.tile-bank .tile:disabled { opacity: .25; }
+.drill-type { text-align: center; }
+.drill-input { width: 100%; }
+.drill-input.ok { border-color: var(--ok); } .drill-input.bad { border-color: var(--bad); }
+.drill-live { min-height: 1.7em; font-size: 1.3rem; color: var(--primary); }
+@media (max-height: 700px) { .ph-drill { width: 104px; } }
