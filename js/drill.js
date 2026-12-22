@@ -1,7 +1,7 @@
 // Luyện từ vựng tương tác trong bước 1 của bài học: Nối cặp, Xếp chữ, Điền vào câu, Gõ lại từ, và Luyện trộn.
 import * as store from './storage.js';
 import { VOCAB } from './data.js';
-import { h, mount, shuffle, sample, speakBtn, jpWord, progressBar, starsFor } from './ui.js';
+import { h, glue, mount, shuffle, sample, speakBtn, jpWord, progressBar, starsFor } from './ui.js';
 import { speak, hasJapaneseVoice } from './tts.js';
 import { sfx } from './sfx.js';
 import { photo } from './photo.js';
@@ -173,7 +173,7 @@ function match(stage, foot, q, { go, miss }) {
     h('div', { class: 'pairs' }, h('div', { class: 'pair-col' }, shuffle(q.words).map(v => card(v, 'jp'))), h('div', { class: 'pair-col' }, shuffle(q.words).map(v => card(v, 'vi')))));
 }
 
-const prompt = (v, label, ...more) => h('div', { class: 'card center drill-prompt' }, h('div', { class: 'muted small' }, label), photo(v.id, 'ph-drill'), h('div', { class: 'fc-vi' }, v.vi), more);
+const prompt = (v, label, ...more) => h('div', { class: 'card center drill-prompt' }, h('div', { class: 'muted small' }, label), photo(v.id, 'ph-drill'), h('div', { class: 'fc-vi' }, glue(v.vi)), more);
 
 // ---------- 🧩 Xếp chữ ----------
 function tiles(stage, foot, q, { done }) {

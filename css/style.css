@@ -858,3 +858,16 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   @media (min-width: 900px) { .deck .flip-text { --jp-max: 3.2rem; } }
   @media (min-width: 1280px) { .deck .flip-text { --jp-max: 3.6rem; } }
 }
+
+/* Tên bài, mẫu câu, câu ví dụ: chỉ xuống dòng ở dấu cách, không cắt giữa từ (で / す) */
+.lesson-topic, .grammar .pattern, .quick-line, .sent-jp, .fc-vi, .vocab-vi, .opt, .pair { word-break: keep-all; overflow-wrap: anywhere; }
+/* Kiểm tra: sang câu mới thì đề nằm ngay dưới hàng 5 bước; điện thoại thu gọn đề để thấy luôn đáp án */
+.step-body[data-step="quiz"] { scroll-margin-top: calc(var(--bar) + 84px); }
+.quiz-next { scroll-margin-bottom: 90px; }
+@media (max-width: 899px) {
+  .step-body[data-step="quiz"] .card { padding: 10px 14px; margin: 6px 0; }
+  .step-body[data-step="quiz"] .ph-card { max-width: 150px; margin: 4px auto 6px; }
+  .step-body[data-step="quiz"] .fc-vi { font-size: 1.25rem; }
+  .step-body[data-step="quiz"] .jp-word.big .jp-main { font-size: 2.1rem; }
+}
+@media (max-width: 360px) { .opt-grid .opt[lang="ja"] { font-size: .95rem; padding-inline: 3px; } .opt-grid.particles .opt[lang="ja"] { font-size: 1.8rem; } .pair.jp { font-size: 1rem; padding-inline: 4px; } }

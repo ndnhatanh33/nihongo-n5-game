@@ -16,6 +16,15 @@ const helpers = () => {
   window.T = {
     lines: e => { const y = []; for (const r of rects(e)) { const m = (r.top + r.bottom) / 2; if (!y.some(v => Math.abs(v - m) < r.height / 2)) y.push(m); } return y.length; },
     hit: (a, b) => rects(a).some(r => rects(b).some(q => Math.min(r.right, q.right) - Math.max(r.left, q.left) > 1 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 3)),
+    // từ (liền nhau, tối đa n chữ) bị ngắt giữa chừng trong một câu
+    broken: (sel, n = 8) => [...document.querySelectorAll(sel)].filter(e => e.checkVisibility()).flatMap(e => {
+      const out = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) for (const m of w.currentNode.data.matchAll(/[^\s・、。]+/g)) {
+        if (m[0].length > n) continue; const g = document.createRange(); g.setStart(w.currentNode, m.index); g.setEnd(w.currentNode, m.index + m[0].length);
+        const r = [...g.getClientRects()].filter(r => r.width > 1); if (r.some(x => x.top - r[0].top > r[0].height / 2)) out.push(m[0]);
+      }
+      return out;
+    }),
     // chữ ngắn mà bị xuống dòng
     split: (root, n) => [...root.querySelectorAll('[lang="ja"]')].filter(e => e.offsetParent && !e.querySelector('*') && e.textContent.trim().length <= n && !/\s/.test(e.textContent.trim()) && T.lines(e) > 1).map(e => e.textContent),
   };
@@ -64,11 +73,40 @@ async function screen(browser, name) {
     const tab = p.locator('.seg-btn, .tab').filter({ hasText: '会話' }).first(); if (await tab.count()) { await tab.click(); await p.waitForTimeout(30); }
     for (const [m, x] of (await p.evaluate(rows)).out) bad(`${name}: thẻ câu 会話 ${m}`, `bài ${l}: ${x}`);
   }
+  // Các bước còn lại của cả 25 bài: tên bài, câu, đáp án không ngắt giữa từ
+  const brk = async what => { for (const x of await p.evaluate(() => [...T.broken('.lesson-topic, .fc-vi, .pattern, .quick-line, .sent-jp, .chip-opt, .opt')])) bad(`${name}: ${what}: ngắt giữa từ`, x); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad(`${name}: ${what}: tràn ngang`); };
+  for (let l = 1; l <= 25; l++) for (const st of ['grammar', 'sent']) { await p.goto(URL + `#/lesson/${l}/${st}`); await p.waitForSelector(`.step-body[data-step="${st}"]`); await p.waitForTimeout(40); await brk(`${st} bài ${l}`); }
+  // Nghĩa và chữ của mọi từ trong khung câu hỏi / ô đáp án (đề thật lấy ngẫu nhiên nên dò hết ở đây)
+  await p.goto(URL + '#/lesson/1/quiz'); await p.locator('.quiz-start').click(); await p.waitForSelector('.opt-grid .opt');
+  for (const x of await p.evaluate(async () => {
+    const { VOCAB } = await import('/js/data.js'), { h, glue } = await import('/js/ui.js'), out = [];
+    const card = document.querySelector('.step-body .card'), grid = document.querySelector('.opt-grid'); grid.className = 'opt-grid tall';
+    const vi = h('div', { class: 'fc-vi t-vi' }), a = h('button', { class: 'opt t-a' }), b = h('button', { class: 'opt t-b', lang: 'ja' }); card.replaceChildren(vi); grid.replaceChildren(a, b);
+    for (const v of VOCAB) { vi.textContent = a.textContent = glue(v.vi); b.textContent = glue(v.kana); out.push(...T.broken('.t-vi, .t-a, .t-b')); }
+    return out;
+  })) bad(`${name}: câu hỏi ngắt giữa từ`, x);
+  await p.goto(URL + '#/home'); await p.waitForSelector('.hero h2');
+  // Kiểm tra: sang câu mới thì thấy đề ngay; trả lời xong thấy nút Tiếp; điện thoại thường thấy đủ đề và đáp án
+  for (const l of [2, 3, 14, 20]) {
+    await p.goto(URL + `#/lesson/${l}/quiz`); await p.locator('.quiz-start').click();
+    for (let q = 0; q < 8; q++) {
+      await p.waitForFunction(q => document.querySelector('.step-body .hud')?.textContent.includes(`Câu ${q + 1}/`), q); await p.waitForTimeout(60);
+      const g = () => p.evaluate(() => { const b = s => document.querySelector(s)?.getBoundingClientRect(), t = b('.tabbar'), top = b('.step-body .hud').top, stick = innerWidth < 1280 ? b('.stepper').bottom : b('header').bottom; return { top, stick, end: b('.opt-grid').bottom, next: b('.quiz-next').bottom, low: t && t.width > innerWidth - 2 ? t.top : innerHeight }; });
+      let r = await g(); await brk(`quiz bài ${l}`);
+      if (r.top < r.stick - 2) bad(`${name}: Kiểm tra: đề bị che khi sang câu`, `bài ${l} câu ${q + 1}: ${Math.round(r.top)}<${Math.round(r.stick)}`);
+      if (!['nho320', 'se'].includes(name) && r.end > r.low) bad(`${name}: Kiểm tra: phải cuộn mới thấy đủ đáp án`, `bài ${l} câu ${q + 1}: ${Math.round(r.end)}>${Math.round(r.low)}`);
+      if (l === 3) await p.screenshot({ path: `${OUT}/word-${name}-quiz${q}.png` });
+      await p.evaluate(() => document.querySelector('.opt-grid .opt').click()); await p.waitForTimeout(60);
+      r = await g(); if (r.next > r.low) bad(`${name}: Kiểm tra: nút Tiếp nằm ngoài màn hình`, `bài ${l} câu ${q + 1}`);
+      await p.evaluate(() => document.querySelector('.quiz-next').click());
+    }
+    await p.waitForSelector('.result');
+  }
   if (words < 800) bad(`${name}: chỉ kiểm được ${words} từ`);
   // Chỗ khác có chữ Nhật cạnh nghĩa
   const other = async (what, n = 5) => { for (const x of await p.evaluate(n => T.split(document.querySelector('main'), n), n)) bad(`${name}: ${what}: từ bị ngắt`, x); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad(`${name}: ${what}: tràn ngang`); await p.screenshot({ path: `${OUT}/word-${name}-${what}.png` }); };
   await p.goto(URL + '#/stats'); await p.waitForSelector('.miss-list'); await other('haysai', 7);
-  await p.goto(URL + '#/stats/history'); await p.locator('summary.h-row').click(); await p.waitForSelector('.h-miss li'); await other('lichsu', 7);
+  await p.goto(URL + '#/stats/history'); await p.locator('summary.h-row').last().click(); await p.waitForSelector('.h-miss li'); await other('lichsu', 7);
   await p.goto(URL + '#/game/flashcard'); await p.locator('.setup .btn.primary').click(); await p.waitForSelector('.flashcard'); await other('flashcard');
   for (const l of [1, 8, 15, 22]) { await p.goto(URL + `#/lesson/${l}/vocab`); await p.locator('.seg-btn[data-v="drill"]').click(); await p.locator('.drill-kind[data-k="match"]').click(); await p.waitForSelector('.pairs'); await other('noicap'); await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForSelector('.hero h2'); }
   console.log(`  ${name}: ${words} từ`);

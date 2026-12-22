@@ -1,7 +1,7 @@
 // Trang bài học theo lộ trình 5 bước: Từ vựng → Ngữ pháp → Câu mẫu → Kiểm tra → Hội thoại.
 import * as store from './storage.js';
 import { LESSONS, TYPE_LABEL, PARTICLES, VOCAB } from './data.js';
-import { h, mount, speakBtn, jpWord, shuffle, sample, options, progressBar, starsFor, toast } from './ui.js';
+import { h, glue, mount, speakBtn, jpWord, shuffle, sample, options, progressBar, starsFor, toast } from './ui.js';
 import { speak, speakAsync, stopSpeaking } from './tts.js';
 import { sfx } from './sfx.js';
 import { sentenceToRomaji } from './romaji.js';
@@ -103,7 +103,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
     mount(head,
       photo(`B${String(no).padStart(2, '0')}`, 'ph-head'),
       h('div', { class: 'lesson-head-text' },
-        h('div', { class: 'lesson-topic' }, l.topic),
+        h('div', { class: 'lesson-topic' }, glue(l.topic)),
         h('div', { class: 'small' }, `${st.done}/${st.total} bước`, ' · ', h('span', { class: 'stars-inline', 'aria-label': `${st.stars} sao` }, starText(st.stars))),
         h('div', { class: 'mini-bar' }, h('div', { style: `width:${st.done / st.total * 100}%` }))));
     mount(stepper, STEPS.map((s, i) => h('button', {
@@ -181,7 +181,7 @@ function stepVocab(body, l) {
               h('div', { class: 'muted small only-wide' }, 'Bấm vào thẻ để xem nghĩa'))),
           h('div', { class: 'flip-face back' },
             photo(v.id, 'ph-card'),
-            h('div', { class: 'flip-text' + size }, h('div', { class: 'fc-vi' }, v.vi),
+            h('div', { class: 'flip-text' + size }, h('div', { class: 'fc-vi' }, glue(v.vi)),
               h('div', { class: 'muted small' }, TYPE_LABEL[v.type]),
               h('div', { lang: 'ja', class: 'muted' }, v.kanji ? `${v.kanji}（${v.kana}）` : v.kana)))));
       const flip = () => { card.classList.toggle('flipped'); };
@@ -232,7 +232,7 @@ function stepVocab(body, l) {
 function vocabRow(v) {
   return h('div', { class: 'vocab-row', onclick: () => speak(v.kana) },
     photo(v.id, 'ph-thumb') || h('span', { class: 'ph-thumb ph-empty' }),
-    jpWord(v), h('div', { class: 'vocab-vi' }, v.vi, h('div', { class: 'muted small' }, TYPE_LABEL[v.type])));
+    jpWord(v), h('div', { class: 'vocab-vi' }, glue(v.vi), h('div', { class: 'muted small' }, TYPE_LABEL[v.type])));
 }
 
 // ---------- 2. Ngữ pháp: thử nhanh sau mỗi mẫu ----------
@@ -305,7 +305,7 @@ function grammarCard(g, chk, onDone) {
     render();
   }
   return h('div', { class: 'card grammar' },
-    h('div', { class: 'pattern', lang: 'ja' }, g.p),
+    h('div', { class: 'pattern', lang: 'ja' }, glue(g.p)),
     h('p', {}, g.vi),
     g.ex ? h('details', { class: 'example' }, h('summary', {}, 'Xem câu ví dụ'),
       h('div', { lang: 'ja' }, g.ex, ' ', speakBtn(g.ex)),
@@ -384,6 +384,7 @@ function stepQuiz(body, l) {
         if (ok) { score++; sfx.ok(); correct.push(id); } else { sfx.bad(); wrong.push(id); miss[id] = m; }
         [...grid.children].forEach((b, k) => { if (b.dataset.ok === '1') b.classList.add('ok'); void k; });
         nextBtn.hidden = false;
+        nextBtn.scrollIntoView?.({ block: 'nearest' });
       };
       let prompt, grid;
       if (q.kind === 'particle') {
@@ -401,15 +402,16 @@ function stepQuiz(body, l) {
           ? h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Từ này nghĩa là gì?'), jpWord(v, { big: true }), speakBtn(v.kana))
           : q.kind === 'listen'
             ? h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Nghe và chọn từ đúng'), h('button', { class: 'btn big quiz-listen', onclick: () => speak(v.kana) }, '🔊 Nghe lại'))
-            : h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Chọn từ tiếng Nhật'), photo(v.id, 'ph-card'), h('div', { class: 'fc-vi' }, v.vi));
+            : h('div', { class: 'card center' }, h('div', { class: 'muted small' }, 'Chọn từ tiếng Nhật'), photo(v.id, 'ph-card'), h('div', { class: 'fc-vi' }, glue(v.vi)));
         grid = h('div', { class: 'opt-grid tall' }, q.opts.map(o => h('button', {
           class: 'opt', lang: q.kind === 'meaning' ? null : 'ja', 'data-ok': key(o) === key(v) ? '1' : '0',
           onclick: e => { choose(key(o) === key(v), e.currentTarget, v.id, { q: { meaning: 'Chọn nghĩa của từ', listen: 'Nghe và chọn từ' }[q.kind] || 'Chọn từ tiếng Nhật', y: key(o), a: key(v) }); if (q.kind !== 'listen') speak(v.kana); },
-        }, q.kind === 'meaning' ? o.vi : o.kana)));
+        }, glue(q.kind === 'meaning' ? o.vi : o.kana))));
         if (q.kind === 'listen') setTimeout(() => speak(v.kana), 250);
       }
       mount(body, progressBar(i, qs.length), h('div', { class: 'hud' }, h('span', {}, `Câu ${i + 1}/${qs.length}`), h('b', {}, `Đúng: ${score}`)),
         prompt, grid, h('div', { class: 'row center' }, nextBtn));
+      body.scrollIntoView?.({ block: 'start' }); // câu mới luôn bắt đầu từ đầu khung
     }
     function finish() {
       const stars = starsFor(score, qs.length);

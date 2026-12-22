@@ -18,6 +18,9 @@ export function h(tag, attrs = {}, ...children) {
 // Thay nội dung phần tử, bỏ qua null/false (tránh hiện chữ "null").
 export function mount(el, ...kids) { el.replaceChildren(...kids.flat().filter(k => k != null && k !== false)); return el; }
 
+// Giữ dấu ～ dính với chữ liền nó khi xuống dòng (～ / ています → ～ています).
+export const glue = s => s.replace(/([^\s・、。/]?)([～〜])/g, (m, a, w) => (a ? a + '\u2060' : '') + w + '\u2060');
+
 export const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const sample = (arr, n) => shuffle(arr).slice(0, n);
 export const pick = arr => arr[Math.floor(Math.random() * arr.length)];
