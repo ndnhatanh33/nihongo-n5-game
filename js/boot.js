@@ -4,6 +4,7 @@ import * as auth from './auth.js';
 import * as store from './storage.js';
 import { session } from './session.js';
 import { merge } from './merge.js';
+import { showLoading } from './loading.js';
 
 const root = document.getElementById('app');
 
@@ -54,7 +55,7 @@ async function enter(s) {
   const migrated = await maybeMigrateLegacy(s.user.id);
   const { startSync, onStatus } = await import('./sync.js');
   if (fresh && !s.offline) {
-    root.innerHTML = '<p class="muted center">Đang tải tiến độ của bạn…</p>';
+    showLoading(root, 'progress');
     await startSync(s.user.id);
   } else startSync(s.user.id);
   if (migrated) store.setSetting('migratedAt', Date.now()); // kích hoạt gửi lên

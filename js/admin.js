@@ -2,6 +2,7 @@
 import { formDialog, field, ask } from './form-dialog.js';
 import { h, glue, mount, toast } from './ui.js';
 import { worstList, missDetails } from './stats.js';
+import { loadingEl } from './loading.js';
 import { client, api } from './auth.js';
 import { isAdmin, session } from './session.js';
 import { LESSONS, COURSES } from './data.js';
@@ -71,7 +72,7 @@ const classLabel = c => `${c.code}${c.name ? ' · ' + c.name : ''}`;
 export async function viewAdmin(app, parts, setTitle, gameName = id => id) {
   setTitle('Quản trị lớp', true);
   if (!isAdmin()) return mount(app, h('div', { class: 'card' }, h('h2', {}, '🔒 Không có quyền'), h('p', { class: 'muted' }, 'Trang này chỉ dành cho giáo viên / quản trị viên.')));
-  mount(app, h('p', { class: 'muted center' }, 'Đang tải…'));
+  mount(app, loadingEl('admin'));
   try {
     if (parts[1] === 'u' && parts[2]) return await viewStudent(app, parts[2], setTitle, gameName);
     return await viewClasses(app, decodeURIComponent(parts[2] || ''), setTitle);

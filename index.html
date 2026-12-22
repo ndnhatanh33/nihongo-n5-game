@@ -13,9 +13,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="stylesheet" href="css/style.css?v=42">
-  <link rel="stylesheet" href="css/admin.css?v=42">
-  <link rel="stylesheet" href="css/settings.css?v=42">
+  <link rel="preload" href="img/mochi/run.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/admin.css?v=43">
+  <link rel="stylesheet" href="css/settings.css?v=43">
 </head>
 <body class="no-tabbar">
   <header class="topbar">
@@ -27,7 +28,14 @@
     <span id="sync-dot" class="sync-dot" hidden></span>
     <button id="theme-btn" class="icon-btn theme-btn" type="button" aria-label="Đổi giao diện sáng/tối">🌙</button>
   </header>
-  <main id="app" class="container"><p class="muted center">Đang tải…</p></main>
+  <main id="app" class="container"><div class="loading">
+    <div class="mochi-bubble load-say" aria-hidden="true"><b lang="ja">ちょっと まってね！</b><span>Chờ Hana một chút nha 🐾</span></div>
+    <div class="load-dog"><img src="img/mochi/run.webp" alt="" width="150" height="150"></div>
+    <div class="load-paws" aria-hidden="true"><i>🐾</i><i>🐾</i><i>🐾</i></div>
+    <span class="load-sr" role="status">Đang tải…</span>
+    <p class="load-slow muted small" hidden>Mạng hơi chậm, chờ Hana thêm xíu nha 🐢</p>
+    <button class="btn load-retry" type="button" hidden>🔄 Tải lại</button>
+  </div></main>
   <nav class="tabbar" id="tabbar" aria-label="Điều hướng">
     <a href="#/home"><span>🏠</span><b class="tab-txt">Trang chủ</b></a>
     <a href="#/learn"><span>📖</span><b class="tab-txt">Học</b></a>
@@ -37,6 +45,7 @@
   </nav>
   <noscript>Cần bật JavaScript để chơi.</noscript>
   <script src="vendor/supabase/supabase.js?v=2.120.1" defer></script>
+  <script type="module" src="js/loading.js"></script>
   <script type="module" src="js/boot.js"></script>
 </body>
 </html>

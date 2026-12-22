@@ -32,6 +32,43 @@ async function serviceClient() {
   const errors = [];
   const watch = (p, n) => { p.on('pageerror', e => errors.push(`${n}: ${e.message}`)); };
   try {
+    // 0) Màn chờ có Hana: mạng nghẽn (boot.js không về) → vẫn đổi lời, báo chậm, có nút Tải lại
+    const lines = p => p.locator('.load-say').textContent();
+    const dog = p => p.waitForFunction(() => { const i = document.querySelector('.loading img'); return i?.complete && i.naturalWidth > 0; });
+    for (const [n, o] of [['320', { viewport: { width: 320, height: 568 }, colorScheme: 'dark' }], ['ip13', devices['iPhone 13']], ['pc', { viewport: { width: 1440, height: 900 } }]]) {
+      const c = await browser.newContext(o); await configOnly(c);
+      const p = await c.newPage(); watch(p, 'cho-' + n);
+      let hold = true; await p.route('**/js/boot.js', r => hold ? undefined : r.continue());
+      await p.clock.install(); await p.goto(URL, { waitUntil: 'commit' }); await p.waitForSelector('.loading'); await dog(p);
+      await p.waitForFunction(() => document.querySelector('.load-retry')?.onclick);
+      const a = await lines(p); await p.clock.runFor(2600); const b = await lines(p); await p.clock.runFor(2500); const d = await lines(p);
+      ok(/Chờ Hana một chút/.test(a) && new Set([a, b, d]).size === 3 && !await p.locator('.load-slow').isVisible(), `Màn chờ ${n}: có hình Hana, lời thoại đổi`);
+      await wait(600); ok(await p.evaluate(() => getComputedStyle(document.querySelector('.loading')).opacity) === '1', `Màn chờ ${n}: hiện rõ`); // chờ thật (đồng hồ của trang đang bị tua)
+      await p.screenshot({ path: `${OUT}/load-${n}.png` });
+      await p.clock.runFor(3200); const slow = await p.locator('.load-slow').isVisible(), early = await p.locator('.load-retry').isVisible();
+      await p.clock.runFor(12000);
+      ok(slow && !early && await p.locator('.load-retry').isVisible() && await noOverflow(p), `Màn chờ ${n}: 8 giây báo mạng chậm, 20 giây có nút Tải lại, không tràn`);
+      await p.screenshot({ path: `${OUT}/load-${n}-lau.png` });
+      hold = false; await p.locator('.load-retry').click(); await p.waitForSelector('.auth-card');
+      ok(await p.locator('.loading').count() === 0, `Màn chờ ${n}: bấm Tải lại → vào được, màn chờ biến mất`);
+      await c.close();
+    }
+    { // Màn chờ khác: lấy tiến độ sau đăng nhập, đăng xuất
+      const c = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+      await loginContext(c, URL, { welcome: true });
+      const p = await c.newPage(); watch(p, 'cho-khac');
+      let open; const gate = new Promise(r => { open = r; });
+      await p.route('**/rest/v1/progress**', async r => { await gate; await r.continue().catch(() => {}); });
+      await p.goto(URL); await p.waitForFunction(() => /tiến độ của bạn/.test(document.querySelector('.load-say')?.textContent)); await dog(p); await p.waitForTimeout(500);
+      ok(await p.locator('.loading').count() === 1, 'Màn chờ lấy tiến độ sau đăng nhập'); await p.screenshot({ path: `${OUT}/load-tien-do.png` });
+      open(); await passWelcome(p); ok(await p.locator('.loading').count() === 0, 'Tải xong tiến độ → màn chờ biến mất');
+      await synced(p); await p.route('**/auth/v1/logout**', async r => { await wait(2000); await r.continue().catch(() => {}); });
+      const out = p.evaluate(() => import('./js/session.js').then(s => s.logout({ force: true }))).catch(() => {});
+      await p.waitForFunction(() => /Hẹn gặp lại/.test(document.querySelector('.load-say')?.textContent), null, { timeout: 15000, polling: 20 });
+      await dog(p); ok(/wave/.test(await p.locator('.loading img').getAttribute('src')), 'Màn chờ lúc đăng xuất: Hana vẫy chào'); await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/load-dang-xuat.png` });
+      await out; await p.waitForSelector('.auth-card'); await c.close();
+    }
+
     // 1) Chưa đăng nhập: mọi trang chỉ hiện màn đăng nhập
     const c0 = await browser.newContext({ ...devices['iPhone SE'] });
     await configOnly(c0);
@@ -130,7 +167,11 @@ async function serviceClient() {
     await loginContext(c3, URL, { account: adm });
     const p3 = await c3.newPage(); watch(p3, 'admin');
     await p3.goto(URL + '#/settings/account'); await p3.waitForSelector('.admin-link');
-    await p3.click('.admin-link'); await p3.waitForSelector('.adm-class-pick');
+    await p3.route('**/rest/v1/classes**', async r => { await wait(1500); await r.continue().catch(() => {}); });
+    await p3.click('.admin-link'); await p3.waitForFunction(() => /mở sổ lớp/.test(document.querySelector('.load-say')?.textContent)); await dog(p3); await p3.waitForTimeout(500);
+    ok(await noOverflow(p3), 'Màn chờ mở trang quản trị'); await p3.screenshot({ path: `${OUT}/load-admin.png` });
+    await p3.waitForSelector('.adm-class-pick'); await p3.unroute('**/rest/v1/classes**');
+    ok(await p3.locator('.loading').count() === 0, 'Trang quản trị tải xong → màn chờ biến mất');
     await p3.selectOption('.adm-class-pick', 'N5-TEST');
     await p3.waitForSelector(`.adm-cards a[href="#/admin/u/${uid}"]`);
     ok(true, 'Admin: chọn lớp N5-TEST thấy học viên vừa đăng ký');

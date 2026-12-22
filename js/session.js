@@ -13,7 +13,7 @@ export async function logout({ force = false } = {}) {
   session.leaving = true;
   document.body.classList.add('no-tabbar');
   const app = document.getElementById('app');
-  if (app) app.innerHTML = '<p class="muted center">Đang đăng xuất…</p>';
+  if (app) (await import('./loading.js')).showLoading(app, 'logout');
   const store = await import('./storage.js');
   const auth = await import('./auth.js');
   store.clearUserData();
