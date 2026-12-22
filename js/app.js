@@ -408,7 +408,7 @@ function viewMochi() {
   }
   const cmds = commandSection(el, bub, () => { stats.replaceChildren(petBar(p)); renderPeek(); });
   const tabs = h('div', { class: 'seg shop-tabs' }, [['wear', '👕 Đồ mặc'], ['room', '🏠 Phòng'], ['cmd', '🗣️ Dạy lệnh']].map(([v, l]) =>
-    h('button', { class: 'seg-btn', type: 'button', 'data-tab': v, onclick: () => { hanaTab = v; showTab(); if (side.getBoundingClientRect().top < 56) side.scrollIntoView({ block: 'start', behavior: 'instant' }); } }, l)));
+    h('button', { class: 'seg-btn', type: 'button', 'data-tab': v, onclick: () => { hanaTab = v; showTab(); if (side.getBoundingClientRect().top < document.querySelector('.topbar').offsetHeight + 4) side.scrollIntoView({ block: 'start', behavior: 'instant' }); } }, l)));
   const side = h('div', { class: 'hana-side' }, h('div', { class: 'shop-head' }, tabs, peek), shop, cmds);
   function showTab() {
     tabs.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === hanaTab));

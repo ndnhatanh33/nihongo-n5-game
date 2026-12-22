@@ -388,6 +388,11 @@ check('phiên bản CSS trong index.html khớp VERSION của sw.js', () => {
       for (const it of P.SHOP) if (it.season) assert.ok(it.season === 'bday' || EVENTS.some(e => e.id === it.season), it.id);
       assert.ok(P.birthdayGift(p, 2027)); assert.ok(!P.birthdayGift(p, 2027)); assert.ok(p.owned['hd-party']);
     });
+    check('cửa hàng: món nào cũng có hình, mã không trùng', () => {
+      assert.equal(new Set(P.SHOP.map(i => i.id)).size, P.SHOP.length);
+      const src = ['mochi', 'room'].map(f => readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8')).join('');
+      for (const it of P.SHOP) if (it.cat !== 'hp') assert.ok(new RegExp(`'${it.id}': ['\`]<svg`).test(src), `${it.id} chưa có hình`);
+    });
     check('album: ghi mốc mới một lần, lưu bộ đồ lúc đạt', () => {
       const p = fresh(); p.equip = { glasses: 'gl-sun' };
       const ctx = { streak: 3, best3: true, level: 1, bought: 1, cmds: 0, cmdTotal: 8, questDays: 0, bday: false, lessonsDone: 0, quizPerfect: false };

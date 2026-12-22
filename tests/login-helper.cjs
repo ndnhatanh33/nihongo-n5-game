@@ -9,7 +9,7 @@ const DOMAIN = 'users.hana-jlpt.invalid';
 let n = 0;
 
 async function createUser(base, { display = 'Test', password = 'matkhau123' } = {}) {
-  const username = `t${Date.now().toString(36)}${(n++).toString(36)}`.slice(0, 20);
+  const username = `t${Date.now().toString(36)}${process.pid.toString(36)}${(n++).toString(36)}`.slice(0, 20);
   const r = await fetch(new URL('api/signup', base), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, display_name: display, password, class_code: CLASS }) });
   if (!r.ok) throw new Error('Tạo tài khoản thử lỗi: ' + (await r.text()));
   return { username, password };

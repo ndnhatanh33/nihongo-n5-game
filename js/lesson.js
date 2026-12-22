@@ -11,6 +11,12 @@ import { bookDialogs } from './dialogs.js';
 import { drillHome } from './drill.js';
 import { bubble, sceneBreak } from './games/roleplay.js';
 
+// Từ hoặc nghĩa dài thì chữ trên thẻ lật nhỏ lại cho vừa thẻ.
+export function cardSize(v) {
+  const len = Math.max((v.kanji || v.kana).length, v.vi.length / 4);
+  return len > 9 ? ' xlong' : len > 5 ? ' long' : '';
+}
+
 export const STEPS = [
   { k: 'vocab', icon: '🃏', label: 'Từ vựng' },
   { k: 'grammar', icon: '📐', label: 'Ngữ pháp' },
@@ -159,17 +165,17 @@ function stepVocab(body, l) {
     show();
     function show() {
       if (i >= words.length) return end();
-      const v = words[i];
+      const v = words[i], size = cardSize(v);
       const card = h('div', { class: 'flip-card', tabindex: 0, role: 'button', 'aria-label': 'Chạm để lật thẻ' },
         h('div', { class: 'flip-inner' },
           h('div', { class: 'flip-face front' },
             photo(v.id, 'ph-card'),
-            h('div', { class: 'flip-text' }, jpWord(v, { big: true }),
+            h('div', { class: 'flip-text' + size }, jpWord(v, { big: true }),
               h('div', { class: 'muted small only-touch' }, 'Chạm để lật · vuốt phải: thuộc, trái: chưa'),
               h('div', { class: 'muted small only-wide' }, 'Bấm vào thẻ để xem nghĩa'))),
           h('div', { class: 'flip-face back' },
             photo(v.id, 'ph-card'),
-            h('div', { class: 'flip-text' }, h('div', { class: 'fc-vi' }, v.vi),
+            h('div', { class: 'flip-text' + size }, h('div', { class: 'fc-vi' }, v.vi),
               h('div', { class: 'muted small' }, TYPE_LABEL[v.type]),
               h('div', { lang: 'ja', class: 'muted' }, v.kanji ? `${v.kanji}（${v.kana}）` : v.kana)))));
       const flip = () => { card.classList.toggle('flipped'); };
@@ -185,10 +191,10 @@ function stepVocab(body, l) {
       // Điện thoại: xếp dọc. PC: thẻ lớn bên trái, tiến độ và nút bên phải (.deck).
       mount(el, h('div', { class: 'deck' },
         h('div', { class: 'deck-status' }, progressBar(i, words.length),
-          h('div', { class: 'hud' }, h('span', {}, `Thẻ ${i + 1}/${words.length}`), h('b', {}, `Thuộc: ${known}`))),
+          h('div', { class: 'hud' }, h('span', {}, `Thẻ ${i + 1}/${words.length}`), h('span', { class: 'only-touch' }, speakBtn(v.kana, '🔊 Nghe')), h('b', {}, `Thuộc: ${known}`))),
         card,
         h('div', { class: 'deck-side' },
-          h('div', { class: 'row center' }, speakBtn(v.kana, '🔊 Nghe')),
+          h('div', { class: 'row center only-wide' }, speakBtn(v.kana, '🔊 Nghe')),
           h('div', { class: 'row center fc-btns' },
             h('button', { class: 'btn bad deck-no', onclick: () => answer(false) }, '😕 Chưa thuộc'),
             h('button', { class: 'btn ok deck-yes', onclick: () => answer(true) }, '😊 Đã thuộc')),

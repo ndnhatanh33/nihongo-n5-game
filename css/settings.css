@@ -58,7 +58,7 @@ label.set-row { cursor: pointer; }
 @media (min-width: 900px) {
   body[data-page="settings"] .container { max-width: 1088px; }
   .settings { display: grid; grid-template-columns: 264px minmax(0, 720px); gap: 32px; align-items: start; }
-  .set-nav { position: sticky; top: 76px; gap: 12px; }
+  .set-nav { position: sticky; top: calc(var(--bar) + 24px); gap: 12px; }
   .set-me { padding: 12px; box-shadow: none; background: none; }
   .set-me .set-go, .set-item .set-go, .set-item small { display: none; }
   .set-list { background: none; box-shadow: none; display: grid; gap: 4px; }

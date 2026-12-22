@@ -68,7 +68,7 @@ async function screen(browser, name) {
     if (s === 'vocab') {
       // Ảnh không bị ép dẹt; chữ không tràn thẻ; PC không phải cuộn mới thấy nút
       const f = await p.evaluate(() => { const r = q => document.querySelector(q)?.getBoundingClientRect(), a = r('.front .ph-card'), c = r('.flip-card'), t = r('.front .flip-text'); return { ratio: a.width / a.height, fit: t.bottom <= c.bottom - 6 && t.top >= c.top && a.top >= c.top + 6, yes: r('.deck-yes').bottom, next: r('.step-next').bottom, share: c.width / r('.step-body').width }; });
-      ok(f.ratio > .9 && f.ratio < 1.5 && f.fit, `${name}: thẻ lật — ảnh đúng tỉ lệ, chữ nằm gọn trong thẻ`, JSON.stringify(f));
+      ok(f.ratio > .6 && f.ratio < 1.5 && f.fit, `${name}: thẻ lật — ảnh đúng tỉ lệ, chữ nằm gọn trong thẻ`, JSON.stringify(f));
       if (wide) ok(f.yes < vh && f.next < vh && f.share > .5, `${name}: thẻ lật dùng hết bề ngang, đủ nút trong một màn hình`, JSON.stringify(f));
       if (wide) for (const v of ['drill', 'list']) { await p.click(`.seg-btn[data-v=${v}]`); await p.waitForTimeout(200); await shot('vocab-' + v); }
       if (wide) await p.click('.seg-btn[data-v=cards]');

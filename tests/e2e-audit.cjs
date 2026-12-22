@@ -24,13 +24,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     p.on('requestfailed', r => issues.add(`${dn} ${cur} REQFAIL ${r.url()} ${r.failure()?.errorText}`));
     p.on('response', r => { if (r.status() >= 400) issues.add(`${dn} ${cur} HTTP ${r.status()} ${r.url()}`); });
     await p.goto(URL);
-    await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload();
+    await p.evaluate(t => localStorage.setItem(window.__N5KEY, JSON.stringify({ version: 1, settings: { name: 'Hân', call: 'co', theme: t, lessons: Array.from({ length: 25 }, (_, i) => i + 1) } })), theme); await p.reload(); await p.waitForSelector('.hero h2'); // chờ app khởi động xong (6 cửa sổ cùng mở thì chậm)
     for (const r of part) {
       visited++; cur = r; const start = r.endsWith('#start'), drill = r.endsWith('#drill'); const rr = r.replace(/#.*/, '');
       await p.goto(URL + '#/' + rr); await wait(350);
       if (start) { await p.locator('.setup .btn.primary').click({ timeout: 2000 }).catch(() => issues.add(`${dn} ${r} không có nút bắt đầu`)); await wait(900); }
       // bấm "Danh sách" ở bước từ vựng để render đủ ảnh
-      if (rr.endsWith('/vocab')) await p.locator(`.seg-btn[data-v="${drill ? 'drill' : 'list'}"]`).click({ timeout: 1500 }).catch(() => issues.add(`${dn} ${r} không bấm được tab`));
+      if (rr.endsWith('/vocab')) await p.locator(`.seg-btn[data-v="${drill ? 'drill' : 'list'}"]`).click({ timeout: 6000 }).catch(e => issues.add(`${dn} ${r} không bấm được tab: ${e.message.slice(0, 300)}`));
       if (drill) { await p.locator('.drill-mix').click({ timeout: 2000 }).catch(() => issues.add(`${dn} ${r} không bắt đầu luyện được`)); await wait(300); }
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } });
       await wait(300);

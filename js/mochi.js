@@ -53,6 +53,17 @@ const SVG = {
   'hd-party': '<svg viewBox="0 0 44 56"><path d="M22 4 L40 52 H4Z" fill="#7ec8f2" stroke="#3f8fc0" stroke-width="2" stroke-linejoin="round"/><g fill="#ffd166"><path d="M22 4 L26 15 H18Z"/></g><path d="M14 30 L30 30 M10 42 L34 42" stroke="#ff8fb8" stroke-width="4"/><circle cx="22" cy="5" r="5" fill="#ff5d8f"/></svg>',
   'nk-xmas': '<svg viewBox="0 0 100 46"><defs><pattern id="pl" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d62839"/><rect width="10" height="3" y="3.5" fill="#1f7a3a" opacity=".8"/><rect height="10" width="3" x="3.5" fill="#1f7a3a" opacity=".8"/></pattern></defs><path d="M3 5 Q50 24 97 5 L97 17 Q50 35 3 17Z" fill="url(#pl)" stroke="#7a1420" stroke-width="1.5"/><path d="M63 22 L57 44 L71 44 L76 20Z" fill="url(#pl)" stroke="#7a1420" stroke-width="1.5"/></svg>',
   'bd-aodai': '<svg viewBox="0 0 100 84"><path d="M14 0 H86 V44 Q86 82 50 82 Q14 82 14 44Z" fill="#d62839" stroke="#9e1b28" stroke-width="2"/><path d="M38 0 Q50 10 62 0" fill="none" stroke="#ffd166" stroke-width="3"/><g fill="#ffd166"><circle cx="50" cy="34" r="9"/><circle cx="34" cy="52" r="5"/><circle cx="66" cy="52" r="5"/><circle cx="50" cy="64" r="5"/></g><g fill="#d62839"><circle cx="50" cy="34" r="4"/></g></svg>',
+  // Đồ ngày thường và Giáng sinh thêm sau
+  'gl-star': '<svg viewBox="0 0 100 40"><g fill="rgba(255,209,70,.82)" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"><path d="M27.0 2.0 L33.2 12.5 L45.1 15.1 L37.0 24.2 L38.2 36.4 L27.0 31.5 L15.8 36.4 L17.0 24.2 L8.9 15.1 L20.8 12.5Z"/><path d="M73.0 2.0 L79.2 12.5 L91.1 15.1 L83.0 24.2 L84.2 36.4 L73.0 31.5 L61.8 36.4 L63.0 24.2 L54.9 15.1 L66.8 12.5Z"/></g><path d="M42 17 Q50 11 58 17" stroke="#c98a00" stroke-width="3.5" fill="none"/></svg>',
+  'gl-snow': '<svg viewBox="0 0 100 40"><g fill="rgba(200,235,255,.6)" stroke="#3f8fc0" stroke-width="3"><circle cx="27" cy="20" r="17"/><circle cx="73" cy="20" r="17"/></g><g stroke="#fff"><path d="M27 20L37.4 26.0M33.4 23.7L37.1 22.7M33.4 23.7L34.4 27.4M27 20L27.0 32.0M27.0 27.4L29.8 30.1M27.0 27.4L24.2 30.1M27 20L16.6 26.0M20.6 23.7L19.6 27.4M20.6 23.7L16.9 22.7M27 20L16.6 14.0M20.6 16.3L16.9 17.3M20.6 16.3L19.6 12.6M27 20L27.0 8.0M27.0 12.6L24.2 9.9M27.0 12.6L29.8 9.9M27 20L37.4 14.0M33.4 16.3L34.4 12.6M33.4 16.3L37.1 17.3" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M73 20L83.4 26.0M79.4 23.7L83.1 22.7M79.4 23.7L80.4 27.4M73 20L73.0 32.0M73.0 27.4L75.8 30.1M73.0 27.4L70.2 30.1M73 20L62.6 26.0M66.6 23.7L65.6 27.4M66.6 23.7L62.9 22.7M73 20L62.6 14.0M66.6 16.3L62.9 17.3M66.6 16.3L65.6 12.6M73 20L73.0 8.0M73.0 12.6L70.2 9.9M73.0 12.6L75.8 9.9M73 20L83.4 14.0M79.4 16.3L80.4 12.6M79.4 16.3L83.1 17.3" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><path d="M44 17 Q50 11 56 17" stroke="#3f8fc0" stroke-width="3.5" fill="none"/></svg>',
+  'nk-tie': '<svg viewBox="0 0 60 60"><path d="M30 12 L6 4 L12 22 L25 21Z M30 12 L54 4 L48 22 L35 21Z" fill="#fff" stroke="#b9c4d4" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 11 H37 L35 22 H25Z" fill="#33508f" stroke="#1f3565" stroke-width="1.5"/><path d="M25 22 H35 L41 49 L30 58 L19 49Z" fill="#4468b8" stroke="#1f3565" stroke-width="1.5" stroke-linejoin="round"/><path d="M23 33 L36 28 M21 43 L39 36" stroke="#ffd166" stroke-width="2.8"/></svg>',
+  'nk-pine': '<svg viewBox="0 0 100 46"><g fill="#2e8b57" stroke="#1f6b40" stroke-width="1.2"><circle cx="5" cy="7.1" r="7"/><circle cx="14" cy="11.4" r="7"/><circle cx="23" cy="14.7" r="7"/><circle cx="32" cy="17.1" r="7"/><circle cx="41" cy="18.5" r="7"/><circle cx="50" cy="19.0" r="7"/><circle cx="59" cy="18.5" r="7"/><circle cx="68" cy="17.1" r="7"/><circle cx="77" cy="14.7" r="7"/><circle cx="86" cy="11.4" r="7"/><circle cx="95" cy="7.1" r="7"/></g><g fill="#e63946"><circle cx="10" cy="10.6" r="2.4"/><circle cx="22" cy="12.4" r="2.4"/><circle cx="33" cy="19.3" r="2.4"/><circle cx="67" cy="19.3" r="2.4"/><circle cx="78" cy="12.4" r="2.4"/><circle cx="90" cy="10.6" r="2.4"/></g><path d="M50 25 L34 16 Q29 25 35 36Z M50 25 L66 16 Q71 25 65 36Z" fill="#e63946" stroke="#9e1b28" stroke-width="1.5"/><circle cx="50" cy="29" r="7.5" fill="#ffd166" stroke="#c99400" stroke-width="2"/><circle cx="50" cy="32" r="1.6" fill="#8a6500"/></svg>',
+  'hd-cap': '<svg viewBox="0 0 80 48"><path d="M12 36 Q10 6 38 5 Q64 5 64 36Z" fill="#4f86c6" stroke="#2c5f99" stroke-width="2"/><path d="M38 5 Q30 20 31 36 M38 5 Q48 18 49 36" stroke="#2c5f99" stroke-width="1.5" fill="none"/><path d="M10 34 Q38 28 64 34 Q78 37 79 43 Q50 40 12 42Z" fill="#33508f" stroke="#1f3565" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="5" r="3" fill="#ffd166"/><circle cx="40" cy="21" r="8" fill="#fff"/><text x="40" y="25" font-size="11" font-weight="700" fill="#d62839" text-anchor="middle">花</text></svg>',
+  'hd-straw': '<svg viewBox="0 0 110 48"><ellipse cx="55" cy="36" rx="53" ry="10" fill="#f0cd7a" stroke="#b98a35" stroke-width="2"/><path d="M28 36 Q26 6 55 5 Q84 6 82 36 Q55 42 28 36Z" fill="#f7dc94" stroke="#b98a35" stroke-width="2"/><path d="M28 27 Q55 34 82 27 L82 35 Q55 42 28 35Z" fill="#e63946"/><g stroke="#d9b05a" stroke-width="1.2" fill="none"><path d="M33 17 Q55 23 77 17M8 36 Q30 43 55 43 Q80 43 102 36"/></g></svg>',
+  'hd-reindeer': '<svg viewBox="0 0 100 56"><g stroke="#8b5a2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 48 Q24 32 14 24 Q8 16 10 7 M21 30 Q28 22 26 10 M14 22 L3 19"/><path d="M72 48 Q76 32 86 24 Q92 16 90 7 M79 30 Q72 22 74 10 M86 22 L97 19"/></g><path d="M16 50 Q50 38 84 50" stroke="#e63946" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#2e8b57"><path d="M50 43 q-10 -9 -14 -1 q5 7 14 1z M50 43 q10 -9 14 -1 q-5 7 -14 1z"/></g><circle cx="50" cy="42" r="4" fill="#ffd166" stroke="#c99400"/></svg>',
+  'bd-sailor': '<svg viewBox="0 0 100 84"><path d="M8 0 H92 V40 Q92 82 50 82 Q8 82 8 40Z" fill="#fff" stroke="#cfd6e2" stroke-width="2"/><path d="M8 0 H92 V14 L50 42 L8 14Z" fill="#2b4d9b" stroke="#1f3565" stroke-width="2"/><path d="M12 9 L50 34 L88 9" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M50 40 L32 32 Q28 44 34 52Z M50 40 L68 32 Q72 44 66 52Z M50 40 L42 66 L50 60 L58 66Z" fill="#e63946" stroke="#9e1b28" stroke-width="1.5"/><circle cx="50" cy="42" r="5" fill="#ff6b77"/></svg>',
+  'bd-happi': '<svg viewBox="0 0 100 84"><path d="M8 0 H92 V40 Q92 82 50 82 Q8 82 8 40Z" fill="#2b4d9b" stroke="#1b3370" stroke-width="2"/><path d="M36 0 L46 81 H54 L64 0 H54 L50 40 L46 0Z" fill="#f5f0e4" stroke="#1b3370" stroke-width="1.5"/><g fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 54 q7 -9 14 0 q7 -9 14 0 M60 54 q7 -9 14 0 q7 -9 14 0"/></g><circle cx="26" cy="28" r="11" fill="#e63946"/><text x="26" y="33" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">祭</text><circle cx="75" cy="28" r="7" fill="none" stroke="#ffd166" stroke-width="2.5"/></svg>',
+  'bd-santa': '<svg viewBox="0 0 100 84"><path d="M8 0 H92 V40 Q92 82 50 82 Q8 82 8 40Z" fill="#d62839" stroke="#9e1b28" stroke-width="2"/><path d="M8 0 H92 V9 Q50 20 8 9Z" fill="#fff"/><rect x="44" y="12" width="12" height="70" rx="5" fill="#fff"/><path d="M10 48 Q50 58 90 48 L87 60 Q50 70 13 60Z" fill="#2b2b33"/><rect x="39" y="49" width="22" height="18" rx="3" fill="#ffd166" stroke="#c99400" stroke-width="2"/><rect x="45" y="54" width="10" height="8" fill="#2b2b33"/><g fill="#2b2b33"><circle cx="50" cy="25" r="3"/><circle cx="50" cy="37" r="3"/></g></svg>',
 };
 export const itemSVG = id => SVG[id] || '';
 
@@ -117,6 +128,9 @@ export function mochiEl(pose = 'idle', { size = 120, equip, cls = '', noEvent = 
   setPose(el, pose);
   return el;
 }
+// Mũ đội trên đỉnh đầu: [bề ngang so với chỗ đội, hạ xuống bao nhiêu %].
+const WIDE = ['bd-sailor', 'bd-happi', 'bd-santa']; // áo rộng hơn yếm
+const HATS = { 'hd-kagami': [1.45, 4], 'hd-pumpkin': [1.45, 4], 'hd-santa': [1.45, 4], 'hd-party': [0.9, 4], 'hd-cap': [2.1, 8], 'hd-straw': [2.3, 7], 'hd-reindeer': [2, 5] };
 export function setPose(el, pose) {
   if (!el) return;
   el._pose = pose;
@@ -131,9 +145,8 @@ export function setPose(el, pose) {
     return h('span', { class: 'mochi-acc', 'data-item': id, html: SVG[id], style: `left:${x}%;top:${y}%;width:${w}%;transform:translate(-50%,${tf}%) rotate(${rot}deg);${extra}` });
   };
   const head = eq.head || (el._noEvent ? null : eventHead());
-  const HATS = ['hd-kagami', 'hd-pumpkin', 'hd-santa', 'hd-party'];
   const headLayer = head === 'hd-crown' ? layer(head, A.top, -60)
-    : HATS.includes(head) ? (A.top ? layer(head, [A.top[0], A.top[1] + 4, A.top[2] * (head === 'hd-party' ? 0.9 : 1.45), A.top[3] || 0], -62) : null)
+    : HATS[head] ? (A.top ? layer(head, [A.top[0], A.top[1] + HATS[head][1], A.top[2] * HATS[head][0], A.top[3] || 0], -62) : null)
     : head === 'hd-sakura' ? (A.head ? layer(head, [A.head[0] + A.head[2] * 0.42, A.head[1] - 6, 14], -50) : null)
       : layer(head, A.head, -50);
   const body = A.nocape && eq.body === 'bd-cape' ? null : eq.body;
@@ -141,8 +154,8 @@ export function setPose(el, pose) {
     body === 'bd-cape' && A.neck ? layer(body, [A.neck[0], A.neck[1] - 1, A.neck[2] * 1.9], -4, 'z-index:0') : null,
     body === 'bd-cape' && A.neck && !eq.neck ? layer('bd-cape-front', A.neck, -28) : null,
     img,
-    body && body !== 'bd-cape' ? layer(body, A.chest, -20) : null,
-    layer(eq.neck, A.neck && (eq.neck === 'nk-bow' ? [A.neck[0], A.neck[1], A.neck[2] * 0.55] : A.neck), -28),
+    body && body !== 'bd-cape' ? layer(body, A.chest && (WIDE.includes(body) ? [A.chest[0], A.chest[1] - 1, A.chest[2] * 1.32] : A.chest), -20) : null,
+    layer(eq.neck, A.neck && (eq.neck === 'nk-bow' ? [A.neck[0], A.neck[1], A.neck[2] * 0.55] : eq.neck === 'nk-tie' ? [A.neck[0], A.neck[1] + 1, A.neck[2] * 0.48] : A.neck), eq.neck === 'nk-tie' ? -14 : -28),
     layer(eq.glasses, A.eyes, -50),
     headLayer,
   ].filter(Boolean));
@@ -219,7 +232,7 @@ export function showMini(on) {
   const show = on && store.settings().mochiGame !== false;
   mini.hidden = !show;
   combo = 0; miss = 0;
-  if (show) mini.replaceChildren(mochiEl('idle', { size: 38, cls: 'tiny' }));
+  if (show) mini.replaceChildren(mochiEl('idle', { size: 32, cls: 'tiny' }));
   else { mini.replaceChildren(); miniBub?.remove(); miniBub = null; }
 }
 function sayMini(text) {
