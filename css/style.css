@@ -143,7 +143,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .vocab-list { display: flex; flex-direction: column; gap: 6px; }
 .vocab-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--surface); padding: 10px 14px; border-radius: 12px; box-shadow: var(--shadow); cursor: pointer; }
 .vocab-vi { text-align: right; }
+/* Chia chỗ cố định: nghĩa dài thì tự xuống dòng, không ép cột chữ Nhật */
 .vocab-row > .jp-word, .vocab-row > .vocab-vi { min-width: 0; overflow-wrap: anywhere; }
+.vocab-row > .jp-word { flex: 1 1 44%; } .vocab-row > .vocab-vi { flex: 1 1 50%; }
 .jp-word .jp-main { font-size: 1.25rem; font-weight: 600; }
 .jp-word .jp-reading { font-size: .9rem; color: var(--muted); }
 .jp-word.big { text-align: center; }
@@ -289,6 +291,7 @@ body.no-tabbar .tabbar { display: none; }
 /* Tab 会話: câu dài → xếp dọc, chữ Nhật ở trên, nghĩa ở dưới */
 .kaiwa-list .vocab-row { flex-direction: column; align-items: flex-start; gap: 4px; }
 .kaiwa-list .vocab-vi { text-align: left; }
+.kaiwa-list .vocab-row > * { flex: none; max-width: 100%; }
 
 /* ---------- Luyện hội thoại ---------- */
 .pill.warn { background: color-mix(in srgb, #e9a23b 20%, transparent); color: #b7791f; }
@@ -733,8 +736,7 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   .deck .flip-text.long .jp-main { font-size: 2.1rem; } .deck .flip-text.xlong .jp-main { font-size: 1.5rem; }
   .deck .flip-text.long .fc-vi { font-size: 1.5rem; } .deck .flip-text.xlong .fc-vi { font-size: 1.2rem; }
   .v-drill { max-width: 760px; margin-inline: auto; }
-  .v-list .vocab-row > .jp-word { flex: 1; }
-  .v-list .vocab-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .v-list .vocab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 10px; }
   .drill-kinds { grid-template-columns: repeat(4, 1fr); }
   .dialog-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   .dialog-grid .card:first-child, .dialog-grid .section-title { margin-top: 0; }
@@ -787,7 +789,7 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   .deck .flip-face { flex-direction: row; padding: 14px; gap: 20px; }
   .deck { grid-template-columns: minmax(0, 1fr) 230px; }
   .deck .flip-card { height: clamp(330px, calc(100vh - 300px), 420px); }
-  .deck .flip-face .ph-card { flex: 0 0 50%; width: 50%; max-width: none; height: auto; max-height: 100%; aspect-ratio: 1; border-radius: 14px; }
+  .deck .flip-face .ph-card { flex: 0 0 44%; width: 44%; max-width: none; height: auto; max-height: 100%; aspect-ratio: 1; border-radius: 14px; }
   .deck .flip-text { flex: 1; }
   .deck .flip-text:not(.long, .xlong) .jp-main { font-size: 3.6rem; }
   .stat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -848,3 +850,11 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
 .drill-live { min-height: 1.7em; font-size: 1.3rem; color: var(--primary); }
 @media (max-height: 700px) { .ph-drill { width: 104px; } }
 .season-tag + .shop-svg { margin-top: 12px; }
+
+/* Thẻ lật: từ đơn (tối đa 8 chữ, --n = số chữ) luôn nằm trên 1 dòng, chữ to nhất vừa bề rộng phần chữ */
+@supports (width: 1cqi) {
+  .deck .flip-text { container-type: inline-size; width: 100%; --jp-max: 2.1rem; }
+  .deck .flip-text.fit .jp-main { font-size: min(var(--jp-max), calc(94cqi / var(--n))); }
+  @media (min-width: 900px) { .deck .flip-text { --jp-max: 3.2rem; } }
+  @media (min-width: 1280px) { .deck .flip-text { --jp-max: 3.6rem; } }
+}

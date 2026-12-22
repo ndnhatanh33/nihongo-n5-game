@@ -13,8 +13,14 @@ import { bubble, sceneBreak } from './games/roleplay.js';
 
 // Từ hoặc nghĩa dài thì chữ trên thẻ lật nhỏ lại cho vừa thẻ.
 export function cardSize(v) {
+  const fit = cardFit(v) ? ' fit' : '';
   const len = Math.max((v.kanji || v.kana).length, v.vi.length / 4);
-  return len > 9 ? ' xlong' : len > 5 ? ' long' : '';
+  return (len > 9 ? ' xlong' : len > 5 ? ' long' : '') + fit;
+}
+// Từ đơn (tối đa 8 chữ, không có dấu cách): báo số chữ cho CSS tính cỡ chữ vừa 1 dòng. Câu chào dài thì được xuống dòng.
+export function cardFit(v) {
+  const s = v.kanji || v.kana;
+  return s.length <= 8 && !/\s/.test(s) ? `--n:${s.length}` : '';
 }
 
 export const STEPS = [
@@ -170,7 +176,7 @@ function stepVocab(body, l) {
         h('div', { class: 'flip-inner' },
           h('div', { class: 'flip-face front' },
             photo(v.id, 'ph-card'),
-            h('div', { class: 'flip-text' + size }, jpWord(v, { big: true }),
+            h('div', { class: 'flip-text' + size, style: cardFit(v) || null }, jpWord(v, { big: true }),
               h('div', { class: 'muted small only-touch' }, 'Chạm để lật · vuốt phải: thuộc, trái: chưa'),
               h('div', { class: 'muted small only-wide' }, 'Bấm vào thẻ để xem nghĩa'))),
           h('div', { class: 'flip-face back' },

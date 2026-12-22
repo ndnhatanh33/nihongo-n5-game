@@ -86,12 +86,12 @@ async function screen(browser, name) {
     await p.goto(URL + `#/lesson/${l}/vocab`); await p.waitForTimeout(60); await p.waitForSelector('.flip-card');
     const r = await p.evaluate(async l => {
       const { LESSONS, VOCAB, TYPE_LABEL } = await import('/js/data.js'), { jpWord } = await import('/js/ui.js');
-      const { cardSize } = await import('/js/lesson.js'), out = []; let n = 0;
+      const { cardSize, cardFit } = await import('/js/lesson.js'), out = []; let n = 0;
       for (const v of VOCAB.filter(v => v.lesson === l)) {
         n++;
         for (const side of ['front', 'back']) {
           const t = document.querySelector(`.${side} .flip-text`), f = t.parentElement;
-          t.className = 'flip-text' + cardSize(v);
+          t.className = 'flip-text' + cardSize(v); t.style.cssText = cardFit(v);
           if (side === 'front') t.querySelector('.jp-word').replaceWith(jpWord(v, { big: true }));
           else { t.children[0].textContent = v.vi; t.children[1].textContent = TYPE_LABEL[v.type]; t.children[2].textContent = v.kanji ? `${v.kanji}（${v.kana}）` : v.kana; }
           if (t.offsetTop < 3 || t.offsetTop + t.offsetHeight > f.clientHeight - 3 || t.scrollWidth > t.clientWidth + 1) out.push(`${side} ${v.kana} / ${v.vi} (${t.offsetTop}+${t.offsetHeight}/${f.clientHeight})`);
