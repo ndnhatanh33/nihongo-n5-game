@@ -1,7 +1,7 @@
 # 🌸 Học JLPT cùng Hana — Game học tiếng Nhật (hiện có giáo trình Minna no Nihongo I · N5)
 
 Bộ mini-game học tiếng Nhật trình độ **JLPT N5**, bám theo phạm vi **Minna no Nihongo I (bài 1–25)** và bảng chữ Hiragana/Katakana.
-Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)**, **Android (Chrome)** và **máy tính** (màn rộng: thanh chức năng bên trái, thu gọn / mở bằng nút trên thanh hoặc **Ctrl+B**; phím tắt **1–9** chọn đáp án, **Space** lật thẻ, **← / →** chưa nhớ / nhớ rồi), cài được như app (PWA), chơi offline.
+Chạy trên trình duyệt, dùng tốt trên **iPhone (Safari)**, **Android (Chrome)** và **máy tính** (màn rộng: thanh chức năng bên trái, thu gọn / mở bằng nút **☰** hoặc **Ctrl+B**; phím tắt **1–9** chọn đáp án, **Space** lật thẻ, **← / →** chưa nhớ / nhớ rồi), cài được như app (PWA), chơi offline.
 **Bắt buộc đăng nhập** (tên đăng nhập + mật khẩu, đăng ký cần **mã lớp**); tiến độ **tự đồng bộ** giữa các máy qua Supabase; giáo viên có **trang quản trị theo lớp**.
 Chọn **giáo trình** ở Trang chủ (hiện có N5 – Minna no Nihongo I; N4, N3 sẽ bổ sung) — đổi ngay trong app, không tải lại.
 

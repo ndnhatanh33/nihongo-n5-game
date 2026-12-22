@@ -62,15 +62,13 @@ themeBtn?.addEventListener('click', () => {
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
-// PC: thu gọn / mở thanh bên trái (nút trên thanh hoặc Ctrl+B). Nhớ theo từng máy, không đồng bộ.
+// PC: thu gọn / mở thanh bên trái (nút ☰ hoặc Ctrl+B). Nhớ theo từng máy, không đồng bộ.
 const sideBtn = document.getElementById('side-btn'), SIDE_KEY = 'hana.sideMini';
 function setSide(mini, save = true) {
   document.body.classList.toggle('side-mini', mini);
   const label = mini ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên';
   sideBtn?.setAttribute('aria-expanded', String(!mini)); sideBtn?.setAttribute('aria-label', label);
   if (sideBtn) sideBtn.title = `${label} (Ctrl+B)`;
-  // Chỉ còn biểu tượng thì rê chuột vào hiện tên mục
-  document.querySelectorAll('.tabbar a').forEach(a => mini ? a.setAttribute('title', a.lastChild.textContent.trim()) : a.removeAttribute('title'));
   if (save) try { localStorage.setItem(SIDE_KEY, mini ? '1' : '0'); } catch { /* máy chặn lưu: chỉ đổi lần này */ }
 }
 // Chỉ chạy hiệu ứng khi bấm, không chạy lúc mở app
