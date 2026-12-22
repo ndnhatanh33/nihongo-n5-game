@@ -99,6 +99,7 @@ ul.plain li > span:first-child { flex: 1; min-width: 50%; }
 .seg-btn { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 9px 6px; font-weight: 600; font-size: .9rem; min-height: 40px; }
 .seg-btn.on { background: var(--primary); color: #fff; }
 .tabs { display: flex; gap: 6px; margin: 8px 0; }
+.learn-tabs { position: sticky; top: calc(48px + var(--safe-t)); z-index: 5; background: var(--bg); box-shadow: 0 -14px 0 var(--bg); margin: 0; padding: 8px 0; }
 .tab { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px; font-weight: 600; }
 .tab.on { background: var(--primary); color: #fff; border-color: var(--primary); }
 
@@ -107,6 +108,10 @@ dialog.modal { border: 0; border-radius: 20px; padding: 18px; width: min(520px, 
 dialog::backdrop { background: rgba(0, 0, 0, .45); }
 
 /* Trang chủ */
+.home-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.home-main, .home-side { display: contents; }
+.home-main > *, .home-side > * { margin: 0; }
+.home-grid .mochi-home { order: 1; } .home-grid .quest-card { order: 2; } .home-grid .quiz-card { order: 3; } .home-grid .home-games { order: 4; } .home-grid .course-card { order: 5; }
 .hero { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 4px; }
 .hero h2 { font-size: 1.35rem; }
 .hero p { margin: 0; }
@@ -320,9 +325,9 @@ body.no-tabbar .tabbar { display: none; }
 :root[data-theme="dark"] .scene-snow { background: linear-gradient(#3a4a5e, #50637a); }
 :root[data-theme="dark"] .scene-room .scene-ground { background: #6e5446; } :root[data-theme="dark"] .scene-sky .scene-ground { background: #3f6b45; } :root[data-theme="dark"] .scene-snow .scene-ground { background: #8fa3b8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene-svg { filter: brightness(.85) saturate(.9); } }
-.lesson-head { position: relative; margin: 6px 0 10px; }
-.lesson-head-text { background: var(--surface); border-radius: 12px; padding: 8px 12px; margin-top: 8px; box-shadow: var(--shadow); }
-.lesson-head-text .lesson-topic { margin: 0; font-size: 1rem; }
+.lesson-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 6px; padding: 8px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lesson-head-text { flex: 1; min-width: 0; padding-right: 6px; }
+.lesson-head-text .lesson-topic { margin: 0; font-size: 1rem; line-height: 1.35; }
 .mini-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 4px; }
 .mini-bar.big { height: 10px; margin: 8px 0 6px; }
 .mini-bar > div { height: 100%; background: linear-gradient(90deg, var(--primary), #f4a261); border-radius: 99px; transition: width .5s; }
@@ -338,8 +343,12 @@ body.no-tabbar .tabbar { display: none; }
 .step-nav { justify-content: space-between; margin: 16px 0 6px; }
 .list-item.complete .badge { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
 .lesson-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.lesson-meta .mini-bar { flex: 1; margin: 0; }
-.continue { display: flex; align-items: center; gap: 12px; border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+.lesson-meta .mini-bar { flex: 1; margin: 0; min-width: 24px; }
+.lesson-meta .small { white-space: nowrap; }
+.lesson-grid .list-item { padding-block: 10px; margin: 8px 0; }
+.lesson-grid .list-item.current { outline: 2px solid var(--primary); outline-offset: -2px; }
+.now-tag { display: table; font-size: .7rem; font-weight: 700; color: var(--primary-t); background: color-mix(in srgb, var(--primary) 14%, var(--surface)); padding: 1px 8px; border-radius: 99px; margin-bottom: 2px; }
+.continue { display: flex; align-items: center; gap: 12px; border: 2px solid var(--primary); background: color-mix(in srgb, var(--primary) 9%, var(--surface)); }
 .continue .go { font-size: 1.3rem; color: var(--primary); }
 .goal-top { display: flex; justify-content: space-between; align-items: baseline; }
 .goal-num { font-weight: 700; color: var(--primary); }
@@ -384,8 +393,10 @@ body.no-tabbar .tabbar { display: none; }
 .badge-item.got { opacity: 1; background: color-mix(in srgb, #f4b400 14%, var(--surface)); }
 .badge-icon { font-size: 1.8rem; }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
-.reward-pop { position: fixed; left: 50%; top: calc(64px + var(--safe-t)); transform: translate(-50%, -20px); opacity: 0; transition: .3s; z-index: 61; display: flex; gap: 10px; align-items: center; background: var(--surface); color: var(--text); border: 2px solid #f4b400; border-radius: 16px; padding: 10px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.18); max-width: 92vw; }
+.reward-pop { position: fixed; left: 50%; top: calc(64px + var(--safe-t)); transform: translate(-50%, -20px); opacity: 0; transition: .3s; z-index: 61; display: flex; gap: 10px; align-items: center; background: var(--surface); color: var(--text); border: 2px solid #f4b400; border-radius: 16px; padding: 10px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.18); width: max-content; max-width: 92vw; }
 .reward-pop.show { opacity: 1; transform: translate(-50%, 0); }
+.reward-pop.low { top: auto; bottom: calc(76px + var(--safe-b)); pointer-events: none; }
+body[data-page="lesson"] .reward-pop.low, body[data-page="game"] .reward-pop.low { display: none; } /* đang học thì không che nút */
 .rp-icon { font-size: 2rem; }
 .dialog-card .scene { margin-bottom: 8px; }
 
@@ -403,8 +414,8 @@ body.no-tabbar .tabbar { display: none; }
 .ph-card { width: 100%; max-width: 280px; aspect-ratio: 4 / 3; border-radius: 12px; margin: 4px auto 10px; }
 .ph-thumb { width: 56px; height: 56px; border-radius: 10px; flex: none; }
 .ph-empty { display: inline-block; background: transparent; }
-.ph-banner { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; margin-bottom: 8px; }
-.ph-scene { width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; box-shadow: var(--shadow); }
+.ph-banner { width: 100%; aspect-ratio: 2 / 1; border-radius: 12px; margin-bottom: 8px; }
+.ph-head { width: 72px; height: 72px; border-radius: 12px; flex: none; }
 :root[data-theme="dark"] .ph img { filter: brightness(.9); }
 .credits { display: flex; flex-direction: column; gap: 8px; }
 .credit-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border-radius: 12px; padding: 8px; word-break: break-word; }
@@ -633,7 +644,19 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   .topbar h1 { font-size: 1.3rem; }
   .container { max-width: 980px; padding: 20px 32px 48px; }
   /* Trang học / chơi: giữ khung vừa mắt, không kéo giãn */
-  body[data-page="game"] .container, body[data-page="lesson"] .container, body[data-page="kana"] .container { max-width: 760px; }
+  body[data-page="game"] .container, body[data-page="kana"] .container { max-width: 760px; }
+  body[data-page="lesson"] .container { max-width: 980px; }
+  .step-body { max-width: 760px; margin-inline: auto; }
+  .step-body[data-step="sent"], .step-body[data-step="grammar"] { max-width: none; }
+  .step-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .step-grid > .card { margin: 0; }
+  .learn-tabs { top: 52px; }
+  .lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .lesson-grid > .card { margin: 0; padding: 14px 16px; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
+  .home-main, .home-side { display: flex; flex-direction: column; gap: 14px; }
+  .reward-pop.low { left: auto; right: 24px; bottom: 24px; transform: translateY(20px); }
+  .reward-pop.low.show { transform: none; }
   .toast { bottom: 28px; left: calc(50% + var(--side) / 2); }
   body.no-tabbar .toast { left: 50%; }
   .game-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -647,6 +670,7 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
 }
 @media (min-width: 1280px) {
   .container { max-width: 1120px; }
+  .lesson-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-grid { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 900px) and (hover: hover) {

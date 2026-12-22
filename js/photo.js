@@ -5,7 +5,7 @@ import { PHOTOS } from '../data/photos.js';
 export const photoOf = key => PHOTOS[key] || null;
 export const photoSrc = p => 'img/ph/' + p.f;
 
-// cls: kiểu khung (ph-card, ph-thumb, ph-banner, ph-scene). Ảnh lỗi thì ẩn khung.
+// cls: kiểu khung (ph-card, ph-thumb, ph-banner, ph-head). Ảnh lỗi thì ẩn khung.
 export function photo(key, cls = 'ph-card') {
   const p = photoOf(key);
   if (!p) return null;

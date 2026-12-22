@@ -81,11 +81,12 @@ export function celebrate() {
 
 let queue = Promise.resolve();
 let pending = 0;
-export function popup(icon, title, desc = '') {
+// low: hiện phía dưới (trang tổng quan), để không che đầu trang. Trong bài / trò chơi để mặc định vì phía dưới là nút trả lời.
+export function popup(icon, title, desc = '', { low = false } = {}) {
   if (typeof document === 'undefined' || pending >= 3) return;
   pending++;
   queue = queue.then(() => new Promise(res => {
-    const el = h('div', { class: 'reward-pop', role: 'status' }, h('div', { class: 'rp-icon' }, icon), h('div', {}, h('b', {}, title), desc ? h('div', { class: 'small' }, desc) : null));
+    const el = h('div', { class: 'reward-pop' + (low ? ' low' : ''), role: 'status' }, h('div', { class: 'rp-icon' }, icon), h('div', {}, h('b', {}, title), desc ? h('div', { class: 'small' }, desc) : null));
     document.body.append(el);
     setTimeout(() => el.classList.add('show'), 20);
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => { el.remove(); pending--; res(); }, 300); }, 1900);

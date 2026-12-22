@@ -99,6 +99,12 @@ function viewWelcome() {
   setTimeout(() => input.focus(), 50);
 }
 
+// Bài nên học tiếp: bài đang học dở → bài đang chọn chưa xong → bài đầu tiên chưa xong (null khi đã xong hết).
+function nextLesson() {
+  const open = LESSONS.filter(l => !lessonStatus(l.no).complete);
+  return open.find(l => lessonStatus(l.no).done > 0) || open.find(l => store.settings().lessons.includes(l.no)) || open[0] || null;
+}
+
 // ---------- Trang chủ ----------
 function viewHome() {
   setTitle('Học JLPT cùng Hana', false);
@@ -109,10 +115,8 @@ function viewHome() {
   const todayCount = sessions.filter(x => new Date(x.t).toDateString() === today).length;
   const due = Object.values(store.srsAll()).filter(x => x.due <= Date.now()).length;
   const goal = s.dailyGoal || 20, xp = store.xpToday();
-  // Học tiếp: bài đang học dở → bài đang chọn chưa xong → bài đầu tiên chưa xong.
-  const open = LESSONS.filter(l => !lessonStatus(l.no).complete);
-  const nextLesson = open.find(l => lessonStatus(l.no).done > 0) || open.find(l => s.lessons.includes(l.no)) || open[0] || LESSONS[LESSONS.length - 1];
-  const ns = lessonStatus(nextLesson.no);
+  const nl = nextLesson() || LESSONS[LESSONS.length - 1];
+  const ns = lessonStatus(nl.no);
 
   mount(app, 
     h('section', { class: 'hero' },
@@ -120,21 +124,25 @@ function viewHome() {
         h('h2', {}, `こんにちは, ${s.name}! 👋`),
         h('p', { class: 'muted' }, todayCount ? `Hôm nay đã chơi ${todayCount} lượt. Giỏi lắm!` : 'Hôm nay mình học gì nhỉ?')),
       h('div', { class: 'streak', title: 'Chuỗi ngày học liên tiếp' }, '🔥', h('b', {}, streak), h('small', {}, 'ngày'))),
-    courseCard(),
-    mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
-    questCard(),
-    quizCard(),
-    h('section', { class: 'card goal' },
-      h('div', { class: 'goal-top' }, h('b', {}, '🎯 Mục tiêu hôm nay'), h('span', { class: 'goal-num' }, `${Math.min(xp, goal)}/${goal} XP`)),
-      h('div', { class: 'mini-bar big' }, h('div', { style: `width:${Math.min(100, xp / goal * 100)}%` })),
-      h('div', { class: 'muted small' }, xp >= goal ? 'Đã đạt mục tiêu 🎉 Học thêm để lên huy hiệu nhé!' : 'Trả lời đúng và hoàn thành các bước học để nhận XP.')),
-    h('a', { class: 'card continue', href: `#/lesson/${nextLesson.no}/${firstOpenStep(nextLesson.no)}` },
-      h('span', { class: 'badge' }, nextLesson.no),
-      h('div', { class: 'grow' }, h('div', { class: 'muted small' }, ns.done ? 'Học tiếp' : 'Bắt đầu học'), h('b', {}, nextLesson.topic),
-        h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
-      h('span', { class: 'go' }, '▶')),
-    due ? h('a', { class: 'banner', href: '#/game/flashcard/due' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
-    h('a', { class: 'btn primary big home-games', href: '#/learn/games' }, '🎮 Chơi trò chơi ôn bài'),
+    // PC: 2 cột (việc học | Hana). Điện thoại: 1 cột, thứ tự theo CSS (.home-grid).
+    h('div', { class: 'home-grid' },
+      h('div', { class: 'home-main' },
+        h('a', { class: 'card continue', href: `#/lesson/${nl.no}/${firstOpenStep(nl.no)}` },
+          h('span', { class: 'badge' }, nl.no),
+          h('div', { class: 'grow' }, h('div', { class: 'small' }, ns.complete ? 'Ôn lại' : ns.done ? 'Học tiếp' : 'Bắt đầu học', ` · ${ns.done}/${ns.total} bước`), h('b', {}, nl.topic),
+            h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
+          h('span', { class: 'go' }, '▶')),
+        due ? h('a', { class: 'banner', href: '#/game/flashcard/due' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
+        h('section', { class: 'card goal' },
+          h('div', { class: 'goal-top' }, h('b', {}, '🎯 Mục tiêu hôm nay'), h('span', { class: 'goal-num' }, `${Math.min(xp, goal)}/${goal} XP`)),
+          h('div', { class: 'mini-bar big' }, h('div', { style: `width:${Math.min(100, xp / goal * 100)}%` })),
+          h('div', { class: 'muted small' }, xp >= goal ? 'Đã đạt mục tiêu 🎉 Học thêm để lên huy hiệu nhé!' : 'Trả lời đúng và hoàn thành các bước học để nhận XP.')),
+        questCard(),
+        h('a', { class: 'btn big home-games', href: '#/learn/games' }, '🎮 Chơi trò chơi ôn bài')),
+      h('div', { class: 'home-side' },
+        mochiHome({ name: s.name, streak, todayCount, due, xp, goal }),
+        quizCard(),
+        courseCard())),
   );
   albumCheck();
 }
@@ -208,13 +216,13 @@ function albumCheck() {
     const p = store.pet();
     if (activeEvents().some(e => e.id === 'bday') && birthdayGift(p, new Date().getFullYear())) {
       store.savePet();
-      popup(mochiEl('wave', { size: 44, equip: { ...p.equip, head: 'hd-party' } }), 'Chúc mừng sinh nhật! 🎂', `${NAME} tặng ${chu()} ${store.settings().name} Nón sinh nhật — vào Tủ đồ đội thử nha ạ`);
+      popup(mochiEl('wave', { size: 44, equip: { ...p.equip, head: 'hd-party' } }), 'Chúc mừng sinh nhật! 🎂', `${NAME} tặng ${chu()} ${store.settings().name} Nón sinh nhật — vào Tủ đồ đội thử nha ạ`, { low: true });
     }
     const fresh = checkAlbum(p, albumCtx());
     if (!fresh.length) return;
     store.savePet();
     const byId = Object.fromEntries(MILESTONES.map(m => [m.id, m]));
-    fresh.slice(0, 3).forEach(id => popup(mochiEl(byId[id].pose, { size: 44, noEvent: true }), '📸 Ảnh mới trong album', byId[id].title));
+    fresh.slice(0, 3).forEach(id => popup(mochiEl(byId[id].pose, { size: 44, noEvent: true }), '📸 Ảnh mới trong album', byId[id].title, { low: true }));
   } catch (e) { console.warn(e); }
 }
 const roomEquip = eq => ({ bg: eq.bg, floor: eq.floor, left: eq.left, right: eq.right, top: eq.top });
@@ -540,19 +548,24 @@ function viewLearn(tab) {
       h('p', { class: 'muted small' }, `${COURSE.name} · ${COURSE.level}. Trò chơi lấy từ vựng và câu từ các bài đang ôn.`),
       lessonPickCard(), gameGrid());
   }
+  const cur = nextLesson();
   mount(app, tabs,
     h('a', { class: 'card list-item', href: '#/kana' }, h('span', { class: 'badge' }, 'あ'), h('div', {}, h('b', {}, 'Bảng chữ cái'), h('div', { class: 'muted small' }, 'Hiragana · Katakana — chạm để nghe'))),
     h('h3', { class: 'section-title' }, `${COURSE.name} — ${COURSE.range}`),
-    LESSONS.map(l => {
-      const st = lessonStatus(l.no);
-      return h('a', { class: 'card list-item' + (st.complete ? ' complete' : ''), href: `#/lesson/${l.no}` },
+    h('div', { class: 'lesson-grid' }, LESSONS.map(l => {
+      const st = lessonStatus(l.no), now = l === cur;
+      return h('a', { class: 'card list-item' + (st.complete ? ' complete' : '') + (now ? ' current' : ''), href: `#/lesson/${l.no}` },
         h('span', { class: 'badge' }, st.complete ? '✓' : l.no),
-        h('div', { class: 'grow' }, h('b', {}, `${l.no}. ${l.topic}`),
-          h('div', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu · hội thoại`),
-          h('div', { class: 'lesson-meta' }, h('div', { class: 'mini-bar' }, h('div', { style: `width:${st.done / st.total * 100}%` })),
+        h('div', { class: 'grow' }, now ? h('span', { class: 'now-tag' }, st.done ? 'Đang học' : 'Học tiếp') : null,
+          h('b', {}, `${l.no}. ${l.topic}`),
+          h('div', { class: 'lesson-meta' }, h('span', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu`),
+            h('div', { class: 'mini-bar' }, h('div', { style: `width:${st.done / st.total * 100}%` })),
             h('span', { class: 'small' }, `${st.done}/5`), h('span', { class: 'stars-inline small' }, starText(st.stars)))));
-    }),
+    })),
   );
+  // Bài đang học nằm ngoài màn hình thì cuộn tới (thanh chức năng dưới che khoảng 80px).
+  const el = app.querySelector('.list-item.current');
+  if (el && el.getBoundingClientRect().bottom > innerHeight - 80) el.scrollIntoView({ block: 'center', behavior: 'instant' });
 }
 
 function viewKana() {
@@ -750,7 +763,7 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hana-sync', async () => {
   await startCourse(); // máy khác có thể đã đổi giáo trình
   const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
-  if (['home', 'learn', 'stats', 'hana', 'mochi', 'settings'].includes(p) && !document.querySelector('dialog[open]')) route();
+  if (['home', 'learn', 'stats', 'hana', 'mochi', 'settings'].includes(p) && !document.querySelector('dialog[open]')) { const y = scrollY; route(); window.scrollTo(0, y); } // vẽ lại tại chỗ, không nhảy trang
 });
 bookDialogs();
 setupMini();

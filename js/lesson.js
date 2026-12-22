@@ -65,7 +65,6 @@ export function dialogCard(d, heading, note, onListened) {
     if (my === playing) onListened?.();
   } }, '▶ Nghe cả bài');
   return h('section', { class: 'card dialog-card', 'data-dialog': d.id },
-    photo(`B${String(d.lesson).padStart(2, '0')}`, 'ph-scene'),
     h('div', { class: 'muted small' }, heading),
     h('h3', {}, d.title, d.titleJa ? h('span', { class: 'muted small', lang: 'ja' }, ` ${d.titleJa}`) : null),
     d.scene ? h('p', { class: 'muted small' }, d.scene) : null,
@@ -90,7 +89,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
     const p = store.lessonProgress(no);
     const st = lessonStatus(no);
     mount(head,
-      photo(`B${String(no).padStart(2, '0')}`, 'ph-scene'),
+      photo(`B${String(no).padStart(2, '0')}`, 'ph-head'),
       h('div', { class: 'lesson-head-text' },
         h('div', { class: 'lesson-topic' }, l.topic),
         h('div', { class: 'small' }, `${st.done}/${st.total} bước`, ' · ', h('span', { class: 'stars-inline', 'aria-label': `${st.stars} sao` }, starText(st.stars))),
@@ -102,7 +101,7 @@ export function viewLesson(app, no, stepKey, setTitle) {
   };
   refreshStepper();
 
-  const body = h('div', { class: 'step-body' });
+  const body = h('div', { class: 'step-body', 'data-step': step });
   const prev = STEPS[idx - 1], next = STEPS[idx + 1];
   const nav = h('div', { class: 'row step-nav' },
     prev ? h('button', { class: 'btn ghost', onclick: () => go(prev.k) }, `◀ ${prev.label}`) : h('a', { class: 'btn ghost', href: '#/learn' }, '◀ Danh sách bài'),
@@ -245,7 +244,7 @@ function stepGrammar(body, l) {
     status.textContent = `Đã thử ${answered}/${total} câu hỏi nhanh`;
     if (answered === total) { completeStep(l.no, 'grammar'); if (right) reward(right); }
   };
-  mount(body, ...l.grammar.map((g, i) => grammarCard(g, checks[i], ok => { answered++; if (ok) right++; upd(); })), status);
+  mount(body, h('div', { class: 'step-grid' }, l.grammar.map((g, i) => grammarCard(g, checks[i], ok => { answered++; if (ok) right++; upd(); }))), status);
   upd();
 }
 
@@ -320,7 +319,7 @@ function stepSentences(body, l) {
     return card;
   });
   mount(body, h('p', { class: 'muted small' }, 'Chạm vào mỗi câu để nghe và xem nghĩa. Thử đoán nghĩa trước khi chạm nhé!'),
-    ...cards, status,
+    h('div', { class: 'step-grid' }, cards), status,
     h('div', { class: 'row center' }, h('button', { class: 'btn ghost small', onclick: () => cards.forEach(c => !c.classList.contains('seen') && c.click()) }, 'Hiện tất cả nghĩa')));
   upd();
 }

@@ -161,7 +161,7 @@ js/room.js         # phòng của Hana: nền và đồ trang trí SVG
 js/album.js        # mốc album của Hana
 data/courses.js    # danh mục giáo trình (N5 sẵn sàng; N4, N3 sắp có)
 data/courses/n5/   # dữ liệu từng bài lNN.js + index.js
-tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-admin.cjs (giao diện quản trị), e2e-settings.cjs (trang Cài đặt, xoá tiến độ trên 2 máy, hộp thoại), e2e-auth.cjs (đăng nhập, đồng bộ, quản trị, thêm/sửa/khoá/xoá học viên), e2e-games-lessons.cjs (trò chơi theo bài đang ôn), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
+tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-admin.cjs (giao diện quản trị), e2e-layout.cjs (bố cục Trang chủ / Học / Bài học trên 5 cỡ màn hình), e2e-settings.cjs (trang Cài đặt, xoá tiến độ trên 2 máy, hộp thoại), e2e-auth.cjs (đăng nhập, đồng bộ, quản trị, thêm/sửa/khoá/xoá học viên), e2e-games-lessons.cjs (trò chơi theo bài đang ôn), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng
