@@ -113,7 +113,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
 
       await page.evaluate(() => { window.__mic = 'osuwari'; });
       await page.goto(URL + '#/hana');
-      await page.waitForSelector('.mic-btn');
+      await page.locator('.shop-tabs [data-tab="cmd"]').click(); await page.waitForSelector('.mic-btn');
       const t0 = Date.now();
       await page.locator('.mic-btn').click();
       await page.waitForFunction(() => JSON.parse(localStorage.getItem(window.__N5KEY)).pet?.cmds?.sit

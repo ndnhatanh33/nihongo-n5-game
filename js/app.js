@@ -267,7 +267,7 @@ function mochiHome(ctx) {
     h('div', { class: 'mh-stage' }, roomEl(el, roomEquip(p.equip), eventDeco(), 'room-mini')),
     h('div', { class: 'mh-side' }, bub, stats,
       h('div', { class: 'row mh-actions' }, bone,
-        h('a', { class: 'btn small-btn', href: '#/hana' }, '🛍️ Tủ đồ'))));
+        h('a', { class: 'btn small-btn', href: '#/hana', onclick: () => { hanaTab = 'wear'; } }, '🛍️ Tủ đồ'))));
 }
 
 // ---------- Hana đố từ mỗi ngày ----------
@@ -358,29 +358,36 @@ function questCard() {
 }
 
 // ---------- Trang Hana: tủ đồ & cửa hàng ----------
+let hanaTab = 'wear'; // tab đang mở, giữ lại khi trang vẽ lại (đồng bộ)
 function viewMochi() {
   setTitle(`${NAME} 🐶`, false);
   const p = store.pet();
   let tryOn = null;   // { cat, id } đang thử
   const el = mochiEl(moodPose(), { size: 190, cls: 'tappable stage-mochi' });
-  const bub = bubble(`Chào ${store.settings().name}! Chạm vào đồ bên dưới để thử, thích thì mua nhé 🛍️`, 'stage-bub');
+  const bub = bubble(`Chào ${store.settings().name}! Chạm vào một món đồ để thử, thích thì mua nhé 🛍️`, 'stage-bub');
   const stats = h('div', {});
   interact(el, bub, { onChange: () => stats.replaceChildren(petBar(p)) });
-  const shop = h('div', {});
+  const shop = h('div', { class: 'shop-list' });
+  // Điện thoại: Hana nhỏ dính trên cửa hàng, để cuộn xuống vẫn thấy đồ đang thử (PC: Hana lớn đứng yên bên trái).
+  const mini = mochiEl('idle', { size: 40, cls: 'peek-mochi' });
+  const miniRoom = roomEl(mini, roomEquip(p.equip), [], 'room-peek');
+  const peekText = h('div', { class: 'grow' });
+  const peek = h('div', { class: 'shop-peek' }, miniRoom, peekText);
   const evs = activeEvents(), open = evs.map(e => e.id);
-  let tab = 'wear';
   const curEquip = () => tryOn ? { ...p.equip, [tryOn.cat]: tryOn.id } : p.equip;
   const room = roomEl(el, roomEquip(p.equip), eventDeco(), 'room-stage');
-  const redraw = () => { el._equip = curEquip(); setPose(el, el._pose === 'wave' || el._pose === 'eat' ? moodPose() : el._pose); room.setRoom(roomEquip(curEquip()), eventDeco()); stats.replaceChildren(petBar(p)); renderShop(); };
+  const redraw = () => { el._equip = curEquip(); setPose(el, el._pose === 'wave' || el._pose === 'eat' ? moodPose() : el._pose); room.setRoom(roomEquip(curEquip()), eventDeco()); stats.replaceChildren(petBar(p)); renderPeek(); renderShop(); };
+  const renderPeek = () => {
+    mini._equip = curEquip(); setPose(mini, 'idle'); miniRoom.setRoom(roomEquip(curEquip()), []);
+    mount(peekText, h('b', {}, tryOn ? `Đang thử: ${ITEM[tryOn.id].name}` : `${NAME} đang mặc`), h('div', { class: 'muted small' }, `💰 Ví còn ${wallet(store.xpTotal(), p)} XP`));
+  };
   const visible = it => !it.season || open.includes(it.season) || p.owned[it.id];
   const thumb = it => CATS.find(c => c.id === it.cat)?.room ? h('span', { class: 'shop-svg room-thumb', html: roomSVG(it.id) }) : it.cat === 'hp'
     ? h('span', { class: 'swatch', style: `background:${it.hue === 'black' ? '#2b2b33' : it.hue === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)' : `hsl(${it.hue} 75% 55%)`}` })
     : h('span', { class: 'shop-svg', html: itemSVG(it.id) });
   function renderShop() {
     const money = wallet(store.xpTotal(), p);
-    const tabs = h('div', { class: 'seg shop-tabs' }, [['wear', '👕 Đồ mặc'], ['room', '🏠 Phòng']].map(([v, l]) =>
-      h('button', { class: 'seg-btn' + (tab === v ? ' on' : ''), type: 'button', 'data-tab': v, onclick: () => { tab = v; renderShop(); } }, l)));
-    shop.replaceChildren(tabs, ...CATS.filter(c => !!c.room === (tab === 'room')).map(c => h('section', { class: 'shop-cat' },
+    shop.replaceChildren(...CATS.filter(c => !!c.room === (hanaTab === 'room')).map(c => h('section', { class: 'shop-cat' },
       h('h3', { class: 'section-title' }, c.name),
       h('div', { class: 'shop-grid' }, SHOP.filter(it => it.cat === c.id && visible(it)).map(it => {
         const own = !!p.owned[it.id], on = p.equip[c.id] === it.id, trying = tryOn?.id === it.id;
@@ -399,8 +406,18 @@ function viewMochi() {
           thumb(it), h('div', { class: 'shop-name' }, it.name), btn);
       })))));
   }
-  redraw();
-  mount(app,
+  const cmds = commandSection(el, bub, () => { stats.replaceChildren(petBar(p)); renderPeek(); });
+  const tabs = h('div', { class: 'seg shop-tabs' }, [['wear', '👕 Đồ mặc'], ['room', '🏠 Phòng'], ['cmd', '🗣️ Dạy lệnh']].map(([v, l]) =>
+    h('button', { class: 'seg-btn', type: 'button', 'data-tab': v, onclick: () => { hanaTab = v; showTab(); if (side.getBoundingClientRect().top < 56) side.scrollIntoView({ block: 'start', behavior: 'instant' }); } }, l)));
+  const side = h('div', { class: 'hana-side' }, h('div', { class: 'shop-head' }, tabs, peek), shop, cmds);
+  function showTab() {
+    tabs.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === hanaTab));
+    const isCmd = hanaTab === 'cmd';
+    shop.hidden = peek.hidden = isCmd; cmds.hidden = !isCmd;
+    if (!isCmd) renderShop();
+  }
+  redraw(); showTab();
+  mount(app, h('div', { class: 'hana-grid' },
     evs.length ? h('section', { class: 'card event-card' }, h('b', {}, evs.map(e => `${e.deco[0]} ${e.name}`).join(' · ')),
       h('div', { class: 'small' }, h('span', { lang: 'ja' }, evs[0].jp), evs[0].vi ? ` — ${evs[0].vi}` : ''),
       SHOP.some(it => it.season && open.includes(it.season) && !it.gift) ? h('div', { class: 'small muted' }, 'Có đồ theo mùa trong cửa hàng, chỉ bán trong dịp này!') : null) : null,
@@ -409,9 +426,8 @@ function viewMochi() {
         (() => { const b = h('button', { class: 'btn primary feed-btn', type: 'button' }, `🦴 Cho ăn (${BONE_PRICE} XP)`); dragBone(b, el, () => doFeed(el, bub, redraw)); return b; })(),
         h('button', { class: 'btn', onclick: () => talk(el, bub) }, '💬 Nói chuyện'),
         h('a', { class: 'btn album-btn', href: '#/hana/album' }, '📸 Album')),
-      h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`)),
-    commandSection(el, bub, () => stats.replaceChildren(petBar(p))),
-    shop);
+      h('details', { class: 'hana-how' }, h('summary', {}, `ℹ️ Cách chơi với ${NAME}`), h('p', { class: 'muted small' }, `Ví = XP bạn kiếm được − XP đã tiêu ở đây. Tiêu XP không làm giảm XP tổng, huy hiệu hay mục tiêu ngày. Vuốt qua lại trên đầu ${NAME} để xoa đầu, kéo cục xương vào miệng để cho ăn. ${NAME} vui lên khi bạn học và khi được cho ăn (tối đa ${FEED_PER_DAY} cục/ngày, hôm nay đã ăn ${fedToday(p)}); bỏ học lâu thì ${NAME} buồn.`))),
+    side));
   albumCheck();
 }
 
@@ -586,53 +602,68 @@ function viewKana() {
 }
 
 // ---------- Tiến độ ----------
-function viewStats() {
+const HISTORY_MAX = 50;
+function viewStats(tab) {
   setTitle('Tiến độ', false);
+  const got = store.badges(), nGot = BADGES.filter(b => got[b.id]).length;
+  const cur = ['badges', 'history'].includes(tab) ? tab : 'overview';
+  mount(app,
+    h('div', { class: 'tabs learn-tabs stats-tabs', role: 'tablist' }, [['overview', 'Tổng quan', '#/stats'], ['badges', `Huy hiệu ${nGot}/${BADGES.length}`, '#/stats/badges'], ['history', 'Lịch sử', '#/stats/history']].map(([k, l, href]) =>
+      h('a', { class: 'tab' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': k === cur, href, 'data-t': k }, l))),
+    cur === 'badges' ? statsBadges(got) : cur === 'history' ? statsHistory() : statsOverview());
+}
+function statsOverview() {
   const sessions = store.sessions();
-  const stats = store.stats();
-  const srs = store.srsAll();
-  const boxes = [1, 2, 3, 4, 5].map(b => Object.values(srs).filter(x => x.box === b).length);
-  const learned = boxes[3] + boxes[4];
-  const worst = Object.entries(stats).filter(([, s]) => s.w > 0)
+  const boxes = [1, 2, 3, 4, 5].map(b => Object.values(store.srsAll()).filter(x => x.box === b).length);
+  const worst = Object.entries(store.stats()).filter(([, s]) => s.w > 0)
     .sort((a, b) => (b[1].w - b[1].c * 0.5) - (a[1].w - a[1].c * 0.5)).slice(0, 10);
-  const totalQ = sessions.reduce((a, s) => a + s.total, 0);
-  const totalOk = sessions.reduce((a, s) => a + s.score, 0);
-
-  mount(app, 
+  const totalQ = sessions.reduce((a, s) => a + s.total, 0), totalOk = sessions.reduce((a, s) => a + s.score, 0);
+  return [
     h('div', { class: 'stat-grid' },
       stat('🔥', store.currentStreak(), 'ngày liên tiếp'),
-      stat('🎮', sessions.length, 'lượt chơi'),
-      stat('✅', totalQ ? Math.round(totalOk / totalQ * 100) + '%' : '–', 'tỉ lệ đúng'),
-      stat('🧠', learned, 'từ đã thuộc (hộp 4–5)'),
       stat('⭐', store.xpTotal(), 'XP tổng'),
-      stat('📘', LESSONS.filter(l => lessonStatus(l.no).complete).length + '/' + LESSONS.length, 'bài hoàn thành')),
-    h('section', { class: 'card' },
-      h('h3', {}, `Huy hiệu (${BADGES.filter(b => store.badges()[b.id]).length}/${BADGES.length})`),
-      h('div', { class: 'badge-grid' }, BADGES.map(b => {
-        const got = store.badges()[b.id];
-        return h('div', { class: 'badge-item' + (got ? ' got' : ''), title: b.desc },
-          h('div', { class: 'badge-icon' }, got ? b.icon : '🔒'), h('b', { class: 'small' }, b.name), h('div', { class: 'muted tiny' }, b.desc));
-      }))),
-    h('section', { class: 'card' },
-      h('h3', {}, 'Flashcard SRS — số thẻ theo hộp'),
-      h('div', { class: 'boxes' }, boxes.map((n, i) => h('div', { class: 'box' },
-        h('div', { class: 'box-bar', style: `height:${Math.max(4, (n / Math.max(1, ...boxes)) * 80)}px` }),
-        h('b', {}, n), h('small', {}, `Hộp ${i + 1}`)))),
-      h('p', { class: 'muted small' }, 'Hộp 1: mới / hay quên · Hộp 5: nhớ chắc. Trả lời đúng thì thẻ lên hộp, sai thì về hộp 1.')),
-    h('section', { class: 'card' },
-      h('h3', {}, 'Từ hay sai'),
-      worst.length ? h('ul', { class: 'plain' }, worst.map(([id, s]) => h('li', {}, h('span', { lang: 'ja' }, itemLabel(id)), h('span', { class: 'pill bad' }, `sai ${s.w}`), h('span', { class: 'pill ok' }, `đúng ${s.c}`))))
-        : h('p', { class: 'muted' }, 'Chưa có dữ liệu. Chơi vài lượt nhé!')),
-    h('section', { class: 'card' },
-      h('h3', {}, 'Lịch sử gần đây'),
-      sessions.length ? h('ul', { class: 'plain history' }, sessions.slice(0, 20).map(s => {
-        const g = s.game === 'drill' ? { icon: '🎯', name: `Luyện từ vựng Bài ${s.lessons?.[0] ?? ''}` } : s.game === 'lesson' ? { icon: '📘', name: `Kiểm tra Bài ${s.lessons?.[0] ?? ''}` } : GAME_BY_ID[s.game];
-        return h('li', {}, h('span', {}, `${g?.icon ?? ''} ${g?.name ?? s.game}`),
-          h('span', { class: 'muted small' }, new Date(s.t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
-          h('b', {}, `${s.score}/${s.total}`), h('span', {}, '⭐'.repeat(starsFor(s.score, s.total))));
-      })) : h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.')),
+      stat('📘', LESSONS.filter(l => lessonStatus(l.no).complete).length + '/' + LESSONS.length, 'bài hoàn thành'),
+      stat('🧠', boxes[3] + boxes[4], 'từ đã thuộc'),
+      stat('✅', totalQ ? Math.round(totalOk / totalQ * 100) + '%' : '–', 'tỉ lệ đúng'),
+      stat('🎮', sessions.length, 'lượt chơi')),
+    h('div', { class: 'stats-cols' },
+      h('section', { class: 'card stats-worst' },
+        h('h3', {}, 'Từ hay sai'),
+        worst.length ? h('ul', { class: 'plain' }, worst.map(([id, s]) => h('li', {}, h('span', { lang: 'ja' }, itemLabel(id)), h('span', { class: 'pill bad' }, `sai ${s.w}`), h('span', { class: 'pill ok' }, `đúng ${s.c}`))))
+          : h('p', { class: 'muted' }, 'Chưa có dữ liệu. Chơi vài lượt nhé!')),
+      h('section', { class: 'card stats-srs' },
+        h('h3', {}, 'Flashcard SRS — số thẻ theo hộp'),
+        h('div', { class: 'boxes' }, boxes.map((n, i) => h('div', { class: 'box' },
+          h('div', { class: 'box-bar', style: `height:${Math.max(4, (n / Math.max(1, ...boxes)) * 80)}px` }),
+          h('b', {}, n), h('small', {}, `Hộp ${i + 1}`)))),
+        h('p', { class: 'muted small' }, 'Hộp 1: mới / hay quên · Hộp 5: nhớ chắc. Trả lời đúng thì thẻ lên hộp, sai thì về hộp 1. "Từ đã thuộc" là thẻ ở hộp 4–5.'))),
     h('p', { class: 'center' }, h('a', { class: 'btn ghost', href: '#/settings/data' }, '💾 Sao lưu, chuyển máy')),
-  );
+  ];
+}
+function statsBadges(got) {
+  const item = b => h('div', { class: 'badge-item' + (got[b.id] ? ' got' : ''), title: b.desc },
+    h('div', { class: 'badge-icon' }, got[b.id] ? b.icon : '🔒'), h('b', { class: 'small' }, b.name), h('div', { class: 'muted tiny' }, b.desc));
+  const part = (title, list) => list.length ? h('section', { class: 'card' }, h('h3', {}, `${title} (${list.length})`), h('div', { class: 'badge-grid' }, list.map(item))) : null;
+  return [part('Đã đạt', BADGES.filter(b => got[b.id])), part('Chưa đạt', BADGES.filter(b => !got[b.id]))];
+}
+function statsHistory() {
+  const all = store.sessions(), list = all.slice(0, HISTORY_MAX);
+  if (!list.length) return h('section', { class: 'card' }, h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.'));
+  const today = new Date(), yest = new Date(today); yest.setDate(yest.getDate() - 1);
+  const dayName = d => d.toDateString() === today.toDateString() ? 'Hôm nay' : d.toDateString() === yest.toDateString() ? 'Hôm qua'
+    : d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const days = new Map(); // giữ thứ tự mới nhất trước
+  for (const s of list) { const k = new Date(s.t).toDateString(); days.set(k, [...(days.get(k) || []), s]); }
+  const row = s => {
+    const g = s.game === 'drill' ? { icon: '🎯', name: `Luyện từ vựng Bài ${s.lessons?.[0] ?? ''}` } : s.game === 'lesson' ? { icon: '📘', name: `Kiểm tra Bài ${s.lessons?.[0] ?? ''}` } : GAME_BY_ID[s.game];
+    return h('li', {}, h('span', {}, `${g?.icon ?? ''} ${g?.name ?? s.game}`),
+      h('span', { class: 'muted small' }, new Date(s.t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })),
+      h('b', {}, `${s.score}/${s.total}`), h('span', { class: 'h-stars' }, '⭐'.repeat(starsFor(s.score, s.total))));
+  };
+  return [...[...days.values()].map(d => h('section', { class: 'card history-day' },
+    h('div', { class: 'qc-head' }, h('h3', {}, dayName(new Date(d[0].t))), h('span', { class: 'muted small' }, `${d.length} lượt`)),
+    h('ul', { class: 'plain history' }, d.map(row)))),
+  all.length > list.length ? h('p', { class: 'muted small center' }, `Hiện ${list.length} lượt gần nhất trong ${all.length} lượt đã lưu.`) : null];
 }
 const stat = (icon, val, label) => h('div', { class: 'card stat' }, h('div', { class: 'stat-icon' }, icon), h('b', {}, val), h('small', {}, label));
 
@@ -712,7 +743,7 @@ function route() {
     case 'learn': return viewLearn(parts[1]);
     case 'lesson': return viewLesson(app, +parts[1], parts[2], setTitle) === false ? viewLearn() : undefined;
     case 'kana': return viewKana();
-    case 'stats': return viewStats();
+    case 'stats': return viewStats(parts[1]);
     case 'settings': return viewSettings(app, parts[1], { setTitle, applyTheme, refresh: route });
     case 'credits': return viewCredits();
     case 'mochi': case 'hana': return parts[1] === 'album' ? viewAlbum() : viewMochi();

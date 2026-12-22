@@ -31,7 +31,7 @@ async function flow(browser) { // điều kiện xong bước, từ sai quay l�
   ok(ses.game === 'drill' && ses.score === 7 && ses.total === 8 && ses.wrong.length === 1, `Ghi lịch sử: 7/8, 1 từ sai (${ses.score}/${ses.total})`);
   ok(s.srs[w].box === 1 && Object.keys(s.srs).every(id => s.srs[id].box <= (before[id]?.box || 0) + 1), 'SRS: từ sai về hộp 1, từ đúng lên tối đa 1 hộp');
   await p.screenshot({ path: `${OUT}/drill-end.png`, fullPage: true });
-  await p.goto(URL + '#/stats'); ok((await p.textContent('main')).includes('Luyện từ vựng Bài 1'), 'Trang Tiến độ ghi "Luyện từ vựng Bài 1"');
+  await p.goto(URL + '#/stats/history'); ok((await p.textContent('main')).includes('Luyện từ vựng Bài 1'), 'Trang Tiến độ ghi "Luyện từ vựng Bài 1"');
   // Chỉ luyện (chưa xem thẻ) ở bài 2 → chưa xong; sang máy 2 vẫn nhớ
   await drill(p, 2, 'match'); await solveDrill(p);
   s = await state(p); ok(s.progress[2].drill && !s.progress[2].steps.vocab, 'Luyện trước khi xem thẻ → chưa xong bước');

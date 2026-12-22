@@ -60,7 +60,7 @@ async function doLesson(page, no) {
     await page.goto(URL + '#/learn');
     if ((await page.locator('.list-item.complete').count()) !== 1) errors.push(`${name}: danh sách bài không đánh dấu hoàn thành`);
     await page.screenshot({ path: `${OUT}/${name}-learn.png` });
-    await page.goto(URL + '#/stats'); await page.screenshot({ path: `${OUT}/${name}-stats.png`, fullPage: true });
+    await page.goto(URL + '#/stats/badges'); await page.screenshot({ path: `${OUT}/${name}-stats.png`, fullPage: true });
     if ((await page.locator('.badge-item.got').count()) < 3) errors.push(`${name}: trang Tiến độ không hiện huy hiệu`);
     await page.goto(URL + '#/home'); await page.screenshot({ path: `${OUT}/${name}-home.png` });
     // Nút sáng/tối ở thanh trên, giữ sau khi tải lại

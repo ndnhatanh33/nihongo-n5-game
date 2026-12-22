@@ -126,6 +126,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     await page.screenshot({ path: `${OUT}/mochi-${name}-shop.png`, fullPage: true });
 
     // 3b) Dạy lệnh: chạm thẻ → Hana đổi dáng; giả lập nhận giọng nói 「お手」 → bắt tay
+    await page.locator('.shop-tabs [data-tab="cmd"]').click();
     await page.locator('.cmd[data-cmd="down"]').click();
     ok(await page.locator('.stage-mochi').evaluate(e => e._pose) === 'down', 'chạm thẻ ふせ → Hana nằm xuống');
     st = await state(page);
@@ -241,7 +242,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
 
     // Ngày thường: không có sự kiện, đồ mùa đã mua vẫn giữ
     await setDay(new Date(2027, 5, 10, 10));
-    await page.goto(URL + '#/hana'); await page.waitForSelector('.shop-item');
+    await page.goto(URL + '#/hana'); await page.locator('.shop-tabs [data-tab="wear"]').click(); await page.waitForSelector('.shop-item');
     ok(await page.locator('.event-card').count() === 0, '10/6: không có thẻ sự kiện');
     ok(await page.locator('.shop-item[data-id="hd-santa"]').count() === 1, 'nón Noel đã mua vẫn còn trong tủ');
     ok(await page.locator('.shop-item[data-id="nk-xmas"]').count() === 0, 'đồ Noel chưa mua bị ẩn ngoài dịp');

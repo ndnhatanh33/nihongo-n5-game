@@ -160,9 +160,14 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .kana-cell small { color: var(--muted); }
 
 /* Tiến độ */
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.stats-tabs .tab { flex: 1 1 auto; padding: 10px 6px; font-size: .92rem; text-align: center; white-space: nowrap; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat-grid .stat { padding: 10px 4px; }
+.stat small { font-size: .78rem; line-height: 1.25; }
+.history-day .qc-head h3 { margin: 0; }
+.history-day .h-stars { min-width: 3.6em; }
 .stat { display: flex; flex-direction: column; align-items: center; margin: 0; text-align: center; }
-.stat-icon { font-size: 1.5rem; } .stat b { font-size: 1.5rem; } .stat small { color: var(--muted); }
+.stat-icon { font-size: 1.5rem; } .stat b { font-size: 1.35rem; } .stat small { color: var(--muted); }
 .boxes { display: flex; justify-content: space-around; align-items: flex-end; height: 130px; margin-top: 10px; }
 .box { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .box-bar { width: 34px; background: linear-gradient(var(--primary), var(--primary-d)); border-radius: 8px 8px 2px 2px; }
@@ -364,6 +369,11 @@ body.no-tabbar .tabbar { display: none; }
 .row-emoji { font-size: 1.6rem; width: 2rem; text-align: center; flex: none; }
 .flip-card { perspective: 1000px; margin: 10px auto; max-width: 420px; height: 280px; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .25s, opacity .25s; }
 .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.flip-face .ph-card { flex: none; width: auto; height: 112px; margin: 0; } /* đúng tỉ lệ 4:3, không bị ép thành dải */
+.flip-text { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.only-wide { display: none; }
+@media (max-width: 360px) { .flip-face .ph-card { height: 86px; } }
+.lesson-top { display: contents; }
 .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
 .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; text-align: center; }
 .flip-face.back { transform: rotateY(180deg); background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
@@ -568,11 +578,20 @@ body[data-page="lesson"] .reward-pop.low, body[data-page="game"] .reward-pop.low
 .room-deco.d0 { left: 5%; top: 5%; }
 .room-deco.d1 { left: 24%; top: 14%; font-size: 18px; }
 .room-stage { width: 100%; max-width: 380px; aspect-ratio: 1 / 1; padding-bottom: 4px; }
-.room-stage .stage-mochi { margin-top: 0; }
+.room-stage .stage-mochi { margin-top: 0; max-width: 54%; } /* chừa chỗ cho mũ trên màn hình nhỏ */
 .room-mini { width: 136px; height: 186px; padding-bottom: 2px; }
 .room-mini .room-deco { font-size: 16px; }
 .room-mini .room-deco.d1 { font-size: 13px; }
-.shop-tabs { margin: 14px 0 4px; }
+.hana-how { width: 100%; font-size: .88rem; }
+.hana-how summary { cursor: pointer; color: var(--muted); padding: 4px; }
+.hana-side { scroll-margin-top: calc(50px + var(--safe-t)); }
+.shop-head { position: sticky; top: calc(48px + var(--safe-t)); z-index: 5; background: var(--bg); box-shadow: 0 -14px 0 var(--bg); padding: 6px 0; margin-top: 8px; }
+.shop-tabs { margin: 0; background: var(--surface); }
+.shop-tabs .seg-btn { white-space: nowrap; padding-inline: 4px; }
+.shop-peek { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding: 6px 10px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); line-height: 1.35; }
+.shop-peek[hidden] { display: none; }
+.room-peek { flex: none; width: 72px; height: 72px; border-radius: 12px; background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.shop-item { scroll-margin-top: 190px; }
 .room-thumb { width: 72px; height: 52px; border-radius: 8px; overflow: hidden; }
 .room-thumb svg { width: 100%; height: 100%; }
 .shop-item { position: relative; }
@@ -647,7 +666,37 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   body[data-page="game"] .container, body[data-page="kana"] .container { max-width: 760px; }
   body[data-page="lesson"] .container { max-width: 980px; }
   .step-body { max-width: 760px; margin-inline: auto; }
-  .step-body[data-step="sent"], .step-body[data-step="grammar"] { max-width: none; }
+  .step-body:not([data-step="quiz"]) { max-width: none; }
+  /* Đầu bài + 5 bước chung một hàng, dính khi cuộn */
+  .lesson-top { display: grid; grid-template-columns: minmax(250px, 1fr) 2fr; gap: 14px; align-items: center; position: sticky; top: 56px; z-index: 5; background: var(--bg); box-shadow: 0 -20px 0 var(--bg); padding: 12px 0 8px; margin-top: -12px; }
+  .lesson-top .lesson-head, .lesson-top .stepper { margin: 0; }
+  .lesson-top .stepper { position: static; padding: 0; gap: 8px; }
+  .lesson-top .step { min-height: 64px; justify-content: center; }
+  .lesson-top .step-label { font-size: .8rem; }
+  .lesson-top .ph-head { width: 56px; height: 56px; }
+  .step-body > .seg { max-width: 560px; margin-inline: auto; background: var(--surface); }
+  .only-touch { display: none; } .only-wide { display: block; }
+  /* Thẻ lật: thẻ lớn bên trái, tiến độ và nút bên phải */
+  .deck { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto 1fr; gap: 10px 20px; margin-top: 10px; }
+  .deck .flip-card { grid-column: 1; grid-row: 1 / 3; width: 100%; max-width: none; margin: 0; height: clamp(330px, calc(100vh - 345px), 480px); }
+  .deck-status, .deck-side { grid-column: 2; }
+  .deck-side { display: flex; flex-direction: column; gap: 12px; }
+  .deck-side .row { margin: 0; }
+  .deck-side .speak-btn, .deck-side .row > .btn { width: 100%; min-height: 56px; }
+  .deck-side .fc-btns { flex-direction: column; align-items: stretch; }
+  .deck-side .fc-btns .btn { flex: none; }
+  .deck-side .kbd-hint { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; line-height: 1.8; }
+  .deck-side .kbd-hint span { white-space: nowrap; }
+  .deck .flip-face { gap: 14px; }
+  .deck .flip-face .ph-card { height: 48%; }
+  .deck .jp-word.big .jp-main { font-size: 3.2rem; line-height: 1.25; }
+  .deck .fc-vi { font-size: 1.9rem; }
+  .v-drill { max-width: 760px; margin-inline: auto; }
+  .v-list .vocab-row > .jp-word { flex: 1; }
+  .v-list .vocab-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .drill-kinds { grid-template-columns: repeat(4, 1fr); }
+  .dialog-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .dialog-grid .card:first-child, .dialog-grid .section-title { margin-top: 0; }
   .step-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .step-grid > .card { margin: 0; }
   .learn-tabs { top: 52px; }
@@ -660,7 +709,17 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   .toast { bottom: 28px; left: calc(50% + var(--side) / 2); }
   body.no-tabbar .toast { left: 50%; }
   .game-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .stat-grid { gap: 14px; } .stat-grid .stat { padding: 16px 8px; }
+  .stats-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+  .stats-cols > .card { margin: 0; }
+  .hana-grid { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; align-items: start; }
+  .hana-grid > .mochi-stage { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 72px; margin: 0; padding: 16px; gap: 8px; }
+  .hana-grid > .event-card { grid-column: 2; grid-row: 1; margin: 0 0 16px; }
+  .hana-grid > .hana-side { grid-column: 2; grid-row: 2; }
+  .mochi-stage .room-stage { max-width: clamp(200px, calc(100vh - 430px), 348px); }
+  .mochi-stage .btn { padding-inline: 10px; font-size: .88rem; }
+  .shop-head { top: 52px; margin-top: 0; }
+  .shop-peek { display: none; }
   .mem-grid { grid-template-columns: repeat(5, 1fr); }
   .card { padding: 18px 22px; }
   .btn, .opt, .seg-btn, .chip, a.tab, .flashcard, .course-card { cursor: pointer; }
@@ -670,6 +729,28 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
 }
 @media (min-width: 1280px) {
   .container { max-width: 1120px; }
+  /* Bài học: thanh bên (ảnh, tên bài, tiến độ, 5 bước xếp dọc) + cột học */
+  body[data-page="lesson"] .container { max-width: 1240px; }
+  .lesson-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .lesson-top { display: flex; flex-direction: column; align-items: stretch; gap: 0; top: 88px; margin: 0; padding: 12px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .lesson-top .lesson-head { flex-direction: column; align-items: stretch; gap: 10px; padding: 0 0 12px; background: none; box-shadow: none; border-radius: 0; }
+  .lesson-top .ph-head { width: 100%; height: 118px; }
+  .lesson-head-text { padding: 0 2px; }
+  .lesson-top .stepper { grid-template-columns: 1fr; gap: 4px; background: none; }
+  .lesson-top .step { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 6px 12px; border-color: transparent; background: none; }
+  .lesson-top .step-icon { width: 1.5em; text-align: center; }
+  .lesson-top .step-label { font-size: .95rem; }
+  .lesson-top .step:hover { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+  .lesson-top .step.on { background: var(--primary); }
+  .step-body > :first-child { margin-top: 0; }
+  /* Đủ rộng: ảnh nửa trái, chữ nửa phải */
+  .deck .flip-face { flex-direction: row; padding: 14px; gap: 20px; }
+  .deck { grid-template-columns: minmax(0, 1fr) 230px; }
+  .deck .flip-card { height: clamp(330px, calc(100vh - 300px), 420px); }
+  .deck .flip-face .ph-card { flex: 0 0 50%; width: 50%; max-width: none; height: auto; max-height: 100%; aspect-ratio: 1; border-radius: 14px; }
+  .deck .flip-text { flex: 1; }
+  .deck .jp-word.big .jp-main { font-size: 3.6rem; }
+  .stat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .lesson-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-grid { grid-template-columns: repeat(4, 1fr); }
 }

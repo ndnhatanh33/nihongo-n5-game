@@ -108,8 +108,9 @@ export function viewLesson(app, no, stepKey, setTitle) {
     next ? h('button', { class: 'btn primary step-next', onclick: () => go(next.k) }, `${next.label} ▶`)
       : no < LESSONS[LESSONS.length - 1].no ? h('a', { class: 'btn primary step-next', href: `#/lesson/${no + 1}` }, `Bài ${no + 1} ▶`) : h('a', { class: 'btn primary', href: '#/learn' }, 'Xong 🎓'));
   const playGames = h('a', { class: 'btn lesson-games', href: '#/learn/games', onclick: () => followLesson(no, true) }, `🎮 Chơi trò chơi Bài ${no}`);
-  mount(app, head, stepper, body, nav, playGames,
-    h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt, câu ví dụ và hội thoại luyện tập được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'));
+  // PC rộng: .lesson-top là thanh bên đứng yên, .lesson-main là cột học. Hẹp hơn: xếp dọc.
+  mount(app, h('div', { class: 'lesson-layout' }, h('div', { class: 'lesson-top' }, head, stepper), h('div', { class: 'lesson-main' }, body, nav, playGames,
+    h('p', { class: 'muted small note' }, 'Ghi chú: phần tóm tắt, câu ví dụ và hội thoại luyện tập được biên soạn lại để luyện tập, không chép nguyên văn sách giáo trình.'))));
   ({ vocab: stepVocab, grammar: stepGrammar, sent: stepSentences, quiz: stepQuiz, dialog: stepDialog })[step](body, l);
 }
 
@@ -131,7 +132,7 @@ function stepVocab(body, l) {
   // Mỗi lần đổi tab dùng khung mới, để phần luyện đang chạy ở tab cũ không vẽ đè lên tab mới.
   const render = () => {
     seg.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-    const el = h('div', { class: 'vocab-area' });
+    const el = h('div', { class: `vocab-area v-${view}` });
     mount(area, el);
     if (view === 'cards') deck(el, l.vocab);
     else if (view === 'drill') drillHome(el, l, () => finishPart('drill'));
@@ -163,13 +164,14 @@ function stepVocab(body, l) {
         h('div', { class: 'flip-inner' },
           h('div', { class: 'flip-face front' },
             photo(v.id, 'ph-card'),
-            jpWord(v, { big: true }),
-            h('div', { class: 'muted small' }, 'Chạm để xem nghĩa · vuốt phải = thuộc, trái = chưa')),
+            h('div', { class: 'flip-text' }, jpWord(v, { big: true }),
+              h('div', { class: 'muted small only-touch' }, 'Chạm để lật · vuốt phải: thuộc, trái: chưa'),
+              h('div', { class: 'muted small only-wide' }, 'Bấm vào thẻ để xem nghĩa'))),
           h('div', { class: 'flip-face back' },
             photo(v.id, 'ph-card'),
-            h('div', { class: 'fc-vi' }, v.vi),
-            h('div', { class: 'muted small' }, TYPE_LABEL[v.type]),
-            h('div', { lang: 'ja', class: 'muted' }, v.kanji ? `${v.kanji}（${v.kana}）` : v.kana))));
+            h('div', { class: 'flip-text' }, h('div', { class: 'fc-vi' }, v.vi),
+              h('div', { class: 'muted small' }, TYPE_LABEL[v.type]),
+              h('div', { lang: 'ja', class: 'muted' }, v.kanji ? `${v.kanji}（${v.kana}）` : v.kana)))));
       const flip = () => { card.classList.toggle('flipped'); };
       card.addEventListener('click', flip);
       card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
@@ -180,14 +182,17 @@ function stepVocab(body, l) {
         if (x0 == null) return; const dx = e.clientX - x0; x0 = null;
         if (Math.abs(dx) > 60) { e.stopPropagation(); answer(dx > 0); }
       });
-      mount(el,
-        progressBar(i, words.length),
-        h('div', { class: 'hud' }, h('span', {}, `Thẻ ${i + 1}/${words.length}`), h('b', {}, `Thuộc: ${known}`)),
+      // Điện thoại: xếp dọc. PC: thẻ lớn bên trái, tiến độ và nút bên phải (.deck).
+      mount(el, h('div', { class: 'deck' },
+        h('div', { class: 'deck-status' }, progressBar(i, words.length),
+          h('div', { class: 'hud' }, h('span', {}, `Thẻ ${i + 1}/${words.length}`), h('b', {}, `Thuộc: ${known}`))),
         card,
-        h('div', { class: 'row center' }, speakBtn(v.kana, '🔊 Nghe')),
-        h('div', { class: 'row center fc-btns' },
-          h('button', { class: 'btn bad deck-no', onclick: () => answer(false) }, '😕 Chưa thuộc'),
-          h('button', { class: 'btn ok deck-yes', onclick: () => answer(true) }, '😊 Đã thuộc')));
+        h('div', { class: 'deck-side' },
+          h('div', { class: 'row center' }, speakBtn(v.kana, '🔊 Nghe')),
+          h('div', { class: 'row center fc-btns' },
+            h('button', { class: 'btn bad deck-no', onclick: () => answer(false) }, '😕 Chưa thuộc'),
+            h('button', { class: 'btn ok deck-yes', onclick: () => answer(true) }, '😊 Đã thuộc')),
+          h('p', { class: 'muted small kbd-hint' }, h('span', {}, h('kbd', {}, 'Space'), ' lật thẻ'), h('span', {}, h('kbd', {}, '←'), ' chưa thuộc'), h('span', {}, h('kbd', {}, '→'), ' đã thuộc')))));
       setTimeout(() => speak(v.kana), 150);
       function answer(ok) {
         if (card.classList.contains('leaving')) return;
@@ -417,14 +422,14 @@ function stepQuiz(body, l) {
 function stepDialog(body, l) {
   const done = () => completeStep(l.no, 'dialog');
   const book = bookDialogs().filter(d => d.lesson === l.no);
-  mount(body,
+  mount(body, h('div', { class: 'dialog-grid' }, h('div', {},
     l.dialog ? dialogCard(l.dialog, '🗣️ Hội thoại luyện tập', 'Hội thoại tự soạn theo tình huống của bài, để luyện nghe – nói.', done) : null,
-    book.map(d => dialogCard(d, '📖 Hội thoại sách', 'Từ file hội thoại sách bạn đã nhập (chỉ lưu trên máy này).', done)),
-    h('h3', { class: 'section-title' }, 'Thẻ câu 会話'),
+    book.map(d => dialogCard(d, '📖 Hội thoại sách', 'Từ file hội thoại sách bạn đã nhập (chỉ lưu trên máy này).', done))),
+    h('aside', {}, h('h3', { class: 'section-title' }, 'Thẻ câu 会話'),
     l.kaiwa.length
       ? h('div', { class: 'vocab-list kaiwa-list' }, l.kaiwa.map(v => h('div', { class: 'vocab-row', onclick: () => speak(v.kana.replace(/[～〜…]/g, ' ')) },
           jpWord(v), h('div', { class: 'vocab-vi' }, v.vi))))
-      : h('p', { class: 'muted center' }, 'Bài này không có thẻ câu 会話 trong sách.'),
+      : h('p', { class: 'muted center' }, 'Bài này không có thẻ câu 会話 trong sách.'))),
     h('p', { class: 'muted small center' }, 'Nghe hết hội thoại (▶) hoặc mở Luyện nói để hoàn thành bước này.'));
 }
 
