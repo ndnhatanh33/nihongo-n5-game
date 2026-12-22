@@ -15,7 +15,7 @@ const DEFAULT = () => ({
   xp: { total: 0, days: {} },   // điểm kinh nghiệm, theo ngày
   goalDays: {},   // ngày -> đã đạt mục tiêu
   badges: {},     // mã huy hiệu -> thời điểm nhận
-  meta: {},      // settingsT: lần đổi cài đặt đồng bộ gần nhất; activeT: lần học gần nhất
+  meta: {},      // settingsT: lần đổi cài đặt đồng bộ gần nhất; activeT: lần học gần nhất; resetT: lần xoá tiến độ gần nhất
   pet: { spent: 0, owned: {}, equip: {}, happy: 70, t: 0, fed: {}, fedTotal: 0, lastFed: 0, bonus: 0, pats: null, quiz: null, quests: null, questDays: {}, cmds: {} },   // Hana: XP đã tiêu, đồ đã mua/đang mặc, độ vui
 });
 
@@ -111,10 +111,18 @@ export function exportJSON() { return JSON.stringify(load(), null, 2); }
 export function importJSON(text) {
   const data = JSON.parse(text);
   if (!data || data.version !== 1 || !data.settings) throw new Error('File không đúng định dạng của game.');
+  // Giữ mốc xoá mới nhất: nhập bản sao lưu cũ sau khi đã xoá thì bản nhập vẫn được giữ khi đồng bộ.
+  const resetT = Math.max(load().meta?.resetT || 0, data.meta?.resetT || 0);
   state = merge(DEFAULT(), data);
+  if (resetT) state.meta = { ...state.meta, resetT };
   persist();
 }
-export function resetAll() { state = DEFAULT(); persist(); }
+// Xoá tiến độ, giữ cài đặt. resetT để máy chủ và các máy khác cũng xoá theo khi đồng bộ (merge.js).
+export function resetAll() {
+  const { settings, meta } = load();
+  state = { ...DEFAULT(), settings, meta: { settingsT: meta?.settingsT, resetT: Date.now() } };
+  persist();
+}
 export const sessions = () => load().sessions;
 export const stats = () => load().stats;
 export const best = () => load().best;

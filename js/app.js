@@ -1,15 +1,13 @@
 import * as store from './storage.js';
 import { switchCourse, startCourse } from './course.js';
 import { viewAdmin } from './admin.js';
-import { session, isAdmin, logout } from './session.js';
-import { syncNow, onStatus as onSyncStatus } from './sync.js';
-import { changePassword } from './auth.js';
-import { LESSONS, COURSE, COURSES, KANA, TYPE_LABEL, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
+import { viewSettings, callPicker } from './settings.js';
+import { session } from './session.js';
+import { LESSONS, COURSE, COURSES, KANA, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
 import { PHOTOS } from '../data/photos.js';
 import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount, vocabPool, options } from './ui.js';
-import { speak, ttsSupported, hasJapaneseVoice, slowRate } from './tts.js';
+import { speak } from './tts.js';
 import { sfx } from './sfx.js';
-import { sentenceToRomaji } from './romaji.js';
 
 import kanaFall from './games/kana-fall.js';
 import memory from './games/memory.js';
@@ -23,14 +21,14 @@ import roleplay from './games/roleplay.js';
 import catchGame from './games/catch.js';
 import { viewLesson, lessonStatus, firstOpenStep, starText } from './lesson.js';
 import { reward, BADGES, popup } from './rewards.js';
-import { bookDialogs, bookInfo, importBook, clearBook } from './dialogs.js';
+import { bookDialogs } from './dialogs.js';
 import { NAME, chu, Chu, xung, ADDRESS, mochiEl, setPose, bubble, talk, moodPose, homeMessages, resultLine, setupMini, showMini, itemSVG, interact, dragBone, doCommand, confused, activeEvents } from './mochi.js';
 import { roomEl, roomSVG } from './room.js';
 import { MILESTONES, checkAlbum } from './album.js';
 import { EVENT_BY_ID } from './events.js';
 import { COMMANDS, matchCommand } from './commands.js';
-import { startRecognition, recognitionSupported, recorderSupported, startRecording, watchSilence, micHelp, isAndroid, srTrackSupported, recWithSRDefault } from './speech.js';
-import { whisperSupported, whisperReady, transcribe, whisperMB, MODELS, currentModel, dl as wspDl, onDownload, downloadWhisper, whisperDownloaded } from './whisper.js';
+import { startRecognition, recognitionSupported, startRecording, watchSilence, micHelp } from './speech.js';
+import { whisperReady, transcribe, whisperMB } from './whisper.js';
 import { whisperCase, useWhisper } from './games/roleplay.js';
 import { CATS, SHOP, ITEM, wallet, happyNow, feed, buy, equip, levelOf, titleOf, BONE_PRICE, FEED_PER_DAY, fedToday,
   quizToday, quizAnswer, quizDone, questState, claimQuest, questDayCount, QUEST_XP, learnCommand, commandCount, birthdayGift } from './pet.js';
@@ -67,18 +65,6 @@ function setTitle(text, showBack) {
   title.textContent = text;
   backBtn.hidden = !showBack;
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', location.hash.startsWith(a.getAttribute('href')) || (a.getAttribute('href') === '#/home' && (location.hash === '' || location.hash === '#/'))));
-}
-
-// Chọn cách Hana gọi người học (lưu settings.call: 'co' | 'cau' | '').
-const CALL_OPTS = [['co', '👩 Nữ'], ['cau', '👨 Nam'], ['', '🙂 Không muốn nói']];
-function callPicker(onPick) {
-  const cur = store.settings().call;
-  const seg = h('div', { class: 'seg call-seg', role: 'radiogroup', 'aria-label': 'Giới tính' }, CALL_OPTS.map(([v, l]) =>
-    h('button', { class: 'seg-btn' + (cur === v ? ' on' : ''), type: 'button', role: 'radio', 'aria-checked': cur === v, 'data-call': v, onclick: () => {
-      seg.querySelectorAll('.seg-btn').forEach(b => { const on = b.dataset.call === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-      onPick(v);
-    } }, l)));
-  return seg;
 }
 
 // ---------- Lần đầu mở app: nhập tên ----------
@@ -599,12 +585,6 @@ function viewStats() {
   const totalQ = sessions.reduce((a, s) => a + s.total, 0);
   const totalOk = sessions.reduce((a, s) => a + s.score, 0);
 
-  const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { store.importJSON(await f.text()); toast('Đã nhập dữ liệu ✔'); route(); }
-    catch (err) { toast('Lỗi: ' + err.message, 3000); }
-  } });
-
   mount(app, 
     h('div', { class: 'stat-grid' },
       stat('🔥', store.currentStreak(), 'ngày liên tiếp'),
@@ -638,191 +618,10 @@ function viewStats() {
           h('span', { class: 'muted small' }, new Date(s.t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })),
           h('b', {}, `${s.score}/${s.total}`), h('span', {}, '⭐'.repeat(starsFor(s.score, s.total))));
       })) : h('p', { class: 'muted' }, 'Chưa có lượt chơi nào.')),
-    h('section', { class: 'card' },
-      h('h3', {}, 'Sao lưu dữ liệu'),
-      h('p', { class: 'muted small' }, 'Tiến độ lưu trong trình duyệt của máy này. Xoá dữ liệu duyệt web sẽ mất tiến độ — hãy xuất file để sao lưu hoặc chuyển sang máy khác.'),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: exportData }, '⬇️ Xuất file'),
-        h('button', { class: 'btn', onclick: () => fileInput.click() }, '⬆️ Nhập file'), fileInput)),
+    h('p', { class: 'center' }, h('a', { class: 'btn ghost', href: '#/settings/data' }, '💾 Sao lưu, chuyển máy')),
   );
 }
 const stat = (icon, val, label) => h('div', { class: 'card stat' }, h('div', { class: 'stat-icon' }, icon), h('b', {}, val), h('small', {}, label));
-
-function exportData() {
-  const blob = new Blob([store.exportJSON()], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `nihongo-n5-${new Date().toISOString().slice(0, 10)}.json` });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-
-// ---------- Cài đặt ----------
-// Cài đặt nhận giọng nói: ghi âm để nghe lại + bộ nhận giọng trong máy (Whisper), theo cách của app tfl-basic.
-function speechSetting() {
-  if (!recorderSupported()) return null;
-  const s = store.settings(), wc = whisperCase();
-  const card = h('div', { class: 'card setting col speech-setting' });
-  const paintAll = () => {
-    const on = s.recWithSR ?? recWithSRDefault();
-    const items = [
-      h('label', { class: 'row', style: 'justify-content:space-between;gap:8px' },
-        h('div', {}, h('b', {}, '🎙️ Ghi âm để nghe lại giọng mình'), h('div', { class: 'muted small' },
-          srTrackSupported() ? 'Trình duyệt này cho nhận giọng và ghi âm dùng chung micro.'
-            : wc ? `Trình duyệt này ${recognitionSupported() ? 'không cho vừa ghi âm vừa nhận giọng' : 'không có nhận giọng nói'}, nên khi BẬT app sẽ ghi âm rồi nhận giọng ngay trong máy (Whisper): nghe lại được, chạy cả khi không có mạng, nhưng mỗi lần chấm mất vài giây và lần đầu phải tải bộ nhận giọng.${recognitionSupported() ? ' TẮT: dùng nhận giọng của Google (nhanh hơn, không nghe lại được).' : ''}`
-            : 'Ghi âm giọng bạn trong lúc máy nhận giọng để nghe lại.')),
-        h('input', { type: 'checkbox', class: 'switch rec-with', checked: on, onchange: e => { store.setSetting('recWithSR', e.target.checked); s.recWithSR = e.target.checked; paintAll(); } })),
-    ];
-    if (wc && on) {
-      const m = currentModel();
-      const seg = h('div', { class: 'seg wsp-model' }, Object.entries(MODELS).map(([k, v]) =>
-        h('button', { type: 'button', class: 'seg-btn' + (k === m ? ' on' : ''), 'data-m': k, onclick: () => { store.setSetting('whisperModel', k); s.whisperModel = k; paintAll(); } }, `${v.name} ~${whisperMB(k)} MB`)));
-      const st = h('span', { class: 'muted small wsp-st' }, '');
-      const bar = h('progress', { class: 'wsp-bar', max: 100, value: 0, hidden: true });
-      const b = h('button', { class: 'btn small wsp-dl', type: 'button', onclick: () => downloadWhisper(m).catch(() => {}) }, '');
-      const paint = d => {
-        const mine = d.model === m;
-        const status = mine ? d.status : 'idle';
-        bar.hidden = status !== 'loading'; bar.value = mine ? d.pct : 0;
-        b.hidden = status === 'done'; b.disabled = d.status === 'loading';
-        b.textContent = status === 'error' ? '↻ Tải tiếp' : `⬇ Tải trước bộ nhận giọng (~${whisperMB(m)} MB)`;
-        st.textContent = status === 'loading' ? `Đang tải ${d.pct}% · ${(d.done / 1048576).toFixed(0)}/${(d.total / 1048576).toFixed(0)} MB — có thể chuyển sang mục khác, app vẫn tải tiếp`
-          : status === 'done' ? '✔ Đã tải về máy — dùng được cả khi không có mạng'
-          : status === 'error' ? `Tải lỗi: ${d.error}. Bấm để tải tiếp phần còn thiếu.`
-          : d.status === 'loading' ? `Đang tải bộ ${MODELS[d.model]?.name}…` : 'Chưa tải. Nếu không tải trước, app sẽ tự tải ở lần chấm giọng đầu tiên.';
-      };
-      paint(wspDl);
-      whisperDownloaded(m).then(() => paint(wspDl));
-      const off = onDownload(d => { if (!b.isConnected) return off(); paint(d); });
-      items.push(h('div', { class: 'col wsp-box' },
-        h('div', { class: 'muted small' }, 'Bộ nhận giọng trong máy (Whisper):'), seg,
-        h('div', { class: 'muted small' }, MODELS[m].note),
-        h('div', { class: 'row wrap' }, b, st), bar));
-    }
-    mount(card, ...items);
-  };
-  paintAll();
-  return card;
-}
-
-// ---------- Tài khoản & đồng bộ ----------
-function accountCard() {
-  const p = session.profile || {};
-  const st = h('span', { class: 'muted small sync-st' }, '');
-  const TXT = { ok: '☁️ Đã đồng bộ', syncing: '🔄 Đang đồng bộ…', pending: '⏳ Có thay đổi, sẽ tự gửi', offline: '📴 Đang mất mạng — sẽ tự đồng bộ khi có mạng', error: '⚠️ Đồng bộ lỗi, sẽ thử lại', idle: '☁️ Đồng bộ' };
-  const off = onSyncStatus((s, at) => {
-    if (!st.isConnected && st.dataset.init) return off();
-    st.dataset.init = 1;
-    st.textContent = `${TXT[s] || ''}${at ? ' · lần cuối ' + new Date(at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : ''}`;
-  });
-  const pwBox = h('form', { class: 'col', hidden: true, onsubmit: async e => {
-    e.preventDefault();
-    const [cur, a, b] = pwBox.querySelectorAll('input');
-    if (!cur.value) { cur.focus(); return toast('Nhập mật khẩu hiện tại'); }
-    if (a.value.length < 8) return toast('Mật khẩu mới cần ít nhất 8 ký tự');
-    if (a.value !== b.value) return toast('Hai lần nhập mật khẩu mới chưa khớp');
-    const btn = pwBox.querySelector('button[type=submit]'); btn.disabled = true;
-    try { await changePassword(cur.value, a.value); toast('Đã đổi mật khẩu'); pwBox.hidden = true; cur.value = a.value = b.value = ''; }
-    catch (ex) { toast(ex.message, 3000); if (/hiện tại/.test(ex.message)) { cur.value = ''; cur.focus(); } }
-    finally { btn.disabled = false; }
-  } },
-    h('input', { class: 'input', type: 'password', autocomplete: 'current-password', placeholder: 'Mật khẩu hiện tại', 'aria-label': 'Mật khẩu hiện tại' }),
-    h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Mật khẩu mới (≥ 8 ký tự)', 'aria-label': 'Mật khẩu mới' }),
-    h('input', { class: 'input', type: 'password', autocomplete: 'new-password', placeholder: 'Nhập lại mật khẩu mới', 'aria-label': 'Nhập lại mật khẩu mới' }),
-    h('button', { class: 'btn primary', type: 'submit' }, 'Lưu mật khẩu'));
-  return h('section', { class: 'card setting col account-card' },
-    h('b', {}, '👤 Tài khoản'),
-    h('div', {}, h('b', { class: 'acc-name' }, p.display_name || p.username || ''), h('span', { class: 'muted small' }, ` @${p.username || ''}`)),
-    h('div', { class: 'muted small' }, `Lớp: ${p.class_code || '—'}${p.class_name ? ' · ' + p.class_name : ''}${p.role === 'admin' ? ' · Quản trị viên' : ''}`),
-    st,
-    h('div', { class: 'row' },
-      h('button', { class: 'btn small', type: 'button', onclick: () => syncNow(true) }, '🔄 Đồng bộ ngay'),
-      h('button', { class: 'btn small', type: 'button', onclick: () => { pwBox.hidden = !pwBox.hidden; } }, '🔑 Đổi mật khẩu'),
-      isAdmin() ? h('a', { class: 'btn small primary admin-link', href: '#/admin' }, '🏫 Quản trị lớp') : null,
-      h('button', { class: 'btn small ghost logout-btn', type: 'button', onclick: () => { if (confirm('Đăng xuất khỏi máy này?')) logout(); } }, 'Đăng xuất')),
-    pwBox,
-    h('p', { class: 'muted small' }, 'Tiến độ, tên và cách Hana gọi bạn tự đồng bộ khi có mạng. Sinh nhật, giao diện và giọng đọc chỉ lưu trên máy này.'));
-}
-
-function viewSettings() {
-  setTitle('Cài đặt', false);
-  const s = store.settings();
-  const toggle = (key, label, hint) => h('label', { class: 'card setting' },
-    h('div', {}, h('b', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null),
-    h('input', { type: 'checkbox', class: 'switch', checked: s[key], onchange: e => store.setSetting(key, e.target.checked) }));
-  // Mặc định bật (chưa lưu = bật).
-  const toggleOn = (key, label, hint) => h('label', { class: 'card setting' },
-    h('div', {}, h('b', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null),
-    h('input', { type: 'checkbox', class: 'switch', checked: s[key] !== false, onchange: e => store.setSetting(key, e.target.checked) }));
-  const voiceNote = !ttsSupported() ? 'Trình duyệt này không hỗ trợ phát âm.'
-    : hasJapaneseVoice() ? 'Đã tìm thấy giọng tiếng Nhật trên máy ✔'
-    : 'Chưa thấy giọng tiếng Nhật. Android: Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói → tải gói tiếng Nhật. iPhone: thường có sẵn.';
-  mount(app, 
-    accountCard(),
-    h('label', { class: 'card setting' }, h('b', {}, 'Tên người học'),
-      h('input', { type: 'text', value: s.name, maxlength: 20, class: 'input', onchange: e => { const v = e.target.value.trim(); if (v) { store.setSetting('name', v); toast('Đã lưu tên'); } else e.target.value = store.settings().name; } })),
-    h('div', { class: 'card setting col' }, h('b', {}, `🐶 ${NAME} gọi bạn là`),
-      callPicker(v => { store.setSetting('call', v); toast(`${NAME} sẽ gọi bạn là “${ADDRESS[v]}”`); }),
-      h('p', { class: 'muted small' }, 'Nữ → cô chủ · Nam → cậu chủ · Không muốn nói → chủ nhân. Chỉ lưu trên máy này.')),
-    toggle('romaji', 'Hiện romaji', 'Phiên âm La-tinh dưới chữ kana. Tắt đi khi đã thuộc kana.'),
-    toggle('sfx', 'Âm thanh hiệu ứng'),
-    toggleOn('mochiGame', `🐶 ${NAME} trong trò chơi`, `${NAME} nhỏ ở góc trên, vui khi bạn đúng, động viên khi sai.`),
-    toggleOn('mochiVoice', `🐶 ${NAME} nói tiếng Nhật khi chạm`, 'Dùng giọng đọc của máy để đọc câu ngắn như がんばって！'),
-    toggleOn('mochiEvents', `🎉 ${NAME} theo mùa & dịp lễ`, 'Tết, お正月, hoa anh đào, 七夕, Trung thu, Halloween, Giáng sinh, sinh nhật: Hana đội mũ, trang trí phòng và bán đồ theo mùa.'),
-    birthdaySetting(),
-    speechSetting(),
-    h('div', { class: 'card setting col' },
-      h('b', {}, 'Tốc độ phát âm'),
-      h('div', { class: 'row' },
-        h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: s.ttsRate, oninput: e => store.setSetting('ttsRate', +e.target.value) }),
-        h('button', { class: 'btn', onclick: () => speak('こんにちは。よろしく おねがいします。') }, '🔊 Thử')),
-      h('div', { class: 'muted small' }, voiceNote)),
-    h('div', { class: 'card setting col' },
-      h('b', {}, '🐢 Tốc độ nghe chậm'),
-      h('div', { class: 'row' },
-        h('input', { type: 'range', class: 'slow-rate', min: 0.25, max: 0.8, step: 0.05, value: slowRate(), oninput: e => store.setSetting('ttsSlow', +e.target.value) }),
-        h('button', { class: 'btn', onclick: () => speak('わたし は にほんご を べんきょう して います。', 'slow') }, '🐢 Thử')),
-      h('div', { class: 'muted small' }, 'Dùng cho các nút 🐢. Kéo sang trái để chậm hơn; câu dài được ngắt hơi sau mỗi cụm từ.')),
-    h('label', { class: 'card setting' }, h('div', {}, h('b', {}, 'Mục tiêu mỗi ngày'), h('div', { class: 'muted small' }, 'Số XP cần đạt mỗi ngày (1 câu đúng ≈ 1 XP, xong 1 bước học = 5 XP).')),
-      h('select', { class: 'input goal-select', onchange: e => store.setSetting('dailyGoal', +e.target.value) },
-        ...[10, 20, 30, 50, 80].map(v => h('option', { value: v, selected: (s.dailyGoal || 20) === v }, `${v} XP`)))),
-    h('label', { class: 'card setting' }, h('div', {}, h('b', {}, 'Giao diện'), h('div', { class: 'muted small' }, 'Đổi nhanh bằng nút ☀️/🌙 ở góc trên.')),
-      h('select', { class: 'input', onchange: e => { store.setSetting('theme', e.target.value); applyTheme(); } },
-        ...[['auto', 'Theo hệ thống'], ['light', 'Sáng'], ['dark', 'Tối']].map(([v, l]) => h('option', { value: v, selected: s.theme === v }, l)))),
-    h('div', { class: 'card setting col' },
-      h('b', {}, 'Cài như ứng dụng'),
-      h('div', { class: 'muted small', html: 'iPhone (Safari): nút Chia sẻ → <b>Thêm vào MH chính</b>.<br>Android (Chrome): menu ⋮ → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.<br>Sau khi cài có thể chơi cả khi không có mạng.' })),
-    bookSettings(),
-    photoSettings(),
-    h('div', { class: 'card setting col danger' },
-      h('b', {}, 'Xoá toàn bộ tiến độ'),
-      h('div', { class: 'muted small' }, 'Không hoàn tác được. Nên xuất file sao lưu ở trang Tiến độ trước.'),
-      h('button', { class: 'btn bad', onclick: () => { if (confirm('Xoá toàn bộ lịch sử và tiến độ? Không thể hoàn tác.')) { store.resetAll(); applyTheme(); toast('Đã xoá'); route(); } } }, 'Xoá dữ liệu')),
-    h('p', { class: 'muted small center' }, `Giáo trình đang học: ${COURSE.name} (${COURSE.range}), trình độ JLPT ${COURSE.level}. Nội dung tự biên soạn theo phạm vi bài.`),
-  );
-}
-
-// Ảnh minh hoạ: tải sẵn để học offline + link trang nguồn ảnh.
-function photoSettings() {
-  const n = new Set(Object.values(PHOTOS).map(p => p.f)).size;
-  const status = h('div', { class: 'muted small photo-status' }, `${n} ảnh chụp thật (Pixabay, Open Images/Flickr). Ảnh được tải khi xem lần đầu; muốn học offline đầy đủ thì tải sẵn (khoảng ${Math.max(1, Math.round(n * 0.02))} MB).`);
-  const btn = h('button', { class: 'btn photo-cache', onclick: async () => {
-    const reg = await navigator.serviceWorker?.ready.catch(() => null);
-    if (!reg?.active) { toast('Máy này chưa hỗ trợ lưu offline'); return; }
-    btn.disabled = true; btn.textContent = '⏳ Đang tải ảnh…';
-    const onMsg = e => {
-      const d = e.data || {};
-      if (d.type === 'photos-progress') btn.textContent = `⏳ Đang tải ảnh… ${d.done}/${d.total}`;
-      if (d.type !== 'photos-cached') return;
-      navigator.serviceWorker.removeEventListener('message', onMsg);
-      btn.disabled = false;
-      if (d.total && !d.fail) { btn.textContent = '✔ Đã tải xong'; toast(`Đã lưu ${d.total} ảnh để học offline`); }
-      else { btn.textContent = '↻ Tải tiếp phần còn thiếu'; toast(d.total ? `Còn ${d.fail}/${d.total} ảnh chưa tải được (mạng yếu?). Bấm lại để tải tiếp.` : 'Không tải được danh sách ảnh. Kiểm tra mạng rồi thử lại.', 3500); }
-    };
-    navigator.serviceWorker.addEventListener('message', onMsg);
-    reg.active.postMessage('precache-photos');
-  } }, '⬇️ Tải ảnh để học offline');
-  return h('div', { class: 'card setting col' }, h('b', {}, '🖼️ Ảnh minh hoạ'), status,
-    h('div', { class: 'row wrap' }, btn, h('a', { class: 'btn ghost', href: '#/credits' }, 'Nguồn ảnh & giấy phép')));
-}
 
 // Trang ghi công tác giả ảnh (bắt buộc với ảnh CC BY / CC BY-SA).
 function viewCredits() {
@@ -835,25 +634,6 @@ function viewCredits() {
       h('div', { class: 'small' }, h('b', {}, label(k)), h('br'),
         h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t || decodeURIComponent(p.u.split('/File:')[1] || 'Trang gốc').replace(/_/g, ' ')), h('br'),
         h('span', { class: 'muted' }, `${p.a || 'Không rõ tác giả'} · `), p.lu ? h('a', { href: p.lu, target: '_blank', rel: 'noopener' }, p.l) : p.l)))));
-}
-
-// Hội thoại sách: nhập file JSON riêng, lưu trên máy, không nằm trong file sao lưu.
-function bookSettings() {
-  const info = bookInfo();
-  const fileInput = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, class: 'book-file', onchange: async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { const r = importBook(await f.text()); toast(`Đã nhập ${r.dialogs} hội thoại, ${r.lines} câu ✔`, 2500); route(); }
-    catch (err) { toast('Lỗi: ' + err.message, 3500); }
-    e.target.value = '';
-  } });
-  return h('div', { class: 'card setting col book-settings' },
-    h('b', {}, '📖 Hội thoại sách'),
-    h('div', { class: 'muted small' }, info
-      ? `Đã nhập: ${info.name ? info.name + ' — ' : ''}${info.dialogs} hội thoại, ${info.lines} câu. Hiện thành mục riêng trong tab 会話 của từng bài và trong game Luyện hội thoại; hội thoại luyện tập vẫn giữ nguyên.`
-      : 'Nhập file hội thoại (JSON, định dạng n5game-dialogs) để luyện thêm. Nội dung chỉ lưu trong trình duyệt của máy này và không nằm trong file sao lưu tiến độ.'),
-    h('div', { class: 'row' },
-      h('button', { class: 'btn book-import', onclick: () => fileInput.click() }, info ? '⬆️ Nhập file khác' : '⬆️ Nhập file hội thoại'), fileInput,
-      info ? h('button', { class: 'btn bad book-clear', onclick: () => { if (confirm('Xoá hội thoại sách khỏi máy này? (Hội thoại luyện tập và tiến độ không bị ảnh hưởng.)')) { clearBook(); toast('Đã xoá hội thoại sách'); route(); } } }, 'Xoá hội thoại sách') : null));
 }
 
 // ---------- Chơi game ----------
@@ -903,18 +683,6 @@ function showResult(g, { score, total, correct = [], wrong = [], extra }) {
       h('a', { class: 'btn', href: '#/learn/games' }, '🎮 Trò chơi khác'))));
 }
 
-function birthdaySetting() {
-  const [m0, d0] = String(store.settings().birthday || '').split('-').map(Number);
-  const mSel = h('select', { class: 'input bday-m', 'aria-label': 'Tháng sinh' }, h('option', { value: '' }, 'Tháng'), ...Array.from({ length: 12 }, (_, i) => h('option', { value: i + 1, selected: m0 === i + 1 }, `Tháng ${i + 1}`)));
-  const dSel = h('select', { class: 'input bday-d', 'aria-label': 'Ngày sinh' }, h('option', { value: '' }, 'Ngày'), ...Array.from({ length: 31 }, (_, i) => h('option', { value: i + 1, selected: d0 === i + 1 }, i + 1)));
-  const save = () => { const m = +mSel.value, d = +dSel.value; store.setSetting('birthday', m && d ? `${m}-${d}` : ''); if (m && d) toast(`Đã lưu sinh nhật ${d}/${m} 🎂`); };
-  mSel.addEventListener('change', save); dSel.addEventListener('change', save);
-  return h('div', { class: 'card setting col' },
-    h('b', {}, `🎂 Sinh nhật (để ${NAME} chúc mừng)`),
-    h('div', { class: 'row' }, dSel, mSel),
-    h('div', { class: 'muted small' }, 'Chỉ lưu ngày và tháng trên máy này, không gửi đi đâu. Bỏ trống nếu không muốn.'));
-}
-
 // ---------- Router ----------
 function route() {
   if (session.leaving) return; // đang đăng xuất
@@ -932,7 +700,7 @@ function route() {
     case 'lesson': return viewLesson(app, +parts[1], parts[2], setTitle) === false ? viewLearn() : undefined;
     case 'kana': return viewKana();
     case 'stats': return viewStats();
-    case 'settings': return viewSettings();
+    case 'settings': return viewSettings(app, parts[1], { setTitle, applyTheme, refresh: route });
     case 'credits': return viewCredits();
     case 'mochi': case 'hana': return parts[1] === 'album' ? viewAlbum() : viewMochi();
     case 'game': return viewGame(parts[1], parts[2]);

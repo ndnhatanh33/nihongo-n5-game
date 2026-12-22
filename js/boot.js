@@ -30,15 +30,18 @@ async function start() {
 }
 
 // Máy này có tiến độ từ trước khi có tài khoản → hỏi gộp vào tài khoản (một lần cho mỗi tài khoản).
-function maybeMigrateLegacy(uid) {
+async function maybeMigrateLegacy(uid) {
   const legacy = store.legacyData();
   const askedKey = `hana.legacyAsked.${uid}`;
   if (!legacy || localStorage.getItem(askedKey)) return;
-  localStorage.setItem(askedKey, '1');
   const xp = legacy.xp?.total || 0, n = legacy.sessions?.length || 0;
-  if (!xp && !n) return;
-  if (confirm(`Máy này có tiến độ học từ trước khi có tài khoản (${xp} XP, ${n} lượt chơi). Gộp vào tài khoản đang đăng nhập?`)) {
-    store.replaceState(merge(store.snapshot(), legacy));
+  const asked = () => localStorage.setItem(askedKey, '1');
+  if (!xp && !n) return asked();
+  const { ask } = await import('./form-dialog.js');
+  const yes = await ask({ title: 'Gộp tiến độ cũ?', text: `Máy này có tiến độ học từ trước khi có tài khoản: ${xp} XP, ${n} lượt chơi. Gộp vào tài khoản đang đăng nhập?`, ok: 'Gộp', cancel: 'Không gộp' });
+  asked(); // chỉ ghi sau khi người học đã trả lời
+  if (yes) {
+    store.replaceState(merge(store.snapshot(), { ...legacy, meta: { ...legacy.meta, resetT: store.snapshot().meta?.resetT } }));
     store.dropLegacy();
     return true;
   }
@@ -48,7 +51,7 @@ async function enter(s) {
   session.user = s.user; session.profile = s.profile; session.offline = !!s.offline;
   store.useUser(s.user.id);
   const fresh = !store.hasLocal();
-  const migrated = maybeMigrateLegacy(s.user.id);
+  const migrated = await maybeMigrateLegacy(s.user.id);
   const { startSync, onStatus } = await import('./sync.js');
   if (fresh && !s.offline) {
     root.innerHTML = '<p class="muted center">Đang tải tiến độ của bạn…</p>';

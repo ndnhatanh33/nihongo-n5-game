@@ -125,4 +125,13 @@ t('Gộp 2 lần liên tiếp cho cùng kết quả (ổn định, không đồn
   const m = merge(A, B);
   assert.ok(sameData(merge(m, toServer(m)), m));
 });
+t('Xoá tiến độ: bản cũ trên server / máy khác không gộp ngược lại; cài đặt và tên vẫn giữ', () => {
+  const wiped = { settings: { ...A.settings }, progress: {}, xp: { total: 0, days: {} }, sessions: [], srs: {}, meta: { ...A.meta, resetT: 5000 } };
+  const m = merge(wiped, B); // máy vừa xoá gặp server còn dữ liệu
+  assert.equal(m.xp.total, 0); assert.deepEqual(m.progress, {}); assert.equal(m.meta.resetT, 5000);
+  const other = merge(B, toServer(m)); // máy khác còn dữ liệu gặp server đã xoá
+  assert.equal(other.xp.total, 0); assert.deepEqual(other.progress, {}); assert.equal(other.settings.name, m.settings.name);
+  const learn = { ...other, xp: { total: 7, days: { '2026-12-25': 7 } } }; // học tiếp sau khi xoá thì gộp bình thường
+  assert.equal(merge(learn, toServer(m)).xp.total, 7);
+});
 console.log(`✓ merge: ${n} kiểm tra đều qua`);

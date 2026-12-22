@@ -1,4 +1,5 @@
 // Trang quản trị theo mã lớp (#/admin). Chỉ role admin; dữ liệu đọc qua RLS (is_admin), thao tác đặc quyền qua /api.
+import { formDialog, field, ask } from './form-dialog.js';
 import { h, mount, toast, itemLabel } from './ui.js';
 import { client, api } from './auth.js';
 import { isAdmin, session } from './session.js';
@@ -64,26 +65,6 @@ function dayChart(keys, values, { unit, label }) {
         h('tbody', {}, keys.map((k, i) => h('tr', {}, h('td', {}, dm(k)), h('td', { class: 'num' }, values[i])))))))];
 }
 
-// Hộp thoại có form. onSubmit trả về phần tử để hiện kết quả trong hộp thoại, hoặc không trả gì để đóng.
-function formDialog(cls, title, fields, submitLabel, onSubmit) {
-  const err = h('p', { class: 'adm-dlg-err', role: 'alert', hidden: true });
-  const btn = h('button', { class: 'btn primary', type: 'submit' }, submitLabel);
-  const body = h('div', { class: 'adm-dlg-body' });
-  const form = h('form', { class: 'adm-form', onsubmit: async e => {
-    e.preventDefault(); err.hidden = true; btn.disabled = true;
-    try { const out = await onSubmit(); if (out) mount(body, out, h('div', { class: 'adm-actions end' }, h('button', { class: 'btn primary', type: 'button', onclick: () => dlg.close() }, 'Xong'))); else dlg.close(); }
-    catch (ex) { err.textContent = ex.message; err.hidden = false; }
-    btn.disabled = false;
-  } }, fields, err, h('div', { class: 'adm-actions end' }, h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, 'Huỷ'), btn));
-  const dlg = h('dialog', { class: 'modal adm-dlg ' + cls, 'aria-label': title },
-    h('div', { class: 'adm-panel-head' }, h('h3', {}, title), h('button', { class: 'icon-btn adm-dlg-x', type: 'button', 'aria-label': 'Đóng', onclick: () => dlg.close() }, '✕')), body);
-  mount(body, form);
-  const close = () => dlg.close();
-  window.addEventListener('hashchange', close, { once: true });
-  dlg.addEventListener('close', () => { window.removeEventListener('hashchange', close); dlg.remove(); });
-  document.body.append(dlg); dlg.showModal();
-}
-const field = (label, input, hint) => h('label', { class: 'adm-field' }, h('span', {}, label), input, hint ? h('small', { class: 'muted' }, hint) : null);
 const classLabel = c => `${c.code}${c.name ? ' · ' + c.name : ''}`;
 
 export async function viewAdmin(app, parts, setTitle, gameName = id => id) {
@@ -252,7 +233,7 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
   // --- Thao tác ---
   const pwOut = h('div', { class: 'adm-panel adm-pw', hidden: true });
   const resetBtn = h('button', { class: 'btn adm-reset', type: 'button', onclick: async () => {
-    if (!confirm(`Đặt lại mật khẩu cho @${prof.username}? Mật khẩu cũ sẽ không dùng được nữa.`)) return;
+    if (!(await ask({ title: 'Đặt lại mật khẩu?', text: `@${prof.username} sẽ nhận mật khẩu tạm. Mật khẩu cũ không dùng được nữa.`, ok: 'Đặt lại' }))) return;
     resetBtn.disabled = true;
     try {
       const { password } = await api('admin/reset-password', { user_id: id }, { auth: true });
@@ -263,16 +244,20 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
   } }, '🔑 Đặt lại mật khẩu');
   const backup = () => download(`hana-backup-${prof.username}-${new Date().toISOString().slice(0, 10)}.json`, { exported: new Date().toISOString(), profile: prof, progress: row || null });
   const toggleLock = async () => {
-    if (!confirm(locked ? `Mở khoá @${prof.username}? Học viên đăng nhập lại được.` : `Khoá @${prof.username}? Học viên sẽ không vào được app (tiến độ vẫn giữ). Mở khoá lại bất cứ lúc nào.`)) return;
+    if (!(await ask(locked ? { title: `Mở khoá @${prof.username}?`, text: 'Học viên đăng nhập lại được.', ok: 'Mở khoá' } : { title: `Khoá @${prof.username}?`, text: 'Học viên sẽ không vào được app. Tiến độ vẫn giữ, mở khoá lại được bất cứ lúc nào.', ok: 'Khoá', danger: true }))) return;
     try { await act({ action: locked ? 'unlock' : 'lock' }, locked ? 'Đã mở khoá' : 'Đã khoá tài khoản'); reload(); } catch (ex) { toast(ex.message); }
   };
-  const remove = async () => {
-    if (!confirm(`Xoá hẳn @${prof.username}? Tài khoản, hồ sơ và toàn bộ tiến độ sẽ bị xoá, không khôi phục được.\n\nApp sẽ tải về một file sao lưu JSON trước.`)) return;
-    backup();
-    const typed = prompt(`Gõ lại tên đăng nhập "${prof.username}" để xác nhận xoá:`);
-    if (typed == null) return;
-    if (typed.trim().toLowerCase() !== prof.username) return toast('Tên không khớp, chưa xoá');
-    try { await act({ action: 'delete' }, `Đã xoá @${prof.username}`); location.hash = `#/admin/c/${encodeURIComponent(prof.class_code || 'ALL')}`; } catch (ex) { toast(ex.message); }
+  const remove = () => {
+    const inp = h('input', { class: 'input', type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', required: true, 'aria-label': 'Tên đăng nhập cần xoá' });
+    formDialog('del-dlg', `Xoá hẳn @${prof.username}?`, [
+      h('p', {}, 'Tài khoản, hồ sơ và toàn bộ tiến độ sẽ bị xoá, ', h('b', {}, 'không khôi phục được.'), ' App tự tải về một file sao lưu JSON trước khi xoá.'),
+      field(`Gõ lại “${prof.username}” để xác nhận`, inp),
+    ], 'Xoá tài khoản', async () => {
+      if (inp.value.trim().toLowerCase() !== prof.username) throw new Error('Tên không khớp, chưa xoá');
+      backup();
+      await act({ action: 'delete' }, `Đã xoá @${prof.username}`);
+      location.hash = `#/admin/c/${encodeURIComponent(prof.class_code || 'ALL')}`;
+    }, { danger: true });
   };
 
   const header = h('div', { class: 'adm-profile adm-panel' }, avatar(name, true),
@@ -340,11 +325,11 @@ async function viewStudent(app, id, setTitle, gameName, tab = 'overview') {
       if (!USER_RE.test(u)) return toast('Tên đăng nhập 3–20 ký tự: chữ thường không dấu, số, _ hoặc .');
       if (eName.value.trim() !== prof.display_name) body.display_name = eName.value.trim();
       if (u !== prof.username) {
-        if (!confirm(`Đổi tên đăng nhập @${prof.username} → @${u}? Học viên phải đăng nhập bằng tên mới.`)) return;
+        if (!(await ask({ title: 'Đổi tên đăng nhập?', text: `@${prof.username} → @${u}. Học viên phải đăng nhập bằng tên mới.`, ok: 'Đổi tên' }))) return;
         body.username = u;
       }
       if (!me && eRole.value !== prof.role) {
-        if (!confirm(eRole.value === 'admin' ? `Cấp quyền quản trị cho @${prof.username}? Người này sẽ xem và sửa được mọi lớp.` : `Bỏ quyền quản trị của @${prof.username}?`)) return;
+        if (!(await ask(eRole.value === 'admin' ? { title: 'Cấp quyền quản trị?', text: `@${prof.username} sẽ xem và sửa được mọi lớp.`, ok: 'Cấp quyền' } : { title: 'Bỏ quyền quản trị?', text: `@${prof.username} sẽ không vào được trang quản trị nữa.`, ok: 'Bỏ quyền' }))) return;
         body.role = eRole.value;
       }
       if (Object.keys(body).length === 1) return toast('Chưa có gì thay đổi');

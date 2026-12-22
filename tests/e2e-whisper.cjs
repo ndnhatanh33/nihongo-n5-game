@@ -50,7 +50,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
       const page = await ctx.newPage(); watch(page, 'android-sr');
 
       // Mặc định (Android không dùng chung micro) → công tắc tắt, chưa dùng Whisper
-      await page.goto(URL + '#/settings');
+      await page.goto(URL + '#/settings/sound');
       await page.waitForSelector('.speech-setting .rec-with');
       ok(!(await page.locator('.speech-setting .rec-with').isChecked()), 'Android không dùng chung micro: mặc định tắt ghi âm kèm nhận giọng');
       ok(await page.locator('.wsp-dl').count() === 0, 'Công tắc tắt → chưa hiện nút tải Whisper');
@@ -60,7 +60,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
       ok(!(await page.textContent('.speech-note')).includes('Whisper'), 'Tắt ghi âm → luyện nói dùng nhận giọng của trình duyệt');
 
       // Bật công tắc → hiện chọn mô hình + tải trước
-      await page.goto(URL + '#/settings');
+      await page.goto(URL + '#/settings/sound');
       await page.locator('.speech-setting .rec-with').check();
       await page.waitForSelector('.wsp-dl');
       ok(await page.locator('.wsp-model .seg-btn').count() === 2, 'Có 2 lựa chọn mô hình (tiny / base)');
@@ -102,7 +102,7 @@ const seed = extra => `if (!localStorage.getItem(window.__N5KEY)) localStorage.s
       await ctx.addInitScript(() => { delete window.SpeechRecognition; delete window.webkitSpeechRecognition; });
       await ctx.addInitScript(FAKE_MIC, AUDIO);
       const page = await ctx.newPage(); watch(page, 'no-sr');
-      await page.goto(URL + '#/settings');
+      await page.goto(URL + '#/settings/sound');
       await page.waitForSelector('.wsp-dl');
       await page.locator('.wsp-model .seg-btn[data-m="base"]').click();
       ok(await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).settings.whisperModel) === 'base', 'Chọn mô hình base được lưu');

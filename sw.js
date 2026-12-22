@@ -1,11 +1,12 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v32';
+const VERSION = 'n5-v33';
 const ASSETS = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/style.css",
   "css/admin.css",
+  "css/settings.css",
   "icons/favicon-64.png",
   "icons/icon-maskable-512.png",
   "img/mochi/idle.webp",
@@ -35,6 +36,8 @@ const ASSETS = [
   "js/session.js",
   "js/config.js",
   "js/admin.js",
+  "js/settings.js",
+  "js/form-dialog.js",
   "vendor/supabase/supabase.js",
   "icons/icon-180.png",
   "icons/icon-192.png",

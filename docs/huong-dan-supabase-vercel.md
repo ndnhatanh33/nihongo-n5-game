@@ -107,7 +107,7 @@ Commit và push lên nhánh mà Vercel đang deploy. Vercel tự deploy lại sa
    where username in ('ten_cua_ban', 'ten_cua_han');
    ```
 
-4. Đăng nhập lại. Vào **Cài đặt → 🏫 Quản trị lớp** (hoặc `#/admin`). Từ đây, các lớp sau tạo ngay trên giao diện, không cần SQL nữa.
+4. Đăng nhập lại. Vào **Cài đặt → Tài khoản → 🏫 Quản trị lớp** (hoặc `#/admin`). Từ đây, các lớp sau tạo ngay trên giao diện, không cần SQL nữa.
 
 ## 5. Dùng hằng ngày
 
@@ -115,7 +115,7 @@ Commit và push lên nhánh mà Vercel đang deploy. Vercel tự deploy lại sa
 - **Quên mật khẩu:**
   1. Vào Quản trị → chọn lớp → bấm vào học viên → **Đặt lại mật khẩu**.
   2. Chép mật khẩu tạm gửi cho học viên.
-  3. Học viên đăng nhập rồi tự đổi trong **Cài đặt → Đổi mật khẩu**.
+  3. Học viên đăng nhập rồi tự đổi trong **Cài đặt → Tài khoản → Đổi mật khẩu**.
 - **Đóng đăng ký:** trong Quản trị, ở khung **Lớp học** bấm **⋯ → Đóng đăng ký**. Mã cũ không dùng để đăng ký được nữa, người đã có tài khoản vẫn học bình thường.
 - **Thêm học viên (không cần mã lớp):** Quản trị → chọn lớp → **＋ Thêm học viên** → nhập tên đăng nhập + tên hiển thị → **Thêm**. App hiện mật khẩu tạm, bấm **📋 Chép** rồi gửi riêng cho học viên.
 - **Sửa / khoá / xoá học viên:** Quản trị → bấm tên học viên → tab **Tài khoản**:

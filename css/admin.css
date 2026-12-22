@@ -129,6 +129,11 @@ th[aria-sort="descending"] .th-sort::after { content: ' ↓'; }
 .adm-dlg { width: min(460px, 94vw); padding: 20px; }
 .adm-dlg-body { margin-top: 12px; }
 .adm-dlg-x { color: var(--muted); }
+.ask-dlg { width: min(420px, 94vw); }
+.ask-dlg p { color: var(--muted); }
+.ask-dlg p + p { margin-top: 8px; }
+.ask-dlg .adm-actions { margin-top: 20px; }
+@media (max-width: 599.98px) { .ask-dlg .adm-actions .btn { flex: 1; } }
 .adm-dlg-err { color: var(--bad); font-weight: 600; }
 
 @media (min-width: 700px) {

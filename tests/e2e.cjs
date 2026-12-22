@@ -96,7 +96,7 @@ async function enterName(page, nm) {
       console.log('Số lượt đã lưu sau reload:', n);
       if (n !== 10) errors.push('Lịch sử không đủ 10 lượt');
       // Xuất → xoá → nhập
-      await page.goto(URL + '#/stats');
+      await page.goto(URL + '#/settings/data');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Xuất file' }).click()]);
       const file = `${OUT}/backup.json`; await dl.saveAs(file);
       // Xoá dữ liệu trên máy → mở lại: tự lấy lại tiến độ từ máy chủ (đồng bộ)
@@ -108,8 +108,8 @@ async function enterName(page, nm) {
       console.log('Sau khi xoá dữ liệu máy, đồng bộ lấy lại:', n1, 'lượt');
       if (n1 !== 10) errors.push('Đồng bộ không khôi phục lịch sử từ máy chủ');
       await page.goto(URL + '#/'); await enterName(page, 'Lan');
-      await page.goto(URL + '#/stats');
-      await page.locator('input[type=file]').setInputFiles(file);
+      await page.goto(URL + '#/settings/data');
+      await page.locator('.data-file').setInputFiles(file);
       await wait(500);
       const n2 = await page.evaluate(() => JSON.parse(localStorage.getItem(window.__N5KEY)).sessions.length);
       console.log('Số lượt sau khi nhập lại file:', n2);

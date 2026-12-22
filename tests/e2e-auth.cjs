@@ -120,7 +120,7 @@ async function serviceClient() {
     // 5) Học viên không vào được trang quản trị
     await p0.goto(URL + '#/admin'); await p0.waitForSelector('.card h2');
     ok(/Không có quyền/.test(await p0.textContent('.card h2')), 'Học viên vào #/admin → bị chặn');
-    await p0.goto(URL + '#/settings'); await p0.waitForSelector('.account-card');
+    await p0.goto(URL + '#/settings/account'); await p0.waitForSelector('.account-card');
     ok(await p0.locator('.admin-link').count() === 0, 'Học viên không thấy nút Quản trị');
 
     // 6) Admin: xem lớp, chi tiết học viên, đặt lại mật khẩu
@@ -129,7 +129,7 @@ async function serviceClient() {
     await svc.from('profiles').update({ role: 'admin' }).eq('username', adm.username);
     await loginContext(c3, URL, { account: adm });
     const p3 = await c3.newPage(); watch(p3, 'admin');
-    await p3.goto(URL + '#/settings'); await p3.waitForSelector('.admin-link');
+    await p3.goto(URL + '#/settings/account'); await p3.waitForSelector('.admin-link');
     await p3.click('.admin-link'); await p3.waitForSelector('.adm-class-pick');
     await p3.selectOption('.adm-class-pick', 'N5-TEST');
     await p3.waitForSelector(`.adm-cards a[href="#/admin/u/${uid}"]`);
@@ -141,8 +141,9 @@ async function serviceClient() {
     await p3.click('[data-tab="lessons"]'); const nL = await p3.locator('.adm-lesson').count();
     await p3.click('[data-tab="history"]'); const his = await p3.textContent('[role=tabpanel]');
     ok(nL === 25 && his.includes('Lịch sử học'), 'Admin: chi tiết học viên có biểu đồ XP 30 ngày, tiến độ 25 bài, lịch sử');
-    p3.once('dialog', d => d.accept());
-    await p3.click('.adm-reset');
+    await p3.click('.adm-reset'); await p3.click('.ask-no'); await p3.waitForSelector('.ask-dlg', { state: 'detached' });
+    ok(await p3.locator('.adm-pw:not([hidden])').count() === 0, 'Đặt lại mật khẩu: bấm Huỷ thì không làm gì');
+    await p3.click('.adm-reset'); await p3.click('.ask-ok');
     await p3.waitForSelector('.temp-pw');
     const tmp = (await p3.textContent('.temp-pw')).trim();
     await p3.screenshot({ path: `${OUT}/admin-student.png`, fullPage: true });
@@ -167,14 +168,14 @@ async function serviceClient() {
     await p4.fill('input[name=password]', tmp); await p4.click('.auth-card button[type=submit]');
     await passWelcome(p4);
     ok(true, 'Đăng nhập bằng mật khẩu tạm thành công');
-    await p4.goto(URL + '#/settings'); await p4.waitForSelector('.account-card');
+    await p4.goto(URL + '#/settings/account'); await p4.waitForSelector('.account-card');
     // Đổi mật khẩu: phải nhập đúng mật khẩu hiện tại
-    const pwForm = p4.locator('.account-card form');
+    const pwForm = p4.locator('.pw-dlg form');
     await p4.locator('.account-card button', { hasText: 'Đổi mật khẩu' }).click();
     const pwIn = pwForm.locator('input');
     await pwIn.nth(0).fill('saihoantoan1'); await pwIn.nth(1).fill('matkhaumoi1'); await pwIn.nth(2).fill('matkhaumoi1');
     await pwForm.locator('button[type=submit]').click();
-    await p4.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => /hiện tại không đúng/.test(t.textContent)), null, { timeout: 10000 });
+    await p4.waitForFunction(() => /hiện tại không đúng/.test(document.querySelector('.pw-dlg .adm-dlg-err')?.textContent || ''), null, { timeout: 10000 });
     ok(true, 'Đổi mật khẩu: sai mật khẩu hiện tại → từ chối');
     await pwIn.nth(0).fill(tmp); await pwForm.locator('button[type=submit]').click();
     await p4.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => /Đã đổi mật khẩu/.test(t.textContent)), null, { timeout: 10000 }).catch(async e => { console.error('toast:', await p4.evaluate(() => [...document.querySelectorAll('.toast')].map(t => t.textContent))); throw e; });
@@ -182,9 +183,11 @@ async function serviceClient() {
     await p4.waitForTimeout(3200);
     await p4.screenshot({ path: `${OUT}/auth-settings-dark.png` });
     ok(await noOverflow(p4), 'Cài đặt (tài khoản) không tràn ngang');
-    p4.on('dialog', d => d.accept());
     await p4.evaluate(() => { sessionStorage.removeItem('sawWelcome'); new MutationObserver(() => { if (document.querySelector('.welcome')) sessionStorage.setItem('sawWelcome', '1'); }).observe(document.body, { childList: true, subtree: true }); });
-    await p4.click('.logout-btn');
+    await p4.click('.logout-btn'); await p4.waitForSelector('.ask-dlg[open]'); await p4.screenshot({ path: `${OUT}/ask-logout.png` });
+    await p4.keyboard.press('Escape'); await p4.waitForSelector('.ask-dlg', { state: 'detached' });
+    ok(await p4.locator('.account-card').count() === 1, 'Đăng xuất: bấm Esc thì ở lại');
+    await p4.click('.logout-btn'); await p4.click('.ask-ok');
     await p4.waitForSelector('.auth-card', { timeout: 15000 });
     ok(!(await p4.evaluate(() => sessionStorage.getItem('sawWelcome'))), 'Đăng xuất không hiện lại màn chào (tên/giới tính)');
     const left = await p4.evaluate(id => ({ data: !!localStorage.getItem('n5game.v1.' + id), auth: !!localStorage.getItem('hana.auth') }), uid);
@@ -226,8 +229,7 @@ async function serviceClient() {
     ok((await p3.textContent('.adm-info')).includes('Nữ'), 'Sửa tên hiển thị → lưu; chi tiết hiện giới tính đã đồng bộ');
     await p3.screenshot({ path: `${OUT}/admin-manage.png`, fullPage: true });
     // Khoá → học viên bị đẩy ra màn đăng nhập kèm thông báo; mở khoá → vào lại được
-    p3.once('dialog', d => d.accept());
-    await p3.click('[data-tab="account"]'); await p3.click('.adm-lock'); await p3.waitForSelector('.adm-profile .adm-locked');
+    await p3.click('[data-tab="account"]'); await p3.click('.adm-lock'); await p3.click('.ask-ok'); await p3.waitForSelector('.adm-profile .adm-locked');
     await p5.reload(); await p5.waitForSelector('.auth-card');
     ok(/bị khoá/.test(await p5.textContent('.auth-card')), 'Bị khoá → đang mở app cũng bị đưa về màn đăng nhập, báo "bị khoá"');
     await p5.fill('input[name=username]', nu); await p5.fill('input[name=password]', npw); await p5.click('.auth-card button[type=submit]');
@@ -236,18 +238,17 @@ async function serviceClient() {
     await p3.goto(URL + '#/admin/c/N5-TEST'); await p3.waitForSelector('.adm-cards');
     ok(await p3.locator(`.adm-cards tr:has(a[href="#/admin/u/${nuId}"]) .adm-locked`).count() === 1, 'Bảng học viên có nhãn 🔒 Đã khoá');
     await p3.goto(URL + '#/admin/u/' + nuId); await p3.click('[data-tab="account"]'); await p3.waitForSelector('.adm-edit');
-    p3.once('dialog', d => d.accept());
-    await p3.click('.adm-lock'); await p3.waitForSelector('.adm-lock:has-text("Khoá tài khoản")');
+    await p3.click('.adm-lock'); await p3.click('.ask-ok'); await p3.waitForSelector('.adm-lock:has-text("Khoá tài khoản")');
     await loginUi(nu, npw); await p5.waitForSelector('.hero h2');
     ok(true, 'Mở khoá → đăng nhập lại được');
     // Xoá: xác nhận → tải file sao lưu → gõ lại tên đăng nhập
-    const dialogs = [];
-    p3.on('dialog', d => { dialogs.push(d.type()); d.type() === 'prompt' ? d.accept(nu) : d.accept(); });
+    await p3.click('.adm-delete'); await p3.fill('.del-dlg .input', 'saiten'); await p3.click('.del-dlg [type=submit]'); await p3.waitForSelector('.del-dlg .adm-dlg-err:not([hidden])');
+    ok(/không khớp/.test(await p3.textContent('.del-dlg .adm-dlg-err')), 'Xoá: gõ sai tên → không xoá');
     const dl = p3.waitForEvent('download');
-    await p3.click('.adm-delete');
+    await p3.fill('.del-dlg .input', nu); await p3.click('.del-dlg [type=submit]');
     const file = await dl;
     await p3.waitForURL(/#\/admin\/c\//); await p3.waitForSelector('.adm-cards');
-    ok(/hana-backup-/.test(file.suggestedFilename()) && dialogs.join() === 'confirm,prompt', 'Xoá: hỏi xác nhận, tải file sao lưu, gõ lại tên');
+    ok(/hana-backup-/.test(file.suggestedFilename()), 'Xoá: gõ đúng tên → tải file sao lưu trước khi xoá');
     ok(await p3.locator('.adm-row').count() > 0 && await p3.locator(`.adm-cards a[href="#/admin/u/${nuId}"]`).count() === 0, 'Xoá xong → học viên biến khỏi bảng');
     await p5.reload(); await p5.waitForSelector('.auth-card');
     ok(true, 'Tài khoản đã xoá → máy học viên về màn đăng nhập');

@@ -6,7 +6,7 @@ import * as store from './storage.js';
 import { merge, toServer, summary, sameData } from './merge.js';
 import { client } from './auth.js';
 
-let uid = null, dirty = false, busy = null, timer = 0, tick = 0, status = 'idle', lastAt = 0, unhook = null;
+let uid = null, lastUid = null, dirty = false, busy = null, timer = 0, tick = 0, status = 'idle', lastAt = 0, unhook = null;
 const listeners = new Set();
 export const onStatus = f => { listeners.add(f); f(status, lastAt); return () => listeners.delete(f); };
 const setStatus = s => { status = s; if (s === 'ok') lastAt = Date.now(); listeners.forEach(f => f(status, lastAt)); };
@@ -70,13 +70,21 @@ export async function startSync(userId) {
   // Chỉ dùng trong E2E kiểm tra giao diện (ghi đè tiến độ thẳng vào máy, không muốn server gộp lại).
   if (globalThis.HANA_TEST_NOSYNC) return false;
   uid = userId;
+  listen();
+  window.addEventListener('pagehide', () => { if (dirty) syncNow(true); });
+  return syncNow(false);
+}
+function listen() {
   unhook = store.onPersist(schedule);
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('online', onOnline);
   window.addEventListener('offline', onOffline);
-  window.addEventListener('pagehide', () => { if (dirty) syncNow(true); });
   tick = setInterval(() => { if (dirty) syncNow(true); }, 60000);
-  return syncNow(false);
+}
+// Người học chọn ở lại sau khi flushAndStop() báo chưa gửi được: đồng bộ tiếp như thường.
+export function resume() {
+  if (uid || !lastUid) return;
+  uid = lastUid; listen(); syncNow(true);
 }
 
 // Trước khi đăng xuất: gửi nốt thay đổi. Trả false nếu chưa gửi được (offline/lỗi).
@@ -84,7 +92,7 @@ export async function flushAndStop() {
   clearTimeout(timer); clearInterval(tick);
   let ok = true;
   if (dirty || status !== 'ok') { await syncNow(true); ok = status === 'ok'; }
-  unhook?.(); uid = null;
+  unhook?.(); lastUid = uid; uid = null;
   document.removeEventListener('visibilitychange', onVis);
   window.removeEventListener('online', onOnline);
   window.removeEventListener('offline', onOffline);

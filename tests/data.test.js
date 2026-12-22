@@ -5,7 +5,7 @@ await useCourse('n5');
 import { normalizeJa, similarity, scoreSpeech, gradeOf, levenshtein, bestMatch, diffChars, startRecognition } from '../js/speech.js';
 import { readingsOf, numToKana } from '../js/reading.js';
 import { parseBookFile } from '../js/dialogs.js';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { kanaToRomaji } from '../js/romaji.js';
 import { conjugate, distractors } from '../js/conjugate.js';
 
@@ -176,6 +176,14 @@ check('tô màu chỗ thiếu', () => assert.equal(diffChars('いらっしゃい
 }
 
 
+// Dùng ask() / formDialog() trong js/form-dialog.js, không dùng hộp thoại mặc định của trình duyệt.
+check('không dùng confirm / alert / prompt của trình duyệt', () => {
+  for (const dir of ['../js/', '../js/games/']) for (const f of readdirSync(new URL(dir, import.meta.url)).filter(f => f.endsWith('.js'))) {
+    const src = readFileSync(new URL(dir + f, import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+    if (/function prompt\(|const prompt =/.test(src)) continue; // drill.js có hàm prompt riêng
+    assert.ok(!/\b(confirm|alert|prompt)\(/.test(src), f);
+  }
+});
 // CSS có gắn phiên bản: tăng VERSION trong sw.js thì phải đổi ?v= trong index.html, tránh máy dùng JS mới với CSS cũ.
 check('phiên bản CSS trong index.html khớp VERSION của sw.js', () => {
   const v = readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/VERSION = 'n5-v(\d+)'/)[1];

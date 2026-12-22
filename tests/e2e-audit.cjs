@@ -9,7 +9,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch(); const issues = new Set();
   const devs = [['se', devices['iPhone SE'], 'dark'], ['p7', devices['Pixel 7'], 'light'], ['ipad', devices['iPad Mini'], 'light']];
-  const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'credits'];
+  const routes = ['home', 'learn', 'kana', 'stats', 'settings', 'settings/account', 'settings/study', 'settings/sound', 'settings/hana', 'settings/app', 'settings/data', 'credits'];
   for (let i = 1; i <= 25; i++) for (const s of ['vocab', 'vocab#drill', 'grammar', 'sent', 'quiz', 'dialog']) routes.push(`lesson/${i}/${s}`);
   for (const g of ['kana', 'memory', 'flashcard', 'listen', 'particle', 'sentence', 'conjugate', 'kaiwa', 'roleplay', 'catch']) routes.push('game/' + g, 'game/' + g + '#start');
   // Mỗi việc = 1 cỡ máy × 1 nhóm trang; WORKERS việc chạy song song (đi tuần tự mất hơn 10 phút).

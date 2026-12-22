@@ -65,8 +65,9 @@ Chú corgi **Hana** đeo tai nghe đi cùng người học:
 - Tiến độ lưu trên máy (`localStorage`, tách theo tài khoản) và **tự đồng bộ** lên Supabase: khi mở app, khi có mạng lại, khi quay lại app, vài giây sau mỗi thay đổi. Biểu tượng trên thanh tiêu đề: ☁️ đã đồng bộ · ⏳ chờ gửi · 🔄 đang gửi · 📴 mất mạng.
 - Học trên 2 máy không mất tiến độ: hai bản được **gộp** (XP theo ngày lấy max, lịch sử hợp lại, SRS lấy bản mới… — xem `js/merge.js`).
 - **Không gửi lên máy chủ:** sinh nhật, giao diện/giọng đọc/Whisper (riêng từng máy), hội thoại sách nhập từ file.
-- Quên mật khẩu: giáo viên đặt lại trong **Quản trị lớp** (mật khẩu tạm), học viên tự đổi ở **Cài đặt → Đổi mật khẩu** (phải nhập đúng mật khẩu hiện tại).
-- Vẫn có **Tiến độ → Xuất file / Nhập file** để sao lưu thủ công.
+- Quên mật khẩu: giáo viên đặt lại trong **Quản trị lớp** (mật khẩu tạm), học viên tự đổi ở **Cài đặt → Tài khoản → Đổi mật khẩu** (phải nhập đúng mật khẩu hiện tại).
+- Vẫn có **Cài đặt → Dữ liệu → Xuất file / Nhập file** để sao lưu thủ công.
+- **Cài đặt → Dữ liệu → Xoá toàn bộ tiến độ** xoá cả trên máy chủ. Mốc xoá (`meta.resetT`) được đồng bộ, nên máy khác cũng xoá theo thay vì gộp dữ liệu cũ trở lại. Tên và cài đặt vẫn giữ.
 
 ## Quản trị lớp (`#/admin`, tài khoản role admin)
 
@@ -78,7 +79,7 @@ Chú corgi **Hana** đeo tai nghe đi cùng người học:
 
 ## Phát âm
 
-Dùng giọng đọc có sẵn của thiết bị (Web Speech API, `ja-JP`). Nút 🐢 đọc chậm và ngắt hơi sau mỗi trợ từ; chỉnh độ chậm ở **Cài đặt → 🐢 Tốc độ nghe chậm** (mặc định 0.45). Tốc độ thực tế tuỳ giọng đọc của máy (iPhone và Android khác nhau).
+Dùng giọng đọc có sẵn của thiết bị (Web Speech API, `ja-JP`). Nút 🐢 đọc chậm và ngắt hơi sau mỗi trợ từ; chỉnh độ chậm ở **Cài đặt → Âm thanh & giọng nói → Tốc độ nghe chậm** (mặc định 0.45). Tốc độ thực tế tuỳ giọng đọc của máy (iPhone và Android khác nhau).
 - iPhone/iPad: thường có sẵn giọng tiếng Nhật.
 - Android: nếu không đọc được, vào **Cài đặt → Quản lý chung → Chuyển văn bản thành giọng nói** (tên menu khác nhau theo hãng) → cài gói giọng **Tiếng Nhật** của Google.
 
@@ -107,12 +108,12 @@ Chưa điền `js/config.js` thì app chỉ hiện màn đăng nhập với thô
 - **Chấm phần nói:** nếu trình duyệt có Web Speech API nhận giọng nói (chắc chắn có trên Chrome Android; iPhone không ổn định, nhất là khi mở từ màn hình chính) thì app so câu máy nghe được với câu mẫu (cả dạng kana lẫn chữ Hán): ≥80% "Tốt lắm", ≥50% "Gần đúng" (tính là đạt). Điểm chỉ tương đối. Nhận dạng cần mạng: trình duyệt gửi giọng nói lên máy chủ của hãng (vd. Google) để xử lý. Không có nhận giọng thì app **ghi âm** (MediaRecorder) để bạn nghe lại và tự chấm; có thể chọn cách này trong game.
 - **Nhận giọng trong máy (Whisper):** một số máy Android (Chrome) không cho vừa ghi âm vừa nhận giọng cùng lúc, và vài trình duyệt không có nhận giọng nói. Làm theo cách của app tfl-basic:
   - Nếu trình duyệt cho nhận giọng và ghi âm dùng chung micro (`SpeechRecognition.start(track)`), app làm cả hai cùng lúc.
-  - Nếu không, công tắc **Cài đặt → 🎙️ Ghi âm để nghe lại giọng mình** mặc định **tắt** trên Android, và app dùng nhận giọng của trình duyệt như cũ.
+  - Nếu không, công tắc **Cài đặt → Âm thanh & giọng nói → Ghi âm để nghe lại giọng mình** mặc định **tắt** trên Android, và app dùng nhận giọng của trình duyệt như cũ.
   - Khi **bật** công tắc này (hoặc trình duyệt không có nhận giọng), app ghi âm, tự dừng khi bạn ngừng nói, rồi nhận giọng **ngay trong máy** bằng Whisper (transformers.js + onnxruntime-web). Kết quả: nghe lại được, chạy offline, nhưng mỗi lần chấm mất vài giây.
   - Có 2 mô hình để chọn trong Cài đặt: **tiny** (khoảng 68 MB, nhanh) và **base** (khoảng 102 MB, chính xác hơn). Có nút tải trước. Mô hình được lưu trong Cache Storage (`n5-vendor-v1`); nếu chưa tải trước thì app tự tải ở lần chấm giọng đầu tiên.
   - Dùng cho cả Luyện hội thoại và nút 🎤 ra lệnh cho Hana.
   - File nằm trong `vendor/` (onnx-community/whisper-tiny, whisper-base bản lượng tử hoá q8). Whisper của OpenAI theo giấy phép MIT; transformers.js theo Apache-2.0 (`vendor/transformers/LICENSE`).
-- **Hội thoại sách (tuỳ chọn):** vào **Cài đặt → Hội thoại sách → Nhập file** để nạp một file JSON hội thoại riêng. Nội dung chỉ lưu trong trình duyệt của máy đó (`localStorage`, khoá `n5game.bookDialogs`), hiện thành **mục riêng** bên cạnh hội thoại luyện tập (không thay thế), và **không** nằm trong file sao lưu tiến độ. Repo không chứa file nội dung sách.
+- **Hội thoại sách (tuỳ chọn):** vào **Cài đặt → Học tập → Hội thoại sách** để nạp một file JSON hội thoại riêng. Nội dung chỉ lưu trong trình duyệt của máy đó (`localStorage`, khoá `n5game.bookDialogs`), hiện thành **mục riêng** bên cạnh hội thoại luyện tập (không thay thế), và **không** nằm trong file sao lưu tiến độ. Repo không chứa file nội dung sách.
 - Định dạng file: xem `docs/dialog-template.json` (`"format": "n5game-dialogs"`; mỗi hội thoại có `lesson`, `title`, `titleVi`, `roles` {mã vai: tên hiện}, `lines` [{`role`, `text` chữ Hán, `kana` cách đọc có dấu cách, `vi` nghĩa, `break` chuyển cảnh}]).
 
 ## Cấu trúc mã nguồn
@@ -125,6 +126,8 @@ js/auth.js         # đăng nhập / đăng ký / đổi mật khẩu (màn hìn
 js/session.js      # phiên hiện tại, đăng xuất
 js/sync.js         # tự đồng bộ tiến độ với bảng progress
 js/merge.js        # quy tắc gộp tiến độ 2 máy (hàm thuần, có unit test)
+js/settings.js     # trang Cài đặt, 6 nhóm: PC hai cột, điện thoại danh sách → từng nhóm (style: css/settings.css)
+js/form-dialog.js  # hộp thoại trong app: ask() hỏi xác nhận, formDialog() có form. Không dùng confirm/alert/prompt của trình duyệt
 js/admin.js        # trang quản trị theo lớp (style: css/admin.css). Tăng VERSION ở sw.js thì đổi ?v= của CSS trong index.html
 js/course.js       # chọn / đổi giáo trình
 api/               # hàm Vercel: signup (kiểm mã lớp), admin/reset-password, admin/move-student
@@ -158,7 +161,7 @@ js/room.js         # phòng của Hana: nền và đồ trang trí SVG
 js/album.js        # mốc album của Hana
 data/courses.js    # danh mục giáo trình (N5 sẵn sàng; N4, N3 sắp có)
 data/courses/n5/   # dữ liệu từng bài lNN.js + index.js
-tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-admin.cjs (giao diện quản trị), e2e-auth.cjs (đăng nhập, đồng bộ, quản trị, thêm/sửa/khoá/xoá học viên), e2e-games-lessons.cjs (trò chơi theo bài đang ôn), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
+tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên Supabase), E2E (Playwright): e2e-admin.cjs (giao diện quản trị), e2e-settings.cjs (trang Cài đặt, xoá tiến độ trên 2 máy, hộp thoại), e2e-auth.cjs (đăng nhập, đồng bộ, quản trị, thêm/sửa/khoá/xoá học viên), e2e-games-lessons.cjs (trò chơi theo bài đang ôn), e2e-desktop.cjs (giao diện máy tính, phím tắt), e2e.cjs, e2e-roleplay.cjs, e2e-lesson.cjs, e2e-mochi.cjs, e2e-whisper.cjs (Whisper, micro giả phát tests/fixtures), e2e-audit.cjs (dò lỗi toàn app)
 ```
 
 ### Sửa / thêm từ vựng

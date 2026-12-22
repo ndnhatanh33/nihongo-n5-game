@@ -123,7 +123,7 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     await page.evaluate(() => { window.__srWrong = false; });
 
     // Nhập file hội thoại sách
-    await page.goto(URL + '#/settings');
+    await page.goto(URL + '#/settings/study');
     await page.locator('.book-file').setInputFiles(BOOK);
     await page.waitForSelector('.book-clear');
     const info = await page.locator('.book-settings .muted').textContent();
@@ -139,14 +139,13 @@ const noOverflow = page => page.evaluate(() => document.scrollingElement.scrollW
     await page.locator('.dialog-card[data-dialog^="B"] a.btn').first().click();
     console.log('Nói theo hội thoại sách:', await play(page, { mode: 'shadow' }));
     // File sao lưu không chứa hội thoại sách
-    await page.goto(URL + '#/stats');
+    await page.goto(URL + '#/settings/data');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Xuất file' }).click()]);
     const backup = fs.readFileSync(await dl.path(), 'utf8');
     if (/n5game-dialogs|"lines"/.test(backup)) errors.push('File sao lưu có chứa hội thoại sách');
     // Xoá hội thoại sách → chỉ còn bản luyện tập
-    await page.goto(URL + '#/settings');
-    page.once('dialog', d => d.accept());
-    await page.locator('.book-clear').click();
+    await page.goto(URL + '#/settings/study');
+    await page.locator('.book-clear').click(); await page.locator('.ask-ok').click();
     await page.waitForSelector('.book-import');
     await page.goto(URL + '#/lesson/' + bookLesson + '/dialog'); await page.waitForSelector('.dialog-card');
     const left = await page.locator('.dialog-card').count();

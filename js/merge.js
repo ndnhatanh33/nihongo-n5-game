@@ -98,6 +98,12 @@ export function merge(local, remote) {
   const l = obj(local), r = obj(remote);
   if (!Object.keys(r).length) return structuredClone(l);
   const lt = num(l.meta?.settingsT), rt = num(r.meta?.settingsT);
+  // Người học đã bấm "Xoá toàn bộ tiến độ": bên có lần xoá cũ hơn bị bỏ, không gộp lại (nếu gộp, tiến độ vừa xoá sẽ quay về).
+  const lr = num(l.meta?.resetT), rr = num(r.meta?.resetT);
+  if (lr !== rr) {
+    const keep = lr > rr ? l : r;
+    return { ...structuredClone(keep), version: 1, settings: mergeSettings(l.settings, r.settings, lt, rt), meta: { ...obj(keep.meta), settingsT: Math.max(lt, rt) } };
+  }
   return {
     ...r, ...l,
     version: 1,

@@ -265,7 +265,7 @@ const state = page => page.evaluate(() => JSON.parse(localStorage.getItem(window
     ok((await page.evaluate(() => window.__said)).length > 0, 'chạm ảnh album → đọc câu tiếng Nhật');
 
     // Sinh nhật
-    await page.goto(URL + '#/settings'); await page.waitForSelector('.bday-d');
+    await page.goto(URL + '#/settings/hana'); await page.waitForSelector('.bday-d');
     await page.selectOption('.bday-d', '15'); await page.selectOption('.bday-m', '6');
     ok((await state(page)).settings.birthday === '6-15', 'lưu sinh nhật 15/6 trong máy');
     await setDay(new Date(2027, 5, 15, 10));
