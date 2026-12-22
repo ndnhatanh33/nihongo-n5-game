@@ -76,6 +76,8 @@ async function screen(browser, name) {
   // Các bước còn lại của cả 25 bài: tên bài, câu, đáp án không ngắt giữa từ
   const brk = async what => { for (const x of await p.evaluate(() => [...T.broken('.lesson-topic, .fc-vi, .pattern, .quick-line, .sent-jp, .chip-opt, .opt')])) bad(`${name}: ${what}: ngắt giữa từ`, x); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad(`${name}: ${what}: tràn ngang`); };
   for (let l = 1; l <= 25; l++) for (const st of ['grammar', 'sent']) { await p.goto(URL + `#/lesson/${l}/${st}`); await p.waitForSelector(`.step-body[data-step="${st}"]`); await p.waitForTimeout(40); await brk(`${st} bài ${l}`); }
+  await p.goto(URL + '#/learn'); await p.waitForTimeout(200);
+  for (const x of await p.evaluate(() => T.broken('.keep', 12))) bad(`${name}: danh sách bài: ngắt giữa từ`, x);
   // Nghĩa và chữ của mọi từ trong khung câu hỏi / ô đáp án (đề thật lấy ngẫu nhiên nên dò hết ở đây)
   await p.goto(URL + '#/lesson/1/quiz'); await p.locator('.quiz-start').click(); await p.waitForSelector('.opt-grid .opt');
   for (const x of await p.evaluate(async () => {

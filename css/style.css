@@ -860,7 +860,7 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
 }
 
 /* Tên bài, mẫu câu, câu ví dụ: chỉ xuống dòng ở dấu cách, không cắt giữa từ (で / す) */
-.lesson-topic, .grammar .pattern, .quick-line, .sent-jp, .fc-vi, .vocab-vi, .opt, .pair { word-break: keep-all; overflow-wrap: anywhere; }
+.keep, .lesson-topic, .grammar .pattern, .quick-line, .sent-jp, .fc-vi, .vocab-vi, .opt, .pair { word-break: keep-all; overflow-wrap: anywhere; }
 /* Kiểm tra: sang câu mới thì đề nằm ngay dưới hàng 5 bước; điện thoại thu gọn đề để thấy luôn đáp án */
 .step-body[data-step="quiz"] { scroll-margin-top: calc(var(--bar) + 84px); }
 .quiz-next { scroll-margin-bottom: 90px; }
@@ -871,3 +871,40 @@ a.tab { text-align: center; color: inherit; text-decoration: none; }
   .step-body[data-step="quiz"] .jp-word.big .jp-main { font-size: 2.1rem; }
 }
 @media (max-width: 360px) { .opt-grid .opt[lang="ja"] { font-size: .95rem; padding-inline: 3px; } .opt-grid.particles .opt[lang="ja"] { font-size: 1.8rem; } .pair.jp { font-size: 1rem; padding-inline: 4px; } }
+
+/* ===== PC: thanh bên thu gọn được (body.side-mini). Phần nội dung rộng ra và xếp thêm cột ===== */
+.side-btn { display: none; }
+@media (min-width: 900px) {
+  body.side-mini { --side: 76px; }
+  .side-anim, .side-anim .tabbar { transition: padding-left .18s ease, width .18s ease; }
+  .tabbar { overflow-x: hidden; }
+  .side-btn { display: grid; place-items: center; position: absolute; top: 14px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+  .side-btn:hover { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); color: var(--primary-t); }
+  .tabbar::before, .tabbar a { white-space: nowrap; }
+  .side-mini .tabbar { padding-inline: 10px; }
+  .side-mini .tabbar::before { content: '🌸'; text-align: center; padding: 6px 0 4px; border-bottom: 0; margin-bottom: 0; }
+  .side-mini .side-btn { position: static; width: 100%; height: 44px; flex: none; margin-bottom: 8px; }
+  .side-mini .side-arrow { transform: rotate(180deg); transform-origin: 14.75px 12px; }
+  .side-mini .tabbar a { font-size: 0; gap: 0; justify-content: center; padding: 10px 0; }
+  .side-mini .tabbar a span { font-size: 1.5rem; width: auto; }
+  .side-mini .container { max-width: 1140px; }
+  body.side-mini[data-page="lesson"] .container { max-width: 1140px; }
+  body.side-mini[data-page="game"] .container, body.side-mini[data-page="kana"] .container { max-width: 860px; }
+  .side-mini .game-grid { grid-template-columns: repeat(4, 1fr); }
+  .side-mini .lesson-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .side-mini .container { max-width: 1320px; }
+  body.side-mini[data-page="lesson"] .container { max-width: 1440px; }
+  body.side-mini[data-page="settings"] .container { max-width: 1180px; }
+  body.side-mini[data-page="admin"] .container { max-width: 1480px; }
+  .side-mini .lesson-layout { grid-template-columns: 252px minmax(0, 1fr); }
+  .side-mini .lesson-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .side-mini .game-grid { grid-template-columns: repeat(5, 1fr); }
+  .side-mini .step-body[data-step="sent"] .step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .side-mini .step-body[data-step="quiz"] { max-width: 860px; }
+  .side-mini .v-drill { max-width: 860px; }
+  .side-mini .deck .flip-card { height: clamp(330px, calc(100vh - 280px), 500px); }
+  .side-mini .stats-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .side-anim, .side-anim .tabbar { transition: none; } }

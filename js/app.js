@@ -5,7 +5,7 @@ import { viewSettings, callPicker } from './settings.js';
 import { session } from './session.js';
 import { LESSONS, COURSE, COURSES, KANA, itemById, speakTextOf, VOCAB_BY_ID } from './data.js';
 import { PHOTOS } from '../data/photos.js';
-import { h, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount, vocabPool, options } from './ui.js';
+import { h, glue, lessonLabel, speakBtn, jpWord, toast, starsFor, itemLabel, mount, vocabPool, options } from './ui.js';
 import { speak } from './tts.js';
 import { sfx } from './sfx.js';
 
@@ -61,6 +61,27 @@ themeBtn?.addEventListener('click', () => {
   if (location.hash.startsWith('#/settings')) route();
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+// PC: thu gọn / mở thanh bên trái (nút trên thanh hoặc Ctrl+B). Nhớ theo từng máy, không đồng bộ.
+const sideBtn = document.getElementById('side-btn'), SIDE_KEY = 'hana.sideMini';
+function setSide(mini, save = true) {
+  document.body.classList.toggle('side-mini', mini);
+  const label = mini ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên';
+  sideBtn?.setAttribute('aria-expanded', String(!mini)); sideBtn?.setAttribute('aria-label', label);
+  if (sideBtn) sideBtn.title = `${label} (Ctrl+B)`;
+  // Chỉ còn biểu tượng thì rê chuột vào hiện tên mục
+  document.querySelectorAll('.tabbar a').forEach(a => mini ? a.setAttribute('title', a.lastChild.textContent.trim()) : a.removeAttribute('title'));
+  if (save) try { localStorage.setItem(SIDE_KEY, mini ? '1' : '0'); } catch { /* máy chặn lưu: chỉ đổi lần này */ }
+}
+// Chỉ chạy hiệu ứng khi bấm, không chạy lúc mở app
+const toggleSide = () => { document.body.classList.add('side-anim'); setSide(!document.body.classList.contains('side-mini')); };
+let sideMini = false; try { sideMini = localStorage.getItem(SIDE_KEY) === '1'; } catch { /* như trên */ }
+setSide(sideMini, false);
+sideBtn?.addEventListener('click', toggleSide);
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'b' || !sideBtn?.offsetParent) return;
+  e.preventDefault(); toggleSide();
+});
 
 function setTitle(text, showBack) {
   title.textContent = text;
@@ -130,7 +151,7 @@ function viewHome() {
       h('div', { class: 'home-main' },
         h('a', { class: 'card continue', href: `#/lesson/${nl.no}/${firstOpenStep(nl.no)}` },
           h('span', { class: 'badge' }, nl.no),
-          h('div', { class: 'grow' }, h('div', { class: 'small' }, ns.complete ? 'Ôn lại' : ns.done ? 'Học tiếp' : 'Bắt đầu học', ` · ${ns.done}/${ns.total} bước`), h('b', {}, nl.topic),
+          h('div', { class: 'grow' }, h('div', { class: 'small' }, ns.complete ? 'Ôn lại' : ns.done ? 'Học tiếp' : 'Bắt đầu học', ` · ${ns.done}/${ns.total} bước`), h('b', { class: 'keep' }, glue(nl.topic)),
             h('div', { class: 'mini-bar' }, h('div', { style: `width:${ns.done / ns.total * 100}%` }))),
           h('span', { class: 'go' }, '▶')),
         due ? h('a', { class: 'banner', href: '#/game/flashcard/due' }, `📚 Có ${due} thẻ đến hạn ôn tập — ôn ngay!`) : null,
@@ -574,7 +595,7 @@ function viewLearn(tab) {
       return h('a', { class: 'card list-item' + (st.complete ? ' complete' : '') + (now ? ' current' : ''), href: `#/lesson/${l.no}` },
         h('span', { class: 'badge' }, st.complete ? '✓' : l.no),
         h('div', { class: 'grow' }, now ? h('span', { class: 'now-tag' }, st.done ? 'Đang học' : 'Học tiếp') : null,
-          h('b', {}, `${l.no}. ${l.topic}`),
+          h('b', { class: 'keep' }, glue(`${l.no}. ${l.topic}`)),
           h('div', { class: 'lesson-meta' }, h('span', { class: 'muted small' }, `${l.vocab.length} từ · ${l.grammar.length} mẫu`),
             h('div', { class: 'mini-bar' }, h('div', { style: `width:${st.done / st.total * 100}%` })),
             h('span', { class: 'small' }, `${st.done}/5`), h('span', { class: 'stars-inline small' }, starText(st.stars)))));

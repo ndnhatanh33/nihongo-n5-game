@@ -29,6 +29,24 @@ const ok = (c, m) => { if (c) console.log('✓', m); else { fails++; console.err
       }
       ok(true, `${name}: 9 trang không tràn ngang`);
       await p.goto(URL + '#/learn/games'); await p.screenshot({ path: `${OUT}/desktop-${name}-games.png` });
+      // Thu gọn thanh bên: nội dung rộng ra, không tràn, còn đủ mục, nhớ sau khi tải lại; mở lại như cũ
+      const wide = () => p.evaluate(() => [document.querySelector('.tabbar').getBoundingClientRect().width, document.querySelector('#app').getBoundingClientRect().width]);
+      const sideBtn = p.locator('#side-btn');
+      await p.goto(URL + '#/learn'); await p.waitForTimeout(300);
+      const [navA, appA] = await wide();
+      await sideBtn.click(); await p.waitForTimeout(400);
+      const [navB, appB] = await wide();
+      ok(navB < 90 && appB > appA + 90, `${name}: thu gọn thanh bên (${navA}→${navB}), nội dung rộng ra (${Math.round(appA)}→${Math.round(appB)})`);
+      ok(await sideBtn.getAttribute('aria-expanded') === 'false' && await p.locator('.tabbar a[title="Tiến độ"]').count() === 1, `${name}: thu gọn vẫn biết tên mục khi rê chuột`);
+      await p.reload(); await p.waitForSelector('.tabbar a.active'); await p.waitForTimeout(300);
+      ok((await wide())[0] === navB, `${name}: tải lại vẫn thu gọn`);
+      for (const r of ['home', 'learn', 'learn/games', 'stats', 'hana', 'settings', 'kana', 'game/sentence', ...['vocab', 'grammar', 'sent', 'quiz', 'dialog'].map(s => 'lesson/3/' + s)]) {
+        await p.goto(URL + '#/' + r); await p.waitForTimeout(250);
+        if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || document.querySelector('#app').getBoundingClientRect().left < document.querySelector('.tabbar').getBoundingClientRect().right)) ok(false, `${name}: thu gọn, #/${r} tràn hoặc bị thanh bên che`);
+      }
+      await p.locator('.tabbar a[href="#/stats"]').click(); await p.waitForFunction(() => location.hash === '#/stats');
+      await p.keyboard.press('Control+b'); await p.waitForTimeout(400);
+      ok((await wide())[0] === navA && await p.locator('.tabbar a[title]').count() === 0, `${name}: Ctrl+B mở lại thanh bên`);
       if (name === 'pc') {
         // Phím 1–4 chọn đáp án (Nghe & chọn)
         await p.goto(URL + '#/game/listen'); await p.locator('.setup .btn.primary').click();
@@ -57,6 +75,8 @@ const ok = (c, m) => { if (c) console.log('✓', m); else { fails++; console.err
     const pm = await m.newPage();
     await pm.goto(URL); await pm.waitForSelector('.hero h2');
     const tb = await pm.locator('.tabbar').boundingBox();
+    await pm.evaluate(() => document.body.classList.add('side-mini'));
+    ok(!await pm.locator('#side-btn').isVisible() && (await pm.locator('.tabbar').boundingBox()).width >= 380, 'điện thoại: không có nút thu gọn, thanh dưới không đổi');
     ok(tb.y > 600 && tb.width >= 380, 'điện thoại: thanh chức năng vẫn ở dưới');
     await m.close();
   } catch (e) { fails++; console.error('✗ Lỗi:', e.stack || e.message); }
