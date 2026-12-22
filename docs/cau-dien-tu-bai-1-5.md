@@ -1,6 +1,6 @@
-# Câu điền từ bài 1–5 (chờ cô Hân duyệt)
+# Câu điền từ bài 1–5 (cô Hân đã duyệt)
 
-Các câu này do AI soạn, chưa dùng trong app. Mỗi câu có một chỗ trống, người học chọn 1 trong 4 từ.
+Các câu này do AI soạn và đang dùng trong app. Mỗi câu có một chỗ trống, người học chọn 1 trong 4 từ.
 
 Khi xem, cô để ý giúp 4 điểm:
 1. Câu tiếng Nhật có tự nhiên không.

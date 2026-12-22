@@ -4,9 +4,9 @@ import { useCourse, LESSONS } from '../js/data.js';
 import { parseCloze, clozeWrong } from '../js/cloze.js';
 await useCourse('n5');
 const [a, b] = process.argv.slice(2).map(Number);
-let out = `# Câu điền từ bài ${a}–${b} (chờ cô Hân duyệt)
+let out = `# Câu điền từ bài ${a}–${b} ${b > 5 ? '(chờ cô Hân góp ý)' : '(cô Hân đã duyệt)'}
 
-Các câu này do AI soạn, chưa dùng trong app. Mỗi câu có một chỗ trống, người học chọn 1 trong 4 từ.
+Các câu này do AI soạn và đang dùng trong app. Mỗi câu có một chỗ trống, người học chọn 1 trong 4 từ.
 
 Khi xem, cô để ý giúp 4 điểm:
 1. Câu tiếng Nhật có tự nhiên không.

@@ -1,5 +1,5 @@
 // Câu điền từ bài 2 (tự soạn). Mỗi dòng: từ | câu với {đáp án} | nghĩa | 3 đáp án nhiễu (tuỳ chọn, bỏ trống thì app tự chọn).
-// CHƯA dùng trong app cho tới khi giáo viên duyệt và thêm số bài vào APPROVED ở index.js.
+// App chỉ dùng khi số bài có trong APPROVED ở index.js.
 export default `
 これ|「{これ} は なん です か」「それ は じしょ です」|“Cái này (gần tôi) là cái gì?” “Đó là quyển từ điển.”|この,その,あの
 それ|「{それ} は なん です か」「これ は とけい です」|“Cái đó (gần bạn) là cái gì?” “Đây là cái đồng hồ.”|その,この,あの

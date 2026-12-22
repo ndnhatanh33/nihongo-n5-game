@@ -1,5 +1,5 @@
 // Service worker: cache để chơi offline. Tăng VERSION mỗi khi cập nhật nội dung.
-const VERSION = 'n5-v31';
+const VERSION = 'n5-v32';
 const ASSETS = [
   "./",
   "index.html",
@@ -61,6 +61,11 @@ const ASSETS = [
   "js/drill.js",
   "js/cloze.js",
   "data/courses/n5/cloze/index.js",
+  "data/courses/n5/cloze/l01.js", "data/courses/n5/cloze/l02.js", "data/courses/n5/cloze/l03.js", "data/courses/n5/cloze/l04.js", "data/courses/n5/cloze/l05.js",
+  "data/courses/n5/cloze/l06.js", "data/courses/n5/cloze/l07.js", "data/courses/n5/cloze/l08.js", "data/courses/n5/cloze/l09.js", "data/courses/n5/cloze/l10.js",
+  "data/courses/n5/cloze/l11.js", "data/courses/n5/cloze/l12.js", "data/courses/n5/cloze/l13.js", "data/courses/n5/cloze/l14.js", "data/courses/n5/cloze/l15.js",
+  "data/courses/n5/cloze/l16.js", "data/courses/n5/cloze/l17.js", "data/courses/n5/cloze/l18.js", "data/courses/n5/cloze/l19.js", "data/courses/n5/cloze/l20.js",
+  "data/courses/n5/cloze/l21.js", "data/courses/n5/cloze/l22.js", "data/courses/n5/cloze/l23.js", "data/courses/n5/cloze/l24.js", "data/courses/n5/cloze/l25.js",
   "js/rewards.js",
   "data/photos.js",
   "js/games/kana-fall.js",

@@ -30,7 +30,8 @@ export function parseCloze(no, text) {
   return text.trim().split('\n').map(x => x.trim()).filter(Boolean).map(line => {
     const [key, jp, vi, opts = ''] = line.split('|').map(s => s.trim());
     const m = jp.match(/^([^{}]*)\{([^{}]+)\}([^{}]*)$/);
-    const v = vocab.find(x => x.kana === key);
+    // "います#2": mục thứ 2 trong bài viết giống nhau.
+    const [kana, nth = 1] = key.split('#'), v = vocab.filter(x => x.kana === kana)[nth - 1];
     return { key, v, line, before: m?.[1] ?? '', answer: m?.[2] ?? '', after: m?.[3] ?? '', vi, wrong: opts ? opts.split(',').map(s => s.trim()) : null, ok: !!(m && v && vi) };
   });
 }

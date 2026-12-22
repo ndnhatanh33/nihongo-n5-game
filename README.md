@@ -140,7 +140,7 @@ js/whisper.js      # nhận giọng trong máy (Whisper): tải/lưu mô hình, 
 vendor/            # transformers.js, onnxruntime-web (wasm), mô hình Whisper tiny/base
 js/dialogs.js      # hội thoại luyện tập + hội thoại sách nhập từ file
 js/drill.js        # luyện từ vựng: nối cặp, xếp chữ, điền câu, gõ lại, luyện trộn
-js/cloze.js        # câu điền từ: lấy từ câu mẫu + câu soạn riêng đã duyệt, chọn đáp án nhiễu
+js/cloze.js        # câu điền từ: lấy từ câu mẫu + câu soạn riêng, chọn đáp án nhiễu
 js/lesson.js       # trang bài: lộ trình 5 bước, thẻ lật, câu hỏi ngữ pháp, kiểm tra
 js/rewards.js      # XP, mục tiêu ngày, huy hiệu, pháo giấy
 js/pet.js          # Hana: ví XP, cho ăn, độ vui, cửa hàng phụ kiện (logic thuần)
@@ -165,8 +165,8 @@ tests/             # npm test (dữ liệu + merge), rls.test.mjs (RLS/API trên
 
 Mỗi bài là một file `data/courses/n5/lNN.js`. Mỗi dòng từ vựng: `kana|kanji|nghĩa|loại|romaji` (romaji không bắt buộc; chỉ ghi khi tự sinh sai, ví dụ cụm có trợ từ は).
 
-**Câu điền từ soạn riêng:** `data/courses/n5/cloze/lNN.js`, mỗi dòng `từ | câu với {đáp án} | nghĩa | 3 từ gây nhiễu`. App chỉ dùng câu của bài có số trong `APPROVED` (`cloze/index.js`), tức là bài đã được giáo viên duyệt. Quy trình:
-1. Xuất file duyệt: `node tests/export-cloze.mjs 1 5` → `docs/cau-dien-tu-bai-1-5.md`.
+**Câu điền từ soạn riêng:** `data/courses/n5/cloze/lNN.js`, mỗi dòng `từ | câu với {đáp án} | nghĩa | 3 từ gây nhiễu`. App chỉ dùng câu của bài có số trong `APPROVED` (`cloze/index.js`), hiện là cả 25 bài (bài 1–5 giáo viên đã duyệt, bài 6–25 đang chờ góp ý). Từ viết giống nhau trong cùng bài thì ghi `います#2` để chỉ mục thứ 2. Quy trình:
+1. Xuất file cho giáo viên xem: `node tests/export-cloze.mjs 6 25` → `docs/cau-dien-tu-bai-6-25.md`.
 2. Sửa câu theo góp ý, thêm số bài vào `APPROVED`.
 3. Thêm file `lNN.js` của bài vào `ASSETS` và tăng `VERSION` trong `sw.js`, rồi chạy `npm test`.
 - **Chỉ thêm từ mới vào CUỐI danh sách** của bài, không chèn giữa hay xoá dòng: mã của từ đi theo thứ tự dòng, đổi thứ tự sẽ làm lệch tiến độ flashcard đã lưu.

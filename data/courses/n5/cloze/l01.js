@@ -1,5 +1,5 @@
 // Câu điền từ bài 1 (tự soạn). Mỗi dòng: từ | câu với {đáp án} | nghĩa | 3 đáp án nhiễu (tuỳ chọn, bỏ trống thì app tự chọn).
-// CHƯA dùng trong app cho tới khi giáo viên duyệt và thêm số bài vào APPROVED ở index.js.
+// App chỉ dùng khi số bài có trong APPROVED ở index.js.
 export default `
 わたし|{わたし} は がくせい です|Tôi là sinh viên.|あなた,あのひと,せんせい
 あなた|{あなた} は エンジニア です か|Bạn là kỹ sư phải không?|わたし,あのひと,だれ

@@ -1,5 +1,5 @@
 // Câu điền từ bài 4 (tự soạn). Mỗi dòng: từ | câu với {đáp án} | nghĩa | 3 đáp án nhiễu (tuỳ chọn, bỏ trống thì app tự chọn).
-// CHƯA dùng trong app cho tới khi giáo viên duyệt và thêm số bài vào APPROVED ở index.js.
+// App chỉ dùng khi số bài có trong APPROVED ở index.js.
 export default `
 おきます|わたし は まいあさ ろくじ に {おきます}|Mỗi sáng tôi thức dậy lúc 6 giờ.
 ねます|まいばん じゅうじ に {ねます}|Mỗi tối tôi đi ngủ lúc 10 giờ.

@@ -1,5 +1,5 @@
 // Câu điền từ bài 3 (tự soạn). Mỗi dòng: từ | câu với {đáp án} | nghĩa | 3 đáp án nhiễu (tuỳ chọn, bỏ trống thì app tự chọn).
-// CHƯA dùng trong app cho tới khi giáo viên duyệt và thêm số bài vào APPROVED ở index.js.
+// App chỉ dùng khi số bài có trong APPROVED ở index.js.
 export default `
 ここ|{ここ} は きょうしつ です|Chỗ này là phòng học.|これ,この,どこ
 そこ|「トイレ は どこ です か」「{そこ} です」|“Nhà vệ sinh ở đâu?” “Ở chỗ đó (gần bạn).”|それ,その,どこ
